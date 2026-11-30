@@ -40,6 +40,7 @@ window.PROJECTS = [
         links: [
             { kind: "play", label: "Play in the browser", url: "https://miguelrg14.github.io/Z-Battle-Yard/" },
             { kind: "itch", label: "itch.io", url: "https://miguel-rg14.itch.io/z-battle-yard" },
+            { kind: "download", label: "Download", url: "https://github.com/miguelrg14/Z-Battle-Yard/releases/latest" },
             { kind: "source", label: "Source code", url: "https://github.com/miguelrg14/Z-Battle-Yard" }
         ]
     },
@@ -82,6 +83,7 @@ window.PROJECTS = [
             { kind: "video", label: "Watch trailer", url: "https://www.youtube.com/watch?v=vVJ0DhUESY4" },
             { kind: "play", label: "Play in the browser", url: "https://miguelrg14.github.io/Horror-Project/" },
             { kind: "itch", label: "itch.io", url: "https://lucasgarcia002.itch.io/horror-project" },
+            { kind: "download", label: "Download", url: "https://github.com/miguelrg14/Horror-Project/releases/latest" },
             { kind: "source", label: "Source code", url: "https://github.com/miguelrg14/Horror-Project" }
         ]
     },
