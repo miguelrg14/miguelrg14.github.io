@@ -61,6 +61,7 @@ window.PROJECTS = [
             { kind: "video", label: "Watch trailer 2", url: "https://youtu.be/MaFjHQh38OQ" },
             { kind: "play", label: "Play in the browser", url: "https://miguelrg14.github.io/Ivers-Tales/" },
             { kind: "itch", label: "Play on itch.io", url: "https://iguanago.itch.io/ivers-tales" },
+            { kind: "download", label: "Download", url: "https://github.com/miguelrg14/Ivers-Tales/releases/latest" },
             { kind: "source", label: "Source code", url: "https://github.com/miguelrg14/Ivers-Tales" }
         ]
     },
@@ -121,6 +122,7 @@ window.PROJECTS = [
         contain: true,
         links: [
             { kind: "play", label: "Play in the browser", url: "https://miguelrg14.github.io/Last-Grounds/" },
+            { kind: "itch", label: "itch.io", url: "https://miguel-rg14.itch.io/last-grounds" },
             { kind: "download", label: "Download", url: "https://github.com/miguelrg14/Last-Grounds/releases/latest" },
             { kind: "source", label: "Source code", url: "https://github.com/miguelrg14/Last-Grounds" }
         ]
