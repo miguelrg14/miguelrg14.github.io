@@ -2,29 +2,29 @@
 window.PROJECT_MEDIA = {
     "z-battle-yard": [
         {
-            "src": "assets/projects/readme/z-battle-yard/main-menu.jpg",
+            "src": "assets/projects/readme/z-battle-yard/main-menu.webp",
             "alt": "Main menu of Z Battle Yard"
         },
         {
-            "src": "assets/projects/readme/z-battle-yard/platform.jpg",
+            "src": "assets/projects/readme/z-battle-yard/platform.webp",
             "alt": "Platform section of Z Battle Yard"
         },
         {
-            "src": "assets/projects/readme/z-battle-yard/stairs-horde.jpg",
+            "src": "assets/projects/readme/z-battle-yard/stairs-horde.webp",
             "alt": "Zombies swarming the stairs in Z Battle Yard"
         },
         {
-            "src": "assets/projects/readme/z-battle-yard/train-interior.jpg",
+            "src": "assets/projects/readme/z-battle-yard/train-interior.webp",
             "alt": "Train interior in Z Battle Yard"
         },
         {
-            "src": "assets/projects/readme/z-battle-yard/tunnel.jpg",
+            "src": "assets/projects/readme/z-battle-yard/tunnel.webp",
             "alt": "Tunnel in Z Battle Yard"
         }
     ],
     "ivers-tales": [
         {
-            "src": "assets/projects/readme/ivers-tales/library-room.jpg",
+            "src": "assets/projects/readme/ivers-tales/library-room.webp",
             "alt": "Library room in Ivers Tales"
         },
         {
@@ -32,13 +32,13 @@ window.PROJECT_MEDIA = {
             "alt": "Main menu of Ivers Tales"
         },
         {
-            "src": "assets/projects/readme/ivers-tales/hud.png",
+            "src": "assets/projects/readme/ivers-tales/hud.webp",
             "alt": "HUD of Ivers Tales"
         }
     ],
     "horror-project": [
         {
-            "src": "assets/projects/readme/horror-project/02-options.jpg",
+            "src": "assets/projects/readme/horror-project/02-options.webp",
             "alt": "Options menu of Horror Project"
         },
         {
@@ -150,7 +150,7 @@ window.PROJECT_MEDIA = {
             "alt": "DNI validator"
         },
         {
-            "src": "assets/projects/readme/web-fundamentals/furniture-shop.jpg",
+            "src": "assets/projects/readme/web-fundamentals/furniture-shop.webp",
             "alt": "Furniture shop with a cart"
         }
     ]

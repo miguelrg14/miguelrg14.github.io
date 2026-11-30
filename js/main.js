@@ -2,6 +2,22 @@
 // data/project-media.js, plays card previews on hover, filters the Code page
 // and opens the Art lightbox and the project details dialog.
 
+import { createCardRenderers } from "./ui/cards.js";
+import { createFilterStore, filterPageKey } from "./state/filters.js";
+import { createFilterUI } from "./ui/filters.js";
+import { createFilterOrders, createFilterPanelTools } from "./ui/panel-tools.js";
+import { createFilterGroups } from "./ui/filter-groups.js";
+import { createFilterMenuInteractions } from "./ui/filter-menu.js";
+import { createFilterSummary } from "./ui/filter-summary.js";
+import { createViewShortcuts } from "./ui/view-shortcuts.js";
+import { createGroupHeaderUI } from "./ui/group-heads.js";
+
+// Presentation-only factories have no injected dependencies. They are created
+// here so the rest of main.js only orchestrates state and events.
+const { groupIcons, groupIconFor, allHead, decorateGroupHeads, setGroupHeadCount } = createGroupHeaderUI();
+const { syncViewShortcuts, wireViewShortcuts, setViewShortcutTitles } = createViewShortcuts();
+const { keepFilterPanelInView, linkFilterMenus, wireFilterMenuDismiss } = createFilterMenuInteractions();
+
 const root = document.documentElement.dataset.root || "";
 // All generated URLs are absolute against the site root, so they keep working
 // when the router swaps the visible page without reloading the document.
@@ -16,6 +32,7 @@ if (siteHeader && siteNav) {
     navToggle.type = "button";
     navToggle.className = "nav-toggle";
     navToggle.setAttribute("aria-label", "Open menu");
+    navToggle.title = "Open menu";
     navToggle.setAttribute("aria-expanded", "false");
     navToggle.setAttribute("aria-controls", "site-menu");
     navToggle.innerHTML = "<span></span><span></span><span></span>";
@@ -25,6 +42,7 @@ if (siteHeader && siteNav) {
         siteHeader.classList.toggle("nav-open", open);
         navToggle.setAttribute("aria-expanded", String(open));
         navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        navToggle.title = open ? "Close menu" : "Open menu";
     };
     navToggle.addEventListener("click", () => {
         const open = !siteHeader.classList.contains("nav-open");
@@ -43,9 +61,10 @@ if (siteHeader && siteNav) {
     document.addEventListener("click", (event) => {
         if (siteHeader.classList.contains("nav-open") && !siteHeader.contains(event.target)) setMenu(false);
     });
-    window.matchMedia("(min-width: 36.51rem)").addEventListener("change", (event) => {
-        if (event.matches) setMenu(false);
-    });
+    const navMedia = window.matchMedia?.("(min-width: 36.51rem)");
+    const closeNavOnWide = (event) => { if (event.matches) setMenu(false); };
+    if (navMedia?.addEventListener) navMedia.addEventListener("change", closeNavOnWide);
+    else navMedia?.addListener?.(closeNavOnWide);
 }
 
 // A quiet back-to-top control, shown only after the reader has moved down.
@@ -55,7 +74,10 @@ toTop.className = "to-top";
 toTop.setAttribute("aria-label", "Back to top");
 toTop.innerHTML = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 4 12h5v8h6v-8h5z"/></svg>`;
 document.body.appendChild(toTop);
-toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+toTop.addEventListener("click", () => window.scrollTo({
+    top: 0,
+    behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+}));
 
 // Discoverable shortcuts: a small header button, plus "?" when not typing.
 // Built here so the same control appears on every routed page without editing
@@ -67,7 +89,24 @@ helpButton.textContent = "?";
 helpButton.title = "Keyboard shortcuts (?)";
 helpButton.setAttribute("aria-label", "Keyboard shortcuts");
 helpButton.setAttribute("aria-haspopup", "dialog");
+helpButton.setAttribute("aria-keyshortcuts", "?");
 document.querySelector(".bar-actions")?.prepend(helpButton);
+
+// The static .skip link lives in every HTML page; make its target focusable.
+document.getElementById("main")?.setAttribute("tabindex", "-1");
+
+// Static external links (footer, about, fallback note) follow the same rule as
+// cards and dialogs: a new tab, with the destination announced up front.
+document.querySelectorAll('a[href^="http"]').forEach((link) => {
+    if (link.target) return;
+    const suffix = " (opens in a new tab)";
+    const base = (link.title || link.textContent.trim() || "Link").replace(suffix, "");
+    link.title = `${base}${suffix}`;
+    const screenReaderLabel = link.querySelector(".visually-hidden");
+    if (screenReaderLabel) screenReaderLabel.textContent = `${screenReaderLabel.textContent.trim().replace(suffix, "")}${suffix}`;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+});
 // On the narrowest screens Contact becomes icon-only, so keep its name.
 const headerContact = document.querySelector(".bar-actions .button.small");
 if (headerContact && !headerContact.hasAttribute("aria-label")) headerContact.setAttribute("aria-label", "Contact");
@@ -79,19 +118,40 @@ helpDialog.innerHTML = `
     <div class="help-content">
         <div class="help-head">
             <h2 id="help-title">Keyboard shortcuts</h2>
-            <button type="button" class="help-close" aria-label="Close">×</button>
+            <button type="button" class="help-close" aria-label="Close help" title="Close help">×</button>
         </div>
         <dl class="help-list">
             <div><dt>← / →</dt><dd>Previous or next item in a project or image sheet</dd></div>
-            <div><dt>Home / End</dt><dd>First or last filter option</dd></div>
+            <div><dt>Page Up / Page Down</dt><dd>Scroll the project details sheet when its side bar has focus</dd></div>
+            <div><dt>Home / End</dt><dd>First or last filter option, or top or bottom of the details sheet</dd></div>
+            <div><dt>/</dt><dd>Search projects and filters</dd></div>
+            <div><dt>J</dt><dd>Skip to the first visible result</dd></div>
+            <div><dt>1–5</dt><dd>Toggle one of the first five categories</dd></div>
+            <div><dt>Shift+1–4</dt><dd>Apply a quick filter from anywhere (1–4 while its row has focus)</dd></div>
+            <div><dt>Enter</dt><dd>Apply the only matching filter, or open the only matching project</dd></div>
             <div><dt>C</dt><dd>Copy the link to the open project</dd></div>
+            <div><dt>Media keys</dt><dd>Play, pause or skip tracks while the audio player is open</dd></div>
             <div><dt>Ctrl / ⌘ + Z</dt><dd>Undo the last filter change</dd></div>
-            <div><dt>Esc</dt><dd>Close a sheet, the help or the small-screen menu</dd></div>
+            <div><dt>Esc</dt><dd>Clear the filter search, or close a sheet, the help or the small-screen menu</dd></div>
             <div><dt>?</dt><dd>Open this help</dd></div>
+            <div><dt>Filters</dt><dd>Categories combine with OR; tags combine with AND</dd></div>
         </dl>
     </div>`;
 document.body.appendChild(helpDialog);
-helpButton.addEventListener("click", () => helpDialog.showModal());
+// The shortcuts sheet covers the shelf: hold the carousel, but never undo a
+// pause the reader chose before opening it.
+let helpPausedAuto = false;
+function showHelp() {
+    if (helpDialog.open) return;
+    helpPausedAuto = !!auto.box && !auto.paused;
+    pauseAuto();
+    helpDialog.showModal();
+}
+helpDialog.addEventListener("close", () => {
+    if (helpPausedAuto && !document.hidden) resumeAuto();
+    helpPausedAuto = false;
+});
+helpButton.addEventListener("click", showHelp);
 helpDialog.querySelector(".help-close")?.addEventListener("click", () => helpDialog.close());
 helpDialog.addEventListener("click", (event) => {
     if (event.target === helpDialog) helpDialog.close();
@@ -100,7 +160,49 @@ document.addEventListener("keydown", (event) => {
     if (event.key !== "?" || event.ctrlKey || event.metaKey || event.altKey) return;
     if (event.target instanceof Element && event.target.closest("input, textarea, [contenteditable], dialog[open]")) return;
     event.preventDefault();
-    helpDialog.showModal();
+    showHelp();
+});
+document.addEventListener("keydown", (event) => {
+    if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.target instanceof Element && event.target.closest("input, textarea, select, [contenteditable], dialog[open]")) return;
+    const menu = [...document.querySelectorAll(".filter-menu")].find((el) =>
+        !el.closest("main[hidden]") && el.querySelector(".filter-search"));
+    if (!menu) return;
+    event.preventDefault();
+    menu.open = true;
+    const search = menu.querySelector(".filter-search");
+    search?.focus();
+    search?.select();
+});
+document.addEventListener("keydown", (event) => {
+    if (!/^[1-5]$/.test(event.key) || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    if (event.target instanceof Element && event.target.closest("input, textarea, [contenteditable], dialog[open], .filter-presets")) return;
+    const main = document.querySelector("main:not([hidden])");
+    const menu = main?.querySelector(".filter-menu.combined-filters");
+    if (menu && !menu.open) menu.open = true;
+    const chips = [...(main?.querySelectorAll(".filter-menu button[data-group]") || [])].filter((button) =>
+        !VIEW_IDS.has(button.dataset.group) && !button.hidden && !button.closest("[hidden]"));
+    const chip = chips.find((button) => button.dataset.shortcut === event.key) || chips[Number(event.key) - 1];
+    if (!chip || chip.getAttribute("aria-disabled") === "true") return;
+    event.preventDefault();
+    chip.focus({ preventScroll: true });
+    chip.click();
+});
+
+// Route changes swap <main> without a reload: move focus with the content and
+// announce the new page, instead of leaving the reader on the old nav link.
+const routeStatus = document.createElement("div");
+routeStatus.className = "visually-hidden";
+routeStatus.setAttribute("role", "status");
+document.body.appendChild(routeStatus);
+window.addEventListener("routechange", () => {
+    const main = document.querySelector("main:not([hidden])");
+    if (!main) return;
+    const heading = main.querySelector("h1") || main;
+    if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
+    const title = heading === main ? document.title.split("|")[0].trim() : heading.textContent.trim();
+    routeStatus.textContent = `${title} ready`;
+    heading.focus({ preventScroll: true });
 });
 
 // Header shadow and a 2px scroll-progress line share one passive scroll pass.
@@ -109,14 +211,105 @@ const syncScrollUI = () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
     document.documentElement.style.setProperty("--scroll-progress", progress.toFixed(4));
-    toTop.classList.toggle("is-visible", window.scrollY > Math.min(480, Math.max(80, max * 0.35)));
+    const showTop = window.scrollY > Math.min(480, Math.max(80, max * 0.35));
+    toTop.classList.toggle("is-visible", showTop);
+    toTop.tabIndex = showTop ? 0 : -1;
+    toTop.inert = !showTop;
+    toTop.setAttribute("aria-hidden", String(!showTop));
+    // Once the filter tray sticks under the header, give the shelf back its space.
+    const bar = document.querySelector("main:not([hidden]) .filter-bar");
+    const headerHeight = siteHeader?.getBoundingClientRect().height || 60;
+    const compact = !!bar && bar.getBoundingClientRect().top <= headerHeight + 2;
+    document.documentElement.classList.toggle("is-filter-scrolled", compact);
 };
 syncScrollUI();
 window.addEventListener("scroll", syncScrollUI, { passive: true });
 window.addEventListener("resize", syncScrollUI);
+window.addEventListener("routechange", syncScrollUI);
 
 const esc = (text) =>
     String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+// Search ignores case and diacritics, so "musica" also finds "Música".
+const fold = (text) => String(text ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+// Search shorthand expands to the real tag in both the shelf and the chips.
+// Separators are normalised, so "game dev", "game-dev" and "gamedev" all work,
+// while "ai" still means the AI tag, not Illustrator.
+const normaliseSearchTerm = (value) => fold(value).replace(/[^a-z0-9+#]+/g, " ").trim().replace(/\s+/g, " ");
+const SEARCH_ALIASES = new Map([
+    ["js", "javascript"], ["java script", "javascript"], ["ts", "typescript"],
+    ["ps", "photoshop"], ["photo shop", "photoshop"], ["ae", "after effects"],
+    ["csharp", "c#"], ["c sharp", "c#"], ["cpp", "c++"], ["c plus plus", "c++"],
+    ["gamedev", "unity"], ["game dev", "unity"],
+    ["webdev", "web"], ["web dev", "web"], ["frontend", "web"], ["front end", "web"],
+    ["backend", "php"], ["back end", "php"], ["db", "mysql"], ["database", "mysql"],
+    ["nodejs", "node"], ["node js", "node"], ["py", "python"]
+].map(([key, value]) => [normaliseSearchTerm(key), normaliseSearchTerm(value)]));
+function searchTerms(query) {
+    const q = normaliseSearchTerm(query);
+    if (!q) return [];
+    const terms = new Set([q]);
+    const alias = SEARCH_ALIASES.get(q);
+    if (alias) terms.add(alias);
+    return [...terms];
+}
+// A phrase or alias wins. Otherwise every word must hit somewhere in the text,
+// so "unity zombies" finds a card whose tags read "zombies ... unity".
+const searchQueryWords = (query) => normaliseSearchTerm(query).split(/\s+/).filter(Boolean);
+const bestHit = (haystack, query) => searchTerms(query)
+    .filter((term) => haystack.includes(term))
+    .sort((a, b) => b.length - a.length)[0] || "";
+function searchHitTerms(text, query, requireAll = false) {
+    const haystack = normaliseSearchTerm(text);
+    const phrase = bestHit(haystack, query);
+    if (phrase) return [phrase];
+    const words = searchQueryWords(query);
+    if (words.length < 2) return [];
+    const hits = words.map((word) => bestHit(haystack, word));
+    if (requireAll && !hits.every(Boolean)) return [];
+    return hits.filter(Boolean);
+}
+const matchesSearchTerms = (text, query) => searchHitTerms(text, query, true).length > 0;
+// Marking is per element: a card can match "unity zombies" across two tags.
+const matchesAnySearchTerm = (text, query) => searchHitTerms(text, query).length > 0;
+// Highlight every word the card or chip contains, not just a contiguous phrase.
+const searchHitTerm = (text, query) => searchHitTerms(text, query)[0] || "";
+// Search collapses separators ("top-down" -> "top down"), so an index in the
+// normalised string cannot be used on the original one. Keep a character map
+// and translate the hit back before marking it up.
+function normaliseWithMap(value) {
+    const original = String(value ?? "");
+    let text = "";
+    const map = [];
+    for (let i = 0; i < original.length; i++) {
+        const c = fold(original[i]);
+        if (/[a-z0-9+#]/.test(c)) {
+            text += c;
+            map.push(i);
+        } else if (text && !text.endsWith(" ")) {
+            text += " ";
+            map.push(i);
+        }
+    }
+    while (text.endsWith(" ")) {
+        text = text.slice(0, -1);
+        map.pop();
+    }
+    return { text, map };
+}
+function highlightRanges(base, term) {
+    const { text, map } = normaliseWithMap(base);
+    const ranges = [];
+    for (const hit of searchHitTerms(base, term)) {
+        const at = text.indexOf(hit);
+        if (at < 0 || !map.length) continue;
+        const last = Math.min(at + hit.length, text.length) - 1;
+        if (last < at || map[last] === undefined) continue;
+        ranges.push({ start: map[at], end: map[last] + 1 });
+    }
+    ranges.sort((a, b) => a.start - b.start);
+    return ranges.filter((range, i) => i === 0 || range.start >= ranges[i - 1].end);
+}
+const highlightRange = (base, term) => highlightRanges(base, term)[0] || null;
 
 // The whole grid fades in once on load: no per-card delay, no movement,
 // and never again when a filter is clicked.
@@ -136,6 +329,20 @@ function enterCards(scope) {
 
 const asset = (path) => (/^https?:/.test(path) ? path : new URL(path, siteBase).href);
 const thumbOf = (path) => (window.THUMBS && window.THUMBS[path.replace(/^\.\.\//, "")]) || null;
+// Thumbnails are 640px wide; their originals are kept for dense screens.
+// srcset uses density descriptors so 1x devices still download the small file.
+const fullImages = (() => {
+    const reverse = new Map();
+    Object.entries(window.THUMBS || {}).forEach(([full, thumb]) => {
+        reverse.set(String(thumb).replace(/^\.\.\//, ""), full);
+    });
+    return reverse;
+})();
+const coverSrcSet = (path) => {
+    if (!path || /^https?:/.test(path)) return "";
+    const full = fullImages.get(String(path).replace(/^\.\.\//, ""));
+    return full ? ` srcset="${esc(asset(path))} 1x, ${esc(asset(full))} 2x"` : "";
+};
 
 // A track can open its own page and detail sheet from the player.
 const itemPage = (item) => {
@@ -148,8 +355,11 @@ const itemPage = (item) => {
 };
 
 const tagLabels = {
-    "c#": "C#", "c++": "C++", "net": ".NET", "ai": "AI", "ui": "UI",
+    "c#": "C#", "c++": "C++", "blueprints": "Blueprints", "net": ".NET", "ai": "AI", "ui": "UI",
     "2d": "2D", "3d": "3D", "vfx": "VFX", "rpg": "RPG", "sql": "SQL",
+    "html": "HTML", "css": "CSS", "php": "PHP", "javascript": "JavaScript",
+    "mysql": "MySQL", "sqlite": "SQLite", "python": "Python", "node": "Node.js",
+    "git": "Git", "github": "GitHub",
     "djing": "DJing", "fl studio": "FL Studio", "webgl": "WebGL",
     "first-person": "First-person", "top-down": "Top-down",
     "wave shooter": "Wave shooter", "arcade shooter": "Arcade shooter",
@@ -159,187 +369,301 @@ const tagLabels = {
 };
 const tagLabel = (tag) => tagLabels[tag] || tag.replace(/\b\w/g, (c) => c.toUpperCase());
 
-// Tags describe the work, not the tools behind it. The first four Code headings
-// match Toolbox sections; Games adds the tags of the games listed as a Code category.
-const GAME_TAG_SECTIONS = [
-    ["Genre", ["horror", "dungeon crawler", "wave shooter", "arcade shooter", "casual"]],
-    ["View", ["first-person", "top-down", "2d", "3d"]],
-    ["Features", ["zombies", "puzzle", "boss fights", "climbing", "pixel art"]],
-    ["Platform", ["browser", "mobile"]]
-];
-const TAG_GROUP_SECTIONS = {
-    code: [
-        ["Visual", ["renderer", "shaders", "vfx", "procedural mesh"]],
-        ["Systems", ["engine", "simulation", "ai", "multiplayer", "networking"]],
-        ["Practice", ["tests", "web", "rpg", "board games", "chat", "sql"]],
-        ["Tech", ["unity", "unreal", "c++", "c#", "net", "opengl"]],
-        ["Games", GAME_TAG_SECTIONS.flatMap(([, tags]) => tags)]
-    ],
-    games: GAME_TAG_SECTIONS,
-    art: [
-        ["Subjects", ["character design", "environment", "zombies"]],
-        ["Styles", ["illustration", "painting", "watercolour", "pixel art", "low poly"]],
-        ["Views", ["isometric", "top-down", "3d"]],
-        ["Themes", ["western", "fantasy"]]
-    ],
-    music: [
-        ["Styles", ["ambient", "synthwave", "synth"]],
-        ["Work", ["soundtrack", "sound effects", "sound design", "mixing", "djing"]],
-        ["Themes", ["casual", "horror", "fantasy"]],
-        ["Tools", ["fl studio", "plugins"]]
-    ]
+// Brand marks are reserved for official tech: languages, engines and programs.
+// Everything else reads as a text label, so these glyphs are only a fallback
+// for any future official tag that still lacks a brand symbol.
+const TAG_ICONS = {
+    unity: "unity", unreal: "unreal", blender: "blender",
+    photoshop: "photoshop", illustrator: "illustrator", opengl: "opengl",
+    "fl studio": "flstudio", plugins: "music",
+    "c++": "cplusplus", "c#": "csharp", blueprints: "blueprints", net: "dotnet", web: "html5",
+    html: "html5", css: "css3", javascript: "javascript", php: "php",
+    mysql: "mysql", sqlite: "sqlite", python: "python", node: "nodejs",
+    git: "git", github: "github",
+    "first-person": "tag-crosshair", "wave shooter": "tag-waves",
+    zombies: "tag-zombie", browser: "tag-browser", "3d": "tag-3d",
+    "dungeon crawler": "tag-dungeon", "top-down": "tag-topdown",
+    puzzle: "tag-puzzle", "boss fights": "tag-boss", horror: "tag-horror",
+    casual: "tag-casual", mobile: "tag-mobile", climbing: "tag-climbing",
+    "arcade shooter": "tag-target", "pixel art": "tag-pixel", "2d": "tag-2d",
+    "procedural mesh": "tag-mesh", simulation: "tag-simulation",
+    tests: "tag-tests", renderer: "tag-renderer", shaders: "tag-shaders",
+    vfx: "tag-vfx", ai: "tag-ai", "board games": "tag-board",
+    multiplayer: "tag-multiplayer", engine: "tag-engine", rpg: "tag-rpg",
+    networking: "tag-network", chat: "tag-chat", sql: "tag-database",
+    ambient: "tag-ambient", synth: "tag-synth", synthwave: "tag-synthwave",
+    soundtrack: "tag-soundtrack", "sound effects": "tag-sfx",
+    "sound design": "tag-sounddesign", fantasy: "tag-fantasy",
+    mixing: "tag-mixing", djing: "tag-djing", illustration: "tag-illustration",
+    "character design": "tag-character", western: "tag-western",
+    painting: "tag-painting", watercolour: "tag-watercolour",
+    isometric: "tag-isometric", environment: "tag-environment",
+    "low poly": "tag-lowpoly"
 };
-const allowedTags = (page) => (TAG_GROUP_SECTIONS[page] || []).flatMap(([, tags]) => tags);
-// Each tag group gets its own quiet tint so the blocks are easy to scan.
-const TAG_THEMES = ["sky", "mint", "amber", "lilac"];
-function organizeTagFilters(panel, page) {
-    if (!panel || panel.querySelector(".tag-group")) return;
-    panel.classList.add("grouped-tags");
-    const buttons = [...panel.querySelectorAll("button[data-tag]")]
-        .filter((button) => button.dataset.tag && button.dataset.tag !== "all");
-    if (!buttons.length) return;
-    const sections = TAG_GROUP_SECTIONS[page] || [];
-    const assigned = new Set(sections.flatMap(([, tags]) => tags));
-    const present = new Set(buttons.map((button) => button.dataset.tag));
-    const groups = sections
-        .map(([title, tags]) => ({ title, tags: tags.filter((tag) => present.has(tag)) }))
-        .filter((group) => group.tags.length);
-    const leftovers = buttons.filter((button) => !assigned.has(button.dataset.tag)).map((button) => button.dataset.tag);
-    if (leftovers.length) groups.push({ title: "Other", tags: leftovers });
-    groups.forEach((group, index) => {
-        const wrap = document.createElement("div");
-        wrap.className = "tag-group";
-        wrap.dataset.tagTheme = TAG_THEMES[index % TAG_THEMES.length];
-        wrap.setAttribute("role", "group");
-        const id = `tag-group-${page}-${group.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-        const heading = document.createElement("p");
-        heading.className = "tag-group-title";
-        heading.id = id;
-        heading.textContent = group.title;
-        wrap.setAttribute("aria-labelledby", id);
-        wrap.appendChild(heading);
-        group.node = wrap;
-        group.tags.forEach((tag) => {
-            const button = buttons.find((candidate) => candidate.dataset.tag === tag);
-            if (button) wrap.appendChild(button);
-        });
-        panel.appendChild(wrap);
+const OFFICIAL_TAGS = new Set([
+    "unity", "unreal", "blender", "photoshop", "illustrator", "opengl",
+    "fl studio", "c++", "c#", "blueprints", "net", "html", "css", "javascript", "php",
+    "mysql", "sqlite", "python", "node", "git", "github"
+]);
+// Recognisable brand ink for the official marks. Kept as a custom property so
+// hover and pressed states can still take over without an inline !important.
+const TAG_ICON_COLORS = {
+    unity: "#24292e", unreal: "#111827", blender: "#e2761b",
+    photoshop: "#31a8ff", illustrator: "#ff9a00", opengl: "#5586a4",
+    "fl studio": "#f47b20", plugins: "#f47b20", "c++": "#00599c",
+    "c#": "#68217a", blueprints: "#111827", net: "#512bd4", web: "#e44d26", html: "#e44d26",
+    css: "#1572b6", javascript: "#d9b400", php: "#777bb4",
+    mysql: "#00758f", sqlite: "#003b57", python: "#3776ab",
+    node: "#339933", git: "#f05033", github: "#24292f"
+};
+const toolColorStyle = (tag) => TAG_ICON_COLORS[tag] ? ` style="--tool-color:${TAG_ICON_COLORS[tag]}"` : "";
+const isOfficialTag = (tag) => OFFICIAL_TAGS.has(tag);
+const panelTagIcon = (tag) => isOfficialTag(tag) ? tagIcon(tag) : "";
+const tagIcon = (tag) => `<svg class="icon tool-icon" aria-hidden="true"><use href="#${TAG_ICONS[tag] || "tag"}"></use></svg>`;
+const toolIcon = tagIcon;
+
+// Cards keep a one-line preview: as soon as the tags would wrap, the rest go
+// behind the +... control so the strip stays inside the card text.
+function tagFilterLabel(tag, active = false) {
+    const name = tagLabel(tag);
+    if (active) return `Remove ${name} filter`;
+    return isOfficialTag(tag) ? `Uses ${name}` : `Filter by ${name}`;
+}
+const tagItemButton = (item) => item.querySelector("[data-tag-button]");
+const tagItemTag = (item) => tagItemButton(item)?.dataset.tagButton || "";
+// Active chips get a visual order, never a DOM move, so they survive a refit.
+function orderedTagItems(strip) {
+    return [...strip.querySelectorAll("li[data-extra-tag]")]
+        .map((item, index) => ({ item, index, order: Number(item.style.order) || 0 }))
+        .sort((a, b) => a.order - b.order || a.index - b.index)
+        .map((entry) => entry.item);
+}
+// Reading a rect after hiding each chip forces a full layout and dominated the
+// first paint on Code. Fit every row in two batched layout passes instead.
+function rowMeasurements(row, items) {
+    const tops = [];
+    const widths = [];
+    items.forEach((li) => {
+        const rect = li.getBoundingClientRect();
+        tops.push(Math.round(rect.top));
+        widths.push(rect.width);
+    });
+    const styles = getComputedStyle(row);
+    const gap = parseFloat(styles.columnGap || styles.gap) || 0;
+    const padding = parseFloat(styles.paddingLeft || 0) + parseFloat(styles.paddingRight || 0);
+    return { tops, widths, gap, room: row.clientWidth - padding };
+}
+function visiblePrefix(items, extraWidth, { widths, gap, room }) {
+    const extra = extraWidth + gap;
+    let used = 0;
+    let keep = 0;
+    for (let i = 0; i < items.length; i++) {
+        const next = used + widths[i] + (i ? gap : 0);
+        if (next + extra > room - 1) break;
+        used = next;
+        keep = i + 1;
+    }
+    return keep;
+}
+function fitRowBatch(elements, kind) {
+    const targets = elements.map((el) => ({
+        el,
+        items: kind === "tag" ? orderedTagItems(el)
+            : [...el.children].filter((li) => li.tagName === "LI" && !li.classList.contains("link-overflow-item")),
+        moreItem: el.querySelector(kind === "tag" ? ".tag-overflow-item" : ".link-overflow-item"),
+        button: el.querySelector(kind === "tag" ? "[data-tag-overflow]" : "[data-link-overflow]")
+    })).filter((t) => t.items.length && t.moreItem && t.button);
+    if (!targets.length) return;
+    // All resets first: no rect is read until every row is ready to measure.
+    targets.forEach(({ el, items, moreItem, button }) => {
+        items.forEach((li) => { li.hidden = false; });
+        moreItem.hidden = true;
+        button.hidden = true;
+        el.classList.remove("is-expanded");
+    });
+    const measured = targets.map((t) => rowMeasurements(t.el, t.items));
+    const overflowing = measured.map((m) => new Set(m.tops).size > 1);
+    // A "−" is narrower than "+...", so measure the control with its final label.
+    targets.forEach((t, i) => {
+        if (!overflowing[i]) return;
+        t.moreItem.hidden = false;
+        t.button.hidden = false;
+        t.button.textContent = "+...";
+        t.button.setAttribute("aria-expanded", "false");
+    });
+    const extras = targets.map((t, i) => overflowing[i] ? t.moreItem.getBoundingClientRect().width : 0);
+    targets.forEach((t, i) => {
+        if (!overflowing[i]) return;
+        const keep = visiblePrefix(t.items, extras[i], measured[i]);
+        t.items.forEach((li, index) => { li.hidden = index >= keep; });
+        if (!keep) {
+            t.items[0].hidden = false;
+            t.moreItem.hidden = true;
+            t.button.hidden = true;
+            return;
+        }
+        const count = t.items.length - keep;
+        t.button.dataset.extraCount = String(count);
+        if (kind === "tag") {
+            const shortLabel = `Show ${count} more tag${count === 1 ? "" : "s"}`;
+            const names = t.items.slice(keep, keep + 3).map((li) => tagLabel(tagItemTag(li)));
+            const rest = count > names.length ? ` and ${count - names.length} more` : "";
+            t.button.title = shortLabel;
+            t.button.setAttribute("aria-label", `${shortLabel}: ${names.join(", ")}${rest}`);
+        } else {
+            const label = `Show ${count} more action${count === 1 ? "" : "s"}`;
+            t.button.title = label;
+            t.button.setAttribute("aria-label", label);
+        }
+    });
+}
+function fitRow(elements, force) {
+    return elements.filter((el) => !el.closest("[hidden]")
+        && (force || !el.classList.contains("is-expanded"))
+        && el.dataset.userExpanded !== "true");
+}
+function fitTagPreview(strip, force = false) {
+    if (!strip) return;
+    // A reader-expanded strip stays open until a filter pass resets it.
+    if (strip.dataset.userExpanded === "true") { setTagStripExpanded(strip, true); return; }
+    fitRowBatch(fitRow([strip], force), "tag");
+}
+function fitTagPreviews(scope = document, force = false) {
+    fitRowBatch(fitRow([...scope.querySelectorAll(".tag-strip")], force), "tag");
+}
+function setTagStripExpanded(strip, expanded, remember = false) {
+    if (!strip) return;
+    if (remember) strip.dataset.userExpanded = String(expanded);
+    if (!expanded && strip.dataset.userExpanded !== "true") {
+        fitTagPreview(strip, true);
+        return;
+    }
+    strip.querySelectorAll("li[data-extra-tag]").forEach((li) => { li.hidden = false; });
+    strip.classList.add("is-expanded");
+    const moreItem = strip.querySelector(".tag-overflow-item");
+    const button = strip.querySelector("[data-tag-overflow]");
+    if (!moreItem || !button) return;
+    moreItem.hidden = false;
+    button.hidden = false;
+    button.setAttribute("aria-expanded", "true");
+    button.textContent = "−";
+    button.title = "Show fewer tags";
+    button.setAttribute("aria-label", "Show fewer tags");
+}
+
+// Action rows use the same one-line budget as tag strips. Details stays first;
+// extra links collapse into the +/... control at the end of the row.
+function fitLinkPreview(row, force = false) {
+    if (!row) return;
+    if (row.dataset.userExpanded === "true") { setLinkRowExpanded(row, true); return; }
+    fitRowBatch(fitRow([row], force), "link");
+}
+function fitLinkPreviews(scope = document, force = false) {
+    fitRowBatch(fitRow([...scope.querySelectorAll(".card-links")], force), "link");
+}
+function fitPreviews(scope = document, force = false) {
+    fitTagPreviews(scope, force);
+    fitLinkPreviews(scope, force);
+}
+function setLinkRowExpanded(row, expanded, remember = false) {
+    if (!row) return;
+    if (remember) row.dataset.userExpanded = String(expanded);
+    if (!expanded && row.dataset.userExpanded !== "true") {
+        fitLinkPreview(row, true);
+        return;
+    }
+    [...row.children].filter((li) => li.tagName === "LI" && !li.classList.contains("link-overflow-item"))
+        .forEach((li) => { li.hidden = false; });
+    row.classList.add("is-expanded");
+    const moreItem = row.querySelector(".link-overflow-item");
+    const button = row.querySelector("[data-link-overflow]");
+    if (!moreItem || !button) return;
+    moreItem.hidden = false;
+    button.hidden = false;
+    button.setAttribute("aria-expanded", "true");
+    button.textContent = "−";
+    button.title = "Show fewer actions";
+    button.setAttribute("aria-label", "Show fewer actions");
+}
+
+// Art items are static HTML; give their figures the same icon strip.
+function decorateGalleryTags(scope) {
+    scope.querySelectorAll("li[data-tags]").forEach((item) => {
+        if (item.querySelector(".tag-strip")) return;
+        let tags = [];
+        try { tags = JSON.parse(item.dataset.tags || "[]"); } catch { return; }
+        const strip = tagStrip({ tags });
+        if (!item.dataset.search) {
+            item.dataset.search = searchableText(item.querySelector("figcaption strong")?.textContent, tags);
+        }
+        // Tags belong directly under the title, before the description.
+        const title = item.querySelector("figcaption strong");
+        if (strip && title) title.insertAdjacentHTML("afterend", strip);
     });
 }
 
-// Both renderers get their tags from the items they show, so Code includes the games.
-function buildTagFilters(panel, page, items, tagsOf) {
-    if (!panel) return;
-    const available = [...new Set(items.flatMap(tagsOf))];
-    const allowed = allowedTags(page);
-    const used = (allowed.length ? available.filter((tag) => allowed.includes(tag)) : available)
-        .sort((a, b) => tagLabel(a).localeCompare(tagLabel(b)));
-    panel.innerHTML = `<legend>Tags</legend>` + used.map((tag) =>
-        `<button type="button" data-tag="${esc(tag)}" aria-pressed="false">${esc(tagLabel(tag))}</button>`).join("");
-    panel.title = "Shows projects that match every selected tag";
-    organizeTagFilters(panel, page);
-}
+// The tag-group sections and builders now live in js/ui/filter-groups.js.
+// Only the shared visible limit is needed here to configure the filter UI.
+const TAG_VISIBLE_LIMIT = 6;
 
-function keepFilterPanelInView(menu) {
-    const panel = menu?.querySelector(".filter-sheet") || menu?.querySelector(".filters");
-    if (!panel) return;
-    const shift = () => {
-        panel.style.transform = "";
-        if (!menu.open) return;
-        const box = panel.getBoundingClientRect();
-        const delta = box.left < 8 ? 8 - box.left : box.right > innerWidth - 8 ? innerWidth - 8 - box.right : 0;
-        if (delta) panel.style.transform = `translateX(${delta}px)`;
-    };
-    menu.addEventListener("toggle", () => requestAnimationFrame(shift));
-    window.addEventListener("resize", shift);
-    // The wheel must always drive the panel while it can still scroll in that
-    // direction, even over a chip, and never jump to the page behind it.
-    panel.addEventListener("wheel", (event) => {
-        const top = panel.scrollTop;
-        const max = panel.scrollHeight - panel.clientHeight;
-        const up = event.deltaY < 0 && top > 0;
-        const down = event.deltaY > 0 && top < max;
-        if (!up && !down) return;
-        event.preventDefault();
-        panel.scrollTop = Math.max(0, Math.min(max, top + event.deltaY));
-    }, { passive: false });
-}
-
-// Opening one menu closes the other so both panels never overlap.
-function linkFilterMenus() {
-    const menus = [...document.querySelectorAll(".filter-bar .filter-menu")];
-    menus.forEach((menu) => {
-        menu.addEventListener("toggle", () => {
-            if (!menu.open) return;
-            menus.forEach((other) => { if (other !== menu) other.open = false; });
-        });
-        menu.addEventListener("keydown", (event) => {
-            const keys = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"];
-            if (!keys.includes(event.key)) return;
-            const buttons = [...menu.querySelectorAll(".filters button[data-group], .filters button[data-tag]")].filter((b) => b.getClientRects().length);
-            const current = buttons.indexOf(document.activeElement);
-            if (current < 0) return;
-            event.preventDefault();
-            let next = current;
-            if (event.key === "Home") next = 0;
-            else if (event.key === "End") next = buttons.length - 1;
-            else if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (current + 1) % buttons.length;
-            else next = (current - 1 + buttons.length) % buttons.length;
-            buttons[next].focus();
-        });
-    });
-}
-
-// Disclosures behave like popovers: Escape and clicks outside dismiss them.
-function wireFilterMenuDismiss() {
-    document.addEventListener("keydown", (event) => {
-        if (event.key !== "Escape" || document.querySelector("dialog[open]")) return;
-        const menu = document.querySelector(".filter-menu[open]");
-        if (!menu) return;
-        menu.open = false;
-        menu.querySelector("summary")?.focus();
-    });
-    document.addEventListener("click", (event) => {
-        if (!(event.target instanceof Element) || event.target.closest(".filter-menu")) return;
-        document.querySelectorAll(".filter-menu[open]").forEach((menu) => { menu.open = false; });
-    });
-}
-
-// The count span is not part of the visible menu label.
-const buttonLabel = (button) => button.firstChild?.textContent.trim() || button.textContent.trim();
-
-// A status chip is neutral while it is not actually narrowing the shelf.
-const IDLE_FILTER_LABELS = new Set(["All", "Grouped", "Toolbox"]);
-function setFilterStatus(element, label) {
+// Search hits on the shelf itself, not only in the filter panel note. The
+// original text is remembered so clearing the query always restores it.
+function markSearchText(element, term) {
     if (!element) return;
-    const text = label || "All";
-    const idle = IDLE_FILTER_LABELS.has(text);
-    element.textContent = text;
-    element.title = text;
-    element.dataset.idle = String(idle);
-    // The open sheet shows the full value without widening the bar's summary.
-    const panel = element.closest(".filter-menu")?.querySelector(".filter-sheet") || element.closest(".filter-menu")?.querySelector(".filters");
-    if (panel) {
-        panel.dataset.fullStatus = text;
-        panel.dataset.fullStatusIdle = String(idle);
-    }
+    if (!element.dataset.baseText) element.dataset.baseText = element.textContent;
+    const base = element.dataset.baseText;
+    const ranges = highlightRanges(base, term);
+    if (!ranges.length) { element.textContent = base; return; }
+    const fragment = document.createDocumentFragment();
+    let cursor = 0;
+    ranges.forEach((range) => {
+        fragment.append(base.slice(cursor, range.start));
+        const mark = document.createElement("mark");
+        mark.textContent = base.slice(range.start, range.end);
+        fragment.append(mark);
+        cursor = range.end;
+    });
+    fragment.append(base.slice(cursor));
+    element.replaceChildren(fragment);
 }
-
-// One summary replaces the two old labels; both sections stay readable inside.
-function setCombinedFilterStatus(scope, category, tags) {
-    const menu = scope.querySelector(".combined-filters");
-    const summary = menu?.querySelector("[data-filter-summary]");
-    if (!summary) return;
-    const parts = [category, tags].filter((text) => text && text !== "All");
-    const text = parts.length ? parts.join(" · ") : "All";
-    summary.textContent = text;
-    summary.title = text;
-    summary.dataset.idle = String(text === "All");
-    const panel = menu.querySelector(".filter-sheet");
-    if (panel) {
-        panel.dataset.fullStatus = text;
-        panel.dataset.fullStatusIdle = String(text === "All");
-    }
+function markSearchHits(scope, term) {
+    const q = normaliseSearchTerm(term);
+    scope.querySelectorAll(".tag-strip").forEach((strip) => {
+        const hiddenMatch = !!q && [...strip.querySelectorAll("li[data-extra-tag][hidden] [data-tag-button]")]
+            .some((button) => matchesAnySearchTerm(tagLabel(button.dataset.tagButton), q));
+        if (hiddenMatch) setTagStripExpanded(strip, true);
+    });
+    scope.querySelectorAll(".card h3, .game-body h2, .audio-title, .audio-meta, .gallery figcaption strong, .tag-text-button, .dialog-tag span")
+        .forEach((element) => markSearchText(element, term));
+    // A card can match on summary, role, team or year even when nothing visible
+    // contains the query. Show that one field, marked, so the hit makes sense.
+    scope.querySelectorAll(".card-search-hit").forEach((hit) => {
+        delete hit.dataset.baseText;
+        hit.textContent = "";
+        hit.hidden = true;
+    });
+    if (!q) return;
+    scope.querySelectorAll("[data-hitfields]").forEach((item) => {
+        let fields;
+        try { fields = JSON.parse(item.dataset.hitfields || "{}"); } catch { return; }
+        const match = Object.entries(fields).find(([, value]) => value && matchesAnySearchTerm(String(value), q));
+        if (!match) return;
+        const hit = item.querySelector(".card-search-hit");
+        if (!hit) return;
+        delete hit.dataset.baseText;
+        hit.textContent = `${match[0]}: ${match[1]}`;
+        markSearchText(hit, term);
+        hit.hidden = false;
+    });
+}
+// Icon-only tags have no text to mark, so a matching badge gets the same quiet
+// highlight instead.
+function markSearchIcons(scope, term) {
+    const q = normaliseSearchTerm(term);
+    scope.querySelectorAll(".tag-icon-button[data-tag-button]").forEach((button) => {
+        const match = !!q && matchesAnySearchTerm(tagLabel(button.dataset.tagButton), q);
+        button.classList.toggle("is-match", match);
+    });
 }
 
 // Both menus are multi-choice now: a pick keeps the panel open for the next one.
@@ -353,6 +677,33 @@ function matchesAll(values, selected, mode) {
     if (!selected.length) return true;
     return mode === "any" ? selected.some((value) => values.includes(value)) : selected.every((value) => values.includes(value));
 }
+// The panel search now narrows the shelf as well as the chip list.
+const searchableText = (...parts) => parts.flat().filter(Boolean).join(" ");
+let categoryLabels = null;
+let categoryLabelsPage = "";
+function categoryLabelMap() {
+    const page = document.documentElement.dataset.page || "";
+    if (categoryLabels && categoryLabelsPage === page) return categoryLabels;
+    categoryLabels = new Map();
+    categoryLabelsPage = page;
+    // Only the visible page owns the labels: group ids repeat across sections.
+    const scope = document.querySelector("main:not([hidden])") || document;
+    scope.querySelectorAll("button[data-group]").forEach((button) => {
+        categoryLabels.set(button.dataset.group, buttonLabel(button));
+    });
+    return categoryLabels;
+}
+function matchesSearch(item, query) {
+    const q = fold(query).trim();
+    if (!q) return true;
+    let labels = item.dataset.tags || "[]";
+    try { labels = JSON.parse(labels).map(tagLabel).join(" "); } catch { /* keep raw tags */ }
+    let groups = [];
+    try { groups = JSON.parse(item.dataset.groups || "[]"); } catch { /* keep raw groups */ }
+    const categories = groups.map((id) => `${id} ${categoryLabelMap().get(id) || ""}`).join(" ");
+    const title = item.querySelector("h2, h3, .audio-title")?.textContent || "";
+    return matchesSearchTerms(searchableText(title, labels, categories, item.dataset.search), q);
+}
 function joinedLabel(labels, mode, plural) {
     if (!labels.length) return "All";
     if (labels.length === 1) return labels[0];
@@ -361,310 +712,269 @@ function joinedLabel(labels, mode, plural) {
 }
 const filterStatusLabel = (tags, mode) => joinedLabel(tags.map(tagLabel), mode, "tags");
 
-// Counts disappear on narrow screens, so keep them in the chips' accessible names.
-function labelFilterCounts(scope) {
-    scope.querySelectorAll(".filter-menu button[data-group]").forEach((button) => {
-        const count = button.querySelector(".count")?.textContent;
-        if (count) button.setAttribute("aria-label", `${buttonLabel(button)} (${count} items)`);
-    });
-}
-
-function setFilterCount(button, count, selected = false) {
-    let span = button.querySelector(".count");
-    if (!span) {
-        span = document.createElement("span");
-        span.className = "count";
-        button.appendChild(span);
-    }
-    span.textContent = String(count);
-    button.setAttribute("aria-label", `${buttonLabel(button)} (${count} items)`);
-    const id = button.dataset.tag || button.dataset.group;
-    const deadEnd = count === 0 && !selected && !!id && !VIEW_IDS.has(id) && id !== "all";
-    if (deadEnd) button.setAttribute("aria-disabled", "true");
-    else button.removeAttribute("aria-disabled");
-}
-
-// Category chips show their own size (under the active tags); tag chips keep the "what if added" count.
-function refreshFilterCounts(scope, items, state) {
-    const { groups, groupsOf, tags } = state;
-    const tagsOf = (item) => {
-        try { return JSON.parse(item.dataset.tags || "[]"); } catch { return []; }
-    };
-    const withTags = (item, selected) => matchesAll(tagsOf(item), selected, TAG_MATCH);
-    scope.querySelectorAll(".filter-menu button[data-group]").forEach((button) => {
-        const id = button.dataset.group;
-        // The view toggle is not a filter: it has no result count to refresh.
-        if (VIEW_IDS.has(id)) return;
-        // Categories widen the result, so a "what if" union would inflate the
-        // other chips. Each chip must keep the real count of its own category.
-        const count = items.filter((item) => groupsOf(item).includes(id) && withTags(item, tags)).length;
-        setFilterCount(button, count, groups.includes(id));
-    });
-    scope.querySelectorAll(".filter-menu button[data-tag]").forEach((button) => {
-        const tag = button.dataset.tag;
-        const chosen = tags.includes(tag);
-        const effective = chosen ? tags : [...tags, tag];
-        const count = items.filter((item) => matchesAll(groupsOf(item), groups, GROUP_MATCH) && withTags(item, effective)).length;
-        setFilterCount(button, count, chosen);
-    });
-}
-
-// Announce the result quietly after a filter changes the shelf.
-function announceFilters(scope, message) {
-    let live = scope.querySelector("[data-filter-live]");
-    if (!live) {
-        live = document.createElement("p");
-        live.className = "visually-hidden";
-        live.dataset.filterLive = "";
-        live.setAttribute("aria-live", "polite");
-        scope.querySelector(".filter-bar")?.after(live);
-        if (!live.parentNode) scope.appendChild(live);
-    }
-    if (live.textContent !== message) live.textContent = message;
-}
-
-// Always-visible counterpart of the live region: "3 of 19".
-function ensureFilterResult(scope) {
-    let result = scope.querySelector(".filter-bar .filter-result");
-    if (!result) {
-        result = document.createElement("span");
-        result.className = "filter-result";
-        result.setAttribute("aria-hidden", "true");
-        const controls = scope.querySelector(".filter-bar .filter-controls");
-        const clear = controls?.querySelector(".filter-clear");
-        if (clear) controls.insertBefore(result, clear);
-        else controls?.appendChild(result);
-    }
-    return result;
-}
-
-function ensureFilterClear(scope) {
-    let button = scope.querySelector(".filter-bar .filter-clear");
-    if (!button) {
-        button = document.createElement("button");
-        button.type = "button";
-        button.className = "button small ghost filter-clear";
-        button.innerHTML = `<span class="filter-clear-label">Clear</span>`;
-        button.title = "Clear all filters";
-        button.setAttribute("aria-label", "Clear all filters");
-        button.hidden = true;
-        scope.querySelector(".filter-bar .filter-controls")?.appendChild(button);
-    }
-    button.dataset.reset = "";
-    return button;
-}
-
-function updateFilterFeedback(result, clear, shown, total, filtered, toolbox) {
-    if (result) {
-        result.textContent = `${shown} of ${total}`;
-        result.title = `Showing ${shown} of ${total} projects`;
-        result.hidden = toolbox;
-    }
-    if (clear) clear.hidden = toolbox || !filtered;
-}
-
 // --- Small conveniences shared by both filter menus ---------------------
 
-// Tag choices follow you across the four filter pages.
-const SHARED_FILTER_KEY = "site-filters:shared";
-function readSharedTags() {
-    try { return JSON.parse(localStorage.getItem(SHARED_FILTER_KEY) || "null"); } catch { return null; }
-}
-function writeSharedTags(tags, from) {
-    try {
-        if (tags.length) localStorage.setItem(SHARED_FILTER_KEY, JSON.stringify({ tags, from }));
-        else localStorage.removeItem(SHARED_FILTER_KEY);
-    } catch { /* private mode */ }
-}
-const sharedPageNames = { code: "Code", games: "Games", art: "Art", music: "Audio" };
-function showFilterToast(message) {
-    document.querySelector(".filter-toast")?.remove();
-    const toast = document.createElement("p");
-    toast.className = "filter-toast";
-    toast.setAttribute("role", "status");
-    toast.textContent = message;
-    document.body.appendChild(toast);
-    setTimeout(() => toast.remove(), 4000);
-}
-
-function ensureFilterSearch(panel, onInput) {
-    if (!panel || panel.querySelector(".filter-search")) return;
-    const wrap = document.createElement("label");
-    wrap.className = "filter-search-wrap";
-    wrap.innerHTML = `<span class="visually-hidden">Find a tag or category</span><input class="filter-search" type="search" placeholder="Find a filter" autocomplete="off">`;
-    panel.prepend(wrap);
-    wrap.querySelector("input").addEventListener("input", (event) => onInput(event.target.value));
-}
-function applyFilterSearch(panel, query) {
-    if (!panel) return;
-    const q = query.trim().toLowerCase();
-    const chips = [...panel.querySelectorAll("button[data-group], button[data-tag]")];
-    chips.forEach((chip) => { chip.hidden = !!q && !chip.textContent.toLowerCase().includes(q); });
-    panel.querySelectorAll(".category-view").forEach((row) => {
-        row.hidden = !!q && !row.querySelector("button:not([hidden])");
-    });
-    panel.querySelectorAll(".tag-group").forEach((group) => {
-        const shown = [...group.querySelectorAll("button[data-group], button[data-tag]")].some((chip) => !chip.hidden);
-        group.hidden = !!q && !shown;
-    });
-    let note = panel.querySelector(".filter-search-empty");
-    if (!note) {
-        note = document.createElement("p");
-        note.className = "filter-search-empty";
-        note.textContent = "No filters match that search.";
-        const search = panel.querySelector(":scope > .filter-search-wrap");
-        panel.insertBefore(note, search?.nextSibling || panel.firstChild);
-    }
-    const visible = chips.filter((chip) => !chip.hidden).length;
-    note.textContent = visible ? `${visible} ${visible === 1 ? "match" : "matches"}` : "No filters match that search.";
-    note.hidden = !q;
-}
-
-// Close (bottom sheet) and ordering live in the panel head. The same control
-// cycles chip order and, in Recent, the shelf order without touching views.
-const ORDER_STATES = [
-    { id: "alpha", label: "A–Z", next: "Sort filters by result count" },
-    { id: "count", label: "By count", next: "Show the most recent projects first" },
-    { id: "recent", label: "Recent", next: "Sort filters alphabetically" }
-];
-function ensurePanelTools(panel, onOrder, onReset) {
-    const noop = { syncOrder() {}, syncReset() {} };
-    if (!panel || panel.querySelector(".filter-close")) return noop;
-    const close = document.createElement("button");
-    close.type = "button";
-    close.className = "filter-close";
-    close.setAttribute("aria-label", "Close filters");
-    close.addEventListener("click", () => {
-        const menu = panel.closest(".filter-menu");
-        if (!menu) return;
-        menu.open = false;
-        menu.querySelector("summary")?.focus();
-    });
-    panel.prepend(close);
-    const menu = panel.closest(".filter-menu");
-    menu?.addEventListener("click", (event) => {
-        // A tap on the mobile backdrop lands on the <details> itself.
-        if (event.target === menu) menu.open = false;
-    });
-    const order = document.createElement("button");
-    order.type = "button";
-    order.className = "filter-order";
-    const syncOrder = (id) => {
-        const state = ORDER_STATES.find((entry) => entry.id === id) || ORDER_STATES[0];
-        order.dataset.order = state.id;
-        order.textContent = state.label;
-        order.title = state.next;
-        order.setAttribute("aria-label", `Order: ${state.label}`);
-    };
-    syncOrder("alpha");
-    order.addEventListener("click", () => {
-        const index = ORDER_STATES.findIndex((entry) => entry.id === order.dataset.order);
-        const next = ORDER_STATES[(index + 1) % ORDER_STATES.length];
-        syncOrder(next.id);
-        sortFilterChips(panel, next.id === "recent" ? "count" : next.id);
-        sortShelf(panel.closest("main") || document, next.id);
-        onOrder?.(next.id);
-    });
-    panel.prepend(order);
-    const reset = document.createElement("button");
-    reset.type = "button";
-    reset.className = "filter-reset";
-    reset.dataset.reset = "";
-    reset.textContent = "Reset";
-    reset.title = "Reset view, categories, tags and order";
-    reset.disabled = true;
-    reset.addEventListener("click", () => onReset?.());
-    const syncReset = (active) => { reset.disabled = !active; };
-    panel.insertBefore(reset, close);
-    return { syncOrder, syncReset };
-}
+// Ordering lives only in the filter panel. A second control in the bar kept
+// resizing the mobile tray whenever the state changed. The store needs these
+// helpers before the DOM factories are built, so create them first.
+const { ORDER_STATES, orderStatesFor, normaliseOrder } = createFilterOrders({ filterPageKey });
+// Filter persistence and history live in js/state/filters.js; the DOM code
+// below only asks this store to read or write the current page's state.
+const {
+    readOnlyMode, writeOnlyMode,
+    readCompact, writeCompact,
+    readList, writeList,
+    readUndoHistory, writeUndoHistory, UNDO_LIMIT,
+    readFilterState, hasCarriedFilters, currentFilterState,
+    routeHashParts, setRouteHash, hashRouteForPage,
+    filterParamsFromState,
+    flushFilterState, writeFilterState,
+    filterSignature, recentChoicesFor,
+    readSharedTags, writeSharedTags,
+    readSearchHistory, writeSearchHistory,
+    SEARCH_HISTORY_LIMIT
+} = createFilterStore({ VIEW_IDS, normaliseOrder, tagLabel, orderStatesFor });
+// The filter panel's DOM helpers now live in js/ui/filters.js. The existing
+// helpers are injected so the generated markup and behaviour stay unchanged.
+const {
+    buttonLabel, highlightFilterLabel,
+    setFilterStatus, setCombinedFilterStatus,
+    labelFilterCounts, labelCategoryShortcuts,
+    setFilterCount, refreshFilterCounts,
+    announceFilters, ensureFilterResult, ensureSheetApply, ensureFilterClear,
+    updateFilterFeedback, sharedPageNames, showFilterToast,
+    syncSearchHistory, rememberSearch, ensureFilterSearch,
+    searchValue, setFilterSearch, applyFilterSearch, syncTagExpansion
+} = createFilterUI({
+    fold, normaliseSearchTerm, searchTerms, matchesSearchTerms,
+    tagLabel, highlightRanges, filterPageKey,
+    readSearchHistory, writeSearchHistory, SEARCH_HISTORY_LIMIT, flushFilterState,
+    matchesSearch, openItemById,
+    TAG_VISIBLE_LIMIT, VIEW_IDS, GROUP_MATCH, TAG_MATCH, matchesAll, ORDER_STATES
+});
+// The remaining filter factories can now be built with the UI helpers injected.
+const {
+    buildTagFilters, expandedTagGroups, setExpandedTagGroups,
+    sortFilterChips, syncFilterChipOrder, syncCardTagLabels
+} = createFilterGroups({
+    esc, fold, tagLabel, toolColorStyle, panelTagIcon,
+    buttonLabel, syncTagExpansion, applyFilterSearch,
+    tagFilterLabel, tagItemTag, fitTagPreview, setTagStripExpanded,
+    VIEW_IDS, TAG_VISIBLE_LIMIT
+});
+const { ensurePanelTools } = createFilterPanelTools({
+    sortFilterChips, applyFilterSearch, searchValue,
+    filterPageKey, writeOnlyMode, writeCompact, writeList,
+    fitPreviews, esc
+});
+const {
+    ensureCopyLink, ensurePanelCopyLink, ensureFilterUndo, syncUndoButton,
+    ensureFilterSummary, updateFilterSummary, syncFilteredTitle
+} = createFilterSummary({
+    tagLabel, panelTagIcon, TAG_ICON_COLORS, ORDER_STATES, filterPageKey,
+    currentFilterState, filterParamsFromState, routeHashParts, setRouteHash,
+    hashRouteForPage, flushFilterState
+});
 const endYear = (el) => {
     const years = (el.dataset.year || "").match(/(?:19|20)\d{2}/g) || [];
     return Number(years[years.length - 1]) || 0;
 };
+const updatedAt = (el) => el.dataset.updated || "";
 const sortIndex = (el) => Number(el.dataset.sortIndex) || 0;
-// Recent reorders cards inside each existing group; the authored order is the
-// fallback so switching back never leaves the shelf shuffled.
-function sortShelf(scope, order) {
+// With a query, title hits lead, then tags, then description/category hits.
+function relevanceOf(item, query) {
+    const q = normaliseSearchTerm(query);
+    if (!q) return 0;
+    const title = item.querySelector("h2, h3, .audio-title")?.textContent || "";
+    if (matchesSearchTerms(title, q)) return 3;
+    let tags = item.dataset.tags || "[]";
+    try { tags = JSON.parse(tags).map(tagLabel).join(" "); } catch { /* keep raw tags */ }
+    if (matchesSearchTerms(tags, q) || matchesSearchTerms(item.dataset.tags, q)) return 2;
+    return 1;
+}
+const bestRelevance = (group, query) => [...group.querySelectorAll("[data-item], .card")]
+    .reduce((best, item) => Math.max(best, relevanceOf(item, query)), 0);
+// Recent reorders both the cards inside a group and the groups themselves by
+// their newest project. A search in A–Z ranks by where the query matched; the
+// authored order is kept otherwise.
+function sortShelf(scope, order, query = "") {
+    const q = normaliseSearchTerm(query);
+    const byRelevance = !!q && order === "alpha";
     scope.querySelectorAll("[data-code], [data-group-filter]").forEach((box) => {
-        box.querySelectorAll(".group").forEach((group) => {
+        const sections = [...box.querySelectorAll(".group[data-group]")];
+        sections.forEach((group, index) => {
+            if (group.dataset.sortIndex === undefined) group.dataset.sortIndex = String(index);
+        });
+        const anchor = box.querySelector(":scope > .empty");
+        const sorted = [...sections].sort((a, b) => order === "recent"
+            ? newestIn(b).localeCompare(newestIn(a)) || newestYear(b) - newestYear(a) || sortIndex(a) - sortIndex(b)
+            : byRelevance
+                ? bestRelevance(b, q) - bestRelevance(a, q) || sortIndex(a) - sortIndex(b)
+                : sortIndex(a) - sortIndex(b));
+        sorted.forEach((group) => box.insertBefore(group, anchor));
+        sections.forEach((group) => {
             const items = [...group.querySelectorAll("[data-item], .card")];
             [...new Set(items.map((item) => item.parentElement))].forEach((parent) => {
                 if (!parent) return;
                 const cards = items.filter((item) => item.parentElement === parent);
                 cards.sort((a, b) => order === "recent"
-                    ? endYear(b) - endYear(a) || sortIndex(a) - sortIndex(b)
-                    : sortIndex(a) - sortIndex(b));
+                    ? updatedAt(b).localeCompare(updatedAt(a)) || endYear(b) - endYear(a) || sortIndex(a) - sortIndex(b)
+                    : byRelevance
+                        ? relevanceOf(b, q) - relevanceOf(a, q) || sortIndex(a) - sortIndex(b)
+                        : sortIndex(a) - sortIndex(b));
                 cards.forEach((card) => parent.appendChild(card));
             });
         });
     });
 }
-function sortFilterChips(panel, order) {
-    const chips = [...panel.querySelectorAll("button[data-group], button[data-tag]")]
-        .filter((b) => b.dataset.tag !== "all" && !VIEW_IDS.has(b.dataset.group || ""));
-    const text = (b) => buttonLabel(b).toLowerCase();
-    const arrange = (nodes) => {
-        nodes.sort((a, b) => order === "count"
-            ? (Number(b.querySelector(".count")?.textContent) || 0) - (Number(a.querySelector(".count")?.textContent) || 0) || text(a).localeCompare(text(b))
-            : text(a).localeCompare(text(b)));
-        nodes.forEach((chip) => chip.parentNode?.appendChild(chip));
-    };
-    const groups = [...panel.querySelectorAll(".tag-group")];
-    if (groups.length) {
-        groups.forEach((group) => arrange([...group.querySelectorAll("button[data-group], button[data-tag]")]));
-        arrange(chips.filter((button) => button.dataset.group));
-        return;
-    }
-    arrange(chips);
+function newestIn(group) {
+    return [...group.querySelectorAll("[data-item], .card")].reduce((best, item) => {
+        const date = updatedAt(item);
+        return date > best ? date : best;
+    }, "");
 }
-function ensureCopyLink(scope) {
-    const controls = scope.querySelector(".filter-bar .filter-controls");
-    if (!controls || controls.querySelector(".filter-copy") || location.protocol === "file:") return;
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "button small ghost filter-copy";
-    button.innerHTML = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 14.5 9.5M8 12l-1.5 1.5a3 3 0 0 0 4.2 4.2L12 16m4-4 1.5-1.5a3 3 0 0 0-4.2-4.2L12 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="filter-copy-label">Copy link</span>`;
-    button.title = "Copy a link with these filters";
-    button.setAttribute("aria-label", "Copy link with current filters");
-    controls.appendChild(button);
-    button.addEventListener("click", async () => {
-        try { await navigator.clipboard.writeText(location.href); }
-        catch {
-            const field = document.createElement("textarea");
-            field.value = location.href;
-            document.body.appendChild(field);
-            field.select();
-            document.execCommand("copy");
-            field.remove();
+function newestYear(group) {
+    return [...group.querySelectorAll("[data-item], .card")].reduce((best, item) => Math.max(best, endYear(item)), 0);
+}
+function editDistance(a, b) {
+    const row = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+        let previous = row[0];
+        row[0] = i;
+        for (let j = 1; j <= b.length; j++) {
+            const saved = row[j];
+            row[j] = Math.min(row[j] + 1, row[j - 1] + 1, previous + (a[i - 1] === b[j - 1] ? 0 : 1));
+            previous = saved;
         }
-        const label = button.querySelector(".filter-copy-label");
-        const original = label.textContent;
-        label.textContent = "Copied";
-        button.setAttribute("aria-label", "Copied");
-        setTimeout(() => {
-            label.textContent = original;
-            button.setAttribute("aria-label", "Copy link with current filters");
-        }, 1400);
+    }
+    return row[b.length];
+}
+function suggestedTag(query, items, tagsOf, selected = []) {
+    const q = normaliseSearchTerm(query);
+    const terms = searchTerms(q);
+    const chosen = new Set(selected.map(normaliseSearchTerm));
+    const choices = new Set(items.flatMap(tagsOf).map(normaliseSearchTerm));
+    // "js" and other shortcuts suggest their canonical tag even when short.
+    const alias = terms.find((term) => term !== q && choices.has(term) && !chosen.has(term));
+    if (alias) return alias;
+    if (terms.some((term) => choices.has(term) || chosen.has(term))) return "";
+    if (q.length < 4) return "";
+    const limit = q.length >= 7 ? 3 : 2;
+    let best = "";
+    let distance = limit + 1;
+    choices.forEach((choice) => {
+        if (!choice || choice.length < 3 || chosen.has(choice)) return;
+        const next = editDistance(q, choice);
+        if (next < distance) { best = choice; distance = next; }
     });
+    return best;
 }
-function ensureFilterUndo(scope, onUndo) {
-    const controls = scope.querySelector(".filter-bar .filter-controls");
-    if (!controls || controls.querySelector(".filter-undo")) return;
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "button small ghost filter-undo";
-    button.textContent = "↶";
-    button.title = "Undo last filter (Ctrl+Z)";
-    button.setAttribute("aria-label", "Undo last filter");
-    button.hidden = true;
-    controls.appendChild(button);
-    button.addEventListener("click", onUndo);
-    return button;
-}
-function updateEmptyActions(box, { shown, onUndo }) {
+function updateEmptyActions(box, {
+    shown, onUndo, onClearSearch, query = "", items = [], groups = [], tags = [],
+    groupsOf = () => [], tagsOf = () => [], onRemoveTag, onSuggest
+}) {
     const empty = box?.querySelector(".empty");
     if (!empty) return;
+    const lead = empty.firstChild;
+    if (lead?.nodeType === Node.TEXT_NODE) {
+        lead.textContent = query ? `No results for “${query}”. ` : "No results for that combination. ";
+    }
+    empty.querySelector(".empty-partial")?.remove();
+    empty.querySelector(".empty-suggest")?.remove();
+    empty.querySelector(".empty-clear-tags")?.remove();
+    const suggestion = shown === 0 && query ? suggestedTag(query, items, tagsOf, tags) : "";
+    if (suggestion) {
+        const name = tagLabel(suggestion);
+        const hint = document.createElement("span");
+        hint.className = "empty-suggest";
+        hint.append(document.createTextNode(`Did you mean “${name}”? `));
+        const apply = document.createElement("button");
+        apply.type = "button";
+        apply.className = "button ghost small empty-apply-suggestion";
+        apply.textContent = name;
+        apply.title = `Search for ${name}`;
+        apply.setAttribute("aria-label", apply.title);
+        apply.onclick = () => onSuggest?.(suggestion);
+        hint.append(apply, document.createTextNode(" "));
+        const clear = empty.querySelector(".empty-clear-search");
+        const undo = empty.querySelector(".empty-undo");
+        empty.insertBefore(hint, clear || undo || null);
+    } else if (shown === 0 && tags.length > 1) {
+        const withAny = items.filter((item) => matchesAll(groupsOf(item), groups, GROUP_MATCH)
+            && matchesAll(tagsOf(item), tags, "any")
+            && matchesSearch(item, query)).length;
+        if (withAny) {
+            const best = tags.map((tag) => {
+                const remaining = tags.filter((value) => value !== tag);
+                const count = items.filter((item) => matchesAll(groupsOf(item), groups, GROUP_MATCH)
+                    && matchesAll(tagsOf(item), remaining, "all")
+                    && matchesSearch(item, query)).length;
+                return { tag, count };
+            }).sort((a, b) => b.count - a.count)[0];
+            const partial = document.createElement("span");
+            partial.className = "empty-partial";
+            partial.append(document.createTextNode(`${withAny} ${withAny === 1 ? "project" : "projects"} have at least one of these tags. `));
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "button ghost small empty-remove-tag";
+            remove.textContent = `Remove ${tagLabel(best.tag)}`;
+            const label = tagFilterLabel(best.tag, true);
+            remove.title = label;
+            remove.setAttribute("aria-label", label);
+            remove.onclick = () => onRemoveTag?.("tag", best.tag);
+            partial.append(remove, document.createTextNode(" "));
+            const clear = empty.querySelector(".empty-clear-search");
+            const undo = empty.querySelector(".empty-undo");
+            empty.insertBefore(partial, clear || undo || null);
+        }
+    } else if (shown === 0 && groups.length > 1) {
+        // Categories widen the shelf: if even their union is empty, removing
+        // one cannot help. Clearing the whole category row is the useful escape.
+        const partial = document.createElement("span");
+        partial.className = "empty-partial";
+        partial.append(document.createTextNode(`No category combination matches. `));
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "button ghost small empty-remove-group";
+        remove.textContent = `Remove all ${groups.length} categories`;
+        const label = "Keep the tags and search, remove only the categories";
+        remove.title = label;
+        remove.setAttribute("aria-label", label);
+        remove.onclick = () => onRemoveTag?.("groups", "");
+        partial.append(remove, document.createTextNode(" "));
+        const clear = empty.querySelector(".empty-clear-search");
+        const undo = empty.querySelector(".empty-undo");
+        empty.insertBefore(partial, clear || undo || null);
+    }
+    if (shown === 0 && tags.length) {
+        const clearTags = document.createElement("button");
+        clearTags.type = "button";
+        clearTags.className = "button ghost small empty-clear-tags";
+        clearTags.textContent = `Remove all ${tags.length} tag${tags.length === 1 ? "" : "s"}`;
+        clearTags.title = "Keep the categories and search, remove only the tags";
+        clearTags.setAttribute("aria-label", clearTags.title);
+        clearTags.onclick = () => onRemoveTag?.("tags", "");
+        const clear = empty.querySelector(".empty-clear-search");
+        const undo = empty.querySelector(".empty-undo");
+        empty.insertBefore(clearTags, clear || undo || null);
+    }
+    // With a query, clearing just the search is less drastic than Show all.
+    let clear = empty.querySelector(".empty-clear-search");
+    if (query && !clear) {
+        clear = document.createElement("button");
+        clear.type = "button";
+        clear.className = "button ghost small empty-clear-search";
+        clear.textContent = "Clear search";
+        const anchor = empty.querySelector(".empty-undo");
+        if (anchor) {
+            empty.insertBefore(clear, anchor);
+            anchor.before(document.createTextNode(" "));
+        } else empty.append(" ", clear);
+    }
+    if (clear) {
+        clear.hidden = shown !== 0 || !query;
+        clear.onclick = onClearSearch;
+    }
     let undo = empty.querySelector(".empty-undo");
     if (!undo) {
         undo = document.createElement("button");
@@ -677,144 +987,92 @@ function updateEmptyActions(box, { shown, onUndo }) {
     undo.onclick = onUndo;
 }
 
-// Filters survive a reload: URL on http(s), session storage on file://.
-const FILTER_PARAMS = ["view", "groups", "gmode", "tags", "mode", "sort", "group"];
-const ORDER_IDS = ["alpha", "count", "recent"];
-function filterPageKey(scope) {
-    if (scope.querySelector("[data-code]")) return "code";
-    if (scope.querySelector("[data-games]")) return "games";
-    if (scope.querySelector("[data-audio]")) return "music";
-    if (scope.querySelector("[data-group-filter]")) return "art";
-    return document.documentElement.dataset.page || "home";
+// Carried filters are already listed in the active-filter strip. Opening the
+// sheet on load used to swallow the first scroll gesture until a click closed
+// it, so restore the state without taking over the viewport.
+function revealFilterSheet() {}
+function anchorIdFromLocation() {
+    if (location.protocol === "file:") return routeHashParts().anchor || "";
+    return location.hash.startsWith("#") && !location.hash.startsWith("#/") ? location.hash.slice(1) : "";
 }
-function readFilterState(scope) {
-    const key = filterPageKey(scope);
-    let raw = null;
-    if (location.protocol === "file:") {
-        try { raw = JSON.parse(sessionStorage.getItem(`site-filters:${key}`) || "null"); } catch { raw = null; }
-    } else if (key === document.documentElement.dataset.page) {
-        const params = new URLSearchParams(location.search);
-        if (FILTER_PARAMS.some((name) => params.has(name))) {
-            const legacy = params.get("group") || "";
-            raw = {
-                view: params.get("view") || (VIEW_IDS.has(legacy) ? legacy : ""),
-                groups: params.get("groups") ? params.get("groups").split(",").filter(Boolean) : (legacy && !VIEW_IDS.has(legacy) ? [legacy] : []),
-                gmode: params.get("gmode") || "",
-                tags: params.get("tags") ? params.get("tags").split(",").filter(Boolean) : [],
-                mode: params.get("mode") || "",
-                sort: params.get("sort") || ""
-            };
+function focusRouteAnchor(id) {
+    if (!id) return;
+    let tries = 0;
+    const step = () => {
+        if (document.querySelector("dialog[open]")) return;
+        const target = document.getElementById(id)
+            || [...document.querySelectorAll("[data-project]")].find((el) => el.dataset.project === id);
+        if (!target) {
+            if (++tries < 30) requestAnimationFrame(step);
+            return;
         }
-    }
-    if (!raw) return null;
-    const validGroups = [...scope.querySelectorAll(".filter-menu button[data-group]")].map((b) => b.dataset.group).filter((id) => !VIEW_IDS.has(id) && id !== "all");
-    const validTags = [...scope.querySelectorAll(".filter-menu button[data-tag]")].map((b) => b.dataset.tag);
-    // Older links stored one group in "group" and the tag mode in "mode".
-    const legacyGroup = raw.group || "";
-    return {
-        view: VIEW_IDS.has(raw.view) ? raw.view : (VIEW_IDS.has(legacyGroup) ? legacyGroup : "all"),
-        groups: [...new Set((raw.groups || (legacyGroup && !VIEW_IDS.has(legacyGroup) ? [legacyGroup] : [])).filter((id) => validGroups.includes(id)))],
-        tags: [...new Set((raw.tags || []).filter((tag) => tag !== "all" && validTags.includes(tag)))],
-        sort: ORDER_IDS.includes(raw.sort) ? raw.sort : "alpha"
+        if (target.hidden || target.closest("[hidden]")) {
+            const reset = document.querySelector("main:not([hidden]) .filter-reset");
+            if (reset && tries < 5) {
+                tries++;
+                reset.click();
+                requestAnimationFrame(step);
+                return;
+            }
+            showFilterToast(`${target.querySelector("h2, h3")?.textContent || id} is hidden by the current filters`);
+            return;
+        }
+        if (!target.matches("a, button, input, select, textarea, [tabindex]")) target.tabIndex = -1;
+        const root = document.documentElement;
+        const previous = root.style.scrollBehavior;
+        root.style.scrollBehavior = "auto";
+        target.scrollIntoView({ block: "start" });
+        root.style.scrollBehavior = previous;
+        target.focus({ preventScroll: true });
     };
+    requestAnimationFrame(step);
 }
-function writeFilterState(scope, state) {
-    const key = filterPageKey(scope);
-    if (location.protocol === "file:") {
-        try { sessionStorage.setItem(`site-filters:${key}`, JSON.stringify(state)); } catch { /* private mode */ }
-        return;
-    }
-    if (key !== document.documentElement.dataset.page) return;
-    const url = new URL(location.href);
-    FILTER_PARAMS.forEach((name) => url.searchParams.delete(name));
-    if (state.view && state.view !== "all") url.searchParams.set("view", state.view);
-    if (state.groups.length) url.searchParams.set("groups", state.groups.join(","));
-    if (state.tags.length) url.searchParams.set("tags", state.tags.join(","));
-    if (state.sort && state.sort !== "alpha") url.searchParams.set("sort", state.sort);
-    history.replaceState(history.state, "", url.pathname + url.search + url.hash);
-}
-
-// The icon switch owns the view; Category narrows projects inside it.
-function syncViewShortcuts(scope, view) {
-    const toolboxView = view === "toolbox";
-    scope.querySelectorAll(".filter-bar [data-view-shortcut]").forEach((button) => {
-        button.setAttribute("aria-pressed", String((button.dataset.viewShortcut === "toolbox") === toolboxView));
-    });
-}
-
-function wireViewShortcuts(scope, handlers) {
-    scope.querySelectorAll(".filter-bar [data-view-shortcut]").forEach((button) => {
-        button.addEventListener("click", () => handlers[button.dataset.viewShortcut]?.());
-    });
-}
-
-function setViewShortcutTitles(scope, projects, toolbox) {
-    const title = (kind, label, count) => {
-        const button = scope.querySelector(`[data-view-shortcut="${kind}"]`);
-        if (!button) return;
-        const text = `${label} (${count} items)`;
-        button.title = text;
-        button.setAttribute("aria-label", text);
-    };
-    title("toolbox", "Toolbox", toolbox);
-    title("projects", "Projects", projects);
-}
+window.addEventListener("routeanchor", (event) => focusRouteAnchor(event.detail?.id));
 
 linkFilterMenus();
 wireFilterMenuDismiss();
 
-// A small icon gives each category its own identity without adding numbers.
-const groupIcons = {
-    all: `<rect x="3.5" y="3.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/>`,
-    game: `<path d="M7 8h10a4 4 0 0 1 4 4v1a3 3 0 0 1-5.2 2l-1-1H9.2l-1 1A3 3 0 0 1 3 13v-1a4 4 0 0 1 4-4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M7 11.5v3M5.5 13h3M16 12h.01M18 13.5h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
-    art: `<path d="m4 20 4-1 10-10-3-3L5 16l-1 4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="m14 6 4 4" fill="none" stroke="currentColor" stroke-width="1.9"/>`,
-    cube: `<path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 0v10m0 0 9-5m-9 5-9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>`,
-    ai: `<circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>`,
-    web: `<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/>`,
-    music: `<path d="M9 18V5l10-2v13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="16" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.9"/>`,
-    code: `<path d="m9 6-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`
-};
+// Trailer links are played in the media player, never as small action icons.
+// Nothing is downloaded: the YouTube link itself becomes the embedded player.
+function youtubeInfo(url) {
+    try {
+        const target = new URL(url, location.href);
+        let id = "";
+        if (target.hostname === "youtu.be") id = target.pathname.slice(1).split("/")[0];
+        else if (/(^|\.)youtube\.com$/.test(target.hostname)) {
+            if (target.pathname === "/watch") id = target.searchParams.get("v") || "";
+            else id = target.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)/)?.[1] || "";
+        }
+        if (!id) return null;
+        return {
+            id,
+            watch: target.href,
+            src: `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0`,
+            // hq720 is a clean 16:9 frame; hqdefault has baked-in black bars.
+            thumb: `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hq720.jpg`
+        };
+    } catch { return null; }
+}
 
-const groupIconFor = (id) => {
-    if (/^(games|solo|team)$/.test(id)) return "game";
-    if (id === "game" || /^(albums|studio)$/.test(id)) return "music";
-    if (/^(digital|pixel|art)$/.test(id)) return "art";
-    if (id === "3d" || /engine|graphic/i.test(id)) return "cube";
-    if (/ai/i.test(id)) return "ai";
-    if (id === "web") return "web";
-    return "code";
-};
-
-// The flat shelf needs the same labelled head as the category sections.
-const allHead = () => `<div class="group-head all-head">
-    <span class="group-badge" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${groupIcons.all}</svg></span>
-    <h2>All</h2>
-</div>`;
-
-function decorateGroupHeads() {
-    // Same hue as the page, just slightly different shades per subcategory.
-    const tones = ["", "tone-mid", "tone-deep"];
-    const groups = [...document.querySelectorAll(".group[data-group]")];
-    groups.forEach((group, index) => {
-        const head = group.querySelector(".group-head");
-        const title = head?.querySelector("h2");
-        if (!head || !title || head.querySelector(".group-badge")) return;
-        const tone = tones[index % tones.length];
-        if (tone) head.classList.add(tone);
-        const badge = document.createElement("span");
-        badge.className = "group-badge";
-        badge.setAttribute("aria-hidden", "true");
-        badge.innerHTML = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${groupIcons[groupIconFor(group.dataset.group)]}</svg>`;
-        head.prepend(badge);
-    });
+function trailerItems(p, poster = "") {
+    const seen = new Set();
+    return (p.links || []).filter((link) => link.kind === "video").map((link) => {
+        const video = youtubeInfo(link.url);
+        if (!video || seen.has(video.id)) return null;
+        seen.add(video.id);
+        return { kind: "youtube", ...video, poster: video.thumb, cover: poster, alt: link.label || `Trailer of ${p.title}` };
+    }).filter(Boolean);
 }
 
 function mediaItems(p, dialog = false) {
-    const items = [];
     const cover = dialog ? p.image : thumbOf(p.image || "") || p.image;
-    if (p.image) items.push({ kind: "image", src: asset(cover), poster: asset(cover), alt: p.alt || p.title });
-    const video = p.video || p.coverVideo;
-    if (video) items.push({ kind: "video", src: asset(video), poster: asset(cover), alt: `Video preview of ${p.title}` });
+    const poster = p.image ? asset(cover) : "";
+    const items = [];
+    if (p.image) items.push({ kind: "image", src: poster, source: cover, poster, alt: p.alt || p.title });
+    if (dialog) {
+        const video = p.video || p.coverVideo;
+        if (video) items.push({ kind: "video", src: asset(video), poster, alt: `Video preview of ${p.title}` });
+    }
     if (p.extra) items.push({ kind: "image", src: asset(p.extra), alt: `Another view of ${p.title}` });
     const readme = (window.PROJECT_MEDIA && window.PROJECT_MEDIA[p.id]) || [];
     for (const item of readme) {
@@ -822,41 +1080,43 @@ function mediaItems(p, dialog = false) {
         if (items.some((existing) => existing.src === src)) continue;
         items.push({ kind: "image", src, alt: item.alt || `Another view of ${p.title}` });
     }
-    // Trailers lead inside the detail sheet; cards keep their fixed cover.
-    if (dialog) return [...items.filter((item) => item.kind === "video"), ...items.filter((item) => item.kind !== "video")];
-    return items;
+    // Cards stay a single static cover; trailers and videos live only in the sheet.
+    return dialog ? [...trailerItems(p, poster), ...items] : items;
 }
 
-function media(p, dialog = false, index = 0, withActions = false) {
+function media(p, dialog = false, index = 0, withActions = false, eager = false) {
     const items = mediaItems(p, dialog);
     if (!items.length) return "";
     if (!dialog) {
+        // No videos, no trailers and no carousel: just the project's static cover.
         const cover = items[0];
-        const trailer = items.some((item) => item.kind === "video");
         const contained = p.contain && p.kind !== "art";
-        return `<div class="media card-media${contained ? " contain" : ""}${trailer ? " has-trailer" : ""}" style="--cover: url('${esc(cover.src)}')">
+        const loading = eager ? "eager" : "lazy";
+        const priority = eager ? ' fetchpriority="high"' : "";
+        const srcset = coverSrcSet(cover.source);
+        return `<div class="media card-media${contained ? " contain" : ""}" style="--cover: url('${esc(cover.src)}')">
             <span class="media-backdrop" style="background-image: url('${esc(cover.src)}')" aria-hidden="true"></span>
-            <img class="card-cover" src="${esc(cover.src)}" alt="${esc(cover.alt)}" loading="lazy" decoding="async" width="640" height="360">
-            ${trailer ? `<span class="trailer-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l9 6-9 6z"/></svg>Trailer</span>` : ""}
-            ${withActions ? `<button type="button" class="media-open" data-open-project="${esc(p.id)}" aria-label="Details of ${esc(p.title)}"></button>` : ""}
+            <img class="card-cover" src="${esc(cover.src)}" alt="${esc(cover.alt)}" loading="${loading}"${priority} decoding="async" width="640" height="360"${srcset}>
+            ${withActions ? `<button type="button" class="media-open" data-open-project="${esc(p.id)}" aria-hidden="true" tabindex="-1" title="Open details of ${esc(p.title)}"></button>` : ""}
         </div>`;
     }
     const slides = items.map((item, i) => {
         const hidden = i === index ? "" : " hidden";
+        if (item.kind === "youtube") return trailerSlide(item, p, hidden);
         if (item.kind === "video") {
             const poster = item.poster ? ` poster="${esc(item.poster)}"` : "";
-            return `<video data-media-slide${hidden} data-media-open data-src="${esc(item.src)}"${poster} muted playsinline controls preload="none" aria-label="Enlarge video: ${esc(item.alt)}"${dialog ? "" : " loop"}></video>`;
+            return `<video data-media-slide${hidden} data-media-open data-src="${esc(item.src)}"${poster} muted playsinline controls preload="none" aria-label="Enlarge video: ${esc(item.alt)}"></video>`;
         }
-        return `<img data-media-slide${hidden} data-media-open role="button" tabindex="-1" aria-label="Enlarge image: ${esc(item.alt || p.title)}" src="${esc(item.src)}" alt="${esc(item.alt)}" loading="lazy" decoding="async">`;
+        return `<img data-media-slide${hidden} data-media-open role="button" tabindex="-1" aria-label="Enlarge image: ${esc(item.alt || p.title)}" data-src="${esc(item.src)}" alt="${esc(item.alt)}" loading="lazy" decoding="async" width="640" height="360">`;
     }).join("");
     const controls = `${items.length < 2 ? "" : `
-        <button type="button" class="media-arrow media-prev" data-media-step="-1" aria-label="Previous media of ${esc(p.title)}"><svg class="media-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
-        <button type="button" class="media-arrow media-next" data-media-step="1" aria-label="Next media of ${esc(p.title)}"><svg class="media-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 17 12l-8 8"/></svg></button>
-        <span class="media-count" aria-live="polite">${index + 1} / ${items.length}</span>
+        <button type="button" class="media-arrow media-prev" data-media-step="-1" aria-label="Previous media of ${esc(p.title)}" title="Previous media of ${esc(p.title)}"><svg class="media-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+        <button type="button" class="media-arrow media-next" data-media-step="1" aria-label="Next media of ${esc(p.title)}" title="Next media of ${esc(p.title)}"><svg class="media-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 17 12l-8 8"/></svg></button>
+        <span class="media-count" aria-live="polite" aria-label="Media ${index + 1} of ${items.length}">${index + 1} / ${items.length}</span>
         <span class="media-progress" aria-hidden="true"></span>
-        <button type="button" class="media-autoplay" data-autoplay aria-label="Pause automatic slides" aria-pressed="true"><svg class="auto-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="auto-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>`}`;
-    return `<div class="media dialog-media${p.contain ? " contain" : ""}" data-media-carousel data-media-index="${index}" style="--cover: url('${esc(items[0].src)}')">
-        <span class="media-backdrop" style="background-image: url('${esc(items[0].src)}')" aria-hidden="true"></span>
+        <button type="button" class="media-autoplay" data-autoplay aria-label="Pause automatic slides" title="Pause automatic slides" aria-pressed="true"><svg class="auto-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="auto-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>`}`;
+    return `<div class="media dialog-media${p.contain ? " contain" : ""}" data-media-carousel data-media-index="${index}" style="--cover: url('${esc(items[0].poster || items[0].src)}')">
+        <span class="media-backdrop" style="background-image: url('${esc(items[0].poster || items[0].src)}')" aria-hidden="true"></span>
         ${slides}${controls}
     </div>`;
 }
@@ -867,99 +1127,63 @@ function meta(p) {
 }
 
 function tags(p, active = new Set()) {
-    return `<ul class="tags dialog-tags" aria-label="Tags">${p.tags.map((t) => `<li><button type="button" class="dialog-tag" data-dialog-tag="${esc(t)}" aria-pressed="${active.has(t)}" title="Filter by ${esc(tagLabel(t))}" aria-label="Filter by ${esc(tagLabel(t))}">${esc(tagLabel(t))}</button></li>`).join("")}</ul>`;
+    const items = (p.tags || []).filter((t) => !isOfficialTag(t)).map((t) => {
+        const name = tagLabel(t);
+        const label = tagFilterLabel(t, active.has(t));
+        return `<li><button type="button" class="dialog-tag dialog-text-tag" data-dialog-tag="${esc(t)}" aria-pressed="${active.has(t)}" title="${esc(label)}" aria-label="${esc(label)}"><span>${esc(name)}</span></button></li>`;
+    }).join("");
+    return `<ul class="tags dialog-tags" aria-label="Tags">${items}</ul>`;
+}
+
+// Official tech gets its own block so it is not buried among descriptive tags.
+function madeWith(p, active = new Set()) {
+    const tech = (p.tags || []).filter(isOfficialTag);
+    if (!tech.length) return "";
+    const items = tech.map((t) => {
+        const name = tagLabel(t);
+        const label = tagFilterLabel(t, active.has(t));
+        return `<li><button type="button" class="dialog-tag made-with-tag" data-dialog-tag="${esc(t)}"${toolColorStyle(t)} aria-pressed="${active.has(t)}" title="${esc(label)}" aria-label="${esc(label)}">${tagIcon(t)}<span>${esc(name)}</span></button></li>`;
+    }).join("");
+    return `<section class="dialog-block"><h3>Technologies</h3><ul class="tags dialog-tags made-with" aria-label="Technologies used">${items}</ul></section>`;
 }
 
 const linkIcons = { play: "play", itch: "itch", video: "youtube", source: "github", download: "download" };
-const linkOrder = { play: 0, itch: 1, source: 2, video: 3, download: 4 };
-const orderedLinks = (p) => [...(p.links || [])].sort((a, b) => (linkOrder[a.kind] ?? 9) - (linkOrder[b.kind] ?? 9));
-
-// Cards show the two defining tags; the full list lives in the dialog.
-function cardTags(p) {
-    const tags = p.tags || [];
-    if (!tags.length) return "";
-    const chips = tags.slice(0, 2).map((t) => `<li>${esc(tagLabel(t))}</li>`);
-    if (tags.length > 2) chips.push(`<li class="tag-more">+${tags.length - 2}</li>`);
-    return `<ul class="tags card-tags" aria-label="Tags">${chips.join("")}</ul>`;
-}
-
-function cardLinks(p) {
-    const details = `<li><button type="button" class="button ghost small card-details" data-open-project="${esc(p.id)}" aria-label="Details of ${esc(p.title)}">Details<svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></button></li>`;
-    const links = (p.links || []).length
-        ? orderedLinks(p).map((link) => `<li><a class="icon-link" href="${esc(link.url)}" title="${esc(link.label)}" aria-label="${esc(link.label + " (" + p.title + ")")}"><svg class="icon" aria-hidden="true"><use href="#${linkIcons[link.kind] || "arrow"}"></use></svg></a></li>`).join("")
-        : "";
-    return `<ul class="actions card-links" aria-label="More on ${esc(p.title)}">${details}${links}</ul>`;
-}
-
-const shortLinkLabels = { play: "Play", itch: "itch.io", source: "GitHub", video: "Trailer", download: "Download" };
+const isExternalLink = (url) => {
+    try {
+        const target = new URL(url, location.href);
+        return target.protocol !== location.protocol || target.host !== location.host;
+    } catch { return false; }
+};
+const linkTargetAttrs = (url) => isExternalLink(url) ? ' target="_blank" rel="noopener noreferrer"' : "";
+const linkTargetSuffix = (url) => isExternalLink(url) ? " (opens in a new tab)" : "";
+// Video links are trailer slides in the media player, not action-row buttons.
+const linkOrder = { video: -1, play: 0, itch: 1, source: 2, download: 4 };
+const orderedLinks = (p) => [...(p.links || [])]
+    .filter((link) => link.kind !== "video")
+    .sort((a, b) => (linkOrder[a.kind] ?? 9) - (linkOrder[b.kind] ?? 9));
 
 function actions(p) {
     const items = orderedLinks(p).map((link) => {
         const icon = `<svg class="icon" aria-hidden="true"><use href="#${linkIcons[link.kind] || "arrow"}"></use></svg>`;
-        const label = shortLinkLabels[link.kind] || link.label;
-        return `<li><a class="button ghost" href="${esc(link.url)}" title="${esc(link.label)}" aria-label="${esc(link.label)} (${esc(p.title)})">${icon}<span class="dialog-link-label">${esc(label)}</span></a></li>`;
+        const suffix = linkTargetSuffix(link.url);
+        return `<li><a class="button ghost" href="${esc(link.url)}"${linkTargetAttrs(link.url)} title="${esc(link.label + suffix)}" aria-label="${esc(link.label + " (" + p.title + ")" + suffix)}">${icon}<span class="dialog-link-label">${esc(link.label)}</span></a></li>`;
     });
     return `<ul class="actions">${items.join("")}</ul>`;
 }
 
-function card(p) {
-    const search = p.tags.map((t) => t.toLowerCase());
-    const projectGroups = p.groups || (p.group ? [p.group] : (p.kind === "game" ? ["games"] : []));
-    return `<li class="card" data-project="${esc(p.id)}" data-zone="${esc(p.kind || "code")}" data-year="${esc(p.year || "")}" data-groups="${esc(JSON.stringify(projectGroups))}" data-tags="${esc(JSON.stringify(search))}">
-        ${media(p, false, 0, true)}
-        <h3>${esc(p.title)}</h3>
-        ${cardTags(p)}
-        ${cardLinks(p)}
-    </li>`;
-}
-
-function gameRow(p) {
-    const search = p.tags.map((t) => t.toLowerCase());
-    return `<article class="game" id="${esc(p.id)}" data-project="${esc(p.id)}" data-item data-year="${esc(p.year || "")}" data-tags="${esc(JSON.stringify(search))}">
-        ${media(p, false, 0, true)}
-        <div class="game-body">
-            <h2>${esc(p.title)}</h2>
-            ${cardTags(p)}
-            ${cardLinks(p)}
-        </div>
-    </article>`;
-}
-
-function audioCard(a) {
-    const cover = thumbOf(a.cover) || a.cover;
-    const video = a.coverVideo
-        ? `<video muted loop playsinline preload="none" aria-hidden="true" data-src="${esc(asset(a.coverVideo))}"></video>`
-        : "";
-    const search = (a.tags || []).map((t) => t.toLowerCase());
-    const year = String(a.meta || "").match(/(?:19|20)\d{2}/g)?.pop() || "";
-    return `<li class="audio-card" data-item data-year="${esc(year)}" data-tags="${esc(JSON.stringify(search))}">
-        <div class="audio-art audio-cover" data-open-audio="${esc(a.id)}" style="--cover: url('${esc(asset(cover))}')">
-            <span class="audio-backdrop" aria-hidden="true"></span>
-            <img src="${esc(asset(cover))}" alt="" loading="lazy" decoding="async" width="600" height="600">${video}
-        </div>
-        <button type="button" class="audio-open" data-project="${esc(a.id)}">
-            <span class="visually-hidden">Details of </span><span class="audio-title">${esc(a.title)}</span>
-            <span class="audio-meta">${esc(a.meta)}</span>
-        </button>
-    </li>`;
-}
-
-// Home: one card per zone, illustrated with the first matching item in the data.
-// The artwork opens that item's details; the bottom link opens the zone filtered.
-function zoneCard(p, zone) {
-    const icon = groupIcons[zone.icon] || "";
-    const count = Number(zone.count) || 0;
-    const countLabel = `${count} ${count === 1 ? "project" : "projects"}`;
-    return `<li class="zone-item" data-zone="${esc(zone.icon)}">
-        <p class="zone-label zone-${esc(zone.icon)}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${icon}</svg><span>${esc(zone.label)}</span></p>
-        <article class="card zone-card" data-project="${esc(p.id)}" data-zone="${esc(zone.icon)}">
-            ${media(p, false, 0, true)}
-            <h3>${esc(p.title)}</h3>
-            ${cardTags(p)}
-        </article>
-        <a class="button ghost small zone-link" href="${esc(zone.href)}">${esc(zone.cta)}${count ? `<span class="zone-count" aria-hidden="true">${count}</span>` : ""}<span class="visually-hidden"> ${esc(countLabel)}</span><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></a>
-    </li>`;
-}
+const projectSearchText = (p) => searchableText(p.title, p.tags, p.year, p.team, p.role, p.summary);
+// Fields that take part in search but are not printed on a card. When one of
+// them matches, the card briefly names it so the hit is understandable.
+const projectHitFields = (p) => JSON.stringify({ Year: p.year, Team: p.team, Role: p.role, Summary: p.summary });
+const audioHitFields = (a) => JSON.stringify({ Summary: a.summary });
+// Shared card markup lives in js/ui/cards.js. The helpers are injected so the
+// generated HTML stays byte-for-byte identical to the old inline renderers.
+const { tagStrip, trailerSlide, cardLinks, cardMetaLine, card, gameRow, audioCard, zoneCard } = createCardRenderers({
+    esc, asset, coverSrcSet, thumbOf, searchableText,
+    isOfficialTag, tagLabel, tagFilterLabel, tagIcon, toolColorStyle,
+    projectSearchText, projectHitFields, audioHitFields,
+    groupIcons, media, linkIcons, orderedLinks, linkTargetAttrs, linkTargetSuffix
+});
 
 // The Art zone has no data file, so give it a project entry like the other zones.
 // That lets its card join the same detail dialog and pager instead of using the lightbox.
@@ -969,7 +1193,7 @@ const homeArtProject = {
     title: "Illustration",
     meta: "Digital art",
     summary: "Character illustration drawn from scratch in Illustrator, exploring colour and shape.",
-    tags: ["illustration", "character design"],
+    tags: ["illustration", "character design", "2d", "illustrator"],
     image: "assets/art/cowboy-digital.webp",
     alt: "Digital illustration of a green-skinned cowboy firing a revolver at sunset",
     contain: true,
@@ -997,7 +1221,7 @@ document.querySelectorAll("[data-featured]").forEach((list) => {
             href: new URL("games/index.html", siteBase).href,
             cta: "View all games",
             count: counts.games
-        }));
+        }, cards.length === 0));
     }
     if (engine) {
         cards.push(zoneCard(engine, {
@@ -1007,7 +1231,7 @@ document.querySelectorAll("[data-featured]").forEach((list) => {
             href: new URL("code/index.html", siteBase).href,
             cta: "View Code",
             count: counts.code
-        }));
+        }, cards.length === 0));
     }
     cards.push(zoneCard(homeArtProject, {
         label: "Art",
@@ -1045,8 +1269,8 @@ document.querySelectorAll("[data-featured]").forEach((list) => {
 document.querySelectorAll("[data-games]").forEach((box) => {
     const games = (window.PROJECTS || []).filter((p) => p.kind === "game");
     const groups = [
-        { id: "solo", title: "Solo", intro: "Designed and built on my own.", test: (p) => /solo/i.test(p.team || "") },
-        { id: "team", title: "Team", intro: "Made with other students at ESNE and UDIT.", test: (p) => !/solo/i.test(p.team || "") }
+        { id: "solo", title: "Solo", intro: "Designed and built on my own in Unity.", test: (p) => /solo/i.test(p.team || "") },
+        { id: "team", title: "Team", intro: "Made in Unity with other students at ESNE and UDIT.", test: (p) => !/solo/i.test(p.team || "") }
     ];
     box.innerHTML = groups.map((g) => {
         const items = games.filter(g.test);
@@ -1075,7 +1299,7 @@ if (audioBox) {
             </div>
             <ul class="audio-grid">${inGroup.map(audioCard).join("")}</ul>
         </section>`;
-    }).join("");
+    }).join("") + `<p class="empty" hidden>No results for that combination. <button type="button" class="button ghost small empty-reset">Show all</button></p>`;
 }
 
 // One bottom bar owns the playlist. Tracks can come from any album, and the
@@ -1087,20 +1311,20 @@ soundBar.setAttribute("aria-label", "Audio player");
 soundBar.hidden = true;
 soundBar.innerHTML = `
     <div class="soundbar-track">
-        <a class="soundbar-cover-link" href="#" aria-label="Open this item's page" hidden><img class="soundbar-cover" alt="" width="48" height="48" hidden></a>
+        <a class="soundbar-cover-link" href="#" aria-label="Open this item's page" title="Open this item's page" hidden><img class="soundbar-cover" alt="" width="48" height="48" hidden></a>
         <div class="soundbar-info">
             <a class="soundbar-title" href="#"></a>
-            <span class="soundbar-meta"><span class="soundbar-eq" aria-hidden="true"><i></i><i></i><i></i></span><span data-sound-meta></span><span class="soundbar-count" hidden></span><button type="button" class="soundbar-resume" hidden>Resume</button></span>
+            <span class="soundbar-meta"><span class="soundbar-eq" aria-hidden="true"><i></i><i></i><i></i></span><span data-sound-meta></span><span class="soundbar-count" hidden></span><button type="button" class="soundbar-resume" title="Resume playback" hidden>Resume</button></span>
         </div>
     </div>
     <div class="soundbar-center">
         <div class="soundbar-controls">
-            <button type="button" class="soundbar-skip" data-sound-step="-1" aria-label="Previous track"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5 8 12l10 7z"/></svg></button>
-            <button type="button" class="soundbar-toggle" aria-label="Play">
+            <button type="button" class="soundbar-skip" data-sound-step="-1" aria-label="Previous track" title="Previous track"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5 8 12l10 7z"/></svg></button>
+            <button type="button" class="soundbar-toggle" aria-label="Play" title="Play">
                 <svg class="icon soundbar-play" aria-hidden="true"><use href="#play"></use></svg>
                 <svg class="icon soundbar-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
             </button>
-            <button type="button" class="soundbar-skip" data-sound-step="1" aria-label="Next track"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l10 7L6 19z"/></svg></button>
+            <button type="button" class="soundbar-skip" data-sound-step="1" aria-label="Next track" title="Next track"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l10 7L6 19z"/></svg></button>
         </div>
         <div class="soundbar-progress-row">
             <div class="soundbar-seek">
@@ -1112,10 +1336,10 @@ soundBar.innerHTML = `
     </div>
     <div class="soundbar-extra">
         <span class="soundbar-volume-control">
-            <button type="button" class="soundbar-mute" aria-label="Mute"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h3l5-4v14l-5-4H4z"/><path class="soundbar-wave" d="M16 9a4 4 0 0 1 0 6m2.5-8.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+            <button type="button" class="soundbar-mute" aria-label="Mute" title="Mute"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h3l5-4v14l-5-4H4z"/><path class="soundbar-wave" d="M16 9a4 4 0 0 1 0 6m2.5-8.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
             <input class="soundbar-volume-range" type="range" min="0" max="100" value="100" step="1" aria-label="Volume">
         </span>
-        <button type="button" class="soundbar-close" aria-label="Close player">&times;</button>
+        <button type="button" class="soundbar-close" aria-label="Close player" title="Close player">&times;</button>
     </div>
     <audio class="soundbar-player" preload="none"></audio>`;
 document.body.appendChild(soundBar);
@@ -1129,6 +1353,15 @@ const soundVolumeRange = soundBar.querySelector(".soundbar-volume-range");
 const soundMute = soundBar.querySelector(".soundbar-mute");
 const soundCoverLink = soundBar.querySelector(".soundbar-cover-link");
 const soundTitleLink = soundBar.querySelector(".soundbar-title");
+// A quiet header badge confirms the playlist survives a page change. It links
+// back to Music, and the router keeps its href correct on every route.
+const headerAudio = document.createElement("a");
+headerAudio.className = "header-audio";
+headerAudio.dataset.siteHref = "music/index.html";
+headerAudio.href = new URL("music/index.html", window.__siteBase || location.href).href;
+headerAudio.hidden = true;
+headerAudio.innerHTML = `<svg class="icon" aria-hidden="true"><use href="#music"></use></svg>`;
+document.querySelector(".bar-actions")?.prepend(headerAudio);
 let playlist = [];
 
 // The player floats above the page or the details sheet. Reserve its real
@@ -1147,8 +1380,66 @@ window.addEventListener("resize", syncSoundbarSpace);
 let playlistIndex = 0;
 let soundKey = "";
 let soundOnTrack = null;
+// Remember what opened the player so closing it never strands keyboard focus
+// on a control that is about to be hidden.
+let soundReturnFocus = null;
 let soundVolume = 1;
 let previousVolume = 1;
+
+// Media keys and a phone's lock screen drive the same playlist as the bar.
+const mediaSession = navigator.mediaSession || null;
+if (mediaSession) {
+    const skip = (delta) => playPlaylistIndex(playlistIndex + delta);
+    const actions = {
+        play: () => soundPlayer.play().catch(() => {}),
+        pause: () => soundPlayer.pause(),
+        previoustrack: () => {
+            if (playlistIndex === 0 && soundPlayer.currentTime > 3) soundPlayer.currentTime = 0;
+            else skip(-1);
+        },
+        nexttrack: () => skip(1),
+        seekto: (details) => {
+            if (Number.isFinite(details.seekTime)) soundPlayer.currentTime = details.seekTime;
+        }
+    };
+    Object.entries(actions).forEach(([name, handler]) => {
+        try { mediaSession.setActionHandler(name, handler); } catch { /* unsupported action */ }
+    });
+}
+const syncMediaSession = () => {
+    if (!mediaSession || !playlist.length) return;
+    mediaSession.playbackState = soundPlayer.paused ? "paused" : "playing";
+    if (typeof MediaMetadata !== "function") return;
+    const track = playlist[playlistIndex];
+    const cover = soundBar.querySelector(".soundbar-cover");
+    const artwork = cover?.getAttribute("src");
+    const extension = (artwork?.split("?")[0].match(/\.([^.]+)$/) || [])[1]?.toLowerCase() || "";
+    const artType = ({ jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", avif: "image/avif", gif: "image/gif", svg: "image/svg+xml" })[extension] || "";
+    const width = cover?.naturalWidth;
+    const height = cover?.naturalHeight;
+    try {
+        mediaSession.metadata = new MediaMetadata({
+            title: track.title || "Audio",
+            artist: track.meta && track.meta !== track.title ? track.meta : "Miguel Rodríguez Gallego",
+            album: "Portfolio audio",
+            artwork: artwork
+                ? [{ src: new URL(artwork, location.href).href,
+                    ...(width && height ? { sizes: `${width}x${height}` } : {}),
+                    ...(artType ? { type: artType } : {}) }]
+                : []
+        });
+    } catch { /* metadata refused */ }
+};
+const syncMediaPosition = () => {
+    if (!mediaSession || !Number.isFinite(soundPlayer.duration) || soundPlayer.duration <= 0) return;
+    try {
+        mediaSession.setPositionState({
+            duration: soundPlayer.duration,
+            playbackRate: soundPlayer.playbackRate || 1,
+            position: Math.min(soundPlayer.currentTime, soundPlayer.duration)
+        });
+    } catch { /* position unsupported */ }
+};
 
 // Keep the last track and position for the next page of this tab. Storage can
 // be refused on file://, so every access is guarded.
@@ -1193,17 +1484,43 @@ const applyVolume = (value, persist = true) => {
     soundVolumeRange.setAttribute("aria-valuetext", `${Math.round(next * 100)}%`);
     soundMute.classList.toggle("is-muted", next === 0);
     soundMute.setAttribute("aria-label", next === 0 ? "Unmute" : "Mute");
+    soundMute.title = next === 0 ? "Unmute" : "Mute";
     if (next > 0) previousVolume = next;
     if (persist) saveAudioSession();
 };
 
+const syncHeaderAudio = () => {
+    if (!headerAudio) return;
+    const playing = !soundBar.hidden && soundBar.classList.contains("is-playing");
+    const onMusic = document.documentElement.dataset.page === "music";
+    headerAudio.hidden = !playing || onMusic;
+    const title = soundTitleLink.textContent.trim();
+    const label = title ? `Audio playing: ${title}. Open Music` : "Audio playing. Open Music";
+    headerAudio.title = label;
+    headerAudio.setAttribute("aria-label", label);
+};
 const soundPlaying = (on) => {
     soundBar.classList.toggle("is-playing", on);
     soundToggle.setAttribute("aria-label", on ? "Pause" : "Play");
+    soundToggle.title = on ? "Pause" : "Play";
+    syncHeaderAudio();
 };
 
 const hideSoundBar = () => {
+    if (soundBar.contains(document.activeElement)) {
+        const activeTrack = document.querySelector("main:not([hidden]) [data-track][aria-pressed='true']");
+        const target = [soundReturnFocus, activeTrack, soundToggle]
+            .find((el) => el?.isConnected && el.getClientRects().length);
+        if (target) restoreFocusSafely(target);
+    }
+    soundReturnFocus = null;
     soundPlayer.pause();
+    if (mediaSession) {
+        try {
+            mediaSession.metadata = null;
+            mediaSession.playbackState = "none";
+        } catch { /* metadata refused */ }
+    }
     audioSession.clear();
     resumeButton.hidden = true;
     soundBar.classList.remove("needs-resume");
@@ -1213,6 +1530,7 @@ const hideSoundBar = () => {
     soundOnTrack = null;
     soundBar.classList.remove("has-queue");
     soundPlaying(false);
+    syncHeaderAudio();
     window.setTimeout(() => {
         if (!soundBar.classList.contains("is-open")) {
             soundBar.hidden = true;
@@ -1227,9 +1545,18 @@ const formatTime = (seconds) => {
     const all = Math.floor(seconds);
     return `${Math.floor(all / 60)}:${String(all % 60).padStart(2, "0")}`;
 };
+// The range's numeric value stays 0–100 for the seek thumb; a screen reader
+// announces the musical position instead of a bare percentage.
+const syncProgressLabel = (time = soundPlayer.currentTime) => {
+    const duration = soundPlayer.duration;
+    soundProgress.setAttribute("aria-valuetext", Number.isFinite(duration) && duration > 0
+        ? `${formatTime(time)} of ${formatTime(duration)}`
+        : formatTime(time));
+};
 
 const setTrackInfo = (track, index) => {
     soundTitleLink.textContent = track.title || "";
+    syncHeaderAudio();
     soundBar.querySelector("[data-sound-meta]").textContent = track.meta || "";
     const count = soundBar.querySelector(".soundbar-count");
     count.textContent = `${index + 1} / ${playlist.length}`;
@@ -1242,12 +1569,13 @@ const setTrackInfo = (track, index) => {
         cover.removeAttribute("src");
         cover.hidden = true;
     }
+    syncMediaSession();
     const target = track.target || (track.itemId ? itemPage(track) : "");
     [soundCoverLink, soundTitleLink].forEach((link) => {
         if (target) link.href = target;
         else link.removeAttribute("href");
         link.setAttribute("aria-disabled", String(!target));
-        link.title = target ? "Open on its page" : "";
+        link.title = target ? `Open ${track.title || "this item"}` : "";
     });
     soundCoverLink.hidden = !track.cover;
     soundBar.classList.toggle("has-queue", playlist.length > 1);
@@ -1258,6 +1586,8 @@ const playPlaylistIndex = (index, resumeTime = 0, startPaused = false) => {
         hideSoundBar();
         return;
     }
+    const opener = document.activeElement;
+    if (opener instanceof HTMLElement && opener !== document.body && !soundBar.contains(opener)) soundReturnFocus = opener;
     playlistIndex = index;
     const track = playlist[index];
     const url = asset(track.src);
@@ -1269,10 +1599,12 @@ const playPlaylistIndex = (index, resumeTime = 0, startPaused = false) => {
     setTrackInfo(track, index);
     soundProgress.value = "0";
     soundTime.textContent = "0:00";
+    soundProgress.removeAttribute("aria-valuetext");
     if (resumeTime > 0) {
         const seek = () => {
             try { soundPlayer.currentTime = Math.min(resumeTime, soundPlayer.duration || resumeTime); } catch { /* not seekable */ }
             soundTime.textContent = formatTime(soundPlayer.currentTime);
+            syncProgressLabel();
         };
         if (soundPlayer.readyState >= 1) seek();
         else soundPlayer.addEventListener("loadedmetadata", seek, { once: true });
@@ -1341,17 +1673,22 @@ soundBar.querySelectorAll("[data-sound-step]").forEach((button) => {
     });
 });
 soundBar.querySelector(".soundbar-close").addEventListener("click", hideSoundBar);
-soundPlayer.addEventListener("play", () => { soundPlaying(true); saveAudioSession(); });
-soundPlayer.addEventListener("pause", () => { soundPlaying(false); saveAudioSession(); });
+soundPlayer.addEventListener("play", () => { soundPlaying(true); syncMediaSession(); saveAudioSession(); });
+soundPlayer.addEventListener("pause", () => { soundPlaying(false); syncMediaSession(); saveAudioSession(); });
+soundPlayer.addEventListener("loadedmetadata", () => { syncProgressLabel(); syncMediaPosition(); });
+soundPlayer.addEventListener("durationchange", syncProgressLabel);
 soundPlayer.addEventListener("timeupdate", () => {
     const ratio = soundPlayer.duration ? soundPlayer.currentTime / soundPlayer.duration : 0;
     soundProgress.value = String(ratio * 100);
     soundTime.textContent = formatTime(soundPlayer.currentTime);
+    syncProgressLabel();
+    syncMediaPosition();
     if (Date.now() - lastSessionSave > 1000) saveAudioSession();
 });
 soundPlayer.addEventListener("ended", () => playPlaylistIndex(playlistIndex + 1));
 soundProgress.addEventListener("input", () => {
     if (soundPlayer.duration) soundPlayer.currentTime = soundPlayer.duration * Number(soundProgress.value) / 100;
+    syncProgressLabel();
     showScrubAt(Number(soundProgress.value) / 100);
 });
 
@@ -1438,6 +1775,7 @@ if (codeBox) {
             `</div><div class="category-view"><span class="category-view-label" aria-hidden="true">View</span>` +
             `<button type="button" data-group="grouped" aria-pressed="false" title="Restores the section headings">Grouped</button></div>`;
         labelFilterCounts(scope);
+        labelCategoryShortcuts(scope);
         keepFilterPanelInView(scope.querySelector(".filter-bar .combined-filters"));
     }
 
@@ -1447,12 +1785,16 @@ if (codeBox) {
     let sort = "alpha";
     let lastView = "all";
     const result = ensureFilterResult(scope);
+    ensureSheetApply(scope);
     const clearButton = ensureFilterClear(scope);
     const page = filterPageKey(scope);
     const countItems = [...codeBox.querySelectorAll(".card")];
     countItems.forEach((item, i) => { item.dataset.sortIndex = i; });
     const groupsOf = (item) => {
         try { return JSON.parse(item.dataset.groups || "[]"); } catch { return []; }
+    };
+    const tagsOf = (item) => {
+        try { return JSON.parse(item.dataset.tags || "[]"); } catch { return []; }
     };
     const groupLabel = (id) => {
         const button = tabs?.querySelector(`button[data-group="${id}"]`);
@@ -1475,12 +1817,39 @@ if (codeBox) {
         try { return JSON.parse(item.dataset.tags || "[]"); } catch { return []; }
     });
     setFilterStatus(filterStatus, filterStatus?.textContent);
-    ensureFilterSearch(sheet, (query) => applyFilterSearch(sheet, query));
-    const { syncOrder, syncReset } = ensurePanelTools(sheet, (id) => {
-        sort = ORDER_IDS.includes(id) ? id : "alpha";
+    ensureFilterSearch(sheet);
+    const { syncOrder, syncReset, syncOnly, syncCompact, syncList, syncPresets, syncRecent } = ensurePanelTools(sheet, (id) => {
+        pushHistory();
+        sort = normaliseOrder(id, scope);
         applyFilters();
-    }, () => clearFilters());
+    }, () => clearFilters(), orderStatesFor(scope));
+    ensurePanelCopyLink(sheet);
+    syncOnly(readOnlyMode(page));
+    syncCompact(readCompact(page));
+    syncList(readList(page));
+    sheet.addEventListener("filterrecent", (event) => {
+        if (!event.detail) return;
+        pushHistory();
+        restore(event.detail, "Recent filters applied");
+    });
+    sheet.addEventListener("filterpreset", (event) => {
+        const preset = event.detail;
+        if (!preset) { clearFilters(); return; }
+        pushHistory();
+        tags = [...(preset.tags || [])];
+        sort = normaliseOrder(preset.sort || "alpha", scope);
+        setFilterSearch(sheet, "", { notify: false });
+        writeSharedTags(tags, page);
+        syncTagChips();
+        syncOrder(sort);
+        applyFilters();
+        syncPresets?.({ tags, sort, query: "" });
+        syncRecent?.(recentChoices());
+        sortFilterChips(sheet, sort === "recent" ? "count" : sort);
+        applyFilterSearch(sheet, "");
+    });
     ensureCopyLink(scope);
+    const summary = ensureFilterSummary(scope);
 
     const syncGroupChips = () => {
         tabs?.querySelectorAll("button[data-group]").forEach((b) => {
@@ -1497,35 +1866,47 @@ if (codeBox) {
         setFilterStatus(categoryStatus, categoryLabel());
         setFilterStatus(filterStatus, filterStatusLabel(tags, TAG_MATCH));
         setCombinedFilterStatus(scope, categoryLabel(), filterStatusLabel(tags, TAG_MATCH));
+        syncOnly?.();
+        syncPresets?.({ tags, sort, query: searchValue(sheet) });
+        syncRecent?.(recentChoices());
     };
 
-    const history = [];
+    const history = readUndoHistory(page);
     const undoButton = ensureFilterUndo(scope, () => undo());
-    const snapshot = () => ({ view, lastView, groups: [...groups], tags: [...tags], sort });
-    const pushHistory = () => {
-        history.push(snapshot());
-        if (history.length > 20) history.shift();
-        if (undoButton) undoButton.hidden = false;
+    syncUndoButton(undoButton, history.length);
+    const snapshot = () => ({ view, lastView, groups: [...groups], tags: [...tags], sort, query: searchValue(sheet), more: expandedTagGroups(sheet) });
+    const recentChoices = () => recentChoicesFor(snapshot(), history, groupLabel, scope);
+    const pushHistory = (query) => {
+        history.push({ ...snapshot(), query: query ?? searchValue(sheet) });
+        if (history.length > UNDO_LIMIT) history.shift();
+        writeUndoHistory(page, history);
+        syncUndoButton(undoButton, history.length);
     };
-    const restore = (state) => {
+    const restore = (state, message = "Last filter undone") => {
         view = state.view;
-        lastView = state.lastView;
+        lastView = VIEW_IDS.has(state.lastView) ? state.lastView : "all";
         groups = [...state.groups];
         tags = [...state.tags];
-        sort = ORDER_IDS.includes(state.sort) ? state.sort : "alpha";
+        sort = normaliseOrder(state.sort, scope);
         syncOrder?.(sort);
-        sortShelf(scope, sort);
+        setFilterSearch(sheet, state.query || "", { notify: false });
+        setExpandedTagGroups(sheet, state.more || []);
         writeSharedTags(tags, page);
         syncGroupChips();
         syncTagChips();
         syncStatuses();
-        if (undoButton) undoButton.hidden = !history.length;
+        syncUndoButton(undoButton, history.length);
         applyFilters();
-        showFilterToast("Last filter undone");
+        sortFilterChips(sheet, sort === "recent" ? "count" : sort);
+        applyFilterSearch(sheet, searchValue(sheet));
+        if (message) showFilterToast(message);
     };
     const undo = () => {
         const previous = history.pop();
-        if (previous) restore(previous);
+        if (!previous) return;
+        writeUndoHistory(page, history);
+        syncUndoButton(undoButton, history.length);
+        restore(previous);
     };
     document.addEventListener("keydown", (event) => {
         if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "z") return;
@@ -1546,6 +1927,7 @@ if (codeBox) {
 
     const applyFilters = () => {
         let shown = 0;
+        const query = searchValue(sheet);
         const flat = view === "all";
         const toolbox = view === "toolbox";
         codeBox.hidden = toolbox;
@@ -1553,37 +1935,68 @@ if (codeBox) {
         if (knowledge) knowledge.hidden = !(flat || view === "grouped" || toolbox);
         if (tagFilters) tagFilters.hidden = toolbox;
         codeBox.classList.toggle("flat", flat);
+        sortShelf(scope, sort, query);
         codeBox.querySelectorAll(".group").forEach((group) => {
             let inGroup = 0;
             group.querySelectorAll(".card").forEach((c) => {
                 const match = matchesAll(groupsOf(c), groups, GROUP_MATCH)
-                    && matchesAll(JSON.parse(c.dataset.tags), tags, TAG_MATCH);
+                    && matchesAll(JSON.parse(c.dataset.tags), tags, TAG_MATCH)
+                    && matchesSearch(c, query);
                 c.hidden = !match;
                 if (match) inGroup++;
             });
             group.hidden = inGroup === 0;
             group.classList.toggle("filtered", !flat && groups.length > 0);
+            setGroupHeadCount(group, inGroup);
             shown += inGroup;
         });
         codeBox.querySelector(".empty").hidden = shown > 0;
         codeBox.querySelector(".all-head").hidden = shown === 0;
+        setGroupHeadCount(codeBox.querySelector(".all-head"), shown);
         syncViewShortcuts(scope, view);
-        refreshFilterCounts(scope, countItems, { view, groups, groupsOf, tags });
-        updateEmptyActions(codeBox, { shown, onUndo: undo });
-        if (undoButton) undoButton.hidden = !history.length;
-        const filtered = groups.length > 0 || tags.length > 0 || view !== "all";
-        syncReset?.(filtered);
-        updateFilterFeedback(result, clearButton, shown, total, filtered, toolbox);
+        // syncCardTagLabels measures each strip once after ordering active tags.
+        syncCardTagLabels(scope, tags);
+        markSearchHits(scope, query);
+        markSearchIcons(scope, query);
+        sheet.dataset.projectMatches = String(shown);
+        syncTagExpansion(sheet, tags);
+        refreshFilterCounts(scope, countItems, { view, groups, groupsOf, tags, query });
+        syncFilterChipOrder(sheet, sort, query);
+        updateEmptyActions(codeBox, {
+            shown, onUndo: undo, onClearSearch: clearJustSearch, query,
+            items: countItems, groups, tags, groupsOf, tagsOf, onRemoveTag: removeFilter,
+            onSuggest: applySuggestion
+        });
+        const countWith = (nextGroups, nextTags, nextQuery) => countItems.filter((item) =>
+            matchesAll(groupsOf(item), nextGroups, GROUP_MATCH)
+            && matchesAll(tagsOf(item), nextTags, TAG_MATCH)
+            && matchesSearch(item, nextQuery)).length;
+        updateFilterSummary(summary, {
+            groups, tags, query, view, sort, groupLabel, onRemove: removeFilter,
+            countIfRemoved: (kind, value) => {
+                if (kind === "group") return countWith(groups.filter((id) => id !== value), tags, query);
+                if (kind === "tag") return countWith(groups, tags.filter((tag) => tag !== value), query);
+                if (kind === "query") return countWith(groups, tags, "");
+                return null;
+            }
+        });
+        syncUndoButton(undoButton, history.length);
+        const filtered = groups.length > 0 || tags.length > 0 || view !== "all" || !!query;
+        const changed = filtered || sort !== "alpha";
+        syncReset?.(changed);
+        // Order is not a filter: showing Clear for it alone would resize the
+        // mobile bar on every tap. Reset in the panel still covers the order.
+        updateFilterFeedback(result, clearButton, shown, total, filtered, toolbox, sort);
+        const parts = [];
+        const category = categoryLabel();
+        const tagStatus = filterStatusLabel(tags, TAG_MATCH);
+        if (category && category !== "All") parts.push(category);
+        if (tagStatus !== "All") parts.push(tagStatus);
+        if (query) parts.push(`Search: ${query}`);
         if (toolbox) announceFilters(scope, `Toolbox · ${toolboxCount} ${toolboxCount === 1 ? "item" : "items"}`);
-        else {
-            const parts = [];
-            const category = categoryLabel();
-            const tagStatus = filterStatusLabel(tags, TAG_MATCH);
-            if (category && category !== "All") parts.push(category);
-            if (tagStatus !== "All") parts.push(tagStatus);
-            announceFilters(scope, `${parts.join(" · ") || "All"} · ${shown} ${shown === 1 ? "project" : "projects"}`);
-        }
-        writeFilterState(scope, { view, groups, tags, sort });
+        else announceFilters(scope, `${parts.join(" · ") || "All"} · ${shown} ${shown === 1 ? "project" : "projects"}`);
+        syncFilteredTitle(changed ? `${shown} of ${total}${parts.length ? ` · ${parts.join(" · ")}` : ""}` : "", scope);
+        writeFilterState(scope, { view, prev: lastView, groups, tags, sort, query, more: expandedTagGroups(sheet) });
     };
 
     groupPanel?.addEventListener("click", (event) => {
@@ -1629,17 +2042,89 @@ if (codeBox) {
         tags = [];
         sort = "alpha";
         syncOrder?.("alpha");
-        sortShelf(scope, "alpha");
+        syncOnly?.(false);
+        writeOnlyMode(page, false);
+        setFilterSearch(sheet, "", { notify: false });
+        setExpandedTagGroups(sheet, []);
         writeSharedTags([], page);
         syncGroupChips();
         syncTagChips();
         syncStatuses();
         applyFilters();
+        sortFilterChips(sheet, "alpha");
+        applyFilterSearch(sheet, searchValue(sheet));
         showFilterToast("Filters cleared");
     };
+    const clearJustSearch = () => {
+        pushHistory(searchValue(sheet));
+        setFilterSearch(sheet, "", { notify: false });
+        applyFilters();
+    };
+    const applySuggestion = (value) => {
+        pushHistory(searchValue(sheet));
+        setFilterSearch(sheet, value, { notify: true });
+    };
+    const removeFilter = (kind, value) => {
+        pushHistory();
+        if (kind === "group") groups = groups.filter((id) => id !== value);
+        else if (kind === "groups") groups = [];
+        else if (kind === "tag") {
+            tags = tags.filter((tag) => tag !== value);
+            writeSharedTags(tags, page);
+        } else if (kind === "tags") {
+            tags = [];
+            writeSharedTags(tags, page);
+        } else if (kind === "query") setFilterSearch(sheet, "", { notify: false });
+        else if (kind === "view") { view = "all"; lastView = "all"; }
+        else if (kind === "sort") {
+            sort = "alpha";
+            syncOrder?.("alpha");
+            sortFilterChips(sheet, "alpha");
+        }
+        syncGroupChips();
+        syncTagChips();
+        syncStatuses();
+        applyFilters();
+    };
     clearButton?.addEventListener("click", clearFilters);
+    scope.addEventListener("filtersearchbeforechange", (event) => pushHistory(event.detail?.query));
+    scope.addEventListener("filtersearchchange", () => applyFilters());
     codeBox.querySelector(".empty")?.addEventListener("click", (event) => {
         if (event.target.closest(".empty-reset")) clearFilters();
+        else if (event.target.closest(".empty-clear-search")) clearJustSearch();
+    });
+
+    // Tags chosen on another page are applied on a full load and again when the
+    // router brings this page back, so a shared link behaves the same both ways.
+    const restoreSharedTags = ({ sync = false } = {}) => {
+        // On file:// an empty session state is still an object, so only real
+        // filters on this page may block tags carried from another one.
+        if (hasCarriedFilters(readFilterState(scope))) return;
+        const shared = readSharedTags();
+        const allowed = new Set([...(tagPanel?.querySelectorAll("button[data-tag]") || [])].map((b) => b.dataset.tag));
+        if (!shared?.tags?.length || shared.from === page) return;
+        const carried = shared.tags.filter((tag) => allowed.has(tag));
+        if (!carried.length) return;
+        tags = carried;
+        showFilterToast(`${carried.map(tagLabel).join(", ")} kept from ${sharedPageNames[shared.from] || "another page"}`, () => {
+            writeSharedTags([], page);
+            tags = [];
+            syncTagChips();
+            syncStatuses();
+            applyFilters();
+            sortFilterChips(sheet, sort === "recent" ? "count" : sort);
+            applyFilterSearch(sheet, searchValue(sheet));
+        });
+        if (sync) {
+            syncTagChips();
+            syncStatuses();
+            applyFilters();
+            sortFilterChips(sheet, sort === "recent" ? "count" : sort);
+            applyFilterSearch(sheet, searchValue(sheet));
+        }
+    };
+    window.addEventListener("routechange", () => {
+        if (scope === document.querySelector("main:not([hidden])")) restoreSharedTags({ sync: true });
     });
 
     const saved = readFilterState(scope);
@@ -1648,21 +2133,19 @@ if (codeBox) {
         groups = saved.groups;
         tags = saved.tags;
         sort = saved.sort;
-        if (view !== "toolbox") lastView = view;
-    } else {
-        const shared = readSharedTags();
-        const allowed = new Set([...(tagPanel?.querySelectorAll("button[data-tag]") || [])].map((b) => b.dataset.tag));
-        if (shared?.tags?.length && shared.from !== page) {
-            tags = shared.tags.filter((tag) => allowed.has(tag));
-            if (tags.length) showFilterToast(`${tags.map(tagLabel).join(", ")} kept from ${sharedPageNames[shared.from] || "another page"}`);
-        }
+        lastView = VIEW_IDS.has(saved.prev) ? saved.prev : (view !== "toolbox" ? view : "all");
     }
+    if (!hasCarriedFilters(saved)) restoreSharedTags();
+    setFilterSearch(sheet, saved?.query || "", { notify: false });
+    setExpandedTagGroups(sheet, saved?.more || []);
     syncGroupChips();
     syncTagChips();
     syncOrder?.(sort);
-    sortShelf(scope, sort);
     syncStatuses();
     applyFilters();
+    sortFilterChips(sheet, sort === "recent" ? "count" : sort);
+    applyFilterSearch(sheet, searchValue(sheet));
+    if (hasCarriedFilters(saved)) revealFilterSheet(sheet);
 }
 
 // Card covers are 16:9 boxes, but the source images keep their own proportions.
@@ -1687,6 +2170,12 @@ document.querySelectorAll("[data-group-filter]").forEach((box) => {
     const sheet = scope.querySelector(".filter-bar .filter-sheet");
     const knowledge = scope.querySelector(".knowledge");
     if (!groups.length || !tabs) return;
+    // Grouped pages keep membership in the DOM; expose it to text search too.
+    groups.forEach((group) => {
+        group.querySelectorAll("[data-item]").forEach((item) => {
+            if (!item.dataset.groups) item.dataset.groups = JSON.stringify([group.dataset.group]);
+        });
+    });
     const categoryStatus = scope.querySelector("[data-category-status]");
     setFilterStatus(categoryStatus, categoryStatus.textContent);
     const items = [...box.querySelectorAll("[data-item]")];
@@ -1707,6 +2196,7 @@ document.querySelectorAll("[data-group-filter]").forEach((box) => {
         `</div><div class="category-view"><span class="category-view-label" aria-hidden="true">View</span>` +
         `<button type="button" data-group="grouped" aria-pressed="false" title="Restores the section headings">Grouped</button></div>`;
     labelFilterCounts(scope);
+    labelCategoryShortcuts(scope);
     keepFilterPanelInView(scope.querySelector(".filter-bar .combined-filters"));
 
     const tagsOf = (item) => {
@@ -1724,6 +2214,7 @@ document.querySelectorAll("[data-group-filter]").forEach((box) => {
     let sort = "alpha";
     let lastView = "all";
     const result = ensureFilterResult(scope);
+    ensureSheetApply(scope);
     const clearButton = ensureFilterClear(scope);
     const page = filterPageKey(scope);
     const groupsOf = (item) => [item.closest(".group")?.dataset.group].filter(Boolean);
@@ -1741,12 +2232,39 @@ document.querySelectorAll("[data-group-filter]").forEach((box) => {
     };
 
     const groupPanel = scope.querySelector(".filter-bar .group-filters .filters");
-    ensureFilterSearch(sheet, (query) => applyFilterSearch(sheet, query));
-    const { syncOrder, syncReset } = ensurePanelTools(sheet, (id) => {
-        sort = ORDER_IDS.includes(id) ? id : "alpha";
+    ensureFilterSearch(sheet);
+    const { syncOrder, syncReset, syncOnly, syncCompact, syncList, syncPresets, syncRecent } = ensurePanelTools(sheet, (id) => {
+        pushHistory();
+        sort = normaliseOrder(id, scope);
         applyFilters();
-    }, () => clearFilters());
+    }, () => clearFilters(), orderStatesFor(scope));
+    ensurePanelCopyLink(sheet);
+    syncOnly(readOnlyMode(page));
+    syncCompact(readCompact(page));
+    syncList(readList(page));
+    sheet.addEventListener("filterrecent", (event) => {
+        if (!event.detail) return;
+        pushHistory();
+        restore(event.detail, "Recent filters applied");
+    });
+    sheet.addEventListener("filterpreset", (event) => {
+        const preset = event.detail;
+        if (!preset) { clearFilters(); return; }
+        pushHistory();
+        tags = [...(preset.tags || [])];
+        sort = normaliseOrder(preset.sort || "alpha", scope);
+        setFilterSearch(sheet, "", { notify: false });
+        writeSharedTags(tags, page);
+        syncTagChips();
+        syncOrder(sort);
+        applyFilters();
+        syncPresets?.({ tags, sort, query: "" });
+        syncRecent?.(recentChoices());
+        sortFilterChips(sheet, sort === "recent" ? "count" : sort);
+        applyFilterSearch(sheet, "");
+    });
     ensureCopyLink(scope);
+    const summary = ensureFilterSummary(scope);
 
     const syncGroupChips = () => {
         tabs.querySelectorAll("button[data-group]").forEach((b) => {
@@ -1763,35 +2281,47 @@ document.querySelectorAll("[data-group-filter]").forEach((box) => {
         setFilterStatus(categoryStatus, categoryLabel());
         setFilterStatus(filterStatus, filterStatusLabel(tags, TAG_MATCH));
         setCombinedFilterStatus(scope, categoryLabel(), filterStatusLabel(tags, TAG_MATCH));
+        syncOnly?.();
+        syncPresets?.({ tags, sort, query: searchValue(sheet) });
+        syncRecent?.(recentChoices());
     };
 
-    const history = [];
+    const history = readUndoHistory(page);
     const undoButton = ensureFilterUndo(scope, () => undo());
-    const snapshot = () => ({ view, lastView, groups: [...activeGroups], tags: [...tags], sort });
-    const pushHistory = () => {
-        history.push(snapshot());
-        if (history.length > 20) history.shift();
-        if (undoButton) undoButton.hidden = false;
+    syncUndoButton(undoButton, history.length);
+    const snapshot = () => ({ view, lastView, groups: [...activeGroups], tags: [...tags], sort, query: searchValue(sheet), more: expandedTagGroups(sheet) });
+    const recentChoices = () => recentChoicesFor(snapshot(), history, groupLabel, scope);
+    const pushHistory = (query) => {
+        history.push({ ...snapshot(), query: query ?? searchValue(sheet) });
+        if (history.length > UNDO_LIMIT) history.shift();
+        writeUndoHistory(page, history);
+        syncUndoButton(undoButton, history.length);
     };
-    const restore = (state) => {
+    const restore = (state, message = "Last filter undone") => {
         view = state.view;
-        lastView = state.lastView;
+        lastView = VIEW_IDS.has(state.lastView) ? state.lastView : "all";
         activeGroups = [...state.groups];
         tags = [...state.tags];
-        sort = ORDER_IDS.includes(state.sort) ? state.sort : "alpha";
+        sort = normaliseOrder(state.sort, scope);
         syncOrder?.(sort);
-        sortShelf(scope, sort);
+        setFilterSearch(sheet, state.query || "", { notify: false });
+        setExpandedTagGroups(sheet, state.more || []);
         writeSharedTags(tags, page);
         syncGroupChips();
         syncTagChips();
         syncStatuses();
-        if (undoButton) undoButton.hidden = !history.length;
+        syncUndoButton(undoButton, history.length);
         applyFilters();
-        showFilterToast("Last filter undone");
+        sortFilterChips(sheet, sort === "recent" ? "count" : sort);
+        applyFilterSearch(sheet, searchValue(sheet));
+        if (message) showFilterToast(message);
     };
     const undo = () => {
         const previous = history.pop();
-        if (previous) restore(previous);
+        if (!previous) return;
+        writeUndoHistory(page, history);
+        syncUndoButton(undoButton, history.length);
+        restore(previous);
     };
     document.addEventListener("keydown", (event) => {
         if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "z") return;
@@ -1812,44 +2342,75 @@ document.querySelectorAll("[data-group-filter]").forEach((box) => {
 
     const applyFilters = () => {
         let shown = 0;
+        const query = searchValue(sheet);
         const flat = view === "all";
         const toolbox = view === "toolbox";
         box.hidden = toolbox;
         if (knowledge) knowledge.hidden = !(flat || view === "grouped" || toolbox);
         if (tagFilters) tagFilters.hidden = toolbox;
         box.classList.toggle("flat", flat);
+        sortShelf(scope, sort, query);
         groups.forEach((group) => {
             const groupItems = items.filter((item) => group.contains(item));
             let inGroup = 0;
             groupItems.forEach((item) => {
                 const match = matchesAll(groupsOf(item), activeGroups, GROUP_MATCH)
-                    && matchesAll(tagsOf(item), tags, TAG_MATCH);
+                    && matchesAll(tagsOf(item), tags, TAG_MATCH)
+                    && matchesSearch(item, query);
                 item.hidden = !match;
                 if (match) inGroup++;
             });
             group.hidden = inGroup === 0;
             group.classList.toggle("filtered", !flat && activeGroups.length > 0);
+            setGroupHeadCount(group, inGroup);
             shown += inGroup;
         });
         box.querySelector(".empty")?.toggleAttribute("hidden", shown > 0);
         box.querySelector(".all-head")?.toggleAttribute("hidden", shown === 0);
+        setGroupHeadCount(box.querySelector(".all-head"), shown);
         syncViewShortcuts(scope, view);
-        refreshFilterCounts(scope, items, { view, groups: activeGroups, groupsOf, tags });
-        updateEmptyActions(box, { shown, onUndo: undo });
-        if (undoButton) undoButton.hidden = !history.length;
-        const filtered = activeGroups.length > 0 || tags.length > 0 || view !== "all";
-        syncReset?.(filtered);
-        updateFilterFeedback(result, clearButton, shown, total, filtered, toolbox);
+        // syncCardTagLabels measures each strip once after ordering active tags.
+        syncCardTagLabels(scope, tags);
+        markSearchHits(scope, query);
+        markSearchIcons(scope, query);
+        sheet.dataset.projectMatches = String(shown);
+        syncTagExpansion(sheet, tags);
+        refreshFilterCounts(scope, items, { view, groups: activeGroups, groupsOf, tags, query });
+        syncFilterChipOrder(sheet, sort, query);
+        updateEmptyActions(box, {
+            shown, onUndo: undo, onClearSearch: clearJustSearch, query,
+            items, groups: activeGroups, tags, groupsOf, tagsOf, onRemoveTag: removeFilter,
+            onSuggest: applySuggestion
+        });
+        const countWith = (nextGroups, nextTags, nextQuery) => items.filter((item) =>
+            matchesAll(groupsOf(item), nextGroups, GROUP_MATCH)
+            && matchesAll(tagsOf(item), nextTags, TAG_MATCH)
+            && matchesSearch(item, nextQuery)).length;
+        updateFilterSummary(summary, {
+            groups: activeGroups, tags, query, view, sort, groupLabel, onRemove: removeFilter,
+            countIfRemoved: (kind, value) => {
+                if (kind === "group") return countWith(activeGroups.filter((id) => id !== value), tags, query);
+                if (kind === "tag") return countWith(activeGroups, tags.filter((tag) => tag !== value), query);
+                if (kind === "query") return countWith(activeGroups, tags, "");
+                return null;
+            }
+        });
+        syncUndoButton(undoButton, history.length);
+        const filtered = activeGroups.length > 0 || tags.length > 0 || view !== "all" || !!query;
+        const changed = filtered || sort !== "alpha";
+        syncReset?.(changed);
+        // Keep the phone bar stable: Clear belongs to filters, not to ordering.
+        updateFilterFeedback(result, clearButton, shown, total, filtered, toolbox, sort);
+        const parts = [];
+        const category = categoryLabel();
+        const tagStatus = filterStatusLabel(tags, TAG_MATCH);
+        if (category && category !== "All") parts.push(category);
+        if (tagStatus !== "All") parts.push(tagStatus);
+        if (query) parts.push(`Search: ${query}`);
         if (toolbox) announceFilters(scope, `Toolbox · ${toolboxCount} ${toolboxCount === 1 ? "item" : "items"}`);
-        else {
-            const parts = [];
-            const category = categoryLabel();
-            const tagStatus = filterStatusLabel(tags, TAG_MATCH);
-            if (category && category !== "All") parts.push(category);
-            if (tagStatus !== "All") parts.push(tagStatus);
-            announceFilters(scope, `${parts.join(" · ") || "All"} · ${shown} ${shown === 1 ? "project" : "projects"}`);
-        }
-        writeFilterState(scope, { view, groups: activeGroups, tags, sort });
+        else announceFilters(scope, `${parts.join(" · ") || "All"} · ${shown} ${shown === 1 ? "project" : "projects"}`);
+        syncFilteredTitle(changed ? `${shown} of ${total}${parts.length ? ` · ${parts.join(" · ")}` : ""}` : "", scope);
+        writeFilterState(scope, { view, prev: lastView, groups: activeGroups, tags, sort, query, more: expandedTagGroups(sheet) });
     };
 
     groupPanel?.addEventListener("click", (event) => {
@@ -1895,17 +2456,87 @@ document.querySelectorAll("[data-group-filter]").forEach((box) => {
         tags = [];
         sort = "alpha";
         syncOrder?.("alpha");
-        sortShelf(scope, "alpha");
+        syncOnly?.(false);
+        writeOnlyMode(page, false);
+        setFilterSearch(sheet, "", { notify: false });
+        setExpandedTagGroups(sheet, []);
         writeSharedTags([], page);
         syncGroupChips();
         syncTagChips();
         syncStatuses();
         applyFilters();
+        sortFilterChips(sheet, "alpha");
+        applyFilterSearch(sheet, searchValue(sheet));
         showFilterToast("Filters cleared");
     };
+    const clearJustSearch = () => {
+        pushHistory(searchValue(sheet));
+        setFilterSearch(sheet, "", { notify: false });
+        applyFilters();
+    };
+    const applySuggestion = (value) => {
+        pushHistory(searchValue(sheet));
+        setFilterSearch(sheet, value, { notify: true });
+    };
+    const removeFilter = (kind, value) => {
+        pushHistory();
+        if (kind === "group") activeGroups = activeGroups.filter((id) => id !== value);
+        else if (kind === "groups") activeGroups = [];
+        else if (kind === "tag") {
+            tags = tags.filter((tag) => tag !== value);
+            writeSharedTags(tags, page);
+        } else if (kind === "tags") {
+            tags = [];
+            writeSharedTags(tags, page);
+        } else if (kind === "query") setFilterSearch(sheet, "", { notify: false });
+        else if (kind === "view") { view = "all"; lastView = "all"; }
+        else if (kind === "sort") {
+            sort = "alpha";
+            syncOrder?.("alpha");
+            sortFilterChips(sheet, "alpha");
+        }
+        syncGroupChips();
+        syncTagChips();
+        syncStatuses();
+        applyFilters();
+    };
     clearButton?.addEventListener("click", clearFilters);
+    scope.addEventListener("filtersearchbeforechange", (event) => pushHistory(event.detail?.query));
+    scope.addEventListener("filtersearchchange", () => applyFilters());
     box.querySelector(".empty")?.addEventListener("click", (event) => {
         if (event.target.closest(".empty-reset")) clearFilters();
+        else if (event.target.closest(".empty-clear-search")) clearJustSearch();
+    });
+
+    const restoreSharedTags = ({ sync = false } = {}) => {
+        // On file:// an empty session state is still an object, so only real
+        // filters on this page may block tags carried from another one.
+        if (hasCarriedFilters(readFilterState(scope))) return;
+        const shared = readSharedTags();
+        const allowed = new Set([...(filters?.querySelectorAll("button[data-tag]") || [])].map((b) => b.dataset.tag));
+        if (!shared?.tags?.length || shared.from === page) return;
+        const carried = shared.tags.filter((tag) => allowed.has(tag));
+        if (!carried.length) return;
+        tags = carried;
+        showFilterToast(`${carried.map(tagLabel).join(", ")} kept from ${sharedPageNames[shared.from] || "another page"}`, () => {
+            writeSharedTags([], page);
+            tags = [];
+            syncTagChips();
+            syncStatuses();
+            applyFilters();
+            sortFilterChips(sheet, sort === "recent" ? "count" : sort);
+            applyFilterSearch(sheet, searchValue(sheet));
+        });
+        if (sync) {
+            syncTagChips();
+            syncStatuses();
+            applyFilters();
+            sortFilterChips(sheet, sort === "recent" ? "count" : sort);
+            applyFilterSearch(sheet, searchValue(sheet));
+        }
+    };
+    window.addEventListener("routechange", () => {
+        if (scope === document.querySelector("main:not([hidden])")) restoreSharedTags({ sync: true });
     });
 
     const saved = readFilterState(scope);
@@ -1914,21 +2545,19 @@ document.querySelectorAll("[data-group-filter]").forEach((box) => {
         activeGroups = saved.groups;
         tags = saved.tags;
         sort = saved.sort;
-        if (view !== "toolbox") lastView = view;
-    } else {
-        const shared = readSharedTags();
-        const allowed = new Set([...(filters?.querySelectorAll("button[data-tag]") || [])].map((b) => b.dataset.tag));
-        if (shared?.tags?.length && shared.from !== page) {
-            tags = shared.tags.filter((tag) => allowed.has(tag));
-            if (tags.length) showFilterToast(`${tags.map(tagLabel).join(", ")} kept from ${sharedPageNames[shared.from] || "another page"}`);
-        }
+        lastView = VIEW_IDS.has(saved.prev) ? saved.prev : (view !== "toolbox" ? view : "all");
     }
+    if (!hasCarriedFilters(saved)) restoreSharedTags();
+    setFilterSearch(sheet, saved?.query || "", { notify: false });
+    setExpandedTagGroups(sheet, saved?.more || []);
     syncGroupChips();
     syncTagChips();
     syncOrder?.(sort);
-    sortShelf(scope, sort);
     syncStatuses();
     applyFilters();
+    sortFilterChips(sheet, sort === "recent" ? "count" : sort);
+    applyFilterSearch(sheet, searchValue(sheet));
+    if (hasCarriedFilters(saved)) revealFilterSheet(sheet);
 });
 
 decorateGroupHeads();
@@ -1937,7 +2566,9 @@ decorateGroupHeads();
 /* The detail hero advances itself in a loop: trailers play to the end, stills
    rest for a few seconds, and only the pause control stops the tour. */
 const AUTO_IMAGE_MS = 4500;
-let auto = { box: null, frame: 0, elapsed: 0, last: 0, paused: false, done: false };
+const motionQuery = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+let REDUCED_MOTION = motionQuery?.matches || false;
+let auto = { box: null, frame: 0, elapsed: 0, last: 0, paused: false };
 let autoReady = false;
 let autoPausedByUser = false;
 
@@ -1951,15 +2582,15 @@ function autoButton(box, mode) {
     if (!button) return;
     const paused = mode !== "pause";
     button.classList.toggle("is-paused", paused);
-    button.setAttribute("aria-label", mode === "replay"
-        ? "Replay automatic slides"
-        : paused ? "Resume automatic slides" : "Pause automatic slides");
+    const label = paused ? "Resume automatic slides" : "Pause automatic slides";
+    button.setAttribute("aria-label", label);
+    button.title = label;
     button.setAttribute("aria-pressed", String(!paused));
 }
 
 function stopAuto() {
     autoPausedByUser = false;
-    if (auto.box) auto.box.classList.remove("auto-paused", "auto-done", "auto-video");
+    if (auto.box) auto.box.classList.remove("auto-paused", "auto-video");
     if (auto.frame) cancelAnimationFrame(auto.frame);
     auto = { box: null, frame: 0, elapsed: 0, last: 0, paused: false, done: false };
 }
@@ -1973,14 +2604,23 @@ function pauseAuto() {
     autoButton(auto.box, "play");
 }
 
+// A preference changed mid-session must stop motion without a reload.
+motionQuery?.addEventListener?.("change", (event) => {
+    REDUCED_MOTION = event.matches;
+    if (!REDUCED_MOTION) return;
+    pauseAuto();
+    document.querySelectorAll(".card-video.playing, .audio-cover.playing video").forEach((video) => {
+        video.pause();
+        if (video.classList.contains("card-video") && video.readyState > 0) video.currentTime = 0;
+    });
+    document.querySelectorAll(".card-video.playing, .audio-cover.playing").forEach((box) => box.classList.remove("playing"));
+});
+
 function resumeAuto() {
     if (!auto.box) return;
     if (!auto.paused && auto.frame) return;
+    if (REDUCED_MOTION && !autoPausedByUser) return;
     autoPausedByUser = false;
-    if (auto.done) {
-        startAuto(auto.box);
-        return;
-    }
     auto.paused = false;
     auto.last = performance.now();
     auto.box.classList.remove("auto-paused");
@@ -1988,13 +2628,19 @@ function resumeAuto() {
     auto.frame = requestAnimationFrame(autoTick);
 }
 
-function startAuto(box) {
+function startAuto(box, manual = false) {
     stopAuto();
     autoReady = false;
-    auto = { box, frame: 0, elapsed: 0, last: performance.now(), paused: false, done: false };
-    box.classList.remove("auto-paused", "auto-done", "auto-video");
-    autoButton(box, "pause");
+    const paused = REDUCED_MOTION && !manual;
+    auto = { box, frame: 0, elapsed: 0, last: performance.now(), paused };
+    box.classList.remove("auto-paused", "auto-video");
     autoBar(box, 0);
+    if (paused) {
+        box.classList.add("auto-paused");
+        autoButton(box, "play");
+        return;
+    }
+    autoButton(box, "pause");
     auto.frame = requestAnimationFrame(autoTick);
     requestAnimationFrame(() => { autoReady = true; });
 }
@@ -2030,6 +2676,13 @@ function autoTick(now) {
         return;
     }
     let advance = false;
+    if (active.dataset.mediaKind === "youtube") {
+        // A trailer has no duration we can read; let the reader control it.
+        box.classList.add("auto-video");
+        autoBar(box, 0);
+        auto.frame = requestAnimationFrame(autoTick);
+        return;
+    }
     if (active.tagName === "VIDEO" && !active.error && !active.ended && active.readyState > 0) {
         // Keep the video badges hidden even when the reader pauses playback,
         // but let the tour continue on its timer instead of freezing forever.
@@ -2049,10 +2702,31 @@ function autoTick(now) {
     auto.frame = requestAnimationFrame(autoTick);
 }
 
+// Only the active slide and its two neighbours are fetched; the rest stay as
+// data-src until the tour reaches them. Videos are already lazy via data-src.
+function preloadMedia(box, index) {
+    const slides = [...box.querySelectorAll("[data-media-slide]")];
+    if (!slides.length) return;
+    [index - 1, index, index + 1].forEach((position) => {
+        const slide = slides[(position + slides.length) % slides.length];
+        if (slide.tagName === "IMG" && !slide.src && slide.dataset.src) slide.src = slide.dataset.src;
+    });
+}
+
+function resetTrailer(stage) {
+    const frame = stage.querySelector("iframe");
+    if (frame) {
+        frame.hidden = true;
+        frame.removeAttribute("src");
+    }
+    stage.classList.remove("has-started", "is-loading");
+}
+
 function setMedia(box, index, manual = false) {
     const slides = [...box.querySelectorAll("[data-media-slide]")];
     if (!slides.length) return;
     const next = (index + slides.length) % slides.length;
+    preloadMedia(box, next);
     const current = slides.find((slide) => !slide.hidden);
     if (current && current !== slides[next] && current.tagName === "VIDEO") {
         current.pause();
@@ -2060,15 +2734,13 @@ function setMedia(box, index, manual = false) {
     }
     slides.forEach((slide, i) => {
         slide.hidden = i !== next;
+        // A hidden trailer goes back to its poster so its audio cannot linger.
+        if (slide.dataset.mediaKind === "youtube" && slide.hidden) resetTrailer(slide);
         if (slide.hasAttribute("data-media-open")) slide.tabIndex = slide.hidden ? -1 : 0;
     });
     const active = slides[next];
     box.dataset.mediaIndex = String(next);
-    if (manual && auto.box === box) {
-        auto.elapsed = 0;
-        auto.done = false;
-        box.classList.remove("auto-done");
-    }
+    if (manual && auto.box === box) auto.elapsed = 0;
     if (auto.box === box) {
         auto.elapsed = 0;
         auto.last = performance.now();
@@ -2085,7 +2757,9 @@ function setMedia(box, index, manual = false) {
     if (count) {
         count.hidden = false;
         const pos = navSlides.indexOf(active);
-        count.textContent = `${Math.max(pos, 0) + 1} / ${navSlides.length}`;
+        const position = Math.max(pos, 0) + 1;
+        count.textContent = `${position} / ${navSlides.length}`;
+        count.setAttribute("aria-label", `Media ${position} of ${navSlides.length}`);
     }
     if (active.tagName === "IMG") {
         const src = active.currentSrc || active.src;
@@ -2095,6 +2769,16 @@ function setMedia(box, index, manual = false) {
             const backdrop = box.querySelector(".media-backdrop");
             if (backdrop) backdrop.style.backgroundImage = url;
         }
+    }
+    if (active.dataset.mediaKind === "youtube") {
+        const src = active.dataset.poster;
+        if (src) {
+            const url = `url("${src.replace(/"/g, '\\"')}")`;
+            box.style.setProperty("--cover", url);
+            const backdrop = box.querySelector(".media-backdrop");
+            if (backdrop) backdrop.style.backgroundImage = url;
+        }
+        return;
     }
     if (active.tagName === "VIDEO") {
         if (!active.src) active.src = active.dataset.src;
@@ -2108,6 +2792,21 @@ function stepMedia(box, step) {
     setMedia(box, Number(box.dataset.mediaIndex || 0) + step, box.classList.contains("dialog-media"));
 }
 
+// Make the first card slide real: trailers start as data-src so inactive ones
+// never load. Only the visible page is restored after a route change.
+function syncCardCarousels(visibleOnly = false) {
+    const scope = visibleOnly
+        ? "main:not([hidden]) .card-media[data-media-carousel]"
+        : ".card-media[data-media-carousel]";
+    document.querySelectorAll(scope).forEach((box) => setMedia(box, Number(box.dataset.mediaIndex || 0)));
+}
+
+// A trailer left playing on a card must not follow the reader to another page.
+window.addEventListener("routechange", () => {
+    document.querySelectorAll("main[hidden] .trailer-stage.has-started").forEach(resetTrailer);
+    syncCardCarousels(true);
+});
+
 document.addEventListener("click", (event) => {
     const arrow = event.target.closest("[data-media-step]");
     if (!arrow) return;
@@ -2115,17 +2814,43 @@ document.addEventListener("click", (event) => {
     if (box) stepMedia(box, Number(arrow.dataset.mediaStep));
 });
 
+// Keep the thumbnail until YouTube really loads, so a slow or blocked embed
+// never looks like the video vanished. Browsers allow autoplay only muted.
+document.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-trailer-play]");
+    if (!button) return;
+    event.stopPropagation();
+    const stage = button.closest(".trailer-stage");
+    const frame = stage?.querySelector("iframe");
+    if (!stage || !frame) return;
+    if (!frame.hasAttribute("src")) frame.src = `${frame.dataset.src}&autoplay=1&mute=1`;
+    stage.classList.add("is-loading");
+});
+
+// load/error do not bubble, but their capture phase reaches document.
+const trailerLoaded = (event) => {
+    const frame = event.target;
+    if (!(frame instanceof HTMLIFrameElement) || !frame.classList.contains("trailer-frame")) return;
+    const stage = frame.closest(".trailer-stage");
+    if (!stage || !stage.classList.contains("is-loading")) return;
+    stage.classList.remove("is-loading");
+    stage.classList.add("has-started");
+    frame.hidden = false;
+    frame.focus({ preventScroll: true });
+};
+document.addEventListener("load", trailerLoaded, true);
+document.addEventListener("error", trailerLoaded, true);
+
 document.addEventListener("click", (event) => {
     const button = event.target.closest("[data-autoplay]");
     if (!button) return;
     const box = button.closest(".dialog-media");
     if (!box || auto.box !== box) return;
     event.stopPropagation();
-    if (auto.done) {
-        setMedia(box, 0);
-        startAuto(box);
-    } else if (auto.paused) resumeAuto();
-    else {
+    if (auto.paused) {
+        autoPausedByUser = true;
+        resumeAuto();
+    } else {
         autoPausedByUser = true;
         pauseAuto();
     }
@@ -2137,11 +2862,11 @@ imageDialog.className = "image-lightbox";
 imageDialog.setAttribute("aria-label", "Enlarged image");
 imageDialog.innerHTML = `<span class="lightbox-backdrop" aria-hidden="true"></span>
     <div class="lightbox-stage">
-        <button type="button" class="lightbox-close" data-image-close aria-label="Close enlarged image"><svg class="dialog-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-        <button type="button" class="dialog-arrow lightbox-arrow lightbox-prev" data-image-step="-1" aria-label="Previous image"><svg class="dialog-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
-        <img class="lightbox-image" alt="" role="button" tabindex="0" aria-label="Close enlarged image" data-image-close>
+        <button type="button" class="lightbox-close" data-image-close aria-label="Close enlarged image" title="Close enlarged image"><svg class="dialog-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <button type="button" class="dialog-arrow lightbox-arrow lightbox-prev" data-image-step="-1" aria-label="Previous image" title="Previous image"><svg class="dialog-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+        <img class="lightbox-image" alt="" role="button" tabindex="0" aria-label="Close enlarged image" title="Click to close" data-image-close>
         <video class="lightbox-video" controls muted loop playsinline hidden aria-label="Enlarged video"></video>
-        <button type="button" class="dialog-arrow lightbox-arrow lightbox-next" data-image-step="1" aria-label="Next image"><svg class="dialog-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 17 12l-8 8"/></svg></button>
+        <button type="button" class="dialog-arrow lightbox-arrow lightbox-next" data-image-step="1" aria-label="Next image" title="Next image"><svg class="dialog-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 17 12l-8 8"/></svg></button>
         <p class="lightbox-count" aria-live="polite"></p>
     </div>`;
 document.body.appendChild(imageDialog);
@@ -2202,7 +2927,20 @@ function renderImage() {
         backdrop.style.backgroundImage = `url("${src.replace(/"/g, "%22")}")`;
     }
 
+    const imageTitle = (slide.alt?.trim()
+        || slide.closest("[data-project], .card, .game, .audio-card")?.querySelector("h2, h3, .audio-title")?.textContent.trim()
+        || document.querySelector(".project-dialog .dialog-title h2")?.textContent.trim()
+        || "media").slice(0, 80).replace(/\s+/g, " ").trim();
+    imageDialog.setAttribute("aria-label", isVideo ? `Enlarged video: ${imageTitle}` : `Enlarged image: ${imageTitle}`);
+    video.setAttribute("aria-label", `Enlarged video: ${imageTitle}`);
+    const noun = isVideo ? "video" : "image";
+    imageDialog.querySelectorAll("[data-image-step]").forEach((button) => {
+        const label = `${button.dataset.imageStep === "-1" ? "Previous" : "Next"} ${noun}`;
+        button.setAttribute("aria-label", label);
+        button.title = label;
+    });
     count.textContent = `${imageIndex + 1} / ${imageSlides.length}`;
+    count.setAttribute("aria-label", `Image ${imageIndex + 1} of ${imageSlides.length}`);
     // The enlarged video has its own controls; a slide counter would only
     // duplicate the badge already hidden on the video inside the sheet.
     count.hidden = imageSlides.length < 2 || isVideo;
@@ -2285,6 +3023,7 @@ imageDialog.addEventListener("click", (event) => {
 });
 
 imageDialog.addEventListener("keydown", (event) => {
+    if (event.target instanceof Element && event.target.closest("input, textarea, select, video, audio, [contenteditable]")) return;
     if ((event.key === "Enter" || event.key === " ") && event.target.closest?.("[data-image-close]")) {
         event.preventDefault();
         imageDialog.close();
@@ -2413,7 +3152,16 @@ document.addEventListener("touchcancel", (event) => {
 });
 
 document.addEventListener("visibilitychange", () => {
-    if (document.hidden) pauseAuto();
+    if (!document.hidden) return;
+    pauseAuto();
+    document.querySelectorAll(".card-video.playing").forEach((video) => {
+        video.classList.remove("playing");
+        video.pause();
+    });
+    document.querySelectorAll(".audio-cover.playing").forEach((box) => {
+        box.classList.remove("playing");
+        box.querySelector("video")?.pause();
+    });
 });
 
 // A transient focus must not light up the card it belongs to, whether it comes
@@ -2460,31 +3208,100 @@ imageDialog.addEventListener("close", () => {
     requestAnimationFrame(() => restoreFocusSafely(returnTo));
 });
 
-// Short muted previews: show the video slide while a card is hovered or focused.
-document.querySelectorAll(".card, .game").forEach((el) => {
-    const box = el.querySelector("[data-media-carousel]");
-    if (!box) return;
-    const slides = [...box.querySelectorAll("[data-media-slide]")];
-    const videoIndex = slides.findIndex((slide) => slide.tagName === "VIDEO");
-    if (videoIndex < 0) return;
-    // Hover always brings the video back, even after using the image arrows.
-    const preview = () => setMedia(box, videoIndex);
-    const cover = () => setMedia(box, Number(box.dataset.mediaRest || 0));
-    el.addEventListener("pointerenter", preview);
-    el.addEventListener("pointerleave", cover);
-    // Clicking a carousel arrow focuses it; that must not pull focus back to the video.
+// Short muted previews run only for a fine pointer or keyboard focus, and never
+// for reduced motion or data saving. The video has no src until one happens.
+const finePointer = window.matchMedia?.("(hover: hover) and (pointer: fine)");
+const dataQuery = window.matchMedia?.("(prefers-reduced-data: reduce)");
+const saveData = () => !!dataQuery?.matches || navigator.connection?.saveData === true;
+const canPreview = () => !REDUCED_MOTION && !saveData() && (finePointer?.matches ?? true);
+// Scrolling away with a still pointer must not leave a preview running unseen.
+// One observer serves every card; the map holds each element's cancel hooks.
+let offscreenObserver = null;
+const offscreenStops = new Map();
+const previewCleanups = [];
+function pauseOffscreen(el, stop) {
+    if (!("IntersectionObserver" in window)) return () => {};
+    if (!offscreenObserver) {
+        offscreenObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) return;
+                [...(offscreenStops.get(entry.target) || [])].forEach((fn) => fn());
+            });
+        });
+    }
+    if (!offscreenStops.has(el)) {
+        offscreenStops.set(el, new Set());
+        offscreenObserver.observe(el);
+    }
+    const stops = offscreenStops.get(el);
+    stops.add(stop);
+    return () => {
+        stops.delete(stop);
+        if (stops.size) return;
+        offscreenObserver.unobserve(el);
+        offscreenStops.delete(el);
+    };
+}
+// A quick pass of the mouse must not download or flash a video.
+const PREVIEW_DELAY = 120;
+function wirePreview(el, { start, stop, arrowGuard = false }) {
+    let timer = 0;
+    const controller = new AbortController();
+    const cancel = () => { clearTimeout(timer); timer = 0; stop(); };
+    const options = { signal: controller.signal };
+    el.addEventListener("pointerenter", () => {
+        clearTimeout(timer);
+        if (!canPreview()) return;
+        timer = setTimeout(() => { timer = 0; start(); }, PREVIEW_DELAY);
+    }, options);
+    el.addEventListener("pointerleave", cancel, options);
     el.addEventListener("focusin", (event) => {
-        if (!event.target.closest(".media-arrow")) preview();
-    });
-    el.addEventListener("focusout", (e) => {
-        if (!el.contains(e.relatedTarget)) cover();
-    });
+        if (arrowGuard && event.target.closest(".media-arrow")) return;
+        clearTimeout(timer);
+        timer = 0;
+        start();
+    }, options);
+    el.addEventListener("focusout", (event) => {
+        if (!el.contains(event.relatedTarget)) cancel();
+    }, options);
+    const release = pauseOffscreen(el, cancel);
+    return () => {
+        controller.abort();
+        clearTimeout(timer);
+        release();
+        stop();
+    };
+}
+window.addEventListener("pagehide", () => {
+    while (previewCleanups.length) previewCleanups.pop()();
+});
+dataQuery?.addEventListener?.("change", (event) => {
+    if (!event.matches) return;
+    document.querySelectorAll(".card-video.playing, .audio-cover.playing video").forEach((video) => video.pause());
+    document.querySelectorAll(".card-video.playing, .audio-cover.playing").forEach((el) => el.classList.remove("playing"));
+});
+document.querySelectorAll(".card, .game").forEach((el) => {
+    const video = el.querySelector(".card-video");
+    if (video) {
+        const start = () => {
+            if (!canPreview()) return;
+            if (!video.src) video.src = video.dataset.src;
+            video.play().then(() => video.classList.add("playing")).catch(() => {});
+        };
+        const stop = () => {
+            video.classList.remove("playing");
+            video.pause();
+            if (video.readyState > 0) video.currentTime = 0;
+        };
+        previewCleanups.push(wirePreview(el, { start, stop, arrowGuard: true }));
+    }
 });
 document.querySelectorAll(".audio-card").forEach((el) => {
     const box = el.querySelector(".audio-cover");
     const video = box && box.querySelector("video");
     if (!video) return;
     const start = () => {
+        if (!canPreview()) return;
         if (!video.src) video.src = video.dataset.src;
         video.play().then(() => box.classList.add("playing")).catch(() => {});
     };
@@ -2492,12 +3309,7 @@ document.querySelectorAll(".audio-card").forEach((el) => {
         box.classList.remove("playing");
         video.pause();
     };
-    el.addEventListener("pointerenter", start);
-    el.addEventListener("pointerleave", stop);
-    el.addEventListener("focusin", start);
-    el.addEventListener("focusout", (e) => {
-        if (!el.contains(e.relatedTarget)) stop();
-    });
+    previewCleanups.push(wirePreview(el, { start, stop }));
 });
 
 // Project details: click a card (or its Details button) to see the full project.
@@ -2523,6 +3335,11 @@ document.querySelectorAll(".gallery [data-cover]").forEach((button) => {
     const li = button.closest("li");
     const img = button.querySelector("img");
     if (!li || !img) return;
+    const thumbPath = String(img.getAttribute("src") || "").replace(/^\.\.\//, "");
+    const fullPath = String(img.dataset.full || "").replace(/^\.\.\//, "");
+    if (thumbPath && fullPath) {
+        img.setAttribute("srcset", `${esc(asset(thumbPath))} 1x, ${esc(asset(fullPath))} 2x`);
+    }
     const id = `art-${button.dataset.cover}`;
     const caption = li.querySelector("figcaption")?.cloneNode(true);
     caption?.querySelector("strong")?.remove();
@@ -2545,22 +3362,22 @@ projectDialog.className = "project-dialog";
 projectDialog.setAttribute("aria-label", "Project details");
 // The close button stays on the sheet, not in the scrolling content, so it
 // remains in the same spot however far the details are scrolled.
-const dialogClose = `<form method="dialog" class="dialog-close-form"><button type="submit" class="dialog-close" autofocus aria-label="Close project details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>`;
-const dialogPager = `<div class="dialog-pager" role="group" aria-label="Project navigation">
-        <button type="button" class="dialog-step" data-dialog-step="-1" aria-label="Previous project"><svg class="dialog-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+const dialogClose = `<form method="dialog" class="dialog-close-form"><button type="submit" class="dialog-close" autofocus aria-label="Close project details" aria-keyshortcuts="Escape" title="Close project details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>`;
+const dialogPager = `<div class="dialog-pager" role="group" aria-label="Project navigation" aria-keyshortcuts="ArrowLeft ArrowRight" title="Project navigation">
+        <button type="button" class="dialog-step" data-dialog-step="-1" aria-label="Previous project" aria-keyshortcuts="ArrowLeft" title="Previous project"><svg class="dialog-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
         <span class="dialog-counter" aria-live="polite"></span>
-        <button type="button" class="dialog-step" data-dialog-step="1" aria-label="Next project"><svg class="dialog-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 17 12l-8 8"/></svg></button>
+        <button type="button" class="dialog-step" data-dialog-step="1" aria-label="Next project" aria-keyshortcuts="ArrowRight" title="Next project"><svg class="dialog-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 17 12l-8 8"/></svg></button>
     </div>`;
 const shareLabel = canNativeShare() ? "Share" : "Copy link";
-const shareTitle = canNativeShare() ? "Share this project" : "Copy a link to this project (C)";
+const shareTitle = `${canNativeShare() ? "Share this project" : "Copy a link to this project"} (C)`;
 const dialogTools = `<div class="dialog-tools">
-        <button type="button" class="button ghost small dialog-copy" data-dialog-copy title="${shareTitle}" aria-label="${shareTitle}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#share"></use></svg><span class="dialog-copy-label">${shareLabel}</span></button>
+        <button type="button" class="button ghost small dialog-copy" data-dialog-copy title="${shareTitle}" aria-label="${shareTitle}" aria-keyshortcuts="C"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#share"></use></svg><span class="dialog-copy-label">${shareLabel}</span></button>
         ${dialogPager}
         <span class="visually-hidden" data-copy-status aria-live="polite"></span>
     </div>`;
 projectDialog.innerHTML = `${dialogClose}
-    <div class="dialog-scroll"><div class="dialog-content"></div></div>
-    <div class="dialog-scrollbar" aria-hidden="true"><span></span></div>`;
+    <div class="dialog-scroll" id="dialog-scroll"><div class="dialog-content"></div></div>
+    <div class="dialog-scrollbar" role="scrollbar" tabindex="-1" aria-label="Scroll project details" aria-controls="dialog-scroll" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>`;
 document.body.appendChild(projectDialog);
 const dialogScroll = projectDialog.querySelector(".dialog-scroll");
 const dialogScrollbar = projectDialog.querySelector(".dialog-scrollbar");
@@ -2571,11 +3388,19 @@ const scrollRange = () => Math.max(0, dialogScroll.scrollHeight - dialogScroll.c
 function updateDialogScrollbar() {
     const range = scrollRange();
     dialogScrollbar.hidden = range < 2;
-    if (range < 2) return;
+    dialogScrollbar.tabIndex = range < 2 ? -1 : 0;
+    if (range < 2) {
+        dialogScrollbar.setAttribute("aria-valuenow", "0");
+        dialogScrollbar.removeAttribute("aria-valuetext");
+        return;
+    }
+    const percent = Math.round((dialogScroll.scrollTop / range) * 100);
+    dialogScrollbar.setAttribute("aria-valuenow", String(percent));
+    dialogScrollbar.setAttribute("aria-valuetext", `${percent}%`);
     const travel = dialogScrollbar.clientHeight;
     const thumbHeight = Math.max(28, Math.round(travel * dialogScroll.clientHeight / dialogScroll.scrollHeight));
     dialogThumb.style.height = `${thumbHeight}px`;
-    dialogThumb.style.top = `${Math.round((dialogScroll.scrollTop / range) * (travel - thumbHeight))}px`;
+    dialogThumb.style.top = `${Math.round((percent / 100) * (travel - thumbHeight))}px`;
 }
 
 dialogScroll.addEventListener("scroll", updateDialogScrollbar, { passive: true });
@@ -2604,9 +3429,22 @@ dialogScrollbar.addEventListener("pointermove", (event) => {
 const endDrag = () => { dragScroll = null; };
 dialogScrollbar.addEventListener("pointerup", endDrag);
 dialogScrollbar.addEventListener("pointercancel", endDrag);
+dialogScrollbar.addEventListener("keydown", (event) => {
+    const step = dialogScroll.clientHeight * 0.9;
+    const moves = {
+        ArrowDown: 48, ArrowUp: -48,
+        PageDown: step, PageUp: -step,
+        Home: -Infinity, End: Infinity
+    };
+    if (!(event.key in moves)) return;
+    event.preventDefault();
+    dialogScroll.scrollTop = Math.min(scrollRange(), Math.max(0, dialogScroll.scrollTop + moves[event.key]));
+});
 let dialogOpener = null;
 let dialogOrder = [];
 let dialogIndex = 0;
+let urlOpenTrigger = null;
+let suppressCloseFocus = false;
 
 const renderProject = (index, mediaIndex = 0) => {
     stopAuto();
@@ -2617,6 +3455,7 @@ const renderProject = (index, mediaIndex = 0) => {
     // Keep the sound bar above the modal dialog while the sheet is open.
     if (soundBar.parentElement !== projectDialog) projectDialog.appendChild(soundBar);
     projectDialog.querySelectorAll("[data-media-carousel] video").forEach((video) => video.pause());
+    projectDialog.querySelectorAll("[data-media-carousel] .trailer-stage.has-started").forEach(resetTrailer);
     const hasTracks = p.tracks?.length > 0;
     const trackList = hasTracks
         ? `<div class="dialog-tracks" aria-label="Tracks">${p.tracks.map((t, i) => `
@@ -2656,6 +3495,12 @@ const renderProject = (index, mediaIndex = 0) => {
         ? `<section class="dialog-block dialog-related"><h3>Related</h3><ul>${related.map((q) => `
             <li><button type="button" class="related-link" data-related-project="${esc(q.id)}" title="Open ${esc(q.title)}" aria-label="Open ${esc(q.title)}">${esc(q.title)}<svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></button></li>`).join("")}</ul></section>`
         : "";
+    projectDialog.setAttribute("aria-label", `${p.title} details`);
+    // A previous trailer sheet kept the X inside the (replaced) content, so
+    // restore the pinned copy before rendering the next project.
+    if (![...projectDialog.children].some((el) => el.classList.contains("dialog-close-form"))) {
+        projectDialog.insertAdjacentHTML("afterbegin", dialogClose);
+    }
     const content = projectDialog.querySelector(".dialog-content");
     content.innerHTML = `
         ${hero ? `<div class="dialog-hero">${hero}</div>` : ""}
@@ -2669,17 +3514,27 @@ const renderProject = (index, mediaIndex = 0) => {
         <div class="dialog-body">
             <section class="dialog-block dialog-overview">
                 <h3>Overview</h3>
-                ${p.summary ? `<p class="summary">${esc(p.summary)}</p>` : ""}
+                ${p.summary ? `<p class="summary" title="${esc(p.summary)}">${esc(p.summary)}</p>` : ""}
                 ${p.role ? `<p class="role" title="${esc(p.role)}"><span class="role-label">My contribution:</span> ${esc(p.role)}</p>` : ""}
             </section>
             <div class="dialog-side">
-                ${p.tags?.length ? `<section class="dialog-block"><h3>Tags</h3>${tags(p, activeTags)}</section>` : ""}
+                ${madeWith(p, activeTags)}
+                ${p.tags?.some((tag) => !isOfficialTag(tag)) ? `<section class="dialog-block"><h3>Tags</h3>${tags(p, activeTags)}</section>` : ""}
                 ${extras}
             </div>
         </div>
         ${playerBlock}
         ${p.links?.length ? `<nav class="dialog-links" aria-label="Links for ${esc(p.title)}">${actions(p)}</nav>` : ""}
         ${relatedBlock}`;
+    // A trailer fills the hero edge-to-edge: move the X into the heading row
+    // so it never sits over YouTube's own corner controls.
+    if (content.querySelector(".trailer-stage")) {
+        const closeForm = [...projectDialog.children].find((el) => el.classList.contains("dialog-close-form"));
+        if (closeForm) content.querySelector(".dialog-tools")?.prepend(closeForm);
+    }
+    const searchTerm = document.querySelector("main:not([hidden]) .filter-search")?.value?.trim() || "";
+    markSearchHits(projectDialog, searchTerm);
+    markSearchIcons(projectDialog, searchTerm);
     dialogScroll.scrollTop = 0;
     requestAnimationFrame(() => {
         dialogScroll.scrollTop = 0;
@@ -2690,7 +3545,9 @@ const renderProject = (index, mediaIndex = 0) => {
         setMedia(dialogMedia, slideIndex);
         startAuto(dialogMedia);
     }
-    projectDialog.querySelector(".dialog-counter").textContent = `${index + 1} / ${dialogOrder.length}`;
+    const counter = projectDialog.querySelector(".dialog-counter");
+    counter.textContent = `${index + 1} / ${dialogOrder.length}`;
+    counter.setAttribute("aria-label", `Project ${index + 1} of ${dialogOrder.length}`);
     projectDialog.querySelector(".dialog-pager").hidden = dialogOrder.length < 2;
     [-1, 1].forEach((step) => {
         const neighbor = (index + step + dialogOrder.length) % dialogOrder.length;
@@ -2698,7 +3555,7 @@ const renderProject = (index, mediaIndex = 0) => {
         const button = projectDialog.querySelector(`[data-dialog-step="${step}"]`);
         const verb = step < 0 ? "Previous" : "Next";
         button.setAttribute("aria-label", `${verb} project: ${title}`);
-        button.title = `${verb}: ${title} (←/→)`;
+        button.title = `${verb} project: ${title}`;
     });
     // Re-rendering removes the focused control; keep arrow navigation alive.
     if (keepDialogFocus && projectDialog.open) {
@@ -2763,6 +3620,7 @@ projectDialog.addEventListener("play", (event) => {
     if (auto.paused || !auto.frame) resumeAuto();
 }, true);
 projectDialog.addEventListener("keydown", (event) => {
+    if (event.target instanceof Element && event.target.closest("input, textarea, select, video, audio, [contenteditable]")) return;
     if (event.key === "ArrowLeft") {
         event.preventDefault();
         stepProject(-1);
@@ -2778,15 +3636,32 @@ projectDialog.addEventListener("keydown", (event) => {
     }
 });
 projectDialog.addEventListener("close", () => {
+    const closedId = dialogOrder[dialogIndex];
     dialogScroll.scrollTop = 0;
     stopAuto();
     soundOnTrack = null;
     if (soundBar.parentElement === projectDialog) document.body.appendChild(soundBar);
     projectDialog.querySelectorAll("[data-media-carousel] video").forEach((video) => video.pause());
-    const target = dialogOpener?.matches(".audio-art")
+    projectDialog.querySelectorAll("[data-media-carousel] .trailer-stage.has-started").forEach(resetTrailer);
+    const openerTarget = dialogOpener?.matches(".audio-art")
         ? dialogOpener.parentElement.querySelector(".audio-open")
-        : dialogOpener?.querySelector("[data-open-project]") || dialogOpener;
-    requestAnimationFrame(() => restoreFocusSafely(target));
+        : dialogOpener?.querySelector(".card-details, [data-open-project]:not([aria-hidden])") || dialogOpener;
+    // A deep link has no opener; fall back to its card, or to the page itself.
+    const cardTarget = [...document.querySelectorAll("[data-project], [data-open-audio]")]
+        .find((el) => (el.dataset.project || el.dataset.openAudio) === closedId && el.getClientRects().length);
+    const target = openerTarget?.getClientRects?.().length
+        ? openerTarget : cardTarget || document.querySelector("main:not([hidden])");
+    if (suppressCloseFocus) suppressCloseFocus = false;
+    else requestAnimationFrame(() => restoreFocusSafely(target));
+    // Clear ?open= by the id that came from the URL, not by the project on screen
+    // now: arrows and Related change the sheet without touching the address.
+    // A route change may reopen it in the meantime, so check on the next task.
+    setTimeout(() => {
+        if (projectDialog.open || !urlOpenTrigger) return;
+        if (openIdFromUrl() !== urlOpenTrigger) return;
+        clearOpenParam();
+        urlOpenTrigger = null;
+    }, 0);
 });
 
 // A link from the player can land on the exact item page and open its sheet.
@@ -2837,7 +3712,7 @@ function activePageKey() {
 
 function filterButtonForTag(tag, pageKey) {
     const main = window.__routePages?.[pageKey];
-    return [...(main?.querySelectorAll("button[data-tag]") || [])].find((button) => button.dataset.tag === tag);
+    return [...(main?.querySelectorAll(".tag-filters button[data-tag]") || [])].find((button) => button.dataset.tag === tag);
 }
 
 // A tag in the sheet uses the very same control as the filter panel, so counts,
@@ -2846,18 +3721,46 @@ function applyDialogTag(tag, p) {
     const pageKey = zonePageKey(p);
     const apply = () => {
         const main = window.__routePages?.[pageKey];
-        const projectsView = main?.querySelector('[data-view-shortcut="projects"]');
-        if (projectsView && projectsView.getAttribute("aria-pressed") === "false") projectsView.click();
-        const button = filterButtonForTag(tag, pageKey);
-        if (!button) {
-            showFilterToast(`${tagLabel(tag)} is not available here`);
-            return;
+        let button = null;
+        // The opener can be hidden by this filter, so keep focus on the chip
+        // (or on a visible bar control) in every path, including no-change.
+        const keepFocus = () => {
+            const focusable = (el) => el?.getClientRects().length && !el.closest("details:not([open]), [inert], [hidden]");
+            const targets = [button, ...(main?.querySelectorAll(".filter-menu > summary, .filter-clear:not([hidden])") || [])].filter(Boolean);
+            const target = targets.find(focusable);
+            target?.focus?.({ preventScroll: true });
+        };
+        try {
+            const projectsView = main?.querySelector('[data-view-shortcut="projects"]');
+            if (projectsView && projectsView.getAttribute("aria-pressed") === "false") projectsView.click();
+            button = filterButtonForTag(tag, pageKey);
+            if (!button) {
+                showFilterToast(`${tagLabel(tag)} is not available here`);
+                return;
+            }
+            const wasActive = button.getAttribute("aria-pressed") === "true";
+            if (!wasActive && button.getAttribute("aria-disabled") === "true") {
+                showFilterToast(`No results for ${tagLabel(tag)} with the current filters`);
+                return;
+            }
+            button.click();
+            const active = button.getAttribute("aria-pressed") === "true";
+            if (active === wasActive) {
+                showFilterToast(`${tagLabel(tag)} could not be changed`);
+                return;
+            }
+            showFilterToast(active ? `Filtered by ${tagLabel(tag)}` : `Removed ${tagLabel(tag)} filter`);
+        } finally {
+            // Native dialog close restores focus to the opener afterwards, so
+            // repeat on the next frame to land on the visible chip instead.
+            keepFocus();
+            requestAnimationFrame(keepFocus);
         }
-        const wasActive = button.getAttribute("aria-pressed") === "true";
-        button.click();
-        showFilterToast(`${wasActive ? "Removed" : "Filtered by"} ${tagLabel(tag)}${wasActive ? " filter" : ""}`);
     };
-    projectDialog.close();
+    if (projectDialog.open) {
+        suppressCloseFocus = true;
+        projectDialog.close();
+    }
     if (activePageKey() === pageKey) {
         apply();
         return;
@@ -2886,12 +3789,13 @@ function relatedProjects(p) {
 
 // A direct link keeps the current shelf and its filters, adding only ?open=.
 function directProjectUrl(p) {
+    flushFilterState();
     const url = new URL(location.href);
     if (url.protocol === "file:" && url.hash.startsWith("#/")) {
-        const [route, rawQuery = ""] = url.hash.slice(2).split("?");
+        const { route, rawQuery, anchor } = routeHashParts(url);
         const query = new URLSearchParams(rawQuery);
         query.set("open", p.id);
-        url.hash = `#/${route}?${query}`;
+        setRouteHash(url, { route, rawQuery: query.toString(), anchor });
     } else {
         url.searchParams.set("open", p.id);
     }
@@ -2965,21 +3869,141 @@ const openIdFromUrl = () => {
     const fromSearch = new URLSearchParams(location.search).get("open");
     if (fromSearch) return fromSearch;
     if (location.hash.startsWith("#/")) {
-        const query = location.hash.slice(location.hash.indexOf("?") + 1);
-        if (query !== location.hash) return new URLSearchParams(query).get("open");
+        const { rawQuery } = routeHashParts();
+        if (rawQuery) return new URLSearchParams(rawQuery).get("open");
     }
     return null;
 };
 
+function clearOpenParam() {
+    flushFilterState();
+    const url = new URL(location.href);
+    if (url.protocol === "file:" && url.hash.startsWith("#/")) {
+        const { route, rawQuery, anchor } = routeHashParts(url);
+        const params = new URLSearchParams(rawQuery);
+        if (!params.has("open")) return;
+        params.delete("open");
+        setRouteHash(url, { route, rawQuery: params.toString(), anchor });
+    } else {
+        if (!url.searchParams.has("open")) return;
+        url.searchParams.delete("open");
+    }
+    history.replaceState(history.state, "", url.pathname + url.search + url.hash);
+}
+
 const syncOpenParam = () => {
     const id = openIdFromUrl();
-    if (id && !projectDialog.open) openItemById(id);
+    if (id && !projectDialog.open && openItemById(id)) urlOpenTrigger = id;
 };
 window.addEventListener("routechange", syncOpenParam);
 syncOpenParam();
+syncHeaderAudio();
+document.querySelectorAll(".gallery").forEach(decorateGalleryTags);
+// If Nunito is already loaded there is no fallback layout to correct, so do
+// not pay for a measurement pass that the font-ready pass would repeat.
+const fontsAlreadyReady = document.fonts?.status === "loaded";
+if (!fontsAlreadyReady) fitPreviews();
+// The router keeps every page in the DOM but hidden. Their strips and action
+// rows have no measurable width on the first pass, so fit the incoming page.
+window.addEventListener("routechange", () => {
+    const main = document.querySelector("main:not([hidden])");
+    if (main) fitPreviews(main);
+    syncHeaderAudio();
+});
+// Nunito is a little wider than the fallback face. When it is still loading,
+// the first pass can think everything fits; re-measure once it is ready so the
+// "+..." controls appear on the initial paint as later.
+let refitted = false;
+const refitPreviews = () => {
+    if (refitted) return;
+    refitted = true;
+    fitPreviews();
+};
+if (document.fonts?.ready) document.fonts.ready.then(refitPreviews);
+else window.addEventListener("load", refitPreviews, { once: true });
+let tagFitTimer;
+window.addEventListener("resize", () => {
+    clearTimeout(tagFitTimer);
+    tagFitTimer = setTimeout(fitPreviews, 120);
+});
+
+// A missing cover should still read as a card, not as an empty rectangle.
+function showCoverFallback(source) {
+    if (!(source instanceof HTMLImageElement) && !(source instanceof HTMLVideoElement)) return;
+    const holder = source.closest(".media, .audio-art, .gallery figure > button[data-cover]");
+    if (!holder || holder.dataset.coverFailed !== undefined) return;
+    holder.dataset.coverFailed = "";
+    source.hidden = true;
+    const title = holder.closest("li, figure")
+        ?.querySelector(".audio-title, h2, h3, figcaption h3")?.textContent.trim()
+        || source.getAttribute("alt") || "Preview unavailable";
+    const iconKey = ({ games: "game", code: "code", art: "art", music: "music" })[document.documentElement.dataset.page] || "all";
+    const fallback = document.createElement("span");
+    fallback.className = "cover-fallback";
+    fallback.setAttribute("aria-hidden", "true");
+    fallback.innerHTML = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${groupIcons[iconKey]}</svg><span>${esc(title.slice(0, 48))}</span>`;
+    holder.appendChild(fallback);
+}
+document.addEventListener("error", (event) => showCoverFallback(event.target), true);
+// A lazy image can fail before main.js attaches its listener. Catch those too
+// at load and when a routed page becomes visible.
+function repairFailedCovers(scope = document) {
+    scope.querySelectorAll("img, video").forEach((source) => {
+        const failed = source instanceof HTMLImageElement
+            ? source.complete && source.naturalWidth === 0
+            : !!source.error;
+        if (failed) showCoverFallback(source);
+    });
+}
+repairFailedCovers();
+window.addEventListener("load", () => repairFailedCovers(), { once: true });
+window.addEventListener("routechange", () => repairFailedCovers(document.querySelector("main:not([hidden])") || document));
+
+// Capture permalinks before the router's delegated click handler: a bare #id
+// would drop file://'s #/games/ route and its filter query.
+document.addEventListener("click", (event) => {
+    const link = event.target.closest("[data-card-anchor]");
+    if (!link) return;
+    event.preventDefault();
+    const id = link.dataset.cardAnchor;
+    if (!id) return;
+    const url = new URL(location.href);
+    if (url.protocol === "file:" && url.hash.startsWith("#/")) {
+        const { route, rawQuery } = routeHashParts(url);
+        setRouteHash(url, { route, rawQuery, anchor: id });
+    } else {
+        url.hash = `#${id}`;
+    }
+    const next = url.pathname + url.search + url.hash;
+    link.href = next;
+    history.replaceState(history.state, "", next);
+    focusRouteAnchor(id);
+}, true);
 
 document.addEventListener("click", (event) => {
-    if (event.target.closest("a, [data-media-step], img[data-media-open], .media-arrow")) return;
+    const linkOverflow = event.target.closest("[data-link-overflow]");
+    if (linkOverflow) {
+        const row = linkOverflow.closest(".card-links");
+        setLinkRowExpanded(row, !row?.classList.contains("is-expanded"), true);
+        linkOverflow.focus({ preventScroll: true });
+        return;
+    }
+    const overflow = event.target.closest("[data-tag-overflow]");
+    if (overflow) {
+        const strip = overflow.closest(".tag-strip");
+        setTagStripExpanded(strip, !strip?.classList.contains("is-expanded"), true);
+        overflow.focus({ preventScroll: true });
+        return;
+    }
+    const tagButton = event.target.closest("[data-tag-button]");
+    if (tagButton) {
+        const page = activePageKey();
+        const project = projectsById.get(tagButton.dataset.tagProject)
+            || { isAudio: page === "music", kind: page === "art" ? "art" : "code" };
+        applyDialogTag(tagButton.dataset.tagButton, project);
+        return;
+    }
+    if (event.target.closest("a, [data-media-step], [data-trailer-play], img[data-media-open], .media-arrow")) return;
     const opener = event.target.closest("[data-open-project], [data-project], [data-open-audio]");
     if (!opener || projectDialog.contains(opener)) return;
     const id = opener.dataset.openProject || opener.dataset.project || opener.dataset.openAudio;
@@ -3013,6 +4037,17 @@ function copyText(text) {
 const form = document.getElementById("contact-form");
 if (form) {
     const formStatus = form.querySelector("[data-form-status]");
+    const messageField = form.elements.message;
+    const counter = form.querySelector("[data-message-count]");
+    const syncCount = () => {
+        if (!counter) return;
+        const used = messageField.value.length;
+        const left = messageField.maxLength - used;
+        counter.textContent = left <= 100 ? `${used}/${messageField.maxLength} · ${left} left` : `${used}/${messageField.maxLength}`;
+        counter.classList.toggle("near-limit", left <= 100);
+    };
+    messageField?.addEventListener("input", syncCount);
+    syncCount();
     const report = (copied, links) => {
         formStatus.replaceChildren();
         formStatus.append(
@@ -3059,6 +4094,17 @@ if (form) {
     });
 }
 
+// The Share head script only runs on a full load. Keep the capability in sync
+// with the visible page so SPA navigation cannot leave a stale native label.
+function syncNativeShareCapability() {
+    const button = document.querySelector("main:not([hidden]) [data-copy-link]");
+    const native = !!button && !!navigator.share && matchMedia("(pointer: coarse)").matches &&
+        (!navigator.canShare || navigator.canShare({ url: button.dataset.copyLink }));
+    document.documentElement.classList.toggle("has-native-share", native);
+}
+syncNativeShareCapability();
+window.addEventListener("routechange", syncNativeShareCapability);
+
 // Share page: open the native share sheet on touch devices, otherwise copy the link.
 const shareCopy = document.querySelector("[data-copy-link]");
 if (shareCopy) {
@@ -3095,8 +4141,16 @@ if (shareCopy) {
     });
 }
 
+// Load the first trailer slide on the visible page before the reveal animation.
+syncCardCarousels(true);
+
 // One quiet entrance for every card already rendered on this page.
 enterCards(document);
+
+// A direct link to a card on file:// cannot use the browser's native anchor:
+// the visible page lives inside the route hash. Do it here after the filters
+// have settled. Later navigations arrive through the routeanchor event.
+focusRouteAnchor(anchorIdFromLocation());
 
 // Reveal the routed page now that its content is fully rendered.
 window.__routeReveal?.();

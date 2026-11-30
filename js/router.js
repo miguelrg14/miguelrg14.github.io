@@ -5,7 +5,10 @@
   const routerScript = document.currentScript;
   const version = new URL(routerScript?.src || location.href).searchParams.get("v");
   const withVersion = (path) => `${path}${version ? `?v=${version}` : ""}`;
-  const mainSrc = routerScript?.src.replace("router.js", "main.js") || withVersion("js/main.js");
+  const mainSrc = routerScript?.src
+    .replace(/router\.min\.js(\?|$)/, (match) => `main.min.js${match.slice(-1) === "?" ? "?" : ""}`)
+    .replace(/router\.js(\?|$)/, (match) => `main.js${match.slice(-1) === "?" ? "?" : ""}`)
+    || withVersion("js/main.min.js");
 
   const loadScript = (src) => new Promise((resolve) => {
     const script = document.createElement("script");
@@ -33,6 +36,13 @@
   };
 
   const isFile = location.protocol === "file:";
+  // The browser's automatic restoration cannot know about pages kept in one
+  // document, so each route remembers its own scroll position here.
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  const scrollByRoute = new Map();
+  let currentRoute = isFile
+    ? location.hash
+    : location.pathname + location.search + location.hash;
   const initialRoot = document.documentElement.dataset.root || "";
   const siteRoot = new URL(
     initialRoot === "../" ? ".." : initialRoot === "/" ? "/" : ".",
@@ -54,10 +64,12 @@
   const pageFor = (pathname) => pages.find((page) =>
     page.path === pathname || page.path.replace(/index\.html$/, "") === pathname);
 
+  // A route hash can carry a second '#' for a card anchor (#/games/#id).
+  // Only the part before '?'/'#' names the page.
   const pageFromHash = () => {
     if (!location.hash) return null;
     const raw = location.hash.replace(/^#\/?/, "");
-    const path = raw.split("?")[0].replace(/\/$/, "");
+    const path = raw.split(/[?#]/)[0].replace(/\/$/, "");
     // "#/" is Home: without this, a reload falls back to the opened file
     // (e.g. music/index.html) instead of the page the reader was seeing.
     if (!path) return pages.find((page) => page.key === "home");
@@ -69,6 +81,20 @@
   const routeHash = (page, url) => {
     const folder = page.url.replace(/index\.html$/, "").replace(/\/$/, "");
     return `#/${folder ? `${folder}/` : ""}${url.search || ""}${url.hash || ""}`;
+  };
+  // main.js owns the scrolling: it knows whether the target card is currently
+  // hidden by a filter. The router only says which anchor came with the route.
+  const routeAnchor = (url) => {
+    if (!isFile) return url.hash.replace(/^#/, "");
+    if (!location.hash.startsWith("#/")) return "";
+    const rest = location.hash.slice(2);
+    const at = rest.indexOf("#");
+    return at < 0 ? "" : rest.slice(at + 1);
+  };
+  const announceAnchor = (url) => {
+    const id = routeAnchor(url);
+    if (!id) return;
+    window.dispatchEvent(new CustomEvent("routeanchor", { detail: { id: decodeURIComponent(id) } }));
   };
 
   const urlPage = pageFor(location.pathname);
@@ -85,6 +111,18 @@
   let markReady;
   const ready = new Promise((resolve) => { markReady = resolve; });
   let ignoreHash = false;
+  // Each history entry gets an id, so a scroll position survives even when the
+  // debounced state write has not landed before Back is pressed.
+  // state can survive a reload, so continue its sequence instead of reusing r1.
+  let routeCounter = Number(String(history.state?.id || "").replace(/^r/, "")) || 0;
+  const newEntryId = () => `r${++routeCounter}`;
+  const scrollByEntry = new Map();
+  // The first entry needs a state too, or the first Back has nowhere to read
+  // its saved scroll position from.
+  if (!isFile && !history.state) {
+    history.replaceState({ route: currentKey, scroll: 0, id: newEntryId() }, "", location.href);
+  }
+  let currentId = isFile ? "" : history.state?.id || newEntryId();
 
   const attrs = ["src", "href", "poster"];
   const external = /^(https?:|mailto:|tel:|#|data:|javascript:|\/\/)/i;
@@ -143,7 +181,29 @@
     });
   };
 
-  const activate = (page) => {
+  let scrollSaveTimer = 0;
+  const rememberScroll = () => {
+    clearTimeout(scrollSaveTimer);
+    const y = Math.max(0, window.scrollY);
+    scrollByRoute.set(currentRoute, y);
+    if (!isFile) {
+      scrollByEntry.set(currentId, y);
+      if (history.state && typeof history.state === "object") {
+        history.replaceState({ ...history.state, scroll: y }, "", location.href);
+      }
+    }
+  };
+  window.addEventListener("scroll", () => {
+    const y = Math.max(0, window.scrollY);
+    scrollByRoute.set(currentRoute, y);
+    if (isFile) return;
+    scrollByEntry.set(currentId, y);
+    clearTimeout(scrollSaveTimer);
+    scrollSaveTimer = setTimeout(rememberScroll, 120);
+  }, { passive: true });
+
+  const activate = (page, targetScroll = 0) => {
+    clearTimeout(scrollSaveTimer);
     const main = routePages[page.key];
     if (!main) return false;
     activeKey = page.key;
@@ -155,6 +215,9 @@
     });
     main.hidden = false;
     main.id = "main";
+    // The skip link points at #main, so every incoming page needs the same
+    // programmatic focus target the first page got in main.js.
+    if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1");
     main.setAttribute("aria-hidden", "false");
     // In file:// the document URL never changes (only the hash does), so every
     // local URL must stay relative to the file that was opened, not to the page
@@ -176,7 +239,20 @@
 
     document.querySelectorAll("dialog[open]").forEach((dialog) => dialog.close());
     document.querySelectorAll(".filter-menu[open]").forEach((menu) => { menu.open = false; });
-    window.scrollTo(0, 0);
+    currentRoute = isFile
+      ? location.hash
+      : location.pathname + location.search + location.hash;
+    if (!isFile) currentId = history.state?.id || currentId;
+    const y = Number.isFinite(targetScroll) ? targetScroll : 0;
+    const root = document.documentElement;
+    const previousBehavior = root.style.scrollBehavior;
+    // The site uses smooth scrolling for anchors; route changes must jump.
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, y);
+    requestAnimationFrame(() => {
+      window.scrollTo(0, y);
+      root.style.scrollBehavior = previousBehavior;
+    });
     window.dispatchEvent(new Event("scroll"));
     window.dispatchEvent(new CustomEvent("routechange", { detail: { page: page.key } }));
     return true;
@@ -184,6 +260,9 @@
 
   const go = (page, url, push) => {
     if (!routePages[page.key]) return false;
+    // Save where the reader was before the address (and the visible page)
+    // changes, so Back can put the previous route exactly where it was.
+    if (push) rememberScroll();
     // Change the address first: routechange listeners read ?open= from it.
     if (push) {
       if (isFile) {
@@ -193,18 +272,20 @@
           location.hash = hash;
         }
       } else {
-        history.pushState({ route: page.key }, "", url.pathname + url.search + url.hash);
+        history.pushState({ route: page.key, scroll: 0, id: newEntryId() }, "", url.pathname + url.search + url.hash);
       }
     }
-    return activate(page);
+    const ok = activate(page, 0);
+    if (ok) announceAnchor(url);
+    return ok;
   };
 
   const ensureData = async () => {
     const dataFiles = [
-      { path: "data/project-media.js", ready: () => !!window.PROJECT_MEDIA },
-      { path: "data/projects.js", ready: () => !!window.PROJECTS && !!window.PROJECT_GROUPS },
-      { path: "data/audio.js", ready: () => !!window.AUDIO_GROUPS && !!window.AUDIO_ITEMS },
-      { path: "data/thumbs.js", ready: () => !!window.THUMBS }
+      { path: "data/project-media.min.js", ready: () => !!window.PROJECT_MEDIA },
+      { path: "data/projects.min.js", ready: () => !!window.PROJECTS && !!window.PROJECT_GROUPS },
+      { path: "data/audio.min.js", ready: () => !!window.AUDIO_GROUPS && !!window.AUDIO_ITEMS },
+      { path: "data/thumbs.min.js", ready: () => !!window.THUMBS }
     ];
     await Promise.all(dataFiles.filter((file) => !file.ready())
       .map((file) => loadScript(new URL(withVersion(file.path), siteRoot).href)));
@@ -271,24 +352,35 @@
       if (!go(page, url, true)) location.assign(url.href);
     });
 
-    const onHistoryChange = async () => {
+    const onHistoryChange = async (event) => {
       if (ignoreHash) {
         ignoreHash = false;
         return;
       }
       await ready;
       const page = pageFromLocation();
-      if (!page || !activate(page)) location.reload();
+      const id = event?.state?.id;
+      const target = isFile
+        ? scrollByRoute.get(location.hash) || 0
+        : scrollByEntry.has(id) ? scrollByEntry.get(id) : Number(event?.state?.scroll) || 0;
+      if (!page || !activate(page, target)) location.reload();
+      else announceAnchor(new URL(location.href));
     };
     if (isFile) window.addEventListener("hashchange", onHistoryChange);
     else window.addEventListener("popstate", onHistoryChange);
 
-    await ensureData();
+    // Every page is cached and rendered up front, so all datasets are needed
+    // sooner or later; what used to cost time was fetching them in sequence.
+    const dataReady = ensureData();
     // In file:// the bundle is written during parsing, so it is already here.
-    if (isFile && !window.SITE_PAGES) await loadScript(new URL(withVersion("js/pages.js"), siteRoot).href);
-    const results = isFile
-      ? bundlePages()
-      : await Promise.allSettled(pages.filter((page) => page.key !== currentKey).map(fetchPage));
+    const pagesScriptReady = isFile && !window.SITE_PAGES
+      ? loadScript(new URL(withVersion("js/pages.min.js"), siteRoot).href)
+      : Promise.resolve();
+    const pagesReady = isFile
+      ? Promise.resolve()
+      : Promise.allSettled(pages.filter((page) => page.key !== currentKey).map(fetchPage));
+    await Promise.all([dataReady, pagesScriptReady]);
+    const results = isFile ? bundlePages() : await pagesReady;
 
     results.forEach((result) => {
       if (result.status !== "fulfilled") return;
@@ -306,6 +398,10 @@
 
     const home = pages.find((page) => page.key === "home");
     Object.assign(home, { title: home.title || document.title });
+    // The served page is never fetched, so its cached route would have no title
+    // and Back would fall back to whatever page was shown just before it.
+    const served = pageFor(location.pathname);
+    if (served && served.key === initial?.key && !served.title) served.title = document.title;
     if (initial && initial.key !== activeKey && !activate(initial)) {
       activeMain.classList.remove("route-pending");
     }

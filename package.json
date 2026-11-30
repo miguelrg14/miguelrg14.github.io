@@ -3,7 +3,11 @@
   "private": true,
   "description": "Personal site of Miguel Rodríguez Gallego, published with GitHub Pages.",
   "scripts": {
-    "validate": "html-validate \"**/*.html\"",
+    "validate": "npx --yes html-validate \"**/*.html\"",
+    "check": "node tools/check-js.js",
+    "audit": "npm run check && npm run validate && npm run build",
+    "build": "node tools/build-assets.js",
+    "bump": "node tools/bump-version.js",
     "start": "npx --yes http-server -c-1 -p 8080 ."
   },
   "devDependencies": {

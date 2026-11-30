@@ -41,6 +41,15 @@
     --zone-code: #4153c8;   /* richer indigo: code */
     --zone-art: #ad6200;    /* vivid amber: art */
     --zone-audio: #0070cc;  /* vivid blue: audio */
+
+    /* Same official palette for social links, card actions and dialog links. */
+    --brand-linkedin: #0a66c2;
+    --brand-itch: #fa5c5c;
+    --brand-github: #181717;
+    --brand-artstation: #13aff0;
+    --brand-soundcloud: #ff5500;
+    --brand-instagram: #e1306c;
+    --brand-youtube: #ff0033;
 }
 
 /* Each section owns one colour; Home stays neutral and colours cards individually. */
@@ -258,6 +267,11 @@ p {
     display: none !important;
 }
 
+/* The router focuses this container programmatically; that must not draw a ring. */
+.route-page:focus {
+    outline: none;
+}
+
 /* The served page is hidden while the router swaps in the requested one. */
 .route-page.route-pending {
     visibility: hidden;
@@ -354,6 +368,40 @@ main,
 .header-help:focus-visible {
     background: color-mix(in srgb, var(--sky) 44%, transparent);
     color: #fff;
+}
+
+/* A small badge confirms the playlist survived a route change. */
+.header-audio {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 0;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--sky) 28%, transparent);
+    color: var(--sky);
+    text-decoration: none;
+}
+
+.header-audio:hover,
+.header-audio:focus-visible {
+    background: color-mix(in srgb, var(--sky) 44%, transparent);
+    color: #fff;
+}
+
+.header-audio .icon {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.header-audio::after {
+    content: "";
+    width: 0.35rem;
+    height: 0.35rem;
+    margin-left: -0.45rem;
+    border-radius: 50%;
+    background: currentColor;
 }
 
 /* The header Contact button should match the size of the nav links. */
@@ -508,7 +556,7 @@ body.home main {
     height: 0.9rem;
 }
 
-.site-footer a:has(use[href="#github"]) .icon { color: #181717; }
+.site-footer a:has(use[href="#github"]) .icon { color: var(--brand-github); }
 .site-footer a:has(use[href="#mail"]) .icon { color: var(--sky-deep); }
 
 .site-footer .footer-center {
@@ -734,13 +782,13 @@ body[data-zone] .button[aria-current="page"] {
 }
 
 /* Solid brand glyphs, identical on Home, Share and Contact. */
-.social a:has(use[href="#linkedin"])  { color: #0a66c2; }
-.social a:has(use[href="#itch"])      { color: #fa5c5c; }
-.social a:has(use[href="#github"])    { color: #181717; }
-.social a:has(use[href="#artstation"]){ color: #13aff0; }
-.social a:has(use[href="#soundcloud"]){ color: #ff5500; }
-.social a:has(use[href="#instagram"]) { color: #e1306c; }
-.social a:has(use[href="#youtube"])   { color: #ff0033; }
+.social a:has(use[href="#linkedin"])  { color: var(--brand-linkedin); }
+.social a:has(use[href="#itch"])      { color: var(--brand-itch); }
+.social a:has(use[href="#github"])    { color: var(--brand-github); }
+.social a:has(use[href="#artstation"]){ color: var(--brand-artstation); }
+.social a:has(use[href="#soundcloud"]){ color: var(--brand-soundcloud); }
+.social a:has(use[href="#instagram"]) { color: var(--brand-instagram); }
+.social a:has(use[href="#youtube"])   { color: var(--brand-youtube); }
 
 .about .about-social {
     margin-top: 1rem;
@@ -784,6 +832,13 @@ body[data-zone] .button[aria-current="page"] {
     font-size: 1.1rem;
     font-weight: 800;
     line-height: 1.25;
+}
+
+.group-count {
+    color: var(--muted);
+    font-size: 0.85em;
+    font-weight: 600;
+    white-space: nowrap;
 }
 
 .section-head h2::after,
@@ -909,6 +964,114 @@ section + section {
     list-style: none;
 }
 
+/* Compact view keeps the same cards but fits more of them per row. */
+main.is-compact {
+    --card: 12rem;
+    --audio-card: 11.5rem;
+}
+
+main.is-compact .cards,
+main.is-compact .games,
+main.is-compact .audio-grid {
+    gap: 0.8rem 0.7rem;
+}
+
+main.is-compact .card h3,
+main.is-compact .games .game h2 {
+    font-size: 0.98rem;
+}
+
+main.is-compact .card-meta-line {
+    font-size: 0.72rem;
+}
+
+/* List view trades the poster grid for one compact, scannable row per item. */
+main.is-list .cards,
+main.is-list .games,
+main.is-list .audio-grid {
+    display: block;
+}
+
+main.is-list .cards > *,
+main.is-list .games > *,
+main.is-list .audio-grid > * {
+    width: 100%;
+    max-width: none;
+    margin: 0 0 0.5rem;
+}
+
+main.is-list .card,
+main.is-list .games .game,
+main.is-list .audio-card {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    column-gap: 0.7rem;
+    align-items: start;
+    padding: 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    contain-intrinsic-size: auto 76px;
+}
+
+main.is-list .card > .media,
+main.is-list .games .game > .media {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    width: 5.5rem;
+    margin: 0;
+    align-self: start;
+}
+
+main.is-list .card > :not(.media) {
+    grid-column: 2;
+}
+
+main.is-list .games .game > .game-body {
+    display: contents;
+}
+
+main.is-list .games .game > .game-body > * {
+    grid-column: 2;
+}
+
+main.is-list .card h3,
+main.is-list .games .game h2 {
+    margin: 0;
+    font-size: 0.98rem;
+    -webkit-line-clamp: 1;
+}
+
+main.is-list .card-meta-line {
+    margin: 0 0 0.15rem;
+}
+
+main.is-list .tag-strip {
+    margin-top: 0.15rem;
+}
+
+main.is-list .audio-card {
+    grid-template-columns: 3.2rem minmax(0, 1fr);
+    align-items: center;
+}
+
+main.is-list .audio-card > .audio-art {
+    grid-column: 1;
+    width: 3.2rem;
+    height: 3.2rem;
+    aspect-ratio: 1;
+    margin: 0;
+}
+
+main.is-list .audio-card > :not(.audio-art) {
+    grid-column: 2;
+}
+
+main.is-list .audio-open {
+    padding: 0;
+    text-align: left;
+}
+
 .cards > *,
 .group .games > *,
 .gallery > * {
@@ -926,13 +1089,44 @@ section + section {
     flex-direction: column;
 }
 
+/* Large shelves skip layout and paint for cards that are still off screen. */
+.card,
+.games .game,
+.audio-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 320px;
+}
+
 .media {
     position: relative;
     aspect-ratio: 16 / 9;
     margin-bottom: 0.75rem;
     overflow: hidden;
     border-radius: var(--radius);
-    background: var(--surface);
+    background: var(--page-accent-soft, var(--surface));
+}
+
+/* If a cover cannot load, keep the card legible with its zone icon and title. */
+.cover-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 1rem;
+    background: var(--page-accent-soft, var(--sky-soft));
+    color: var(--page-accent, var(--header));
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.cover-fallback .icon {
+    width: 2rem;
+    height: 2rem;
 }
 
 .media-backdrop {
@@ -951,8 +1145,76 @@ section + section {
     z-index: 1;
 }
 
+/* A trailer shows its thumbnail and a play control before YouTube is loaded. */
+.media .trailer-stage[data-media-slide] {
+    z-index: 3;
+}
+
+.trailer-stage {
+    /* The blurred media backdrop fills the sides; the poster stays uncropped. */
+    background: transparent;
+}
+
+.trailer-poster {
+    object-fit: contain;
+}
+
+.trailer-frame {
+    z-index: 1;
+    border: 0;
+}
+
+.trailer-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #000;
+    color: #fff;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    transition: background 0.15s, transform 0.15s;
+}
+
+.trailer-play:hover,
+.trailer-play:focus-visible {
+    background: #111;
+    transform: translate(-50%, -50%) scale(1.06);
+}
+
+.trailer-play:focus-visible {
+    outline: 3px solid var(--sky);
+    outline-offset: 3px;
+}
+
+.trailer-play svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-left: 0.1rem;
+    fill: currentColor;
+}
+
+.trailer-stage.is-loading .trailer-play {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.trailer-stage.has-started .trailer-poster,
+.trailer-stage.has-started .trailer-play {
+    display: none;
+}
+
 .media img,
 .media video,
+.media iframe,
+.media .trailer-stage,
 .media .card-cover {
     position: absolute;
     inset: 0;
@@ -965,6 +1227,25 @@ section + section {
     object-fit: cover;
     object-position: var(--cover-position, center);
     border-radius: 0;
+}
+
+/* A cover that fills the frame does not need a blurred copy underneath. */
+.card-media:not(.contain) .media-backdrop {
+    display: none;
+}
+
+/* Card previews stay invisible and undownloaded until hover or focus asks. */
+.card-video {
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .card-video.playing {
+        opacity: 1;
+    }
 }
 
 /* Tall artwork (for example Rope Monster) keeps its full frame over a blurred copy. */
@@ -1039,31 +1320,6 @@ section + section {
 
 .media-arrow:hover {
     background: rgb(23 48 79 / 0.85);
-}
-
-/* A quiet hint that the sheet starts with a trailer; the card itself stays still. */
-.trailer-badge {
-    position: absolute;
-    top: 0.5rem;
-    left: 0.5rem;
-    z-index: 3;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    padding: 0.15rem 0.45rem;
-    border-radius: 999px;
-    background: rgb(23 48 79 / 0.68);
-    color: #fff;
-    font-size: 0.65rem;
-    font-weight: 700;
-    line-height: 1.2;
-    pointer-events: none;
-}
-
-.trailer-badge svg {
-    width: 0.7rem;
-    height: 0.7rem;
-    fill: currentColor;
 }
 
 /* Detail hero: a hairline progress bar and a pause control sharing the zone colour. */
@@ -1214,22 +1470,30 @@ img[data-media-open]:focus-visible,
     height: 0.8rem;
 }
 
-:is(.card, .games .game):hover .card-details,
 .card-details:focus-visible {
     border-color: var(--card-accent);
     background: color-mix(in srgb, var(--card-accent) 22%, var(--surface));
 }
 
+@media (hover: hover) {
+    :is(.card, .games .game):hover .card-details {
+        border-color: var(--card-accent);
+        background: color-mix(in srgb, var(--card-accent) 22%, var(--surface));
+    }
+}
+
 .icon-link {
-    display: grid;
-    place-items: center;
-    width: 1.55rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.55rem;
     height: 1.55rem;
     padding: 0;
     border: 1px solid var(--line);
-    border-radius: 50%;
+    border-radius: 999px;
     background: var(--surface);
     color: var(--text);
+    text-decoration: none;
     transition: transform 0.15s, border-color 0.15s, background 0.15s, color 0.15s;
 }
 
@@ -1245,6 +1509,40 @@ img[data-media-open]:focus-visible,
     width: 0.8rem;
     height: 0.8rem;
     fill: currentColor;
+}
+
+/* When the action row cannot fit, keep one line and show a quiet +/− control. */
+.link-overflow-item {
+    display: flex;
+    align-items: center;
+}
+
+.card-links .link-overflow-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.55rem;
+    height: 1.55rem;
+    padding: 0 0.45rem;
+    border: 1px dashed var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--header);
+    font: inherit;
+    font-size: 0.72rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.card-links.is-expanded .link-overflow-button {
+    border-style: solid;
+}
+
+.card-links .link-overflow-button:hover,
+.card-links .link-overflow-button:focus-visible {
+    border-color: var(--card-accent, var(--sky));
+    background: color-mix(in srgb, var(--card-accent, var(--sky)) 14%, var(--surface));
+    color: var(--card-accent, var(--sky));
 }
 
 /* Small, quiet motion on carousel arrows only; button icons stay put. */
@@ -1277,9 +1575,14 @@ img[data-media-open]:focus-visible,
     .media-arrow { opacity: 0.95; }
 }
 
-.card:hover .media,
 .card:has(:focus-visible:not(.focus-quiet)) .media {
     box-shadow: 0 0 0 1px var(--card-ring), 0 8px 18px var(--card-shadow);
+}
+
+@media (hover: hover) {
+    .card:hover .media {
+        box-shadow: 0 0 0 1px var(--card-ring), 0 8px 18px var(--card-shadow);
+    }
 }
 
 .media {
@@ -1294,10 +1597,15 @@ img[data-media-open]:focus-visible,
     user-select: none;
 }
 
-/* The whole card lifts and grows on hover or focus; the media is never cropped. */
-:is(.card, .games .game, .audio-card, .gallery li):hover,
-:is(.card, .games .game, .audio-card, .gallery li):has(:focus-visible:not(.focus-quiet)) {
+/* Keyboard focus still lifts the card; a touch tap must not leave it lifted. */
+:is(.card, .games .game, .audio-card, .gallery > li):has(:focus-visible:not(.focus-quiet)) {
     transform: translateY(-3px) scale(1.02);
+}
+
+@media (hover: hover) {
+    :is(.card, .games .game, .audio-card, .gallery > li):hover {
+        transform: translateY(-3px) scale(1.02);
+    }
 }
 
 @keyframes gridEnter {
@@ -1320,9 +1628,35 @@ img[data-media-open]:focus-visible,
     -webkit-line-clamp: 2;
 }
 
-.card p {
-    font-size: 0.92rem;
-    margin-bottom: 0;
+/* Year, team and role give the card context without opening the sheet. */
+.card-meta-line {
+    overflow: hidden;
+    margin: 0 0 0.25rem;
+    color: var(--muted);
+    font-size: 0.72rem;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.card-search-hit {
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.3;
+}
+
+.card-search-hit[hidden] {
+    display: none;
+}
+
+.card-search-hit mark,
+.audio-meta mark {
+    padding: 0 0.1em;
+    border-radius: 0.2em;
+    background: var(--sky-soft);
+    color: var(--header);
+    font-weight: 700;
 }
 
 .card .context,
@@ -1361,9 +1695,14 @@ img[data-media-open]:focus-visible,
     transition: transform 0.18s, box-shadow 0.18s;
 }
 
-.games .game:hover,
 .games .game:has(:focus-visible:not(.focus-quiet)) {
     box-shadow: 0 0 0 1px var(--card-ring), 0 10px 22px var(--card-shadow);
+}
+
+@media (hover: hover) {
+    .games .game:hover {
+        box-shadow: 0 0 0 1px var(--card-ring), 0 10px 22px var(--card-shadow);
+    }
 }
 
 .games .game .media {
@@ -1460,12 +1799,12 @@ img[data-media-open]:focus-visible,
 
 .audio-card,
 .audio-art { --card-accent: var(--zone-audio); }
-.gallery li,
-.gallery button { --card-accent: var(--zone-art); }
+.gallery > li,
+.gallery figure > button[data-cover] { --card-accent: var(--zone-art); }
 
 .games .game::before,
 .audio-art::after,
-.gallery button::after {
+.gallery figure > button[data-cover]::after {
     content: "";
     position: absolute;
     inset: 0 0 auto;
@@ -1478,25 +1817,47 @@ img[data-media-open]:focus-visible,
 :is([data-featured], [data-code]) .card,
 .games .game,
 .audio-card,
-.gallery li {
+.gallery > li {
     --card-ring: color-mix(in srgb, var(--card-accent) 38%, transparent);
     --card-shadow: color-mix(in srgb, var(--card-accent) 26%, transparent);
 }
 
+/* Card previews and sheet links use the same official glyph palette as Home.
+   Brand buttons keep their own colour; unbranded glyphs stay black. */
+:is(.icon-link, .dialog-links .button):has(use[href="#itch"])      { --link-color: var(--brand-itch); }
+:is(.icon-link, .dialog-links .button):has(use[href="#github"])    { --link-color: var(--brand-github); }
+:is(.icon-link, .dialog-links .button):has(use[href="#youtube"])   { --link-color: var(--brand-youtube); }
+:is(.icon-link, .dialog-links .button):has(use[href="#linkedin"])  { --link-color: var(--brand-linkedin); }
+:is(.icon-link, .dialog-links .button):has(use[href="#artstation"]){ --link-color: var(--brand-artstation); }
+:is(.icon-link, .dialog-links .button):has(use[href="#soundcloud"]){ --link-color: var(--brand-soundcloud); }
+:is(.icon-link, .dialog-links .button):has(use[href="#instagram"]) { --link-color: var(--brand-instagram); }
+
+/* Cards and detail sheets: brands keep their colour, everything else is black. */
 :is(.card, .games .game) .card-details .icon,
-:is(.card, .games .game) .icon-link .icon,
-[data-featured] .zone-link .icon {
-    color: var(--card-accent);
+:is(.card, .games .game) .icon-link .icon {
+    color: var(--link-color, #000);
 }
 
-:is([data-featured], [data-code]) .card:hover,
+[data-featured] .zone-link .icon {
+    color: var(--link-color, var(--card-accent));
+}
+
 :is([data-featured], [data-code]) .card:has(:focus-visible:not(.focus-quiet)) {
     box-shadow: 0 0 0 1px var(--card-ring), 0 10px 22px var(--card-shadow);
 }
 
-:is([data-featured], [data-code]) .card:hover .media,
 :is([data-featured], [data-code]) .card:has(:focus-visible:not(.focus-quiet)) .media {
     box-shadow: none;
+}
+
+@media (hover: hover) {
+    :is([data-featured], [data-code]) .card:hover {
+        box-shadow: 0 0 0 1px var(--card-ring), 0 10px 22px var(--card-shadow);
+    }
+
+    :is([data-featured], [data-code]) .card:hover .media {
+        box-shadow: none;
+    }
 }
 
 :is([data-featured], [data-code]) .media {
@@ -1587,12 +1948,35 @@ img[data-media-open]:focus-visible,
     font-weight: 800;
 }
 
+.card-tag-button {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.card-tag-button:hover {
+    text-decoration: underline;
+}
+
 /* Home zone cards: the zone name sits just above the card, outside its frame. */
 [data-featured] .zone-item {
     display: flex;
     flex-direction: column;
     gap: 0.45rem;
     min-width: 0;
+}
+
+/* On a wide phone the item can outgrow the card's max width: keep it centred. */
+[data-featured] .zone-item > .card {
+    margin-inline: auto;
 }
 
 [data-featured] .zone-label {
@@ -1680,6 +2064,12 @@ html:has(main:not([hidden]) .filter-bar) {
     scroll-padding-top: calc(var(--bar) + 4.75rem);
 }
 
+/* The docked tray keeps its exact size: changing padding or margins here made
+   the bar jump when scrolling back up. Only a soft shadow marks the state. */
+html.is-filter-scrolled main:not([hidden]) .filter-tray {
+    box-shadow: 0 4px 14px rgb(23 48 79 / 0.12);
+}
+
 /* Keep the tray on a single thin row; long labels truncate instead of wrapping. */
 .filter-controls {
     display: flex;
@@ -1738,6 +2128,10 @@ body[data-zone="game"] .filter-bar .filter-external  { color: #fa5c5c; }
 body[data-zone="code"] .filter-bar .filter-external  { color: #181717; }
 body[data-zone="art"] .filter-bar .filter-external   { color: #13aff0; }
 body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
+
+/* Both view icons stay black on every page. */
+.filter-bar .filter-shortcut[data-view-shortcut="projects"],
+.filter-bar .filter-shortcut[data-view-shortcut="toolbox"] { color: #000; }
 
 /* All three icon buttons are the same pill; the pair simply sits closer together. */
 .view-switch {
@@ -1813,6 +2207,8 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
 /* Compact escape hatch, shown only while a real filter is applied. */
 .filter-bar .filter-clear {
     flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
     margin-left: 0;
     padding: 0.25em 0.6em;
     font-size: var(--step--2, 0.75rem);
@@ -1823,13 +2219,80 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
     display: none;
 }
 
+/* Order stays one tap away without opening the tray. */
+.filter-bar .bar-order {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    margin-left: 0;
+    padding: 0.25em 0.6em;
+    font-size: var(--step--2, 0.75rem);
+    color: var(--header);
+}
+
+.filter-bar .bar-order-icon {
+    display: inline-block;
+    width: 0.9em;
+    height: 0.9em;
+    margin-right: 0.35em;
+    background: currentColor;
+    -webkit-mask: var(--icon-sort) center / contain no-repeat;
+    mask: var(--icon-sort) center / contain no-repeat;
+    opacity: 0.75;
+    vertical-align: -0.1em;
+}
+
+/* A–Z, By count and Recent share one width, but the text sits next to the icon. */
+.filter-bar .bar-order-label {
+    display: inline-block;
+    min-width: 5em;
+    text-align: left;
+}
+
+/* Compact state shown inside the icon chip on narrow screens. */
+.filter-bar .bar-order-short {
+    display: none;
+}
+
+.filter-bar .bar-order[hidden] {
+    display: none;
+}
+
+/* The readout follows the last control, exactly where the user left off. */
 .filter-bar .filter-result {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    order: 5;
+    margin-left: 0.35rem;
     font-size: var(--step--2, 0.75rem);
     color: var(--header);
     white-space: nowrap;
 }
 
 .filter-bar .filter-result[hidden] {
+    display: none;
+}
+
+/* Keyboard and mobile shortcut to the first visible result. */
+.filter-bar .filter-jump {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    order: 6;
+    gap: 0.25rem;
+    margin-left: 0.2rem;
+    padding: 0.25em 0.55em;
+    font-size: var(--step--2, 0.75rem);
+    color: var(--header);
+}
+
+.filter-bar .filter-jump .icon {
+    width: 0.85em;
+    height: 0.85em;
+}
+
+.filter-bar .filter-jump[hidden] {
     display: none;
 }
 
@@ -1847,22 +2310,117 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
     display: none;
 }
 
+/* Removable pills show what is narrowing the shelf, outside the panel. */
+.active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    margin: -0.75rem 0 1.25rem;
+}
+
+.active-filters[hidden] {
+    display: none;
+}
+
+.filter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 1.6rem;
+    padding: 0.22em 0.55em;
+    font-size: 0.74rem;
+    line-height: 1.2;
+    border-radius: 999px;
+}
+
+.filter-pill .tool-icon {
+    width: 0.9rem;
+    height: 0.9rem;
+}
+
+.filter-pill::after {
+    content: "×";
+    margin-left: 0.4em;
+    font-weight: 700;
+    opacity: 0.85;
+}
+
+/* Whole-row shortcuts are actions, not removable chips. */
+.filter-pill.filter-quick-clear {
+    border-style: dashed;
+}
+
+.filter-pill.filter-quick-clear::after {
+    content: none;
+}
+
+.sheet-footer {
+    display: none;
+}
+
 /* Panel search and tools sit above the chips without stealing their layout. */
 .filter-search-wrap {
+    position: relative;
     display: block;
     flex: 0 0 100%;
+}
+
+.filter-search-field {
+    display: block;
 }
 
 .filter-search {
     box-sizing: border-box;
     width: 100%;
-    padding: 0.35em 0.6em 0.35em 2em;
+    padding: 0.35em 2.1em 0.35em 2em;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--icon-search-ink) left 0.6em center / 0.95em 0.95em no-repeat, var(--surface);
     color: var(--text);
     font: inherit;
     font-size: 0.78rem;
+}
+
+/* The explicit button replaces the browser's inconsistent native clear icon. */
+.filter-search::-webkit-search-cancel-button {
+    display: none;
+}
+
+.filter-search-clear {
+    position: absolute;
+    top: 50%;
+    right: 0.35em;
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    min-height: 1.6rem;
+    padding: 0;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.9rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.filter-search-clear:hover {
+    color: var(--text);
+}
+
+.filter-search-clear[hidden] {
+    display: none;
+}
+
+.filter-sheet mark {
+    padding: 0 0.1em;
+    border-radius: 0.2em;
+    background: var(--sky-soft);
+    color: var(--header);
+    font-weight: 700;
 }
 
 .filter-search-empty {
@@ -1876,12 +2434,12 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
     display: none;
 }
 
-.filter-sheet > .filter-close,
-.filter-sheet > .filter-order {
+.filter-sheet .filter-close,
+.filter-sheet .filter-order {
     min-width: 1.6rem;
 }
 
-.filter-sheet > .filter-close {
+.filter-sheet .filter-close {
     justify-self: end;
 }
 
@@ -1901,6 +2459,33 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
     color: #fff;
     font-size: 0.8rem;
     text-align: center;
+}
+
+.filter-toast.has-action {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    text-align: left;
+}
+
+.filter-toast-action {
+    flex: none;
+    min-height: 1.6rem;
+    margin: -0.2em -0.35em -0.2em 0;
+    padding: 0.22em 0.55em;
+    border: 1px solid rgb(255 255 255 / 0.4);
+    border-radius: 999px;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    font-size: 0.74rem;
+    cursor: pointer;
+}
+
+.filter-toast-action:hover,
+.filter-toast-action:focus-visible {
+    background: #fff;
+    color: var(--header);
 }
 
 /* Empty combinations stay visible but are not clickable dead ends. */
@@ -2053,14 +2638,15 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
     right: auto;
     z-index: 5;
     box-sizing: border-box;
-    width: min(26rem, 100%);
+    width: min(40rem, 100%);
     min-width: 0;
     max-width: 100%;
-    max-height: min(85dvh, 36rem);
+    max-height: min(85dvh, 40rem);
     overflow-y: auto;
     overscroll-behavior-x: none;
     overscroll-behavior-y: contain;
-    padding: 0.75rem;
+    gap: 0.2rem 0.3rem;
+    padding: 0.5rem;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--surface);
@@ -2097,38 +2683,49 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
     opacity: 0;
 }
 
-/* One sheet holds both sections and one shared set of tools. */
+/* One sheet stacks a tidy toolbar, search, shortcuts and the two sections. */
 .filter-sheet {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    gap: 0.28rem 0.35rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
     align-content: start;
 }
 
-.filter-sheet::before {
+.filter-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
     grid-column: 1 / -1;
-    grid-row: 1;
+    flex: 0 0 100%;
+    min-width: 0;
 }
 
-.filter-sheet > .filter-order {
-    grid-column: 1;
-    grid-row: 2;
-    justify-self: start;
+.filter-toolbar .filter-order {
+    margin-inline-end: auto;
 }
 
-.filter-sheet > .filter-reset {
-    grid-column: 2;
-    grid-row: 2;
-    justify-self: end;
+.filter-toolbar .filter-close {
+    order: 1;
 }
 
-.filter-sheet > .filter-close {
-    grid-column: 3;
-    grid-row: 2;
+/* The bar keeps Copy link on wide screens; the panel carries it on narrow ones. */
+.filter-toolbar .filter-panel-copy {
+    display: none;
 }
 
-.filter-sheet > .filter-order::before,
-.filter-sheet > .filter-close::before {
+.filter-shortcuts {
+    display: grid;
+    gap: 0.35rem;
+    grid-column: 1 / -1;
+    flex: 0 0 100%;
+    min-width: 0;
+    padding-top: 0.35rem;
+    border-top: 1px solid var(--line);
+}
+
+.filter-sheet .filter-order::before,
+.filter-sheet .filter-close::before {
     content: "";
     display: inline-block;
     width: 0.9em;
@@ -2140,27 +2737,27 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
     vertical-align: -0.1em;
 }
 
-.filter-sheet > .filter-close::before {
+.filter-sheet .filter-close::before {
     -webkit-mask-image: var(--icon-close);
     mask-image: var(--icon-close);
     margin-inline-end: 0;
 }
 
-.filter-sheet > .filter-order[data-order="recent"]::before {
+.filter-sheet .filter-order[data-order="recent"]::before {
     -webkit-mask-image: var(--icon-clock);
     mask-image: var(--icon-clock);
 }
 
-.filter-sheet > .filter-search-wrap,
-.filter-sheet > .filter-search-empty,
-.filter-sheet > .filter-section {
+.filter-sheet .filter-search-wrap,
+.filter-sheet .filter-search-empty,
+.filter-sheet .filter-section {
     grid-column: 1 / -1;
     min-width: 0;
 }
 
 /* Two tinted cards make Category and Tags read as separate decisions at a glance. */
-.filter-sheet > .filter-section {
-    padding: 0.25rem 0.35rem 0.3rem;
+.filter-sheet .filter-section {
+    padding: 0.18rem 0.25rem 0.2rem;
     border: 1px solid var(--line);
     border-left-width: 3px;
     border-radius: 0.6rem;
@@ -2178,7 +2775,7 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
     background: var(--block-butter);
 }
 
-.filter-sheet > .filter-section .filters > legend {
+.filter-sheet .filter-section .filters > legend {
     width: auto;
     margin: 0 0 0.2rem;
     color: var(--header);
@@ -2188,7 +2785,7 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
     text-transform: uppercase;
 }
 
-.filter-sheet > .filter-section .filters > legend::before {
+.filter-sheet .filter-section .filters > legend::before {
     content: "";
     display: inline-block;
     width: 0.5em;
@@ -2225,9 +2822,10 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
 /* Tag chips are filed under the same headings as the Toolbox. */
 .filter-menu .filters.grouped-tags {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, clamp(7rem, 22vw, 9rem)), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, clamp(9rem, 26vw, 13rem)), 1fr));
     align-content: start;
     gap: 0.24rem;
+    margin-bottom: 0.25rem;
 }
 
 .grouped-tags > legend {
@@ -2240,9 +2838,9 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
     display: flex;
     flex-wrap: wrap;
     align-content: start;
-    gap: 0.18rem;
+    gap: 0.08rem;
     min-width: 0;
-    padding: 0.18rem 0.25rem 0.22rem;
+    padding: 0.07rem 0.14rem 0.09rem;
     border: 1px solid color-mix(in srgb, var(--tag-ink) 20%, var(--surface));
     border-left: 3px solid var(--tag-ink);
     border-radius: 0.45rem;
@@ -2285,6 +2883,15 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
     text-transform: uppercase;
 }
 
+/* The overflow control stays a quiet outline, not another selected tag. */
+.filter-menu .filters .tag-group-more {
+    border-style: dashed;
+    border-color: var(--tag-ink);
+    background: transparent;
+    color: var(--tag-ink);
+    font-weight: 700;
+}
+
 /* A quiet inset badge reads as part of the option, not as loose text. */
 .filter-menu .count {
     display: inline-flex;
@@ -2306,6 +2913,28 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
     color: #fff;
 }
 
+/* Panel chips park their count in a fixed right slot too, so a changing
+   number never nudges the category or tag label it belongs to. */
+.filter-menu .filters button[data-group]:not([data-group="grouped"]),
+.filter-menu .filters button[data-tag] {
+    position: relative;
+    justify-content: center;
+    padding-inline: 0.7em 1.7em;
+}
+
+.filter-menu .filters button[data-group] .count,
+.filter-menu .filters button[data-tag] .count {
+    position: absolute;
+    right: 0.35em;
+    top: 50%;
+    width: 1.6em;
+    margin-left: 0;
+    padding-inline: 0;
+    transform: translateY(-50%);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
 .filters {
     display: flex;
     flex-wrap: wrap;
@@ -2321,9 +2950,12 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
     color: var(--muted);
 }
 
-.filter-sheet > .filter-close,
-.filter-sheet > .filter-order,
-.filter-sheet > .filter-reset,
+.filter-sheet .filter-close,
+.filter-sheet .filter-order,
+.filter-sheet .filter-only,
+.filter-sheet .filter-compact,
+.filter-sheet .filter-list,
+.filter-sheet .filter-reset,
 .filters button {
     padding: 0.35em 0.9em;
     border: 2px solid var(--line);
@@ -2335,22 +2967,157 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
     cursor: pointer;
 }
 
-.filter-sheet > .filter-close:hover,
-.filter-sheet > .filter-order:hover,
+.filter-sheet .filter-close:hover,
+.filter-sheet .filter-order:hover,
+.filter-sheet .filter-only:hover,
+.filter-sheet .filter-compact:hover,
+.filter-sheet .filter-list:hover,
 .filters button:hover {
     border-color: var(--page-accent, var(--sky));
 }
 
 /* Panel tools share the chip metrics after the base button rule. */
-.filter-sheet > .filter-close,
-.filter-sheet > .filter-order,
-.filter-sheet > .filter-reset {
+.filter-sheet .filter-close,
+.filter-sheet .filter-order,
+.filter-sheet .filter-only,
+.filter-sheet .filter-compact,
+.filter-sheet .filter-list,
+.filter-sheet .filter-reset {
     min-height: 1.6rem;
     padding: 0.22em 0.55em;
     border-width: 1px;
     font-size: 0.74rem;
     line-height: 1.2;
     white-space: nowrap;
+}
+
+.filter-sheet .filter-only[aria-pressed="true"] {
+    background: var(--sky-soft);
+    border-color: var(--sky-deep);
+    color: var(--header);
+}
+
+/* Compact is a layout action, not a brand filter: keep it black when active. */
+.filter-sheet .filter-compact[aria-pressed="true"] {
+    background: #000;
+    border-color: #000;
+    color: #fff;
+}
+
+.filter-sheet .filter-compact .icon,
+.filter-sheet .filter-list .icon {
+    width: 0.9em;
+    height: 0.9em;
+    margin-right: 0.3em;
+}
+
+/* List is another layout action: black while active, never a brand colour. */
+.filter-sheet .filter-list[aria-pressed="true"] {
+    background: #000;
+    border-color: #000;
+    color: #fff;
+}
+
+/* Presets sit under the panel tools as one quiet row of short cuts. */
+.filter-presets {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+    margin: 0;
+}
+
+.filter-presets-label {
+    flex: 1 1 100%;
+    color: var(--muted);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.filter-presets button {
+    min-height: 1.6rem;
+    padding: 0.22em 0.55em;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.74rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.filter-presets button:hover {
+    border-color: var(--page-accent, var(--sky));
+}
+
+.filter-presets button[aria-pressed="true"] {
+    background: #000;
+    border-color: #000;
+    color: #fff;
+}
+
+/* Recent combinations are secondary, so their chips stay outlined. */
+.filter-recent {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+    margin: 0;
+}
+
+.filter-recent[hidden] {
+    display: none;
+}
+
+.filter-recent-label {
+    flex: 1 1 100%;
+    color: var(--muted);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.filter-recent button {
+    max-width: 100%;
+    min-height: 1.6rem;
+    overflow: hidden;
+    padding: 0.22em 0.55em;
+    border: 1px dashed var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.74rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.filter-recent button:hover {
+    border-color: var(--page-accent, var(--sky));
+    color: var(--text);
+}
+
+.filter-recent button[aria-current="true"] {
+    background: #000;
+    border-color: #000;
+    border-style: solid;
+    color: #fff;
+}
+
+/* A search match stays visible even in Active mode, so the chip the reader
+   is looking for cannot be hidden by a filter they have not chosen yet. */
+.filter-sheet.only-active-groups .filters button[data-group][aria-pressed="false"]:not(.is-search-match),
+.filter-sheet.only-active-tags .filters button[data-tag][aria-pressed="false"]:not(.is-search-match) {
+    display: none;
 }
 
 .filters button[aria-pressed="true"] {
@@ -2415,6 +3182,18 @@ body[data-zone] .filters button[aria-pressed="true"],
     color: #fff;
 }
 
+.filter-menu .filters .tag-group button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+}
+
+.filter-menu .filters .tag-group button .tool-icon {
+    width: 0.9rem;
+    height: 0.9rem;
+    flex: none;
+}
+
 /* A selected tag keeps its group's colour, so a choice stays traceable. */
 .filter-menu .filters .tag-group button[aria-pressed="true"] {
     background: var(--tag-ink);
@@ -2428,9 +3207,7 @@ body[data-zone] .filters button[aria-pressed="true"],
 }
 
 /* Resets are actions, not choices: square-ish, navy outline, no pastel fill. */
-.filter-menu .filters button[data-reset],
 .filter-bar .filter-clear[data-reset],
-.filter-sheet > .filter-reset[data-reset],
 .empty .empty-reset {
     border-style: solid;
     border-color: var(--header);
@@ -2439,9 +3216,20 @@ body[data-zone] .filters button[aria-pressed="true"],
     color: var(--header);
 }
 
+/* The panel's Reset needs its own light fill: the sheet is white too, so a
+   transparent button vanished among the choices when the list was scrolled. */
+.filter-sheet .filter-reset[data-reset],
+.filter-menu .filters button[data-reset] {
+    border-style: solid;
+    border-color: var(--header);
+    border-radius: 0.45rem;
+    background: var(--sky-soft);
+    color: var(--header);
+}
+
 .filter-menu .filters button[data-reset]::before,
 .filter-bar .filter-clear[data-reset]::before,
-.filter-sheet > .filter-reset[data-reset]::before,
+.filter-sheet .filter-reset[data-reset]::before,
 .empty .empty-reset::before {
     content: "↺";
     margin-inline-end: 0.25em;
@@ -2450,7 +3238,7 @@ body[data-zone] .filters button[aria-pressed="true"],
 }
 
 .filter-menu .filters button[data-reset][aria-pressed="true"] {
-    background: transparent;
+    background: var(--sky-soft);
     color: var(--header);
 }
 
@@ -2462,7 +3250,7 @@ body[data-zone] .filters button[aria-pressed="true"],
 /* Hover or focus fills the action with navy and flips the ink. */
 .filter-menu .filters button[data-reset]:is(:hover, :focus-visible),
 .filter-bar .filter-clear[data-reset]:is(:hover, :focus-visible),
-.filter-sheet > .filter-reset[data-reset]:is(:hover, :focus-visible):not(:disabled),
+.filter-sheet .filter-reset[data-reset]:is(:hover, :focus-visible):not(:disabled),
 .empty .empty-reset:is(:hover, :focus-visible) {
     border-color: var(--header);
     background: var(--header);
@@ -2475,7 +3263,7 @@ body[data-zone] .filters button[aria-pressed="true"],
 }
 
 /* Disabled keeps a readable muted ink instead of fading into the panel. */
-.filter-sheet > .filter-reset:disabled {
+.filter-sheet .filter-reset:disabled {
     border-color: var(--line);
     color: var(--muted);
     cursor: default;
@@ -2507,6 +3295,21 @@ body[data-zone] .filters button[aria-pressed="true"],
     margin-top: 0.75rem;
 }
 
+.empty-partial {
+    display: block;
+    margin-top: 0.5rem;
+}
+
+.empty-partial .button,
+.empty-suggest .button {
+    margin-top: 0;
+}
+
+.empty-suggest {
+    display: block;
+    margin-top: 0.5rem;
+}
+
 /* ---------- Art page ---------- */
 
 .gallery {
@@ -2519,7 +3322,7 @@ body[data-zone] .filters button[aria-pressed="true"],
     list-style: none;
 }
 
-.gallery li {
+.gallery > li {
     min-width: 0;
     overflow: hidden;
     border: 1px solid var(--line);
@@ -2529,12 +3332,12 @@ body[data-zone] .filters button[aria-pressed="true"],
     transition: transform 0.18s, box-shadow 0.18s;
 }
 
-.gallery li:hover,
-.gallery li:has(:focus-visible:not(.focus-quiet)) {
+.gallery > li:hover,
+.gallery > li:has(:focus-visible:not(.focus-quiet)) {
     box-shadow: 0 0 0 1px var(--card-ring), 0 10px 22px var(--card-shadow);
 }
 
-.gallery button {
+.gallery figure > button[data-cover] {
     position: relative;
     display: block;
     width: 100%;
@@ -2543,12 +3346,12 @@ body[data-zone] .filters button[aria-pressed="true"],
     padding: 0;
     border: 0;
     border-radius: 0;
-    background: var(--surface);
+    background: var(--page-accent-soft, var(--surface));
     cursor: pointer;
 }
 
-/* Blurred copy of the artwork fills the frame; nothing gets cropped. */
-.gallery button::before {
+/* Blurred copy of the artwork fills the letterbox; the real image stays whole. */
+.gallery figure > button[data-cover]::before {
     content: "";
     position: absolute;
     inset: -12%;
@@ -2593,18 +3396,8 @@ body[data-zone] .filters button[aria-pressed="true"],
     z-index: 1;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: var(--cover-position, center);
+    object-fit: contain;
 }
-
-/* Each artwork keeps its own focal point in the 16:9 card; zoom shows the full piece. */
-.gallery button[data-cover="cowboy-digital"] { --cover-position: 50% 42%; }
-.gallery button[data-cover="explorer"] { --cover-position: 50% 32%; }
-.gallery button[data-cover="cowboy-drawing"] { --cover-position: 50% 45%; }
-.gallery button[data-cover="hospital-pixel-art"] { --cover-position: 50% 50%; }
-.gallery button[data-cover="zombie-game"] { --cover-position: 50% 38%; }
-.gallery button[data-cover="alcatraz-1"] { --cover-position: 50% 50%; }
-.gallery button[data-cover="alcatraz-2"] { --cover-position: 50% 50%; }
 
 .pixel img {
     image-rendering: pixelated;
@@ -2622,7 +3415,150 @@ body[data-zone] .filters button[aria-pressed="true"],
 }
 
 .gallery figure {
+    position: relative;
     margin: 0;
+}
+
+/* Official tech is icon-only on cards; descriptive tags read as text labels. */
+.tag-strip,
+.made-with {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0.15rem 0 0.4rem;
+    padding: 0;
+    list-style: none;
+}
+
+.tag-icon-button,
+.made-with-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 1.6rem;
+    padding: 0.22em 0.4em;
+    border: 1px solid var(--line);
+    border-radius: 0.35rem;
+    background: var(--surface);
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.74rem;
+    cursor: pointer;
+}
+
+/* Official marks wear their own brand ink; hover and pressed states below
+   still win, so an active chip never loses its clear selection colour. */
+.tag-icon-button.is-tool,
+.filter-tag-tool .icon,
+.filter-pill .icon,
+.made-with-tag .icon {
+    color: var(--tool-color, var(--muted));
+}
+
+/* Icon chips share the exact box of the text chips; only their ink differs. */
+.tag-icon-button.is-tool {
+    padding-inline: 0.55em;
+    line-height: 1.2;
+}
+
+.tag-text-button,
+.tag-overflow-button {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    min-height: 1.6rem;
+    padding: 0.22em 0.55em;
+    border: 1px solid var(--line);
+    border-radius: 0.35rem;
+    background: var(--surface);
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.74rem;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+/* The preview control is quieter than a tag but still reads as clickable. */
+.tag-overflow-button {
+    border-style: dashed;
+    color: var(--header);
+}
+
+.tag-strip.is-expanded .tag-overflow-button {
+    border-style: solid;
+}
+
+.tag-icon-button:hover,
+.tag-text-button:hover,
+.tag-overflow-button:hover,
+.made-with-tag:hover,
+.tag-icon-button:focus-visible,
+.tag-text-button:focus-visible,
+.tag-overflow-button:focus-visible,
+.made-with-tag:focus-visible,
+.tag-icon-button.is-match {
+    border-color: var(--sky);
+    color: var(--header);
+}
+
+.tag-icon-button.is-match,
+.tag-icon-button[aria-pressed="true"],
+.tag-text-button[aria-pressed="true"],
+.made-with-tag[aria-pressed="true"] {
+    border-color: var(--sky-deep);
+    background: var(--sky-soft);
+    color: var(--header);
+}
+
+/* Selection changes the chip, never the brand ink of its symbol. */
+.tag-icon-button.is-tool:hover .icon,
+.tag-icon-button.is-tool:focus-visible .icon,
+.tag-icon-button.is-tool.is-match .icon,
+.tag-icon-button.is-tool[aria-pressed="true"] .icon,
+.made-with-tag[aria-pressed="true"] .icon {
+    color: var(--tool-color, var(--header));
+}
+
+.tool-icon {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+/* Tags read like the rest of the shelf: below the title, never over the art. */
+.audio-card > .tag-strip {
+    max-width: calc(100% - 2rem);
+    margin: 0.15rem 1rem 0.6rem;
+}
+
+.gallery figcaption .tag-strip {
+    max-width: 100%;
+    gap: 0.4rem;
+    margin: 0.15rem 0 0.4rem;
+}
+
+/* Art uses the same rectangular chips as Code; only the row spacing differs. */
+.gallery figcaption .tag-strip button {
+    border-radius: 0.35rem;
+    line-height: 1.2;
+}
+
+.tag-group-selected {
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.card mark,
+.game mark,
+.audio-card mark,
+.gallery mark,
+.tag-text-button mark,
+.project-dialog mark {
+    padding: 0 0.1em;
+    border-radius: 0.2em;
+    background: var(--sky-soft);
+    color: var(--header);
+    font-weight: 700;
 }
 
 .lightbox {
@@ -2880,6 +3816,15 @@ body[data-zone] .filters button[aria-pressed="true"],
     background: var(--card-accent);
 }
 
+.dialog-scrollbar:focus-visible {
+    outline: 2px solid var(--sky-deep);
+    outline-offset: 2px;
+}
+
+.dialog-scrollbar:focus-visible span {
+    background: var(--card-accent);
+}
+
 .dialog-content {
     position: relative;
 }
@@ -2979,6 +3924,16 @@ body[data-zone] .filters button[aria-pressed="true"],
     align-items: center;
     justify-self: end;
     gap: 0.5rem;
+}
+
+/* With a trailer the X lives beside Share instead of over the player. */
+.dialog-tools .dialog-close-form {
+    position: static;
+}
+
+.dialog-tools .dialog-close {
+    width: 2rem;
+    height: 2rem;
 }
 
 .dialog-copy {
@@ -3117,6 +4072,7 @@ body[data-zone] .filters button[aria-pressed="true"],
 
 
 
+
 /* The heading fits its content: no empty band under a title without a role. */
 .dialog-heading {
     display: grid;
@@ -3162,6 +4118,9 @@ body[data-zone] .filters button[aria-pressed="true"],
 }
 
 .dialog-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
     padding: 0.1em 0.6em;
     border: 0;
     border-radius: 999px;
@@ -3169,6 +4128,11 @@ body[data-zone] .filters button[aria-pressed="true"],
     color: inherit;
     font: inherit;
     cursor: pointer;
+}
+
+.dialog-tag .tool-icon {
+    width: 0.95rem;
+    height: 0.95rem;
 }
 
 .dialog-tag[aria-pressed="true"] {
@@ -3206,6 +4170,7 @@ body[data-zone] .filters button[aria-pressed="true"],
     border-radius: 999px;
     background: color-mix(in srgb, var(--card-accent, var(--zone-accent)) 10%, var(--surface));
     color: var(--text);
+    font-family: var(--font);
     font-size: 0.8rem;
     cursor: pointer;
 }
@@ -3264,7 +4229,7 @@ body[data-zone] .filters button[aria-pressed="true"],
 .dialog-links .button .icon {
     width: 0.9rem;
     height: 0.9rem;
-    color: var(--card-accent);
+    color: var(--link-color, #000);
 }
 
 /* A short overview on the left; tags and extras get their own column. */
@@ -3300,7 +4265,12 @@ body[data-zone] .filters button[aria-pressed="true"],
 .dialog-side {
     display: grid;
     align-content: start;
-    gap: 0.9rem;
+    gap: 0.65rem;
+}
+
+/* The page-wide section rhythm must not leak into this compact column. */
+.dialog-side > section + section {
+    margin-top: 0;
 }
 
 .dialog-side .tags,
@@ -3439,7 +4409,7 @@ body[data-zone] .filters button[aria-pressed="true"],
 }
 
 @container project (max-width: 44rem) {
-    /* Long roles wrap here, so the pager gets its own fixed row above the title. */
+    /* The title leads; Copy link and the pager share the row underneath it. */
     .dialog-heading {
         grid-template-columns: 1fr;
         min-height: 0;
@@ -3449,12 +4419,13 @@ body[data-zone] .filters button[aria-pressed="true"],
 
     .dialog-tools {
         grid-column: 1;
-        grid-row: 1;
-        justify-self: end;
+        grid-row: 2;
+        justify-self: start;
+        flex-wrap: wrap;
     }
 
     .dialog-title {
-        grid-row: 2;
+        grid-row: 1;
     }
 
     .dialog-body {
@@ -3512,16 +4483,21 @@ body[data-zone] .filters button[aria-pressed="true"],
     transition: transform 0.18s, box-shadow 0.18s;
 }
 
-.audio-card:hover,
 .audio-card:has(:focus-visible:not(.focus-quiet)) {
     box-shadow: 0 0 0 1px var(--card-ring), 0 10px 22px var(--card-shadow);
+}
+
+@media (hover: hover) {
+    .audio-card:hover {
+        box-shadow: 0 0 0 1px var(--card-ring), 0 10px 22px var(--card-shadow);
+    }
 }
 
 .audio-art {
     position: relative;
     aspect-ratio: 1;
     overflow: hidden;
-    background: var(--line);
+    background: var(--page-accent-soft, var(--line));
     cursor: pointer;
 }
 
@@ -3563,7 +4539,7 @@ body[data-zone] .filters button[aria-pressed="true"],
     display: block;
     width: 100%;
     min-width: 0;
-    padding: 0.75rem 1rem 1rem;
+    padding: 0.75rem 1rem 0.25rem;
     border: 0;
     background: none;
     color: inherit;
@@ -3581,7 +4557,8 @@ body[data-zone] .filters button[aria-pressed="true"],
 .audio-meta {
     display: block;
     color: var(--muted);
-    font-size: var(--step--1);
+    font-size: 0.72rem;
+    line-height: 1.3;
 }
 
 /* ---------- Sound bar ---------- */
@@ -4193,6 +5170,18 @@ body:has(> .soundbar:not([hidden])) {
     justify-self: start;
 }
 
+.field-count {
+    justify-self: end;
+    color: var(--muted);
+    font-size: var(--step--2, 0.75rem);
+    font-weight: 400;
+}
+
+.field-count.near-limit {
+    color: var(--text);
+    font-weight: 600;
+}
+
 .form-note {
     color: var(--muted);
     font-size: var(--step--1);
@@ -4292,6 +5281,14 @@ body:has(> .soundbar:not([hidden])) {
 }
 
 /* ---------- Share page ---------- */
+
+.not-found-hint {
+    color: var(--muted);
+}
+
+.not-found-links {
+    margin-top: 1.25rem;
+}
 
 .share-card {
     display: grid;
@@ -4577,7 +5574,7 @@ main:has(.share-card) {
         width: auto;
         max-width: none;
         min-width: 0;
-        max-height: 85dvh;
+        max-height: min(90dvh, 42rem);
         overflow: auto;
         overscroll-behavior: contain;
         padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
@@ -4596,6 +5593,43 @@ main:has(.share-card) {
         color: var(--muted);
         font-size: 0.75rem;
         font-weight: 700;
+    }
+
+    /* Flex keeps the tools and search pinned while the tinted blocks scroll. */
+    .filter-menu[open] .filter-sheet {
+        display: flex;
+        flex-wrap: wrap;
+        align-content: start;
+    }
+
+    .filter-toolbar,
+    .filter-sheet .filter-search-wrap,
+    .filter-sheet .filter-search-empty {
+        position: sticky;
+        background: var(--surface);
+    }
+
+    .filter-toolbar {
+        top: 0;
+        z-index: 2;
+    }
+
+    .filter-sheet .filter-search-wrap,
+    .filter-sheet .filter-search-empty,
+    .filter-sheet .filter-section {
+        flex: 0 0 100%;
+    }
+
+    .filter-sheet .filter-search-wrap {
+        top: 2.55rem;
+        z-index: 1;
+        padding-block: 0.2rem;
+    }
+
+    .filter-sheet .filter-search-empty {
+        top: 4.65rem;
+        z-index: 1;
+        padding-block: 0.15rem;
     }
 
 }
@@ -4705,6 +5739,8 @@ main:has(.share-card) {
     .filter-bar .filter-shortcut,
     .filter-bar .filter-clear,
     .filter-bar .filter-copy,
+    .filter-bar .bar-order,
+    .filter-bar .filter-jump,
     .filter-bar .filter-undo {
         min-width: 1.55rem;
         min-height: 1.55rem;
@@ -4712,17 +5748,50 @@ main:has(.share-card) {
     }
 
     .filter-bar .filter-clear,
-    .filter-bar .filter-copy {
+    .filter-bar .filter-copy,
+    .filter-bar .bar-order,
+    .filter-bar .filter-jump {
         gap: 0;
     }
 
+    .filter-bar .filter-result {
+        margin-left: 0.2rem;
+    }
+
     .filter-bar .filter-clear-label,
-    .filter-bar .filter-copy-label {
+    .filter-bar .filter-copy-label,
+    .filter-bar .bar-order-label,
+    .filter-bar .filter-jump span {
         position: absolute;
         width: 1px;
+        min-width: 0;
         height: 1px;
         overflow: hidden;
         clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    /* The order chip must never become an empty square: icon plus short state. */
+    .filter-bar .bar-order {
+        width: 3.4rem;
+        gap: 0.15rem;
+        padding-inline: 0.25rem;
+        justify-content: flex-start;
+    }
+
+    .filter-bar .bar-order-icon {
+        flex: 0 0 auto;
+        width: var(--filter-icon);
+        height: var(--filter-icon);
+        margin-right: 0;
+    }
+
+    .filter-bar .bar-order-short {
+        display: inline;
+        font-size: 0.62rem;
+        font-weight: 800;
+        line-height: 1;
+        text-align: left;
         white-space: nowrap;
     }
 
@@ -4733,6 +5802,10 @@ main:has(.share-card) {
     /* Copy link is secondary here; Ctrl+Z and the menu tools remain available. */
     .filter-bar .filter-copy {
         display: none;
+    }
+
+    .filter-toolbar .filter-panel-copy {
+        display: inline-flex;
     }
 
     /* Cat / Tags keep one line; the value truncates until the menu opens. */
@@ -4815,7 +5888,7 @@ main:has(.share-card) {
 @media (max-width: 22rem) {
     /* The whole sheet fits without scrolling even at the smallest widths. */
     .filter-menu[open] .filter-sheet {
-        max-height: 85dvh;
+        max-height: min(90dvh, 42rem);
         gap: 0.2rem 0.35rem;
         padding: 0.6rem 0.6rem calc(0.6rem + env(safe-area-inset-bottom));
     }
@@ -4858,6 +5931,49 @@ main:has(.share-card) {
 
     .filter-tray .external-slot {
         display: none;
+    }
+
+    /* Four link icons still fit beside a square Details at 304 px. */
+    .card-links {
+        gap: 0.1rem;
+    }
+
+    .group .card .actions .card-details,
+    .group .games .game .actions .card-details {
+        width: 2.4rem;
+        min-width: 2.4rem;
+        height: 2.4rem;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .card-details-label {
+        display: none;
+    }
+
+    .card-details .icon {
+        width: 1rem;
+        height: 1rem;
+    }
+
+    /* Copy link and the pager share one tidy row under the title. */
+    .dialog-tools {
+        gap: 0.35rem;
+    }
+
+    .dialog-copy {
+        width: 2.4rem;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .dialog-copy-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
     }
 }
 
@@ -5006,6 +6122,26 @@ main:has(.share-card) {
 .group-head h2 {
     grid-column: 2;
     min-width: 0;
+    position: relative;
+}
+
+/* The heading is centred on its label alone; the live count lives just
+   outside it, so going from 5 to 15 never nudges the name off centre. */
+.group-head h2 .group-count {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    margin-left: 0.35em;
+    font-size: 0.85em;
+    line-height: inherit;
+    white-space: nowrap;
+}
+
+.group-head h2 .group-count-value {
+    display: inline-block;
+    min-width: 1.1em;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
 }
 
 /* Subcategories are shades of the page hue, never another colour. */
@@ -5075,7 +6211,7 @@ main:has(.share-card) {
         width: auto;
         max-width: none;
         min-width: 0;
-        max-height: 85dvh;
+        max-height: min(90dvh, 42rem);
         overflow: auto;
         overscroll-behavior: contain;
         padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
@@ -5156,13 +6292,17 @@ main:has(.share-card) {
         font-size: 0.72rem;
     }
 
-    .card-links {
-        gap: 0.25rem;
+    .card-links,
+    .games .game .card-links {
+        gap: 0.1rem;
+        flex-wrap: nowrap;
     }
 
     .icon-link {
         width: 1.3rem;
+        min-width: 1.3rem;
         height: 1.3rem;
+        padding: 0;
     }
 
     .card-details {
@@ -5186,6 +6326,12 @@ main:has(.share-card) {
         font-size: 0.72rem;
     }
 
+    .group .card .actions .card-details {
+        width: auto;
+        min-width: 2.4rem;
+        padding-inline: 0.45rem;
+    }
+
     .group .card .context,
     .group .games .game .context {
         font-size: 0.75rem;
@@ -5199,3 +6345,331 @@ button.focus-quiet:focus-visible {
     outline: none;
 }
 
+/* Comfortable phone targets without bloating the filter tray. */
+@media (max-width: 48rem), (pointer: coarse) {
+    .filter-menu .filters button,
+    .filter-sheet .filter-order,
+    .filter-sheet .filter-reset,
+    .filter-sheet .filter-close,
+    .button.small,
+    .filter-menu > summary,
+    .header-help,
+    .bar-actions .button.small,
+    .card-details {
+        min-height: 2.4rem;
+    }
+
+    .filter-menu .filters button,
+    .filter-sheet .filter-order,
+    .filter-sheet .filter-reset,
+    .filter-sheet .filter-close {
+        padding: 0.35em 0.6em;
+        font-size: 0.8rem;
+        line-height: 1.2;
+        white-space: normal;
+        text-align: center;
+    }
+
+    /* The panel's order label is short; wrapping it looks like a blank chip. */
+    .filter-sheet .filter-order {
+        white-space: nowrap;
+    }
+
+    .button.small,
+    .filter-menu > summary,
+    .header-help,
+    .bar-actions .button.small {
+        min-width: 2.4rem;
+        padding-inline: 0.75em;
+    }
+
+    /* The order chip needs its width for the icon plus the short state. */
+    .filter-bar .bar-order {
+        padding-inline: 0.25rem;
+    }
+
+    /* Icon-only controls get fixed boxes; text labels keep their natural width. */
+    .header-share,
+    .header-help,
+    .header-audio,
+    .filter-bar .filter-external,
+    .filter-bar .filter-shortcut,
+    .filter-bar .filter-clear,
+    .filter-bar .filter-jump,
+    .filter-bar .filter-undo,
+    .filter-sheet .filter-only,
+    .filter-sheet .filter-compact,
+    .filter-sheet .filter-list,
+    .filter-sheet .filter-reset,
+    .dialog-step,
+    .media-arrow,
+    .tag-icon-button {
+        width: 2.4rem;
+        height: 2.4rem;
+        justify-content: center;
+        padding: 0;
+    }
+
+    .filter-bar .bar-order-label,
+    .filter-sheet .filter-only .filter-only-label,
+    .filter-sheet .filter-compact .filter-compact-label,
+    .filter-sheet .filter-list .filter-list-label,
+    .filter-sheet .filter-reset .filter-reset-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .filter-sheet .filter-compact .icon,
+    .filter-sheet .filter-list .icon,
+    .filter-bar .filter-jump .icon {
+        width: 1rem;
+        height: 1rem;
+        margin-right: 0;
+    }
+
+    .filter-sheet .filter-only::before {
+        content: "◎";
+        font-size: 1rem;
+        line-height: 1;
+    }
+
+    .tag-text-button,
+    .tag-overflow-button {
+        min-height: 2.4rem;
+        padding-inline: 0.7rem;
+    }
+
+    /* The action row closes the sheet, but stays in flow: a sticky footer
+       covered the options as they scrolled past it. */
+    .sheet-footer {
+        display: flex;
+        flex: 0 0 100%;
+        box-sizing: border-box;
+        width: 100%;
+        margin: 0.5rem 0 0;
+        padding: 0.6rem 0 0;
+        border-top: 1px solid var(--line);
+        background: var(--surface);
+    }
+
+    .sheet-apply {
+        width: 100%;
+        min-height: 2.4rem;
+        justify-content: center;
+    }
+
+    /* Icon-only card links keep the same 38 px target as the other controls. */
+    .icon-link {
+        width: 2.4rem;
+        min-width: 2.4rem;
+        height: 2.4rem;
+        padding: 0;
+    }
+
+    .filter-bar {
+        gap: 0.35rem;
+    }
+
+    .filter-tray {
+        gap: 0.35rem;
+        padding: 0.45rem 0.3rem;
+        border-radius: 0.8rem;
+    }
+
+    .filter-controls {
+        gap: 0.3rem;
+    }
+
+    .filter-bar {
+        --filter-icon: 1.1rem;
+    }
+
+    .filter-bar .filter-clear,
+    .filter-bar .filter-undo,
+    .filter-bar .bar-order,
+    .filter-bar .filter-result {
+        font-size: 0.78rem;
+    }
+
+    .filter-bar .filter-menu > summary,
+    .filter-menu[open] > summary {
+        max-width: min(7.5rem, 38vw);
+        font-size: 0.78rem;
+    }
+
+    .filter-menu > summary::after {
+        font-size: 0.82rem;
+    }
+
+    .filter-menu [data-category-status],
+    .filter-menu [data-filter-status],
+    .filter-menu [data-filter-summary],
+    .filter-menu[open] [data-category-status],
+    .filter-menu[open] [data-filter-status],
+    .filter-menu[open] [data-filter-summary] {
+        max-width: 2.25rem;
+        font-size: 0.74rem;
+    }
+
+    .filter-menu[open] .filter-sheet {
+        gap: 0.35rem;
+        padding: 0.8rem 0.8rem calc(0.9rem + env(safe-area-inset-bottom));
+    }
+
+    .filter-menu[open] .filter-sheet:not([data-full-status-idle="true"])::before {
+        margin-bottom: 0.45rem;
+        font-size: 0.78rem;
+    }
+
+    .filter-search {
+        min-height: 2.4rem;
+        padding: 0.4em 2.6em 0.4em 2.2em;
+        background-size: 1em 1em;
+        background-position: left 0.6em center;
+        font-size: 0.86rem;
+    }
+
+    .filter-search-clear {
+        width: 2.4rem;
+        min-height: 2.4rem;
+        font-size: 1.1rem;
+    }
+
+    .filter-search-empty {
+        font-size: 0.78rem;
+    }
+
+    .filter-sheet .filter-section {
+        padding: 0.35rem 0.45rem 0.4rem;
+        border-radius: 0.6rem;
+    }
+
+    .filter-sheet .filter-section .filters > legend {
+        margin-bottom: 0.25rem;
+        font-size: 0.75rem;
+    }
+
+    .filter-menu .filters {
+        gap: 0.35rem;
+    }
+
+    .filter-menu .filters.grouped-tags {
+        gap: 0.3rem;
+    }
+
+    .filter-menu .filters .tag-group {
+        gap: 0.22rem;
+        padding: 0.22rem 0.28rem 0.26rem;
+        border-radius: 0.5rem;
+    }
+
+    .filter-menu .filters .tag-group-title,
+    .filter-menu .filters .category-view-label {
+        font-size: 0.74rem;
+        line-height: 1.2;
+    }
+
+    .filter-menu .count {
+        min-width: 1.4em;
+        font-size: 0.74rem;
+    }
+
+    .filter-toast {
+        font-size: 0.8rem;
+    }
+
+    .button .icon,
+    .bar-actions .button.small .icon,
+    .header-share .icon {
+        width: 1.05rem;
+        height: 1.05rem;
+    }
+
+    .icon-link .icon {
+        width: 0.9rem;
+        height: 0.9rem;
+    }
+
+    /* Touch and narrow layouts get real 38 px targets for the card actions. */
+    :is(.card, .games .game) .icon-link {
+        width: 2.4rem;
+        min-width: 2.4rem;
+        height: 2.4rem;
+    }
+
+    :is(.card, .games .game) .link-overflow-button {
+        min-width: 2.4rem;
+        height: 2.4rem;
+    }
+}
+
+/* At 304 px Details becomes an icon with the same 38 px target as its links. */
+@media (max-width: 22rem) {
+    .group .card .actions .card-details,
+    .group .games .game .actions .card-details {
+        width: 2.4rem;
+        min-width: 2.4rem;
+        height: 2.4rem;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .card-details-label {
+        display: none;
+    }
+
+    .card-details .icon {
+        width: 1rem;
+        height: 1rem;
+    }
+
+}
+
+/* Readers who ask for less motion keep every control, but nothing moves on its
+   own: scroll jumps, card lift, entrance animation and carousel timers stop. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Windows high contrast keeps every focus ring, including on tinted cards. */
+@media (forced-colors: active) {
+    :is(button, a, input, select, textarea, summary, [role="button"]):focus-visible {
+        outline: 3px solid Highlight;
+        outline-offset: 2px;
+    }
+
+    :is(.card, .games .game, .audio-card, .gallery > li):has(:focus-visible:not(.focus-quiet)) {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+    }
+}
+
+/* A stronger-contrast request gets firm edges without changing the palette. */
+@media (prefers-contrast: more) {
+    .filter-menu button[data-group],
+    .filter-menu button[data-tag],
+    .icon-link,
+    .card-details {
+        border-color: var(--text);
+    }
+
+    .card,
+    .games .game,
+    .audio-card {
+        box-shadow: 0 0 0 1px var(--text);
+    }
+}

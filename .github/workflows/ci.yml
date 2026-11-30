@@ -15,11 +15,16 @@ jobs:
           node-version: 22
       - run: npm install
       - run: npm run validate
+      - name: Check that sources, generated pages and bundles are in sync
+        run: |
+          npm run check
+          npm run build
+          git diff --exit-code -- js/pages.js js/pages.min.js js/main.min.js js/router.min.js css/style.min.css data/*.min.js
       - name: Check that every local link and asset exists
         run: |
           node -e '
           const fs = require("fs"), path = require("path");
-          const files = require("child_process").execSync("git ls-files \"*.html\" data/projects.js").toString().trim().split("\n");
+          const files = require("child_process").execSync("git ls-files \"*.html\" data/projects.js data/project-media.js").toString().trim().split("\n");
           let missing = 0;
           for (const f of files) {
             const text = fs.readFileSync(f, "utf8");
