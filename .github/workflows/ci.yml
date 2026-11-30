@@ -30,7 +30,8 @@ jobs:
             const text = fs.readFileSync(f, "utf8");
             const base = f.endsWith(".js") ? "" : path.dirname(f);
             for (const [, ref] of text.matchAll(/(?:href|src|image|video)\s*[=:]\s*"([^"#?]+)/g)) {
-              if (/^(https?:|mailto:|\/)/.test(ref) || ref.includes("${")) continue;
+              // Skip external links and paths built in scripts ("${x}/..." or "' + x + '...").
+              if (/^(https?:|mailto:|\/)/.test(ref) || ref.includes("${") || ref.includes("+")) continue;
               let target = path.join(base, ref);
               if (ref.endsWith("/")) target = path.join(target, "index.html");
               if (!fs.existsSync(target)) { console.log(`${f}: missing ${ref}`); missing++; }
