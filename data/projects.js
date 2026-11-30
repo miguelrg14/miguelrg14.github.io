@@ -145,6 +145,7 @@ window.PROJECTS = [
         video: "assets/projects/sticky-fabric.mp4",
         alt: "A capsule pushing through a stretchy fabric mesh in Unity",
         links: [
+            { kind: "download", label: "Download", url: "https://github.com/miguelrg14/U_TFG_Sticky-Fabric/releases/latest" },
             { kind: "source", label: "Source code", url: "https://github.com/miguelrg14/U_TFG_Sticky-Fabric" }
         ]
     },
@@ -163,6 +164,7 @@ window.PROJECTS = [
         video: "assets/projects/3d-renderer.mp4",
         alt: "Rendered scene with a sandy skybox and imported models",
         links: [
+            { kind: "download", label: "Download", url: "https://github.com/miguelrg14/VS_3D-Renderer/releases/latest" },
             { kind: "source", label: "Source code", url: "https://github.com/miguelrg14/VS_3D-Renderer" }
         ]
     },
@@ -201,6 +203,7 @@ window.PROJECTS = [
         alt: "Zombie infection demo: green agents chasing citizens on a field",
         links: [
             { kind: "play", label: "Play in the browser", url: "https://miguelrg14.github.io/U_AI_Cookbook/" },
+            { kind: "download", label: "Download", url: "https://github.com/miguelrg14/U_AI_Cookbook/releases/latest" },
             { kind: "source", label: "Source code", url: "https://github.com/miguelrg14/U_AI_Cookbook" }
         ]
     },
@@ -238,6 +241,7 @@ window.PROJECTS = [
         contain: true,
         alt: "First-person shooter HUD in Unreal Engine with ammo and health bars",
         links: [
+            { kind: "download", label: "Download", url: "https://github.com/miguelrg14/UE_Lab/releases/latest" },
             { kind: "source", label: "Source code", url: "https://github.com/miguelrg14/UE_Lab" }
         ]
     },
@@ -327,6 +331,7 @@ window.PROJECTS = [
         image: "assets/projects/csharp-networking.webp",
         alt: "Terminal windows with a chat server and two clients",
         links: [
+            { kind: "download", label: "Download", url: "https://github.com/miguelrg14/VS_CSharp-Networking/releases/latest" },
             { kind: "source", label: "Source code", url: "https://github.com/miguelrg14/VS_CSharp-Networking" }
         ]
     },
@@ -345,6 +350,7 @@ window.PROJECTS = [
         alt: "Costa Verde tourism site with a photo of the Asturian coast",
         links: [
             { kind: "play", label: "Live demos", url: "https://miguelrg14.github.io/Web-Fundamentals_HTML-CSS-JS-PHP/" },
+            { kind: "download", label: "Download", url: "https://github.com/miguelrg14/Web-Fundamentals_HTML-CSS-JS-PHP/releases/latest" },
             { kind: "source", label: "Source code", url: "https://github.com/miguelrg14/Web-Fundamentals_HTML-CSS-JS-PHP" }
         ]
     }
