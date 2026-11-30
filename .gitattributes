@@ -1,0 +1,13 @@
+# Same line endings on every machine, so the generated files built on Windows
+# match the ones CI builds on Linux.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.webp binary
+*.gif binary
+*.mp4 binary
+*.mp3 binary
+*.woff2 binary
+*.ico binary
+*.pdf binary

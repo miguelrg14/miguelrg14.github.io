@@ -14,7 +14,9 @@ const pages = [
 ];
 const out = {};
 for (const [key, file] of pages) {
-  const html = fs.readFileSync(path.join(root, file), 'utf8');
+  // Windows checkouts can have CRLF line endings; normalise them so the output
+  // is identical on every machine (CI compares it with the committed file).
+  const html = fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n');
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
   const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1] || '';
   const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || '';
@@ -27,9 +29,5 @@ for (const [key, file] of pages) {
 const generated = '// Generated from the page <main> blocks for file:// navigation.\n'
   + '// Regenerate with: node tools/build-pages.js\n'
   + 'window.SITE_PAGES = ' + JSON.stringify(out, null, 2) + ';\n';
-fs.writeFileSync(
-  path.join(root, 'js/pages.js'),
-  generated.replace(/\n/g, '\r\n'),
-  'utf8'
-);
+fs.writeFileSync(path.join(root, 'js/pages.js'), generated, 'utf8');
 console.log(Object.entries(out).map(([key, value]) => `${key}: ${value.html.length} chars`).join('\n'));
