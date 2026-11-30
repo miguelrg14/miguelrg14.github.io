@@ -768,7 +768,7 @@ const { ensurePanelTools } = createFilterPanelTools({
     fitPreviews, esc
 });
 const {
-    ensureCopyLink, ensurePanelCopyLink, ensureFilterUndo, syncUndoButton,
+    ensurePanelCopyLink, ensureFilterUndo, syncUndoButton,
     ensureFilterSummary, updateFilterSummary, syncFilteredTitle
 } = createFilterSummary({
     tagLabel, panelTagIcon, TAG_ICON_COLORS, ORDER_STATES, filterPageKey,
@@ -1848,7 +1848,6 @@ if (codeBox) {
         sortFilterChips(sheet, sort === "recent" ? "count" : sort);
         applyFilterSearch(sheet, "");
     });
-    ensureCopyLink(scope);
     const summary = ensureFilterSummary(scope);
 
     const syncGroupChips = () => {
@@ -2263,7 +2262,6 @@ document.querySelectorAll("[data-group-filter]").forEach((box) => {
         sortFilterChips(sheet, sort === "recent" ? "count" : sort);
         applyFilterSearch(sheet, "");
     });
-    ensureCopyLink(scope);
     const summary = ensureFilterSummary(scope);
 
     const syncGroupChips = () => {
@@ -3958,27 +3956,6 @@ function repairFailedCovers(scope = document) {
 repairFailedCovers();
 window.addEventListener("load", () => repairFailedCovers(), { once: true });
 window.addEventListener("routechange", () => repairFailedCovers(document.querySelector("main:not([hidden])") || document));
-
-// Capture permalinks before the router's delegated click handler: a bare #id
-// would drop file://'s #/games/ route and its filter query.
-document.addEventListener("click", (event) => {
-    const link = event.target.closest("[data-card-anchor]");
-    if (!link) return;
-    event.preventDefault();
-    const id = link.dataset.cardAnchor;
-    if (!id) return;
-    const url = new URL(location.href);
-    if (url.protocol === "file:" && url.hash.startsWith("#/")) {
-        const { route, rawQuery } = routeHashParts(url);
-        setRouteHash(url, { route, rawQuery, anchor: id });
-    } else {
-        url.hash = `#${id}`;
-    }
-    const next = url.pathname + url.search + url.hash;
-    link.href = next;
-    history.replaceState(history.state, "", next);
-    focusRouteAnchor(id);
-}, true);
 
 document.addEventListener("click", (event) => {
     const linkOverflow = event.target.closest("[data-link-overflow]");

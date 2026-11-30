@@ -45,7 +45,7 @@ window.PROJECTS = [
     },
     {
         id: "ivers-tales",
-        updated: "2026-11-25",
+        updated: "2026-11-30",
         kind: "game",
         featured: true,
         title: "Iver's Tales",
@@ -59,6 +59,7 @@ window.PROJECTS = [
         links: [
             { kind: "video", label: "Watch trailer 1", url: "https://youtu.be/tyXA4DVSutY" },
             { kind: "video", label: "Watch trailer 2", url: "https://youtu.be/MaFjHQh38OQ" },
+            { kind: "play", label: "Play in the browser", url: "https://miguelrg14.github.io/Ivers-Tales/" },
             { kind: "itch", label: "Play on itch.io", url: "https://iguanago.itch.io/ivers-tales" },
             { kind: "source", label: "Source code", url: "https://github.com/miguelrg14/Ivers-Tales" }
         ]
@@ -89,6 +90,7 @@ window.PROJECTS = [
         kind: "game",
         featured: false,
         title: "Rope Monster",
+        year: "2023",
         team: "Team of 3 at ESNE",
         role: "Game and level design, UI, music and sound",
         summary: "Casual 2D mobile game: guide a little monster up a vertical level while it drags a friend hanging from a rope, dodging traps and enemies before the acid catches you. I designed the 9 levels and composed every track and sound effect from scratch.",

@@ -2296,8 +2296,7 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
     display: none;
 }
 
-/* Small tray tools: copy the state, undo the last change. */
-.filter-bar .filter-copy,
+/* Small tray tool: undo the last change. */
 .filter-bar .filter-undo {
     flex: 0 0 auto;
     margin-left: 0;
@@ -2707,11 +2706,6 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
 
 .filter-toolbar .filter-close {
     order: 1;
-}
-
-/* The bar keeps Copy link on wide screens; the panel carries it on narrow ones. */
-.filter-toolbar .filter-panel-copy {
-    display: none;
 }
 
 .filter-shortcuts {
@@ -5532,11 +5526,6 @@ main:has(.share-card) {
 }
 
 @media (max-width: 48rem) {
-    /* Copy link is secondary once the tray shares a narrow viewport. */
-    .filter-bar .filter-copy {
-        display: none;
-    }
-
     /* Keep summaries fixed-width while open so the tools never leave the bar. */
     .filter-menu[open] > summary {
         max-width: 10rem;
@@ -5738,7 +5727,6 @@ main:has(.share-card) {
     .filter-bar .filter-external,
     .filter-bar .filter-shortcut,
     .filter-bar .filter-clear,
-    .filter-bar .filter-copy,
     .filter-bar .bar-order,
     .filter-bar .filter-jump,
     .filter-bar .filter-undo {
@@ -5748,7 +5736,6 @@ main:has(.share-card) {
     }
 
     .filter-bar .filter-clear,
-    .filter-bar .filter-copy,
     .filter-bar .bar-order,
     .filter-bar .filter-jump {
         gap: 0;
@@ -5759,7 +5746,6 @@ main:has(.share-card) {
     }
 
     .filter-bar .filter-clear-label,
-    .filter-bar .filter-copy-label,
     .filter-bar .bar-order-label,
     .filter-bar .filter-jump span {
         position: absolute;
@@ -5797,15 +5783,6 @@ main:has(.share-card) {
 
     .view-switch {
         gap: 0.2rem;
-    }
-
-    /* Copy link is secondary here; Ctrl+Z and the menu tools remain available. */
-    .filter-bar .filter-copy {
-        display: none;
-    }
-
-    .filter-toolbar .filter-panel-copy {
-        display: inline-flex;
     }
 
     /* Cat / Tags keep one line; the value truncates until the menu opens. */

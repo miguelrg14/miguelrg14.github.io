@@ -81,22 +81,7 @@ export function createFilterSummary({
         return status;
     }
 
-    function ensureCopyLink(scope) {
-        const controls = scope.querySelector(".filter-bar .filter-controls");
-        if (!controls || controls.querySelector(".filter-copy")) return;
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "button small ghost filter-copy";
-        button.innerHTML = `${copyIcon}<span class="filter-copy-label" data-copy-label>Copy link</span>`;
-        button.title = copyTitle;
-        button.setAttribute("aria-label", copyLabel);
-        controls.appendChild(button);
-        const status = copyStatus();
-        controls.appendChild(status);
-        wireCopyButton(button, status, scope);
-    }
-
-    // The bar hides Copy link on narrow screens; the open panel carries it there.
+    // Copy link lives only inside the filter panel; the bar stays uncluttered.
     function ensurePanelCopyLink(panel) {
         const toolbar = panel?.querySelector(".filter-toolbar");
         if (!toolbar || toolbar.querySelector(".filter-panel-copy")) return;
@@ -158,7 +143,7 @@ export function createFilterSummary({
                 const focusable = (el) => el?.getClientRects().length && !el.closest("details:not([open]), [inert], [hidden]");
                 const buttons = [...strip.querySelectorAll(actionSelector)].filter(focusable);
                 const bar = strip.parentElement?.querySelector(".filter-bar");
-                const fallback = [...(bar?.querySelectorAll(".filter-search, .filter-menu > summary, .filter-clear:not([hidden]), .filter-copy:not([hidden])") || [])]
+                const fallback = [...(bar?.querySelectorAll(".filter-search, .filter-menu > summary, .filter-clear:not([hidden])") || [])]
                     .find(focusable);
                 (buttons[index] || buttons[buttons.length - 1] || fallback)?.focus?.({ preventScroll: true });
             });
@@ -230,7 +215,7 @@ export function createFilterSummary({
     }
 
     return {
-        ensureCopyLink, ensurePanelCopyLink, ensureFilterUndo, syncUndoButton,
+        ensurePanelCopyLink, ensureFilterUndo, syncUndoButton,
         ensureFilterSummary, updateFilterSummary, syncFilteredTitle
     };
 }

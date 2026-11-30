@@ -51,11 +51,6 @@ function trailerSlide(item, p, hidden = "") {
 
 function cardLinks(p) {
     const details = `<li><button type="button" class="button ghost small card-details" data-open-project="${esc(p.id)}" aria-label="Details of ${esc(p.title)}" title="Details of ${esc(p.title)}"><span class="card-details-label">Details</span><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></button></li>`;
-    // A permalink belongs on the card, not in the details sheet. The hash is
-    // rewritten by main.js so it survives file:// routing and kept filters.
-    const permalink = p.id
-        ? `<li><a class="icon-link card-permalink" href="#${esc(p.id)}" data-card-anchor="${esc(p.id)}" title="Link to ${esc(p.title)}" aria-label="Link to ${esc(p.title)}"><svg class="icon" aria-hidden="true"><use href="#link"></use></svg></a></li>`
-        : "";
     const links = orderedLinks(p);
     const items = links.map((link) => {
         const icon = `<svg class="icon" aria-hidden="true"><use href="#${linkIcons[link.kind] || "arrow"}"></use></svg>`;
@@ -64,7 +59,7 @@ function cardLinks(p) {
     }).join("");
     // Short action rows stay on one line; the extra control mirrors the tag strip.
     const more = `<li class="link-overflow-item" hidden><button type="button" class="link-overflow-button" data-link-overflow hidden aria-expanded="false">+...</button></li>`;
-    return `<ul class="actions card-links" aria-label="More on ${esc(p.title)}">${details}${permalink}${items}${more}</ul>`;
+    return `<ul class="actions card-links" aria-label="More on ${esc(p.title)}">${details}${items}${more}</ul>`;
 }
 
 const cardMetaLine = (p) => {
@@ -74,7 +69,7 @@ const cardMetaLine = (p) => {
 function card(p, index = 0) {
     const search = p.tags.map((t) => t.toLowerCase());
     const projectGroups = p.groups || (p.group ? [p.group] : (p.kind === "game" ? ["games"] : []));
-    return `<li class="card" id="${esc(p.id)}" data-project="${esc(p.id)}" data-zone="${esc(p.kind || "code")}" data-year="${esc(p.year || "")}" data-updated="${esc(p.updated || "")}" data-groups="${esc(JSON.stringify(projectGroups))}" data-tags="${esc(JSON.stringify(search))}" data-hitfields="${esc(projectHitFields(p))}" data-search="${esc(projectSearchText(p))}">
+    return `<li class="card" data-project="${esc(p.id)}" data-zone="${esc(p.kind || "code")}" data-year="${esc(p.year || "")}" data-updated="${esc(p.updated || "")}" data-groups="${esc(JSON.stringify(projectGroups))}" data-tags="${esc(JSON.stringify(search))}" data-hitfields="${esc(projectHitFields(p))}" data-search="${esc(projectSearchText(p))}">
         ${media(p, false, 0, true, index < 2)}
         <h3 title="${esc(p.title)}">${esc(p.title)}</h3>
         ${cardMetaLine(p)}
