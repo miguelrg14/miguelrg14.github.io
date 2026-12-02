@@ -4010,6 +4010,48 @@ function copyText(text) {
         : Promise.resolve(copyFallback(text));
 }
 
+// Contact and footer email links copy the address instead of opening a mail
+// app. The toast is announced politely and reused across SPA navigations.
+const emailCopySelector = ".contact-email a[href^='mailto:'], .site-footer a[href^='mailto:']";
+let emailCopyToast;
+let emailCopyTimer;
+function showEmailCopyStatus(message, failed = false) {
+    if (!emailCopyToast) {
+        emailCopyToast = document.createElement("p");
+        emailCopyToast.className = "copy-toast";
+        emailCopyToast.setAttribute("role", "status");
+        emailCopyToast.setAttribute("aria-live", "polite");
+        emailCopyToast.setAttribute("aria-atomic", "true");
+        document.body.append(emailCopyToast);
+    }
+    emailCopyToast.textContent = message;
+    emailCopyToast.classList.toggle("is-error", failed);
+    emailCopyToast.classList.add("is-visible");
+    clearTimeout(emailCopyTimer);
+    emailCopyTimer = setTimeout(() => {
+        emailCopyToast.classList.remove("is-visible");
+    }, 2600);
+}
+
+document.addEventListener("click", (event) => {
+    const link = event.target.closest?.(emailCopySelector);
+    if (!link) return;
+    event.preventDefault();
+    const href = link.getAttribute("href") || "";
+    let address = href.replace(/^mailto:/i, "").split("?")[0];
+    try {
+        address = decodeURIComponent(address);
+    } catch {
+        // Keep the raw address if it contains a malformed escape sequence.
+    }
+    copyText(address).then((copied) => {
+        showEmailCopyStatus(
+            copied ? `Email copied: ${address}` : `Copy failed. Email: ${address}`,
+            !copied
+        );
+    });
+});
+
 // Contact form: copy the message so it works without an email app installed.
 const form = document.getElementById("contact-form");
 if (form) {
