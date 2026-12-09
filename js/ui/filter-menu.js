@@ -39,7 +39,7 @@ export function createFilterMenuInteractions() {
             menu.addEventListener("keydown", (event) => {
                 const keys = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"];
                 if (!keys.includes(event.key)) return;
-                const buttons = [...menu.querySelectorAll(".filters button[data-group], .filters button[data-tag], .filters button[data-tag-more], .filter-order, .filter-only, .filter-reset, .filter-close")].filter((b) =>
+                const buttons = [...menu.querySelectorAll(".filters button[data-group], .filters button[data-tag], .filters button[data-tag-more], .filter-order, .filter-reset, .filter-close")].filter((b) =>
                     b.getClientRects().length && b.getAttribute("aria-disabled") !== "true");
                 if (document.activeElement?.classList.contains("filter-search")) return;
                 const current = buttons.indexOf(document.activeElement);
@@ -84,21 +84,14 @@ export function createFilterMenuInteractions() {
             if (!(event.target instanceof Element) || event.target.closest(".filter-menu")) return;
             document.querySelectorAll(".filter-menu[open]").forEach((menu) => { menu.open = false; });
         });
-        // Short presets for the common taps. Dialogs and text fields keep their keys.
+        // "J" jumps to the results. Dialogs and text fields keep their keys.
         document.addEventListener("keydown", (event) => {
             if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
             if (document.querySelector("dialog[open]")) return;
             if (event.target instanceof Element && event.target.closest("input, textarea, select, [contenteditable]")) return;
             const main = document.querySelector("main:not([hidden])") || document;
-            const key = event.key.toLowerCase();
-            const inPresets = event.target instanceof Element && !!event.target.closest(".filter-presets");
-            let button = null;
-            // Plain digits still switch categories. Presets use them only while
-            // their row has focus, or anywhere with Shift held.
-            if (/^[1-4]$/.test(event.key) && (event.shiftKey || inPresets)) {
-                button = main.querySelectorAll(".filter-presets button[data-preset]")[Number(event.key) - 1];
-            } else if (key === "c") button = main.querySelector(".filter-compact");
-            else if (key === "j") button = main.querySelector(".filter-jump:not([hidden])");
+            if (event.key.toLowerCase() !== "j") return;
+            const button = main.querySelector(".filter-jump:not([hidden])");
             if (!button || !button.getClientRects().length) return;
             event.preventDefault();
             button.click();

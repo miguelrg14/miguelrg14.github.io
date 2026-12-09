@@ -66,10 +66,12 @@ const cardMetaLine = (p) => {
     const text = [p.year, p.team, p.role].filter(Boolean).map(String).join(" · ");
     return text ? `<p class="card-meta-line" title="${esc(text)}">${esc(text)}</p>` : "";
 };
+// Projects with a "play" link get a small badge on their picture (see CSS).
+const playableAttr = (p) => (p.links || []).some((link) => link.kind === "play") ? " data-playable" : "";
 function card(p, index = 0) {
     const search = p.tags.map((t) => t.toLowerCase());
     const projectGroups = p.groups || (p.group ? [p.group] : (p.kind === "game" ? ["games"] : []));
-    return `<li class="card" data-project="${esc(p.id)}" data-zone="${esc(p.kind || "code")}" data-year="${esc(p.year || "")}" data-updated="${esc(p.updated || "")}" data-groups="${esc(JSON.stringify(projectGroups))}" data-tags="${esc(JSON.stringify(search))}" data-hitfields="${esc(projectHitFields(p))}" data-search="${esc(projectSearchText(p))}">
+    return `<li class="card" data-project="${esc(p.id)}"${playableAttr(p)} data-zone="${esc(p.kind || "code")}" data-year="${esc(p.year || "")}" data-updated="${esc(p.updated || "")}" data-groups="${esc(JSON.stringify(projectGroups))}" data-tags="${esc(JSON.stringify(search))}" data-hitfields="${esc(projectHitFields(p))}" data-search="${esc(projectSearchText(p))}">
         ${media(p, false, 0, true, index < 2)}
         <h3 title="${esc(p.title)}">${esc(p.title)}</h3>
         ${cardMetaLine(p)}
@@ -81,7 +83,7 @@ function card(p, index = 0) {
 
 function gameRow(p, index = 0) {
     const search = p.tags.map((t) => t.toLowerCase());
-    return `<article class="game" id="${esc(p.id)}" data-project="${esc(p.id)}" data-item data-year="${esc(p.year || "")}" data-updated="${esc(p.updated || "")}" data-tags="${esc(JSON.stringify(search))}" data-hitfields="${esc(projectHitFields(p))}" data-search="${esc(projectSearchText(p))}">
+    return `<article class="game" id="${esc(p.id)}" data-project="${esc(p.id)}"${playableAttr(p)} data-item data-year="${esc(p.year || "")}" data-updated="${esc(p.updated || "")}" data-tags="${esc(JSON.stringify(search))}" data-hitfields="${esc(projectHitFields(p))}" data-search="${esc(projectSearchText(p))}">
         ${media(p, false, 0, true, index < 2)}
         <div class="game-body">
             <h2 title="${esc(p.title)}">${esc(p.title)}</h2>

@@ -21,7 +21,6 @@
     --sky-soft: #cfe9ff;    /* hovers, tag fills */
     --header: #17304f;      /* sticky bar: deep navy, a clear layer over the pastel page */
     --sky-deep: #64b2f2;    /* slightly deeper blue: button hovers */
-    --butter: #fff0b3;      /* pastel yellow: link-list highlight */
     --card-gap: 0.9rem;     /* one rhythm for media, title, text and links */
 
     /* Filter blocks: sky for Category, butter for Tags, one tint per tag group. */
@@ -248,18 +247,6 @@ p {
 
 .site-header.is-scrolled {
     box-shadow: 0 4px 18px rgb(23 48 79 / 0.22);
-}
-
-/* A 2px reading-progress line, drawn in the colour of the current zone. */
-.site-header::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 -1px;
-    height: 2px;
-    background: var(--page-accent, var(--sky));
-    transform: scaleX(var(--scroll-progress, 0));
-    transform-origin: left center;
-    pointer-events: none;
 }
 
 /* Router: only the current page is visible; the others stay in the same document. */
@@ -964,113 +951,7 @@ section + section {
     list-style: none;
 }
 
-/* Compact view keeps the same cards but fits more of them per row. */
-main.is-compact {
-    --card: 12rem;
-    --audio-card: 11.5rem;
-}
-
-main.is-compact .cards,
-main.is-compact .games,
-main.is-compact .audio-grid {
-    gap: 0.8rem 0.7rem;
-}
-
-main.is-compact .card h3,
-main.is-compact .games .game h2 {
-    font-size: 0.98rem;
-}
-
-main.is-compact .card-meta-line {
-    font-size: 0.72rem;
-}
-
 /* List view trades the poster grid for one compact, scannable row per item. */
-main.is-list .cards,
-main.is-list .games,
-main.is-list .audio-grid {
-    display: block;
-}
-
-main.is-list .cards > *,
-main.is-list .games > *,
-main.is-list .audio-grid > * {
-    width: 100%;
-    max-width: none;
-    margin: 0 0 0.5rem;
-}
-
-main.is-list .card,
-main.is-list .games .game,
-main.is-list .audio-card {
-    display: grid;
-    grid-template-columns: 5.5rem minmax(0, 1fr);
-    column-gap: 0.7rem;
-    align-items: start;
-    padding: 0.5rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--surface);
-    contain-intrinsic-size: auto 76px;
-}
-
-main.is-list .card > .media,
-main.is-list .games .game > .media {
-    grid-column: 1;
-    grid-row: 1 / -1;
-    width: 5.5rem;
-    margin: 0;
-    align-self: start;
-}
-
-main.is-list .card > :not(.media) {
-    grid-column: 2;
-}
-
-main.is-list .games .game > .game-body {
-    display: contents;
-}
-
-main.is-list .games .game > .game-body > * {
-    grid-column: 2;
-}
-
-main.is-list .card h3,
-main.is-list .games .game h2 {
-    margin: 0;
-    font-size: 0.98rem;
-    -webkit-line-clamp: 1;
-}
-
-main.is-list .card-meta-line {
-    margin: 0 0 0.15rem;
-}
-
-main.is-list .tag-strip {
-    margin-top: 0.15rem;
-}
-
-main.is-list .audio-card {
-    grid-template-columns: 3.2rem minmax(0, 1fr);
-    align-items: center;
-}
-
-main.is-list .audio-card > .audio-art {
-    grid-column: 1;
-    width: 3.2rem;
-    height: 3.2rem;
-    aspect-ratio: 1;
-    margin: 0;
-}
-
-main.is-list .audio-card > :not(.audio-art) {
-    grid-column: 2;
-}
-
-main.is-list .audio-open {
-    padding: 0;
-    text-align: left;
-}
 
 .cards > *,
 .group .games > *,
@@ -1104,6 +985,7 @@ main.is-list .audio-open {
     overflow: hidden;
     border-radius: var(--radius);
     background: var(--page-accent-soft, var(--surface));
+    transition: box-shadow 0.18s;
 }
 
 /* If a cover cannot load, keep the card legible with its zone icon and title. */
@@ -1288,81 +1170,74 @@ main.is-list .audio-open {
     display: none !important;
 }
 
+/* Same arrow button for card/dialog media and the lightbox: tall hit area, no filled background. */
 .media-arrow {
     position: absolute;
-    top: 50%;
+    top: 0;
+    bottom: 0;
     z-index: 4;
     display: grid;
     place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 3.75rem;
+    height: auto;
     padding: 0;
     border: 0;
-    border-radius: 50%;
-    background: rgb(23 48 79 / 0.62);
-    color: #fff;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: rgba(255, 255, 255, 0.94);
     cursor: pointer;
-    opacity: 0;
-    transform: translateY(-50%);
-    transition: opacity 0.15s, background 0.15s;
+    transform: none;
+    transition: color 0.15s;
 }
 
-.media-prev { left: 0.5rem; }
-.media-next { right: 0.5rem; }
+.media-prev { left: 0; }
+.media-next { right: 0; }
+
+.media-arrow .media-chevron {
+    width: 2.1rem;
+    height: 2.1rem;
+    filter: none;
+}
 
 .media-arrow:hover,
-.media-arrow:focus-visible,
-.media:hover .media-arrow,
-.dialog-media:hover .media-arrow,
-.dialog-media:focus-within .media-arrow {
-    opacity: 1;
+.media-arrow:focus-visible {
+    background: transparent;
+    color: #fff;
+    outline: none;
+    box-shadow: none;
 }
 
-.media-arrow:hover {
-    background: rgb(23 48 79 / 0.85);
+.media-arrow:hover .media-chevron,
+.media-arrow:focus-visible .media-chevron {
+    filter: none;
 }
 
-/* Detail hero: a hairline progress bar and a pause control sharing the zone colour. */
-.media-progress {
-    position: absolute;
-    inset: auto 0 0;
-    z-index: 6;
-    height: 3px;
-    background: color-mix(in srgb, var(--card-accent, var(--zone-accent)) 20%, var(--surface));
-    pointer-events: none;
-}
-
-.media-progress::after {
-    content: "";
-    display: block;
-    width: 100%;
-    height: 100%;
-    background: var(--card-accent, var(--zone-accent));
-    transform: scaleX(var(--progress, 0));
-    transform-origin: left;
-}
-
+/* Detail hero: a pause control sharing the zone colour. */
 .media-autoplay {
-    position: absolute;
-    bottom: 0.5rem;
-    left: 0.5rem;
-    z-index: 5;
     display: grid;
     place-items: center;
-    width: 1.75rem;
-    height: 1.75rem;
+    width: 1.45rem;
+    height: 1.45rem;
     padding: 0;
     border: 0;
-    border-radius: 50%;
-    background: rgb(23 48 79 / 0.68);
-    color: #fff;
+    border-radius: 0.35rem;
+    background: transparent;
+    color: rgba(255,255,255,0.72);
     cursor: pointer;
-    transition: background 0.15s;
+    transition: color 0.15s, background-color 0.15s;
+}
+.media-toolbar .media-autoplay {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    z-index: 1;
 }
 
 .media-autoplay:hover,
 .media-autoplay:focus-visible {
-    background: rgb(23 48 79 / 0.85);
+    color: #fff;
+    background: rgba(255,255,255,0.1);
 }
 
 .media-autoplay svg {
@@ -1385,17 +1260,12 @@ main.is-list .audio-open {
 
 /* A video already owns play/pause and fills the frame, so none of the tour
    badges belong on top of it. */
-.dialog-media.auto-video .media-autoplay,
 .dialog-media.auto-video .media-count {
     display: none;
 }
 
-img[data-media-open]:not([hidden]) {
-    cursor: zoom-in;
-}
-
-img[data-media-open]:focus-visible,
-.image-lightbox > img:focus-visible {
+.image-lightbox > img:focus-visible,
+.image-lightbox .lightbox-stage > img:focus-visible {
     outline: 3px solid var(--sky);
     outline-offset: -3px;
 }
@@ -1410,21 +1280,9 @@ img[data-media-open]:focus-visible,
     stroke-linejoin: round;
 }
 
+/* Page count is shown in the bottom toolbar/bar, not over the image. */
 .media-count {
-    position: absolute;
-    right: 0.5rem;
-    bottom: 0.5rem;
-    z-index: 4;
-    display: inline-flex;
-    align-items: center;
-    min-height: 1.75rem;
-    padding: 0 0.5rem;
-    border-radius: 999px;
-    background: rgb(23 48 79 / 0.68);
-    color: #fff;
-    font-size: 0.7rem;
-    font-weight: 700;
-    line-height: 1.3;
+    display: none !important;
 }
 
 /* The artwork itself is the single way into the details. */
@@ -1572,7 +1430,7 @@ img[data-media-open]:focus-visible,
 }
 
 @media (hover: none) {
-    .media-arrow { opacity: 0.95; }
+    .media-arrow { opacity: 1; }
 }
 
 .card:has(:focus-visible:not(.focus-quiet)) .media {
@@ -1583,10 +1441,6 @@ img[data-media-open]:focus-visible,
     .card:hover .media {
         box-shadow: 0 0 0 1px var(--card-ring), 0 8px 18px var(--card-shadow);
     }
-}
-
-.media {
-    transition: box-shadow 0.18s;
 }
 
 /* Let the browser keep vertical scrolling while horizontal gestures reach the carousel. */
@@ -1914,58 +1768,6 @@ img[data-media-open]:focus-visible,
     font-size: 0.72rem;
 }
 
-/* A single compact row of tags keeps the card informative but short. */
-:is([data-featured], [data-code]) .card .card-tags,
-[data-games] .games .game .card-tags {
-    flex-wrap: nowrap;
-    overflow: hidden;
-    gap: 0.25rem;
-    margin: 0 0 0.5rem;
-}
-
-.card .card-tags li,
-.games .game .card-tags li {
-    flex: 0 1 auto;
-    max-width: 5.25rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-/* Tag chips carry a light tint of their own zone, even on mixed shelves. */
-.card[data-zone="game"] .card-tags li,
-.games .game .card-tags li { --card-tag-accent: var(--zone-game); }
-.card[data-zone="code"] .card-tags li { --card-tag-accent: var(--zone-code); }
-.card[data-zone="art"] .card-tags li { --card-tag-accent: var(--zone-art); }
-.card[data-zone="music"] .card-tags li,
-.card[data-zone="audio"] .card-tags li { --card-tag-accent: var(--zone-audio); }
-
-.card-tags li {
-    background: color-mix(in srgb, var(--card-tag-accent, var(--zone-accent)) 16%, var(--surface));
-}
-
-.card-tags .tag-more {
-    font-weight: 800;
-}
-
-.card-tag-button {
-    display: block;
-    max-width: 100%;
-    overflow: hidden;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    cursor: pointer;
-}
-
-.card-tag-button:hover {
-    text-decoration: underline;
-}
-
 /* Home zone cards: the zone name sits just above the card, outside its frame. */
 [data-featured] .zone-item {
     display: flex;
@@ -2170,7 +1972,6 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
     border-radius: var(--radius);
 }
 
-
 /* A soft zone-coloured tray holding the external link, the views and the menus. */
 .filter-tray {
     position: relative;
@@ -2216,45 +2017,6 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
 }
 
 .filter-bar .filter-clear[hidden] {
-    display: none;
-}
-
-/* Order stays one tap away without opening the tray. */
-.filter-bar .bar-order {
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    margin-left: 0;
-    padding: 0.25em 0.6em;
-    font-size: var(--step--2, 0.75rem);
-    color: var(--header);
-}
-
-.filter-bar .bar-order-icon {
-    display: inline-block;
-    width: 0.9em;
-    height: 0.9em;
-    margin-right: 0.35em;
-    background: currentColor;
-    -webkit-mask: var(--icon-sort) center / contain no-repeat;
-    mask: var(--icon-sort) center / contain no-repeat;
-    opacity: 0.75;
-    vertical-align: -0.1em;
-}
-
-/* A–Z, By count and Recent share one width, but the text sits next to the icon. */
-.filter-bar .bar-order-label {
-    display: inline-block;
-    min-width: 5em;
-    text-align: left;
-}
-
-/* Compact state shown inside the icon chip on narrow screens. */
-.filter-bar .bar-order-short {
-    display: none;
-}
-
-.filter-bar .bar-order[hidden] {
     display: none;
 }
 
@@ -2500,10 +2262,10 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
 .filter-menu {
     position: relative;
     margin: 0 0 1.5rem;
-    padding: 0.8rem;
-    border: 1px solid var(--line);
     border-radius: var(--radius);
-    background: var(--surface);
+    padding: 0;
+    border: 0;
+    background: none;
 }
 
 /* Inline flex keeps the label, value and caret on one line at every width. */
@@ -2568,13 +2330,6 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
     color: #fff;
 }
 
-/* Both menus share the same bare pill style. */
-.filter-menu {
-    padding: 0;
-    border: 0;
-    background: none;
-}
-
 .filter-menu > summary {
     border-width: 1px;
     background: transparent;
@@ -2593,12 +2348,25 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
 
 /* Both menus open inside the tray, whichever one is active. */
 .filter-menu[open] .filter-sheet {
+    position: absolute;
+    top: calc(100% + 0.5rem);
     left: 0;
     right: auto;
-}
-
-.filter-menu .menu-label-short {
-    display: none;
+    z-index: 5;
+    box-sizing: border-box;
+    width: min(40rem, 100%);
+    min-width: 0;
+    max-width: 100%;
+    max-height: min(85dvh, 40rem);
+    overflow-y: auto;
+    overscroll-behavior-x: none;
+    overscroll-behavior-y: contain;
+    gap: 0.2rem 0.3rem;
+    padding: 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: 0 10px 24px rgb(23 48 79 / 0.18);
 }
 
 .filter-menu > summary::-webkit-details-marker {
@@ -2627,29 +2395,6 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
 
 .filter-menu[open] > summary::after {
     transform: rotate(180deg);
-}
-
-/* The panel is a child of the tray's layout, so it can never float outside it. */
-.filter-menu[open] .filter-sheet {
-    position: absolute;
-    top: calc(100% + 0.5rem);
-    left: 0;
-    right: auto;
-    z-index: 5;
-    box-sizing: border-box;
-    width: min(40rem, 100%);
-    min-width: 0;
-    max-width: 100%;
-    max-height: min(85dvh, 40rem);
-    overflow-y: auto;
-    overscroll-behavior-x: none;
-    overscroll-behavior-y: contain;
-    gap: 0.2rem 0.3rem;
-    padding: 0.5rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--surface);
-    box-shadow: 0 10px 24px rgb(23 48 79 / 0.18);
 }
 
 .filter-menu [data-category-status],
@@ -2706,16 +2451,6 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
 
 .filter-toolbar .filter-close {
     order: 1;
-}
-
-.filter-shortcuts {
-    display: grid;
-    gap: 0.35rem;
-    grid-column: 1 / -1;
-    flex: 0 0 100%;
-    min-width: 0;
-    padding-top: 0.35rem;
-    border-top: 1px solid var(--line);
 }
 
 .filter-sheet .filter-order::before,
@@ -2946,9 +2681,6 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
 
 .filter-sheet .filter-close,
 .filter-sheet .filter-order,
-.filter-sheet .filter-only,
-.filter-sheet .filter-compact,
-.filter-sheet .filter-list,
 .filter-sheet .filter-reset,
 .filters button {
     padding: 0.35em 0.9em;
@@ -2963,9 +2695,6 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
 
 .filter-sheet .filter-close:hover,
 .filter-sheet .filter-order:hover,
-.filter-sheet .filter-only:hover,
-.filter-sheet .filter-compact:hover,
-.filter-sheet .filter-list:hover,
 .filters button:hover {
     border-color: var(--page-accent, var(--sky));
 }
@@ -2973,9 +2702,6 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
 /* Panel tools share the chip metrics after the base button rule. */
 .filter-sheet .filter-close,
 .filter-sheet .filter-order,
-.filter-sheet .filter-only,
-.filter-sheet .filter-compact,
-.filter-sheet .filter-list,
 .filter-sheet .filter-reset {
     min-height: 1.6rem;
     padding: 0.22em 0.55em;
@@ -2985,134 +2711,8 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
     white-space: nowrap;
 }
 
-.filter-sheet .filter-only[aria-pressed="true"] {
-    background: var(--sky-soft);
-    border-color: var(--sky-deep);
-    color: var(--header);
-}
-
-/* Compact is a layout action, not a brand filter: keep it black when active. */
-.filter-sheet .filter-compact[aria-pressed="true"] {
-    background: #000;
-    border-color: #000;
-    color: #fff;
-}
-
-.filter-sheet .filter-compact .icon,
-.filter-sheet .filter-list .icon {
-    width: 0.9em;
-    height: 0.9em;
-    margin-right: 0.3em;
-}
-
-/* List is another layout action: black while active, never a brand colour. */
-.filter-sheet .filter-list[aria-pressed="true"] {
-    background: #000;
-    border-color: #000;
-    color: #fff;
-}
-
-/* Presets sit under the panel tools as one quiet row of short cuts. */
-.filter-presets {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.3rem;
-    margin: 0;
-}
-
-.filter-presets-label {
-    flex: 1 1 100%;
-    color: var(--muted);
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-}
-
-.filter-presets button {
-    min-height: 1.6rem;
-    padding: 0.22em 0.55em;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--surface);
-    color: var(--text);
-    font: inherit;
-    font-size: 0.74rem;
-    font-weight: 700;
-    line-height: 1.2;
-    white-space: nowrap;
-    cursor: pointer;
-}
-
-.filter-presets button:hover {
-    border-color: var(--page-accent, var(--sky));
-}
-
-.filter-presets button[aria-pressed="true"] {
-    background: #000;
-    border-color: #000;
-    color: #fff;
-}
-
-/* Recent combinations are secondary, so their chips stay outlined. */
-.filter-recent {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.3rem;
-    margin: 0;
-}
-
-.filter-recent[hidden] {
-    display: none;
-}
-
-.filter-recent-label {
-    flex: 1 1 100%;
-    color: var(--muted);
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-}
-
-.filter-recent button {
-    max-width: 100%;
-    min-height: 1.6rem;
-    overflow: hidden;
-    padding: 0.22em 0.55em;
-    border: 1px dashed var(--line);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--muted);
-    font: inherit;
-    font-size: 0.74rem;
-    font-weight: 700;
-    line-height: 1.2;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    cursor: pointer;
-}
-
-.filter-recent button:hover {
-    border-color: var(--page-accent, var(--sky));
-    color: var(--text);
-}
-
-.filter-recent button[aria-current="true"] {
-    background: #000;
-    border-color: #000;
-    border-style: solid;
-    color: #fff;
-}
-
 /* A search match stays visible even in Active mode, so the chip the reader
    is looking for cannot be hidden by a filter they have not chosen yet. */
-.filter-sheet.only-active-groups .filters button[data-group][aria-pressed="false"]:not(.is-search-match),
-.filter-sheet.only-active-tags .filters button[data-tag][aria-pressed="false"]:not(.is-search-match) {
-    display: none;
-}
 
 .filters button[aria-pressed="true"] {
     background: var(--page-accent, var(--sky));
@@ -3562,8 +3162,8 @@ body[data-zone] .filters button[aria-pressed="true"],
     padding: 0;
     border: 0;
     border-radius: var(--radius);
-    background: var(--surface);
-    color: var(--text);
+    background: #000;
+    color: #fff;
 }
 
 .lightbox::backdrop {
@@ -3611,8 +3211,8 @@ body[data-zone] .filters button[aria-pressed="true"],
     padding: 0;
     border: 0;
     border-radius: var(--radius);
-    background: var(--surface);
-    color: var(--text);
+    background: #1a1a1a;
+    color: #f2f2f2;
 }
 
 .image-lightbox:not([open]) {
@@ -3628,12 +3228,42 @@ body[data-zone] .filters button[aria-pressed="true"],
     display: none;
 }
 
+/* A tiny top bar for the close button, kept subtle so it doesn't compete with the image. */
+.image-lightbox .lightbox-bar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    flex: 0 0 auto;
+    min-height: 1.8rem;
+    padding: 0.2rem 2rem;
+    background: #232323;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.image-lightbox .lightbox-bar-title {
+    margin: 0;
+    min-width: 0;
+    flex: 0 1 auto;
+    text-align: center;
+    color: rgba(255,255,255,0.78);
+    font-size: 0.72rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: 0.01em;
+}
+
 .image-lightbox .lightbox-stage {
     position: relative;
     z-index: 1;
     display: flex;
     flex: 1 1 auto;
     min-height: 0;
+    background: #232323;
 }
 
 .image-lightbox .lightbox-stage > img,
@@ -3648,81 +3278,176 @@ body[data-zone] .filters button[aria-pressed="true"],
 }
 
 .image-lightbox .lightbox-stage > img {
-    cursor: zoom-out;
+    cursor: default;
 }
 
 .image-lightbox .lightbox-stage > video {
-    background: #0b1a2b;
+    background: #232323;
 }
 
-/* Bottom-right slide count, matching the compact badge on the cards. */
+/* Small bottom bar: page count centered, fullscreen button on the right. */
+.image-lightbox .lightbox-bottom-bar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    flex: 0 0 auto;
+    min-height: 1.8rem;
+    padding: 0.2rem 2rem;
+    background: #232323;
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+.image-lightbox .lightbox-bottom-bar[hidden] { display: none; }
+
 .image-lightbox .lightbox-count {
-    position: absolute;
-    right: 0.4rem;
-    bottom: 0.35rem;
-    z-index: 4;
     margin: 0;
-    padding: 0.1rem 0.4rem;
-    border-radius: 999px;
-    background: rgb(23 48 79 / 0.68);
-    color: #fff;
-    font-size: 0.7rem;
-    font-weight: 700;
-    line-height: 1.3;
-    pointer-events: none;
+    text-align: center;
+    color: rgba(255,255,255,0.78);
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
 }
 
 .image-lightbox .lightbox-count[hidden] {
     display: none;
 }
 
-/* Same navy disc and white chevron as the card carousel arrows. */
+/* Tall arrow hit area, no filled background: same style as card/dialog media arrows. */
 .image-lightbox .lightbox-arrow {
     position: absolute;
-    top: 50%;
+    top: 0;
+    bottom: 0;
     z-index: 2;
-    width: 2.75rem;
-    height: 2.75rem;
-    transform: translateY(-50%);
+    width: 3.75rem;
+    height: auto;
+    transform: none;
     border: 0;
-    background: rgb(23 48 79 / 0.55);
-    color: #fff;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: rgba(255, 255, 255, 0.94);
 }
-
+.image-lightbox .lightbox-arrow .dialog-chevron,
+.image-lightbox .lightbox-arrow .media-chevron {
+    width: 2.1rem;
+    height: 2.1rem;
+    filter: none;
+}
 .image-lightbox .lightbox-arrow:hover,
 .image-lightbox .lightbox-arrow:focus-visible {
-    background: rgb(23 48 79 / 0.85);
+    background: transparent;
+    color: #fff;
+    outline: none;
+    box-shadow: none;
+}
+.image-lightbox .lightbox-arrow:hover .dialog-chevron,
+.image-lightbox .lightbox-arrow:focus-visible .dialog-chevron,
+.image-lightbox .lightbox-arrow:hover .media-chevron,
+.image-lightbox .lightbox-arrow:focus-visible .media-chevron {
+    filter: none;
 }
 
-/* A visible close affordance, since touch screens have no cursor hint. */
+/* A visible close affordance, but intentionally small and quiet. */
 .image-lightbox .lightbox-close {
-    position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
-    z-index: 3;
+    position: relative;
     display: grid;
     place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 1.35rem;
+    height: 1.35rem;
     padding: 0;
     border: 0;
-    border-radius: 50%;
-    background: rgb(23 48 79 / 0.55);
-    color: #fff;
+    border-radius: 0.35rem;
+    background: transparent;
+    color: rgba(255,255,255,0.72);
     cursor: pointer;
-    transition: background 0.15s;
+    transition: color 0.15s, background-color 0.15s;
 }
 
 .image-lightbox .lightbox-close::before {
     content: "";
     position: absolute;
-    inset: -0.4rem;
+    inset: -0.35rem;
     border-radius: inherit;
+}
+
+.image-lightbox .lightbox-close .dialog-chevron {
+    width: 0.75rem;
+    height: 0.75rem;
+    stroke-width: 1.8;
 }
 
 .image-lightbox .lightbox-close:hover,
 .image-lightbox .lightbox-close:focus-visible {
-    background: rgb(23 48 79 / 0.85);
+    color: #fff;
+    background: rgba(255,255,255,0.1);
+}
+
+.image-lightbox .lightbox-fullscreen {
+    position: absolute;
+    right: 0.35rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 1.45rem;
+    height: 1.45rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.35rem;
+    background: transparent;
+    color: rgba(255,255,255,0.72);
+    cursor: pointer;
+    transition: color 0.15s, background-color 0.15s;
+}
+
+.image-lightbox .lightbox-fullscreen:hover,
+.image-lightbox .lightbox-fullscreen:focus-visible {
+    color: #fff;
+    background: rgba(255,255,255,0.1);
+}
+
+.image-lightbox .lightbox-fullscreen .dialog-chevron {
+    width: 0.85rem;
+    height: 0.85rem;
+    stroke-width: 1.8;
+}
+
+.image-lightbox .lightbox-fullscreen .icon-exit { display: none; }
+.image-lightbox .lightbox-fullscreen[aria-pressed="true"] .icon-enter { display: none; }
+.image-lightbox .lightbox-fullscreen[aria-pressed="true"] .icon-exit { display: block; }
+.image-lightbox .lightbox-fullscreen[hidden] { display: none; }
+
+.image-lightbox:fullscreen,
+.image-lightbox:-webkit-full-screen {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 0;
+    margin: 0;
+    background: #232323;
+    display: flex;
+    flex-direction: column;
+}
+
+.image-lightbox:fullscreen .lightbox-stage,
+.image-lightbox:-webkit-full-screen .lightbox-stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto !important;
+    width: 100%;
+    background: #232323;
+}
+.image-lightbox:fullscreen .lightbox-bar,
+.image-lightbox:-webkit-full-screen .lightbox-bar,
+.image-lightbox:fullscreen .lightbox-bottom-bar,
+.image-lightbox:-webkit-full-screen .lightbox-bottom-bar {
+    display: flex !important;
+    flex: 0 0 auto;
+    background: #232323;
 }
 
 .image-lightbox .lightbox-prev {
@@ -3747,9 +3472,9 @@ body[data-zone] .filters button[aria-pressed="true"],
     --card-accent: var(--zone-code);
     --card-ring: color-mix(in srgb, var(--card-accent) 38%, transparent);
     --card-shadow: color-mix(in srgb, var(--card-accent) 26%, transparent);
-    width: min(94vw, 72rem);
-    max-height: 92vh;
-    max-height: 92dvh;
+    width: min(96vw, 92rem);
+    max-height: 94vh;
+    max-height: 94dvh;
     padding: 0;
     border: 1px solid var(--card-ring);
     border-radius: var(--radius);
@@ -3757,8 +3482,14 @@ body[data-zone] .filters button[aria-pressed="true"],
     color: var(--text);
     box-shadow: 0 10px 22px var(--card-shadow);
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
     container-type: inline-size;
     container-name: project;
+}
+
+.project-dialog:not([open]) {
+    display: none;
 }
 
 /* The sheet inherits the colour of the zone the project belongs to. */
@@ -3768,12 +3499,15 @@ body[data-zone] .filters button[aria-pressed="true"],
 
 /* The native bar is hidden inside the sheet; ours floats above the edge. */
 .dialog-scroll {
-    max-height: 92vh;
-    max-height: 92dvh;
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
     overflow: auto;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
+    padding: 0;
+    background: var(--surface);
 }
 
 .dialog-scroll::-webkit-scrollbar {
@@ -3821,6 +3555,9 @@ body[data-zone] .filters button[aria-pressed="true"],
 
 .dialog-content {
     position: relative;
+    margin: 0;
+    padding: 0;
+    background: var(--surface);
 }
 
 /* Only while the player is open: extra scroll room sits behind the bar, and
@@ -3923,15 +3660,22 @@ body[data-zone] .filters button[aria-pressed="true"],
 /* With a trailer the X lives beside Share instead of over the player. */
 .dialog-tools .dialog-close-form {
     position: static;
+    min-height: 0;
+    padding: 0;
+    background: transparent;
+    border-bottom: 0;
 }
 
 .dialog-tools .dialog-close {
-    width: 2rem;
-    height: 2rem;
+    width: 1.35rem;
+    height: 1.35rem;
 }
 
 .dialog-copy {
     white-space: nowrap;
+    min-height: 2.2rem;
+    padding: 0.35rem 0.8rem;
+    box-sizing: border-box;
 }
 
 .dialog-pager {
@@ -3939,16 +3683,20 @@ body[data-zone] .filters button[aria-pressed="true"],
     align-items: center;
     justify-content: center;
     min-width: 7rem;
+    min-height: 2.2rem;
     gap: 0.2rem;
-    padding: 0.1rem 0.25rem;
+    padding: 0.1rem 0.35rem;
     border: 1px solid color-mix(in srgb, var(--card-accent) 55%, var(--line));
     border-radius: 999px;
     background: color-mix(in srgb, var(--card-accent) 10%, var(--surface));
     color: var(--text);
+    box-sizing: border-box;
 }
 
 .dialog-pager .dialog-chevron {
     color: var(--card-accent);
+    width: 1rem;
+    height: 1rem;
 }
 
 .dialog-step {
@@ -3970,17 +3718,48 @@ body[data-zone] .filters button[aria-pressed="true"],
     background: rgb(255 255 255 / 0.2);
 }
 
-.dialog-pager .dialog-chevron {
-    width: 1rem;
-    height: 1rem;
+/* A small, quiet top bar for the close button above the content (Steam-like). */
+.dialog-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    flex: 0 0 auto;
+    min-height: 1.8rem;
+    padding: 0.2rem 2rem;
+    background: #232323;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.dialog-bar-title {
+    margin: 0;
+    min-width: 0;
+    flex: 0 1 auto;
+    text-align: center;
+    color: rgba(255,255,255,0.78);
+    font-size: 0.72rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: 0.01em;
+}
+.dialog-bar .dialog-close-form,
+.image-lightbox .dialog-close-form {
+    position: absolute;
+    right: 0.35rem;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
 }
 
-/* Outside the scrolling content: the X stays pinned to the sheet's corner. */
-.dialog-close-form {
-    position: absolute;
-    top: 0.65rem;
-    right: 0.65rem;
-    z-index: 90;
+.dialog-bar .dialog-close {
+    color: rgba(255,255,255,0.72);
+}
+.dialog-bar .dialog-close:hover,
+.dialog-bar .dialog-close:focus-visible {
+    color: #fff;
+    background: rgba(255,255,255,0.1);
 }
 
 .dialog-arrow {
@@ -4024,56 +3803,59 @@ body[data-zone] .filters button[aria-pressed="true"],
     position: relative;
     display: grid;
     place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 1.35rem;
+    height: 1.35rem;
     padding: 0;
     border: 0;
-    border-radius: 50%;
-    background: rgb(23 48 79 / 0.62);
-    color: #fff;
+    border-radius: 0.35rem;
+    background: transparent;
+    color: color-mix(in srgb, var(--text) 45%, transparent);
     cursor: pointer;
-    transition: background 0.15s;
+    transition: color 0.15s, background-color 0.15s;
 }
 
-/* The disc stays small, but its tap target reaches the surrounding corners. */
+/* Keep the tap target a bit larger than the visible icon. */
 .dialog-close::before {
     content: "";
     position: absolute;
-    inset: -0.4rem;
+    inset: -0.35rem;
     border-radius: inherit;
 }
 
 .dialog-close svg {
     display: block;
-    width: 1rem;
-    height: 1rem;
+    width: 0.75rem;
+    height: 0.75rem;
     fill: none;
     stroke: currentColor;
-    stroke-width: 2.6;
+    stroke-width: 1.8;
     stroke-linecap: round;
 }
 
 .dialog-close:hover,
 .dialog-close:focus-visible {
-    background: rgb(23 48 79 / 0.85);
+    color: var(--text);
+    background: color-mix(in srgb, var(--text) 7%, transparent);
 }
 
 /* The image leads; the title and its links sit right underneath. */
 .dialog-hero {
     position: relative;
-    background: var(--surface);
+    margin: 0;
+    padding: 0;
+    background: #232323;
+    line-height: 0;
 }
-
-
-
+.dialog-hero > * { line-height: normal; }
 
 /* The heading fits its content: no empty band under a title without a role. */
 .dialog-heading {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
+    align-items: start;
     column-gap: 1rem;
-    padding: 1.15rem 1.5rem 0.25rem;
+    padding: 1rem 1.25rem 0.25rem;
+    background: var(--surface);
 }
 
 .dialog-title {
@@ -4182,7 +3964,7 @@ body[data-zone] .filters button[aria-pressed="true"],
 
 /* Compact sky-tinted pills close the sheet after the project information. */
 .dialog-links {
-    margin: 0 1.5rem 1.5rem;
+    margin: 0 1.25rem 1.25rem;
 }
 
 .dialog-links .actions {
@@ -4227,19 +4009,37 @@ body[data-zone] .filters button[aria-pressed="true"],
 }
 
 /* A short overview on the left; tags and extras get their own column. */
+.dialog-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
+    gap: 0;
+    align-items: start;
+    padding: 0;
+}
+.dialog-layout-media {
+    min-width: 0;
+    background: #232323;
+}
+.dialog-layout-info {
+    min-width: 0;
+    padding: 0.25rem 0 0;
+    border-left: 1px solid var(--line);
+    background: var(--surface);
+}
 .dialog-body {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    gap: 0.75rem 2rem;
-    padding: 0.25rem 1.5rem 1.5rem;
+    gap: 0.75rem;
+    padding: 0.25rem 1.25rem 1rem;
 }
 
 .dialog-block {
     min-width: 0;
 }
 
-.dialog-block h3 {
+.dialog-block h3,
+.dialog-links > h3 {
     margin: 0 0 0.4rem;
     color: var(--link);
     font-size: 0.75rem;
@@ -4278,16 +4078,121 @@ body[data-zone] .filters button[aria-pressed="true"],
     max-width: none;
 }
 
+.dialog-media-shell {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    border-radius: 0;
+    overflow: hidden;
+    background: #232323;
+    border: 0;
+}
+
 .dialog-media {
     position: relative;
     width: 100%;
     height: auto;
-    max-height: min(52vh, 30rem);
+    max-height: min(68vh, 46rem);
     aspect-ratio: 16 / 9;
     margin: 0;
     overflow: hidden;
-    background: var(--surface);
+    background: #232323;
 }
+.dialog-media-shell .dialog-media {
+    border: 0;
+    border-radius: 0;
+    max-height: min(68vh, 46rem);
+}
+
+.media-toolbar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    flex: 0 0 auto;
+    min-height: 1.8rem;
+    padding: 0.2rem 2rem;
+    background: #232323;
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+.media-toolbar-left {
+    position: absolute;
+    left: 0.35rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+.media-toolbar-count {
+    margin: 0;
+    text-align: center;
+    color: rgba(255,255,255,0.78);
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+.media-toolbar-count:empty { display: none; }
+.media-toolbar-actions {
+    position: absolute;
+    right: 0.35rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+}
+.media-tool {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 1.45rem;
+    height: 1.45rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.35rem;
+    background: transparent;
+    color: rgba(255,255,255,0.72);
+    cursor: pointer;
+    transition: color 0.15s, background-color 0.15s;
+}
+.media-tool:hover,
+.media-tool:focus-visible {
+    color: #fff;
+    background: rgba(255,255,255,0.1);
+}
+.media-tool .dialog-chevron { width: 0.85rem; height: 0.85rem; stroke-width: 1.8; }
+.media-tool .icon-exit { display: none; }
+.media-tool[aria-pressed="true"] .icon-enter { display: none; }
+.media-tool[aria-pressed="true"] .icon-exit { display: block; }
+.media-tool[hidden] { display: none !important; }
+
+.dialog-media-shell:fullscreen,
+.dialog-media-shell:-webkit-full-screen {
+    width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh;
+    border-radius: 0; border: 0; background: #232323;
+    display: flex; flex-direction: column;
+}
+.dialog-media-shell:fullscreen .dialog-media,
+.dialog-media-shell:-webkit-full-screen .dialog-media {
+    flex: 1 1 auto; height: auto !important; max-height: none !important; width: 100%; aspect-ratio: auto;
+}
+.dialog-media-shell:fullscreen .media-toolbar,
+.dialog-media-shell:-webkit-full-screen .media-toolbar {
+    display: flex !important;
+    flex: 0 0 auto;
+    background: #232323; border-top-color: rgba(255,255,255,0.08);
+}
+.dialog-media-shell:fullscreen .media-toolbar-count,
+.dialog-media-shell:-webkit-full-screen .media-toolbar-count,
+.dialog-media-shell:fullscreen .media-tool,
+.dialog-media-shell:-webkit-full-screen .media-tool { color: rgba(255,255,255,0.78); }
+.dialog-media-shell:fullscreen .media-tool:hover,
+.dialog-media-shell:-webkit-full-screen .media-tool:hover,
+.dialog-media-shell:fullscreen .media-tool:focus-visible,
+.dialog-media-shell:-webkit-full-screen .media-tool:focus-visible { color: #fff; background: rgba(255,255,255,0.1); }
 
 .dialog-media img,
 .dialog-media video {
@@ -4597,6 +4502,7 @@ body[data-zone] .filters button[aria-pressed="true"],
 .soundbar-info {
     flex: 1 1 auto;
     min-width: 0;
+    line-height: 1.25;
 }
 
 .soundbar-center {
@@ -4657,11 +4563,6 @@ body:has(> .soundbar:not([hidden])) {
 .soundbar-cover-link[hidden],
 .soundbar-cover[hidden] {
     display: none;
-}
-
-.soundbar-info {
-    min-width: 0;
-    line-height: 1.25;
 }
 
 .soundbar-title,
@@ -5202,29 +5103,6 @@ body:has(> .soundbar:not([hidden])) {
 .contact-form .button { grid-area: button; }
 .contact-form .form-note { grid-area: note; }
 
-.contact-card {
-    grid-area: card;
-    align-self: center;
-    display: grid;
-    align-content: center;
-    justify-items: center;
-    gap: 0.6rem;
-    width: 18rem;
-    margin: 0;
-    padding: 1rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--surface);
-}
-
-.contact-card .contact-email {
-    margin: 0;
-    color: var(--muted);
-    font-size: var(--step--1);
-    line-height: 1.35;
-    text-align: center;
-}
-
 .contact-email a {
     text-decoration: underline;
     text-decoration-color: transparent;
@@ -5278,12 +5156,6 @@ body:has(> .soundbar:not([hidden])) {
             "button"
             "note"
             "card";
-    }
-
-    .contact-card {
-        width: min(100%, 18rem);
-        align-self: center;
-        justify-self: center;
     }
 
     /* Phones get one generous card per row instead of a grid of thumbnails. */
@@ -5602,6 +5474,9 @@ main:has(.share-card) {
         border-radius: 1rem 1rem 0 0;
         box-shadow: 0 -12px 32px rgb(9 20 35 / 0.25);
         transform: none !important;
+        display: flex;
+        flex-wrap: wrap;
+        align-content: start;
     }
 
     /* The full selection is still readable inside the sheet, not in the bar. */
@@ -5613,13 +5488,6 @@ main:has(.share-card) {
         color: var(--muted);
         font-size: 0.75rem;
         font-weight: 700;
-    }
-
-    /* Flex keeps the tools and search pinned while the tinted blocks scroll. */
-    .filter-menu[open] .filter-sheet {
-        display: flex;
-        flex-wrap: wrap;
-        align-content: start;
     }
 
     .filter-toolbar,
@@ -5758,7 +5626,6 @@ main:has(.share-card) {
     .filter-bar .filter-external,
     .filter-bar .filter-shortcut,
     .filter-bar .filter-clear,
-    .filter-bar .bar-order,
     .filter-bar .filter-jump,
     .filter-bar .filter-undo {
         min-width: 1.55rem;
@@ -5767,7 +5634,6 @@ main:has(.share-card) {
     }
 
     .filter-bar .filter-clear,
-    .filter-bar .bar-order,
     .filter-bar .filter-jump {
         gap: 0;
     }
@@ -5777,7 +5643,6 @@ main:has(.share-card) {
     }
 
     .filter-bar .filter-clear-label,
-    .filter-bar .bar-order-label,
     .filter-bar .filter-jump span {
         position: absolute;
         width: 1px;
@@ -5789,28 +5654,6 @@ main:has(.share-card) {
     }
 
     /* The order chip must never become an empty square: icon plus short state. */
-    .filter-bar .bar-order {
-        width: 3.4rem;
-        gap: 0.15rem;
-        padding-inline: 0.25rem;
-        justify-content: flex-start;
-    }
-
-    .filter-bar .bar-order-icon {
-        flex: 0 0 auto;
-        width: var(--filter-icon);
-        height: var(--filter-icon);
-        margin-right: 0;
-    }
-
-    .filter-bar .bar-order-short {
-        display: inline;
-        font-size: 0.62rem;
-        font-weight: 800;
-        line-height: 1;
-        text-align: left;
-        white-space: nowrap;
-    }
 
     .view-switch {
         gap: 0.2rem;
@@ -5834,10 +5677,6 @@ main:has(.share-card) {
         overflow: hidden;
         clip-path: inset(50%);
         white-space: nowrap;
-    }
-
-    .filter-menu .menu-label-short {
-        display: inline;
     }
 
     /* The unified button has one short word, so its label never hides. */
@@ -5904,10 +5743,6 @@ main:has(.share-card) {
     /* Keep the tag grid on the same rhythm without shrinking its padding. */
     .filter-menu .filters.grouped-tags {
         gap: 0.2rem 0.35rem;
-    }
-
-    /* Two narrow columns keep every tag in view instead of stacking four. */
-    .filter-menu .filters.grouped-tags {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -5967,12 +5802,19 @@ main:has(.share-card) {
     /* Copy link and the pager share one tidy row under the title. */
     .dialog-tools {
         gap: 0.35rem;
+        align-items: stretch;
     }
 
     .dialog-copy {
-        width: 2.4rem;
+        min-width: 2.4rem;
+        min-height: 2.4rem;
         padding: 0;
         justify-content: center;
+    }
+
+    .dialog-pager {
+        min-width: 7rem;
+        min-height: 2.4rem;
     }
 
     .dialog-copy-label {
@@ -6066,10 +5908,6 @@ main:has(.share-card) {
     white-space: nowrap;
 }
 
-.lightbox .pixel-img {
-    image-rendering: pixelated;
-}
-
 /* "All" is a single flat shelf: every card together, with no category heads.
    "None" restores the grouped view with the heads visible. */
 .flat {
@@ -6122,9 +5960,11 @@ main:has(.share-card) {
 .group-badge {
     grid-column: 1;
     justify-self: end;
-    /* Align to the text line, not to the h2 box that also contains the underline. */
     align-self: start;
     margin-top: 0.1rem;
+    display: inline-flex;
+    align-items: center;
+    color: var(--ink);
 }
 
 .group-head h2 {
@@ -6156,12 +5996,6 @@ main:has(.share-card) {
 .group-head.tone-mid { --ink: var(--zone-accent-mid); }
 .group-head.tone-deep { --ink: var(--zone-accent-deep); }
 
-.group-badge {
-    display: inline-flex;
-    align-items: center;
-    color: var(--ink);
-}
-
 .group-badge .icon {
     width: 1.1rem;
     height: 1.1rem;
@@ -6187,6 +6021,7 @@ main:has(.share-card) {
     flex: 0 0 100%;
     width: 100%;
     margin: 0 0 -0.5rem;
+    grid-column: 1 / -1;
 }
 
 .group .cards,
@@ -6391,11 +6226,6 @@ button.focus-quiet:focus-visible {
         padding-inline: 0.75em;
     }
 
-    /* The order chip needs its width for the icon plus the short state. */
-    .filter-bar .bar-order {
-        padding-inline: 0.25rem;
-    }
-
     /* Icon-only controls get fixed boxes; text labels keep their natural width. */
     .header-share,
     .header-help,
@@ -6405,9 +6235,6 @@ button.focus-quiet:focus-visible {
     .filter-bar .filter-clear,
     .filter-bar .filter-jump,
     .filter-bar .filter-undo,
-    .filter-sheet .filter-only,
-    .filter-sheet .filter-compact,
-    .filter-sheet .filter-list,
     .filter-sheet .filter-reset,
     .dialog-step,
     .media-arrow,
@@ -6418,10 +6245,6 @@ button.focus-quiet:focus-visible {
         padding: 0;
     }
 
-    .filter-bar .bar-order-label,
-    .filter-sheet .filter-only .filter-only-label,
-    .filter-sheet .filter-compact .filter-compact-label,
-    .filter-sheet .filter-list .filter-list-label,
     .filter-sheet .filter-reset .filter-reset-label {
         position: absolute;
         width: 1px;
@@ -6431,18 +6254,10 @@ button.focus-quiet:focus-visible {
         white-space: nowrap;
     }
 
-    .filter-sheet .filter-compact .icon,
-    .filter-sheet .filter-list .icon,
     .filter-bar .filter-jump .icon {
         width: 1rem;
         height: 1rem;
         margin-right: 0;
-    }
-
-    .filter-sheet .filter-only::before {
-        content: "◎";
-        font-size: 1rem;
-        line-height: 1;
     }
 
     .tag-text-button,
@@ -6480,6 +6295,7 @@ button.focus-quiet:focus-visible {
 
     .filter-bar {
         gap: 0.35rem;
+        --filter-icon: 1.1rem;
     }
 
     .filter-tray {
@@ -6492,13 +6308,8 @@ button.focus-quiet:focus-visible {
         gap: 0.3rem;
     }
 
-    .filter-bar {
-        --filter-icon: 1.1rem;
-    }
-
     .filter-bar .filter-clear,
     .filter-bar .filter-undo,
-    .filter-bar .bar-order,
     .filter-bar .filter-result {
         font-size: 0.78rem;
     }
@@ -6626,10 +6437,6 @@ button.focus-quiet:focus-visible {
         justify-content: center;
     }
 
-    .card-details-label {
-        display: none;
-    }
-
     .card-details .icon {
         width: 1rem;
         height: 1rem;
@@ -6680,4 +6487,1690 @@ button.focus-quiet:focus-visible {
     .audio-card {
         box-shadow: 0 0 0 1px var(--text);
     }
+}
+
+/* Keep top-bar close button pinned right in fullscreen/cinema too. */
+.image-lightbox .lightbox-bar,
+.dialog-bar,
+.image-lightbox .lightbox-bottom-bar,
+.media-toolbar {
+    position: relative;
+}
+
+.image-lightbox .lightbox-bar .dialog-close-form,
+.dialog-bar .dialog-close-form {
+    position: absolute;
+    right: 0.35rem;
+    left: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
+}
+
+.image-lightbox:fullscreen .lightbox-bar,
+.image-lightbox:-webkit-full-screen .lightbox-bar,
+.dialog-media-shell:fullscreen .dialog-bar,
+.dialog-media-shell:-webkit-full-screen .dialog-bar {
+    position: relative;
+    justify-content: center;
+}
+.image-lightbox:fullscreen .lightbox-bar-title,
+.image-lightbox:-webkit-full-screen .lightbox-bar-title {
+    text-align: center;
+}
+.image-lightbox:fullscreen .lightbox-bar .dialog-close-form,
+.image-lightbox:-webkit-full-screen .lightbox-bar .dialog-close-form {
+    position: absolute;
+    right: 0.35rem;
+    left: auto;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.image-lightbox:fullscreen .lightbox-bottom-bar,
+.image-lightbox:-webkit-full-screen .lightbox-bottom-bar {
+    background: #232323;
+    border-top-color: rgba(255,255,255,0.08);
+}
+.image-lightbox:fullscreen .lightbox-bar,
+.image-lightbox:-webkit-full-screen .lightbox-bar {
+    background: #232323;
+    border-bottom-color: rgba(255,255,255,0.08);
+}
+.image-lightbox:fullscreen .lightbox-stage,
+.image-lightbox:-webkit-full-screen .lightbox-stage {
+    background: #1a1a1a;
+}
+
+/* Steam-like thumbnail strip under the main media. */
+.media-strip {
+    display: flex;
+    gap: 0.35rem;
+    padding: 0.5rem 0.35rem 0.6rem;
+    background: #232323;
+    border-top: 1px solid rgba(255,255,255,0.08); --thumb-w: 7.25rem; align-items: flex-start; padding-bottom: 0.15rem;
+}
+.media-strip-track {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 0.4rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #4b4f56 #1a1a1a;
+    padding-bottom: 0.35rem;
+}
+.media-strip-track::-webkit-scrollbar {
+    height: 0.5rem;
+}
+.media-strip-track::-webkit-scrollbar-track {
+    background: #1a1a1a;
+    border-radius: 999px;
+}
+.media-strip-track::-webkit-scrollbar-thumb {
+    background: #4b4f56;
+    border-radius: 999px;
+}
+.media-strip-track::-webkit-scrollbar-thumb:hover {
+    background: #6b717a;
+}
+/* Steam-like step buttons at both ends of the thumbnails. */
+.media-strip-arrow {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.2rem;
+    background: #1a1a1a;
+    color: rgba(255,255,255,0.7);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+.media-strip-arrow:hover,
+.media-strip-arrow:focus-visible {
+    background: #3a3a3a;
+    color: #fff;
+}
+.media-strip-arrow svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.media-thumb {
+    flex: 0 0 auto;
+    width: 7.25rem;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 0.2rem;
+    background: #1a1a1a;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    opacity: 0.72;
+    transition: opacity 0.15s, border-color 0.15s;
+}
+.media-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.media-thumb:hover,
+.media-thumb:focus-visible {
+    opacity: 1;
+}
+.media-thumb.is-active {
+    border-color: rgba(255,255,255,0.92);
+    opacity: 1;
+}
+.media-thumb-badge {
+    position: absolute;
+    right: 0.25rem;
+    bottom: 0.25rem;
+    display: grid;
+    place-items: center;
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 999px;
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+}
+.media-thumb-badge svg {
+    width: 0.65rem;
+    height: 0.65rem;
+    fill: currentColor;
+}
+
+@media (max-width: 980px) {
+    .dialog-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .dialog-layout-info {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+    }
+    .dialog-media {
+        max-height: min(56vh, 30rem);
+    }
+    .dialog-media-shell .dialog-media {
+        max-height: min(56vh, 30rem);
+    }
+}
+@media (max-width: 700px) {
+    .media-thumb { width: 5.5rem; }
+}
+
+/* ---------- Project dialog: Steam-like top bar, links and viewers ---------- */
+
+/* Top bar: share and project pager on the left, title in the middle, X on the right. */
+.project-dialog .dialog-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.4rem;
+    padding: 0.3rem 2.4rem 0.3rem 0.6rem;
+}
+.project-dialog .dialog-bar-left {
+    min-width: 0;
+    justify-self: start;
+}
+.project-dialog .dialog-bar-title {
+    grid-column: 2;
+}
+.project-dialog .dialog-bar .dialog-tools {
+    gap: 0.4rem;
+}
+.project-dialog .dialog-bar .dialog-copy,
+.project-dialog .dialog-bar .dialog-pager {
+    min-height: 1.75rem;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.85);
+    font-size: 0.75rem;
+}
+.project-dialog .dialog-bar .dialog-copy {
+    border-color: var(--media-line);
+    background: var(--media-deep);
+    width: 1.9rem;
+    min-width: 0;
+    height: 1.9rem;
+    min-height: 0;
+    padding: 0;
+    justify-content: center;
+    border-radius: 0.3rem;
+    border: 0;
+}
+.project-dialog .dialog-bar .dialog-copy:hover,
+.project-dialog .dialog-bar .dialog-copy:focus-visible {
+    border-color: rgba(255,255,255,0.4);
+    color: #fff;
+    background: var(--media-raised);
+}
+.project-dialog .dialog-bar .dialog-pager {
+    grid-column: 2;
+    justify-self: center;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    max-width: min(40rem, 100%);
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+}
+.project-dialog .dialog-bar .dialog-pager .dialog-chevron {
+    width: 0.95rem;
+    height: 0.95rem;
+    color: #fff;
+}
+.project-dialog .dialog-bar .dialog-step {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+.project-dialog .dialog-bar .dialog-step:hover,
+.project-dialog .dialog-bar .dialog-step:focus-visible {
+    background: rgb(255 255 255 / 0.12);
+}
+.project-dialog .dialog-bar .dialog-counter {
+    font-variant-numeric: tabular-nums;
+    flex: 0 0 auto;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    padding: 0;
+    background: transparent;
+    color: rgb(255 255 255 / 0.7);
+}
+
+/* Links: full labels, two per row, like the store buttons beside a Steam page. */
+.project-dialog .dialog-links .actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 0.5rem;
+}
+.project-dialog .dialog-links .actions > li {
+    max-width: none;
+}
+.project-dialog .dialog-links .button {
+    justify-content: flex-start;
+    min-height: 2.3rem;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+}
+
+/* Related projects close the info column instead of sitting under the media. */
+.dialog-layout-info .dialog-related {
+    margin: 0 1.25rem 1.25rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+}
+
+/* Full screen from the card: only the picture and the arrows, nothing else. */
+.dialog-media-shell:fullscreen,
+.dialog-media-shell:-webkit-full-screen {
+    background: #000;
+}
+.dialog-media-shell:fullscreen .media-toolbar,
+.dialog-media-shell:-webkit-full-screen .media-toolbar,
+.dialog-media-shell:fullscreen .media-strip,
+.dialog-media-shell:-webkit-full-screen .media-strip,
+.dialog-media-shell:fullscreen .media-count,
+.dialog-media-shell:-webkit-full-screen .media-count,
+.dialog-media-shell:fullscreen .media-backdrop,
+.dialog-media-shell:-webkit-full-screen .media-backdrop {
+    display: none !important;
+}
+.dialog-media-shell:fullscreen .dialog-media,
+.dialog-media-shell:-webkit-full-screen .dialog-media {
+    height: 100vh !important;
+    background: #000;
+}
+.dialog-media-shell:fullscreen .dialog-media :is(img, video),
+.dialog-media-shell:-webkit-full-screen .dialog-media :is(img, video) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Full screen from the cinema view: the stage alone, same clean look. */
+.image-lightbox .lightbox-stage:fullscreen,
+.image-lightbox .lightbox-stage:-webkit-full-screen {
+    display: grid;
+    place-items: center;
+    width: 100vw;
+    height: 100vh;
+    background: #000;
+    box-sizing: border-box;
+    padding-bottom: var(--fs-bar);
+}
+.image-lightbox .lightbox-stage:fullscreen :is(.lightbox-image, .lightbox-video),
+.image-lightbox .lightbox-stage:-webkit-full-screen :is(.lightbox-image, .lightbox-video) {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    object-fit: contain;
+    cursor: default;
+    height: calc(100vh - var(--fs-bar)) !important;
+    max-height: calc(100vh - var(--fs-bar)) !important;
+}
+
+.image-lightbox .lightbox-stage:fullscreen > video,
+.image-lightbox .lightbox-stage:-webkit-full-screen > video {
+    background: #000;
+}
+
+/* The X of the cinema view sits at the right end of its bar, like the card's. */
+.image-lightbox .lightbox-bar {
+    position: relative;
+}
+.image-lightbox .lightbox-bar .lightbox-close {
+    position: absolute;
+    right: 0.35rem;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Cinema button in the cinema view's bottom bar, beside full screen: leaves the view. */
+.image-lightbox .lightbox-cinema {
+    position: absolute;
+    right: 2.1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 1.45rem;
+    height: 1.45rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.35rem;
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+.image-lightbox .lightbox-cinema:hover,
+.image-lightbox .lightbox-cinema:focus-visible {
+    background: rgba(255,255,255,0.22);
+}
+.image-lightbox .lightbox-cinema .dialog-chevron {
+    width: 0.85rem;
+    height: 0.85rem;
+    stroke-width: 1.8;
+}
+
+@media (max-width: 700px) {
+    .project-dialog .dialog-bar-title {
+        display: none;
+    }
+    .project-dialog .dialog-bar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ---------- Media viewers: tall arrows on hover, Steam-like full screen tools ---------- */
+
+/* Taller chevrons so the arrows read clearly over any picture. */
+.dialog-media .media-arrow,
+.image-lightbox .lightbox-arrow {
+    top: 0;
+    bottom: 0;
+    width: 4rem;
+    height: auto;
+    opacity: 0;
+    transition: opacity 0.2s, color 0.15s;
+}
+.dialog-media .media-arrow .tall-chevron,
+.image-lightbox .lightbox-arrow .tall-chevron {
+    width: 2.8rem;
+    height: 4.2rem;
+    stroke-width: 2.6;
+    filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.55));
+}
+
+/* The arrows (and the full-screen tools) appear only while the pointer is over the picture. */
+.dialog-media:hover .media-arrow,
+.dialog-media .media-arrow:focus-visible,
+.image-lightbox .lightbox-stage:hover .lightbox-arrow,
+.image-lightbox .lightbox-arrow:focus-visible {
+    opacity: 1;
+}
+
+/* Touch screens have no hover: keep them visible there. */
+@media (hover: none) {
+    .dialog-media .media-arrow,
+    .image-lightbox .lightbox-arrow {
+        opacity: 1;
+    }
+}
+
+/* Clicking the picture opens the cinema view. */
+.dialog-media img[data-media-slide] {
+    cursor: pointer;
+}
+.dialog-media-shell:fullscreen .dialog-media img[data-media-slide],
+.dialog-media-shell:-webkit-full-screen .dialog-media img[data-media-slide] {
+    cursor: default;
+}
+
+/* Cinema view and exit full screen, bottom right, only in full screen. */
+.fs-controls {
+    display: none;
+}
+.dialog-media-shell:fullscreen .fs-controls,
+.dialog-media-shell:-webkit-full-screen .fs-controls,
+.image-lightbox .lightbox-stage:fullscreen .fs-controls,
+.image-lightbox .lightbox-stage:-webkit-full-screen .fs-controls {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 7;
+    display: flex;
+    gap: 0.4rem;
+    padding: 0.3rem;
+    border-radius: 0.5rem;
+    background: rgb(0 0 0 / 0.55);
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+.dialog-media-shell:fullscreen .dialog-media:hover .fs-controls,
+.dialog-media-shell:-webkit-full-screen .dialog-media:hover .fs-controls,
+.dialog-media-shell:fullscreen .fs-controls:focus-within,
+.image-lightbox .lightbox-stage:fullscreen:hover .fs-controls,
+.image-lightbox .lightbox-stage:-webkit-full-screen:hover .fs-controls,
+.image-lightbox .lightbox-stage:fullscreen .fs-controls:focus-within {
+    opacity: 1;
+}
+@media (hover: none) {
+    .dialog-media-shell:fullscreen .fs-controls,
+    .image-lightbox .lightbox-stage:fullscreen .fs-controls {
+        opacity: 1;
+    }
+}
+.fs-controls .fs-tool {
+    color: rgba(255,255,255,0.85);
+    width: 1.9rem;
+    height: 1.9rem;
+}
+.fs-controls .fs-tool:hover,
+.fs-controls .fs-tool:focus-visible {
+    color: #fff;
+    background: rgba(255,255,255,0.15);
+}
+.fs-controls .fs-tool .dialog-chevron {
+    width: 1.05rem;
+    height: 1.05rem;
+}
+.fs-controls .fs-tool[hidden] {
+    display: none;
+}
+
+/* Full screen: a slim bar under the media holds the tools, so they never cover a video's own controls. */
+.dialog-media-shell:fullscreen,
+.dialog-media-shell:-webkit-full-screen,
+.image-lightbox .lightbox-stage:fullscreen,
+.image-lightbox .lightbox-stage:-webkit-full-screen {
+    --fs-bar: 2.6rem;
+}
+.dialog-media-shell:fullscreen .dialog-media :is(img, video),
+.dialog-media-shell:-webkit-full-screen .dialog-media :is(img, video) {
+    height: calc(100% - var(--fs-bar));
+}
+.dialog-media-shell:fullscreen .fs-controls,
+.dialog-media-shell:-webkit-full-screen .fs-controls,
+.image-lightbox .lightbox-stage:fullscreen .fs-controls,
+.image-lightbox .lightbox-stage:-webkit-full-screen .fs-controls {
+    inset: auto 0 0 0;
+    height: var(--fs-bar);
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 0.6rem;
+    border-radius: 0;
+    background: #16191f;
+    border-top: 1px solid rgb(255 255 255 / 0.06);
+    opacity: 1;
+}
+
+/* The whole media area takes a dark tint of its zone colour: green for games, purple for code... */
+.project-dialog,
+.image-lightbox {
+    --media-bg: color-mix(in srgb, var(--card-accent, var(--zone-accent)) 24%, #15171a);
+    --media-deep: color-mix(in srgb, var(--card-accent, var(--zone-accent)) 16%, #0f1012);
+    --media-raised: color-mix(in srgb, var(--card-accent, var(--zone-accent)) 34%, #24272b);
+    --media-line: color-mix(in srgb, var(--card-accent, var(--zone-accent)) 30%, rgb(255 255 255 / 0.08));
+}
+.project-dialog .dialog-media-shell,
+.project-dialog .dialog-media,
+.project-dialog .media-toolbar,
+.project-dialog .media-strip {
+    background: var(--media-bg);
+}
+.project-dialog .media-toolbar,
+.project-dialog .media-strip {
+    border-top-color: var(--media-line);
+}
+.project-dialog .media-thumb,
+.project-dialog .media-strip-arrow {
+    background: var(--media-deep);
+}
+.project-dialog .media-strip-arrow:hover,
+.project-dialog .media-strip-arrow:focus-visible {
+    background: color-mix(in srgb, var(--card-accent, var(--zone-accent)) 80%, #2a2d31);
+}
+.project-dialog .media-thumb.is-active {
+    border-color: color-mix(in srgb, var(--card-accent, var(--zone-accent)) 35%, #fff);
+}
+.project-dialog .media-strip-track {
+    scrollbar-color: var(--media-raised) var(--media-deep);
+}
+.project-dialog .media-strip-track::-webkit-scrollbar-track {
+    background: var(--media-deep);
+}
+.project-dialog .media-strip-track::-webkit-scrollbar-thumb {
+    background: var(--media-raised);
+}
+.project-dialog .media-strip-track::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--card-accent, var(--zone-accent)) 50%, #3a3d42);
+}
+.image-lightbox .lightbox-bar,
+.image-lightbox .lightbox-bottom-bar,
+.image-lightbox .lightbox-stage,
+.image-lightbox:fullscreen .lightbox-bar,
+.image-lightbox:fullscreen .lightbox-bottom-bar,
+.image-lightbox:fullscreen .lightbox-stage {
+    background: var(--media-bg);
+}
+.image-lightbox .lightbox-bar {
+    border-bottom-color: var(--media-line);
+}
+.image-lightbox .lightbox-bottom-bar {
+    border-top-color: var(--media-line);
+}
+/* Full screen stays black around the picture; only its slim tool bar is tinted. */
+.dialog-media-shell:fullscreen .dialog-media,
+.dialog-media-shell:-webkit-full-screen .dialog-media,
+.image-lightbox .lightbox-stage:fullscreen,
+.image-lightbox .lightbox-stage:-webkit-full-screen {
+    background: #000;
+}
+.dialog-media-shell:fullscreen .fs-controls,
+.dialog-media-shell:-webkit-full-screen .fs-controls,
+.image-lightbox .lightbox-stage:fullscreen .fs-controls,
+.image-lightbox .lightbox-stage:-webkit-full-screen .fs-controls {
+    background: var(--media-bg);
+    border-top-color: var(--media-line);
+}
+
+/* Top bar: zone tint like the media below, and the project arrows framing the title in the middle. */
+.project-dialog .dialog-bar {
+    background: var(--media-bg);
+    border-bottom-color: var(--media-line);
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr);
+}
+.project-dialog .dialog-bar .dialog-bar-title {
+    grid-column: auto;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.88);
+}
+.project-dialog .dialog-bar .dialog-step {
+    flex: 0 0 auto;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 0.3rem;
+    background: var(--media-deep);
+}
+.project-dialog .dialog-bar .dialog-step[hidden],
+.project-dialog .dialog-bar .dialog-counter[hidden] {
+    display: none;
+}
+@media (max-width: 700px) {
+    .project-dialog .dialog-bar {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+}
+
+/* Audio sheets: the track list sits under the cover and text with its own breathing room. */
+.project-dialog .dialog-player-block {
+    margin: 0;
+    padding: 1rem 1.5rem 1.4rem;
+    border-top: 1px solid var(--line);
+}
+@media (max-width: 700px) {
+    .project-dialog .dialog-player-block {
+        padding-inline: 1.25rem;
+    }
+}
+
+/* Thumbnail strip arrows: filled with the zone colour so they read as buttons, not gaps. */
+.project-dialog .media-strip-arrow {
+    background: color-mix(in srgb, var(--card-accent, var(--zone-accent)) 55%, #1f2226);
+    color: #fff;
+}
+.project-dialog .dialog-bar .dialog-copy .icon {
+    width: 0.95rem;
+    height: 0.95rem;
+    margin: 0;
+}
+.project-dialog .dialog-bar .dialog-copy-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+/* Equal side columns and padding keep the arrows and title truly centred, on phones too. */
+.project-dialog .dialog-bar,
+.project-dialog .dialog-bar:is(*) {
+    grid-template-columns: minmax(2.4rem, 1fr) minmax(0, auto) minmax(2.4rem, 1fr);
+    padding-inline: 0.6rem;
+}
+
+/* Filter tray docked to the header, like a store sub-menu: no gap, square top, rounded bottom. */
+main:has(> .filter-bar) {
+    padding-top: 0;
+}
+.filter-bar {
+    margin-top: 0;
+}
+.filter-bar .filter-tray {
+    border-top: 0;
+    border-radius: 0 0 var(--radius) var(--radius);
+}
+@media (max-width: 700px) {
+    .filter-bar .filter-tray {
+        border-radius: 0 0 0.8rem 0.8rem;
+    }
+}
+
+/* The media column runs the full height of the sheet in the zone tint, so a single short picture never leaves white below. */
+.project-dialog .dialog-layout {
+    align-items: stretch;
+}
+.project-dialog .dialog-layout-media {
+    background: var(--media-bg);
+}
+
+/* A clearer close button: same square as the other bar tools, red on hover like a window close. */
+.project-dialog .dialog-bar .dialog-close {
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.3rem;
+    background: var(--media-deep);
+    color: #fff;
+    opacity: 1;
+}
+.project-dialog .dialog-bar .dialog-close svg {
+    width: 1rem;
+    height: 1rem;
+    stroke: currentColor;
+    stroke-width: 2.4;
+}
+.project-dialog .dialog-bar .dialog-close:hover,
+.project-dialog .dialog-bar .dialog-close:focus-visible {
+    background: #c62f2f;
+    color: #fff;
+}
+
+/* The docked tray runs edge to edge under the header; its controls stay aligned with the content.
+   The full-width colour is a layer behind the tray, so menus that drop from it are never cut. */
+.filter-bar .filter-tray,
+html.is-filter-scrolled main:not([hidden]) .filter-bar .filter-tray {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+.filter-bar .filter-tray::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(50% - 50vw) 0;
+    z-index: -1;
+    background: color-mix(in srgb, var(--zone-accent) var(--zone-tray-tint, 24%), var(--surface));
+    pointer-events: none;
+}
+html.is-filter-scrolled main:not([hidden]) .filter-bar .filter-tray::before {
+    box-shadow: 0 4px 14px rgb(23 48 79 / 0.12);
+}
+html:has(.filter-bar),
+body:has(.filter-bar) {
+    overflow-x: clip;
+}
+@media (max-width: 700px) {
+    .filter-bar .filter-tray {
+        border-radius: 0;
+    }
+}
+
+/* ---------- Light refresh: near-white pages with a hint of the section colour; strong colour only in details ----------
+   Only the section pages; Home, Share and Contact keep the original sky blue. */
+html:has(body[data-zone]) {
+    --bg: #f3f7fb;
+    --line: #d9e4ef;
+    --sky-soft: #e3f1fd;
+    --block-sky: #f2f8fe;
+    --shadow: 0 1px 2px rgb(23 48 79 / 0.05), 0 6px 18px rgb(23 48 79 / 0.07);
+}
+html:has(body[data-zone]) { --zone-tray-tint: 13%; }
+html:has(body[data-zone="game"])  { --page-bg: color-mix(in srgb, var(--zone-game) 5%, #fbfcfd); }
+html:has(body[data-zone="code"])  { --page-bg: color-mix(in srgb, var(--zone-code) 5%, #fbfcfd); }
+html:has(body[data-zone="art"])   { --page-bg: color-mix(in srgb, var(--zone-art) 5%, #fbfcfd); }
+html:has(body[data-zone="audio"]) { --page-bg: color-mix(in srgb, var(--zone-audio) 5%, #fbfcfd); }
+html:has(body[data-zone]) { --zone-tray-tint: 18%; }
+/* Strong colour lives in the details: a clear zone stripe across the top of every card. */
+:is(.card, .games .game, .audio-card, .gallery > li) {
+    border-top: 3px solid var(--card-accent, var(--zone-accent));
+}
+
+/* ---------- Lighter grid cards: picture, title, one line and a few tags ----------
+   The whole card opens the details, so the Details pill is only kept for keyboards,
+   and the link icons float over the picture on hover instead of taking a row. */
+:is(.card, .games .game):has(.card-links) {
+    position: relative;
+    cursor: pointer;
+}
+:is(.card, .games .game) .card-links {
+    margin: 0;
+}
+:is(.card, .games .game) .card-links .card-details {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+:is(.card, .games .game):has(.card-details:focus-visible) {
+    outline: 3px solid var(--card-accent, var(--zone-accent));
+    outline-offset: 2px;
+}
+@media (hover: hover) {
+    :is(.card, .games .game) .card-links {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.5rem;
+        z-index: 3;
+        display: flex;
+        gap: 0.25rem;
+        padding: 0.25rem;
+        border-radius: 999px;
+        background: rgb(255 255 255 / 0.92);
+        box-shadow: 0 2px 10px rgb(23 48 79 / 0.25);
+        backdrop-filter: blur(4px);
+        opacity: 0;
+        transform: translateY(-0.2rem);
+        transition: opacity 0.15s, transform 0.15s;
+        pointer-events: none;
+    }
+    :is(.card, .games .game):is(:hover, :focus-within) .card-links {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+    }
+    :is(.card, .games .game) .card-links .icon-link {
+        width: 1.75rem;
+        height: 1.75rem;
+        border: 0;
+        background: transparent;
+    }
+    :is(.card, .games .game) .card-links .icon-link:hover,
+    :is(.card, .games .game) .card-links .icon-link:focus-visible {
+        background: color-mix(in srgb, var(--link-color, var(--card-accent)) 16%, transparent);
+    }
+    :is(.card, .games .game) .card-links:not(:has(.icon-link)) {
+        display: none;
+    }
+}
+/* On touch screens the card itself is the button; links live inside the details. */
+@media (hover: none) {
+    :is(.card, .games .game) .card-links > li:not(:has(.card-details)) {
+        display: none;
+    }
+}
+/* No "+…" chip on the grid: the full tag list is one tap away in the details. */
+:is(.card, .games .game, .audio-card, .gallery > li) .tag-strip .tag-overflow-item {
+    display: none;
+}
+@media (hover: hover) {
+    /* The floating overlay has room for every link, so no +/− toggle there. */
+    :is(.card, .games .game) .card-links > li[hidden]:not(.link-overflow-item):not(:has(.card-details)) {
+        display: flex !important;
+    }
+    :is(.card, .games .game) .card-links .link-overflow-item {
+        display: none !important;
+    }
+}
+
+/* ---------- Grids: a centred block whose last row starts on the left, like a store shelf ---------- */
+.flat,
+.group .cards,
+.group .games,
+.group .gallery,
+.group .audio-grid {
+    --shelf-card: var(--card);
+    --shelf-max: var(--card);
+}
+body[data-zone="audio"] :is(.flat, .group .audio-grid) {
+    --shelf-card: var(--audio-card);
+    --shelf-max: var(--audio-card);
+}
+.flat,
+.group:not(.flat .group) :is(.cards, .games, .gallery, .audio-grid) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--shelf-card)), var(--shelf-max)));
+    justify-content: center;
+    align-items: stretch;
+}
+.flat > *,
+.group :is(.cards, .games, .gallery, .audio-grid) > * {
+    width: auto;
+    max-width: none;
+    min-width: 0;
+}
+@media (max-width: 700px) {
+    .flat,
+    .group :is(.cards, .games, .gallery, .audio-grid) {
+        --shelf-max: 1fr;
+    }
+}
+
+/* ---------- Home: About me as short facts ---------- */
+.about .about-lead {
+    margin: 0 0 1rem;
+    font-size: var(--step-1);
+    line-height: 1.5;
+}
+.about .about-facts {
+    display: grid;
+    gap: 0.7rem;
+    margin: 0 0 1.25rem;
+}
+.about .about-facts > div {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--line);
+}
+.about .about-facts dt {
+    color: var(--link);
+    font-weight: 800;
+}
+.about .about-facts dd {
+    margin: 0;
+    line-height: 1.55;
+}
+@media (max-width: 560px) {
+    .about .about-facts > div {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.15rem;
+    }
+}
+
+/* ---------- Home: Tools I use ---------- */
+.tools-used .tools-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1rem;
+}
+.tools-used .tools-group {
+    padding: 1rem 1.1rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+.tools-used h3 {
+    margin: 0 0 0.7rem;
+    color: var(--link);
+    font-size: var(--step-0);
+}
+.tools-used ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.tools-used li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.65rem 0.3rem 0.45rem;
+    border: 1px solid color-mix(in srgb, var(--tool-color) 30%, var(--line));
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--tool-color) 7%, var(--surface));
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+.tools-used li .icon {
+    width: 1.05rem;
+    height: 1.05rem;
+    color: var(--tool-color);
+    fill: currentColor;
+}
+
+.tools-used li[data-tool="unity"] { --tool-color: #24292e; }
+.tools-used li[data-tool="unreal"] { --tool-color: #111827; }
+.tools-used li[data-tool="blueprints"] { --tool-color: #111827; }
+.tools-used li[data-tool="csharp"] { --tool-color: #68217a; }
+.tools-used li[data-tool="cplusplus"] { --tool-color: #00599c; }
+.tools-used li[data-tool="dotnet"] { --tool-color: #512bd4; }
+.tools-used li[data-tool="opengl"] { --tool-color: #5586a4; }
+.tools-used li[data-tool="blender"] { --tool-color: #e2761b; }
+.tools-used li[data-tool="photoshop"] { --tool-color: #31a8ff; }
+.tools-used li[data-tool="illustrator"] { --tool-color: #ff9a00; }
+.tools-used li[data-tool="flstudio"] { --tool-color: #f47b20; }
+.tools-used li[data-tool="git"] { --tool-color: #f05033; }
+.tools-used li[data-tool="github"] { --tool-color: #24292f; }
+
+/* ---------- Contact: a title, one centred panel and the other ways to reach me underneath ---------- */
+.contact-page {
+    margin: 1.5rem auto 2.5rem;
+    width: min(100%, 60rem);
+}
+.contact-head {
+    margin-bottom: 1.25rem;
+    text-align: center;
+}
+.contact-head h1 {
+    margin: 0 0 0.4rem;
+    font-size: var(--step-3);
+}
+.contact-head p {
+    margin: 0 auto;
+    max-width: 32rem;
+    color: var(--muted);
+    line-height: 1.5;
+}
+.contact-page .contact-form,
+.contact-page .contact-form:is(*) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "name"
+        "message"
+        "button"
+        "note"
+        "card";
+    gap: 0.9rem;
+    padding: 1.4rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+.contact-page .contact-form textarea {
+    min-height: 9rem;
+}
+.contact-page .contact-form .button {
+    justify-self: start;
+}
+.contact-page .contact-form .form-note {
+    margin: -0.3rem 0 0;
+}
+@media (max-width: 36rem) {
+    .contact-page .contact-form {
+        padding: 1rem;
+    }
+    .contact-page .contact-form .button {
+        justify-self: stretch;
+        justify-content: center;
+    }
+}
+
+/* ---------- Open card: almost the whole screen on computers, the whole screen on phones ---------- */
+.project-dialog {
+    width: min(100vw - 2rem, 100rem);
+    max-width: min(100vw - 2rem, 100rem);
+    max-height: calc(100dvh - 2rem);
+}
+@media (max-width: 700px) {
+    .project-dialog,
+    .project-dialog[open] {
+        width: 100vw;
+        max-width: 100vw;
+        height: 100dvh;
+        max-height: 100dvh;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+    }
+}
+
+/* ---------- Section pages: a short title and one line of context under the filter bar ---------- */
+.page-head {
+    margin: 1.75rem 0 1.5rem;
+}
+.page-head h1 {
+    margin: 0 0 0.3rem;
+    color: var(--text);
+    font-size: var(--step-3);
+    line-height: 1.1;
+}
+.page-head p {
+    max-width: 44rem;
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--step-1);
+    line-height: 1.45;
+}
+.page-head h1::after {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: 0.25rem;
+    margin-top: 0.45rem;
+    border-radius: 999px;
+    background: var(--page-accent, var(--link));
+}
+.filter-bar + .page-head {
+    margin-top: 0;
+}
+
+/* ---------- Games: featured banner above the shelf ---------- */
+.featured-banner {
+    --card-accent: var(--zone-game);
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    margin: 0 0 2rem;
+    overflow: hidden;
+    border-top: 3px solid var(--card-accent);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+}
+.featured-media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #000;
+}
+.featured-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.featured-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 1.5rem 1.75rem;
+}
+.featured-kicker {
+    margin: 0;
+    color: var(--card-accent);
+    font-size: var(--step--1);
+    font-weight: 800;
+}
+.featured-body h2 {
+    margin: 0;
+    font-size: var(--step-2);
+    line-height: 1.15;
+}
+.featured-meta {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--step--1);
+}
+.featured-summary {
+    display: -webkit-box;
+    margin: 0.25rem 0 0.5rem;
+    overflow: hidden;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    line-height: 1.5;
+}
+.featured-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+/* Results come first while filtering or searching, and the Toolbox view stands alone. */
+main:has(.filter-clear:not([hidden])) .featured-banner,
+main:has([data-games][hidden]) .featured-banner {
+    display: none;
+}
+@media (max-width: 860px) {
+    .featured-banner {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .featured-body {
+        padding: 1.1rem 1.2rem 1.3rem;
+    }
+    .featured-summary {
+        -webkit-line-clamp: 3;
+    }
+}
+
+/* ---------- "Play in browser" badge on the pictures of playable projects ---------- */
+[data-playable] > .card-media::after {
+    content: "Play in browser";
+    position: absolute;
+    left: 0.5rem;
+    bottom: 0.5rem;
+    z-index: 2;
+    padding: 0.2rem 0.55rem 0.2rem 1.35rem;
+    border-radius: 999px;
+    background: rgb(16 22 32 / 0.75) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5l11 7-11 7z'/%3E%3C/svg%3E") no-repeat 0.45rem 50% / 0.7rem;
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    pointer-events: none;
+}
+
+/* Section pages: a clearer tint of their colour (the near-white version read as washed out). */
+html:has(body[data-zone]) { --zone-tray-tint: 26%; }
+html:has(body[data-zone="game"])  { --page-bg: color-mix(in srgb, var(--zone-game) 12%, #f7fafc); }
+html:has(body[data-zone="code"])  { --page-bg: color-mix(in srgb, var(--zone-code) 12%, #f7fafc); }
+html:has(body[data-zone="art"])   { --page-bg: color-mix(in srgb, var(--zone-art) 12%, #f7fafc); }
+html:has(body[data-zone="audio"]) { --page-bg: color-mix(in srgb, var(--zone-audio) 12%, #f7fafc); }
+
+/* Bigger media tools under the picture and in the cinema view. */
+.media-toolbar {
+    min-height: 2.3rem;
+}
+.media-tool,
+.media-toolbar .media-autoplay,
+.image-lightbox .lightbox-cinema,
+.image-lightbox .lightbox-fullscreen {
+    width: 1.9rem;
+    height: 1.9rem;
+}
+.media-tool .dialog-chevron,
+.image-lightbox :is(.lightbox-cinema, .lightbox-fullscreen) :is(svg, .dialog-chevron) {
+    width: 1.15rem;
+    height: 1.15rem;
+}
+.media-toolbar .media-autoplay svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    stroke-width: 2.2;
+}
+.image-lightbox .lightbox-cinema {
+    right: 2.7rem;
+}
+
+/* Featured banner hover: lifts with a glow of its colour and the gameplay clip fades in over the picture. */
+.featured-banner {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.featured-media video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+.featured-banner.is-playing .featured-media video {
+    opacity: 1;
+}
+@media (hover: hover) {
+    .featured-banner:hover,
+    .featured-banner:focus-within {
+        transform: translateY(-3px);
+        box-shadow: 0 2px 4px rgb(23 48 79 / 0.08), 0 14px 34px color-mix(in srgb, var(--card-accent) 35%, transparent);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .featured-banner,
+    .featured-media video {
+        transition: none;
+    }
+    .featured-banner:hover,
+    .featured-banner:focus-within {
+        transform: none;
+    }
+}
+
+/* Project details: a short list of what is worth noticing in the work. */
+.dialog-highlights {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+.dialog-highlights li {
+    position: relative;
+    padding-left: 1.1rem;
+    line-height: 1.45;
+}
+.dialog-highlights li::before {
+    content: "";
+    position: absolute;
+    left: 0.15rem;
+    top: 0.55em;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 2px;
+    background: var(--card-accent, var(--link));
+    transform: rotate(45deg);
+}
+
+/* Simpler filter bar: no Projects/Toolbox switch, only the external link, Filters and the count. */
+.filter-bar .view-switch {
+    display: none;
+}
+
+/* ---------- Home: latest updates ---------- */
+.latest-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.latest-item {
+    --card-accent: var(--zone-code);
+    position: relative;
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.55rem;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--card-accent);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.latest-item[data-zone="game"] { --card-accent: var(--zone-game); }
+.latest-item img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: calc(var(--radius) - 6px);
+    object-fit: cover;
+    background: #000;
+}
+.latest-text {
+    min-width: 0;
+}
+.latest-text h3 {
+    margin: 0 0 0.15rem;
+    font-size: var(--step-0);
+    line-height: 1.2;
+}
+.latest-text h3 button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    font-weight: 800;
+    text-align: left;
+    cursor: pointer;
+}
+/* The whole row is the target; the title button stays the keyboard stop. */
+.latest-text h3 button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+.latest-text h3 button:focus-visible {
+    outline: none;
+}
+.latest-item:has(button:focus-visible) {
+    outline: 3px solid var(--card-accent);
+    outline-offset: 2px;
+}
+.latest-text p {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--step--1);
+}
+@media (hover: hover) {
+    .latest-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 2px 4px rgb(23 48 79 / 0.08), 0 10px 24px color-mix(in srgb, var(--card-accent) 28%, transparent);
+    }
+}
+/* Keep the right-hand controls clear of the rounded corner and of the sheet's own scrollbar. */
+.project-dialog .dialog-bar {
+    padding-right: 0.75rem;
+}
+.project-dialog .dialog-bar .dialog-close-form {
+    right: calc(0.6rem + 6px);
+}
+@media (max-width: 980px) {
+    /* One column: the media spans the sheet, so its right edge sits under the scrollbar. */
+    .project-dialog .media-strip {
+        padding-right: calc(0.35rem + 10px);
+    }
+    .project-dialog .media-toolbar-actions {
+        right: calc(0.35rem + 10px);
+    }
+    .project-dialog .dialog-media .media-next {
+        right: 10px;
+    }
+}
+
+/* Cinema view close: the same square as the card's X. */
+.image-lightbox .lightbox-bar .lightbox-close {
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    right: 0.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.3rem;
+    background: var(--media-deep);
+    color: #fff;
+}
+.image-lightbox .lightbox-bar .lightbox-close svg {
+    width: 1rem;
+    height: 1rem;
+    stroke: currentColor;
+    stroke-width: 2.4;
+}
+.image-lightbox .lightbox-bar .lightbox-close:hover,
+.image-lightbox .lightbox-bar .lightbox-close:focus-visible {
+    background: #c62f2f;
+    color: #fff;
+}
+.image-lightbox .lightbox-bar {
+    min-height: 2.5rem;
+}
+
+/* Pixel art stays crisp when it is shown larger than its native size. */
+:is(.project-dialog, .image-lightbox) img[src*="last-grounds/preview"],
+:is(.project-dialog, .image-lightbox) img[src*="zombie-game"],
+.image-lightbox img[src*="hospital-pixel-art"] {
+    image-rendering: pixelated;
+}
+@media (max-width: 700px) {
+    /* Phones scroll with a finger: no drawn scrollbar, and roomier edges for the top bar. */
+    .project-dialog .dialog-scrollbar {
+        display: none;
+    }
+    .project-dialog .dialog-bar {
+        min-height: 3.1rem;
+        padding-inline: 0.9rem;
+    }
+    .project-dialog .dialog-bar .dialog-close-form {
+        right: 0.9rem;
+    }
+    .project-dialog .media-strip {
+        padding-right: 0.35rem;
+    }
+    .project-dialog .media-toolbar-actions {
+        right: 0.35rem;
+    }
+    .project-dialog .dialog-media .media-next {
+        right: 0;
+    }
+}
+
+/* Size the sheet to the visible area, not 100vw, so it never slides under the page scrollbar. */
+.project-dialog {
+    width: min(100% - 2rem, 100rem);
+    max-width: min(100% - 2rem, 100rem);
+}
+@media (max-width: 700px) {
+    .project-dialog,
+    .project-dialog[open] {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+/* A short fade when the picture changes, in the card, in full screen and in the cinema view. */
+@keyframes media-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+.dialog-media [data-media-slide]:not([hidden]),
+.image-lightbox .media-fade {
+    animation: media-fade-in 0.3s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+    .dialog-media [data-media-slide]:not([hidden]),
+    .image-lightbox .media-fade {
+        animation: none;
+    }
+}
+
+/* Wide sheets: the "what I did" list sits under the carousel, like Steam's "About this game", so the media column no longer ends in empty space. */
+.project-dialog .dialog-about {
+    padding: 1.1rem 1.4rem 1.4rem;
+    border-top: 1px solid var(--media-line);
+    color: rgb(255 255 255 / 0.88);
+}
+.project-dialog .dialog-about h3 {
+    margin: 0 0 0.6rem;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+.project-dialog .dialog-about .dialog-highlights {
+    margin: 0;
+    gap: 0.55rem;
+    max-width: 62rem;
+}
+.project-dialog .dialog-about .dialog-highlights li::before {
+    background: color-mix(in srgb, var(--card-accent, var(--zone-accent)) 55%, #fff);
+}
+.project-dialog .dialog-highlights-inline { display: none; }
+@media (max-width: 980px) {
+    .project-dialog .dialog-about { display: none; }
+    .project-dialog .dialog-highlights-inline { display: grid; }
+}
+.media-strip .media-thumb { width: var(--thumb-w); }
+.media-strip .media-strip-arrow {
+    align-self: flex-start;
+    box-sizing: border-box;
+    height: calc(var(--thumb-w) * 9 / 16);
+}
+@media (max-width: 700px) {
+    .media-strip { --thumb-w: 5.5rem; }
+}
+
+/* Home columns: centred section name above, the same height for every card, and "View all" lined up underneath. */
+[data-featured] .zone-item > .card {
+    flex: 1 1 auto;
+    width: 100%;
+}
+[data-featured] .zone-item > .zone-link {
+    color: color-mix(in srgb, var(--card-accent) 72%, #000);
+}
+
+/* The keyboard-only Details item takes no space in the floating link pill, so the padding is even on both sides. */
+@media (hover: hover) {
+    :is(.card, .games .game) .card-links > li:has(.card-details) {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+    }
+}
+
+/* Full screen fills the whole screen: 100vw can leave out the page scrollbar's width on the right. */
+.dialog-media-shell:fullscreen {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+}
+.dialog-media-shell:-webkit-full-screen {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+}
+/* The page keeps a stable scrollbar gutter, and the full-screen layer leaves that strip empty on the right; drop it while something is full screen. */
+html:has(:fullscreen) {
+    scrollbar-gutter: auto;
+}
+
+/* Top bar pager: plain arrows and a plain counter, no dark boxes; the arrows only get a soft fill on hover. */
+.project-dialog .dialog-bar .dialog-step {
+    background: transparent;
+}
+
+/* ---------- Contact: other ways to reach me on the left, the form on the right ---------- */
+.contact-head p {
+    max-width: 34rem;
+}
+.contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+}
+.contact-aside {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+    padding: 1.2rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+.contact-mail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.75rem;
+    row-gap: 0.15rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+    grid-template-areas:
+        "label copy"
+        "email email";
+}
+.contact-mail-label {
+    grid-area: label;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+.contact-mail .contact-email {
+    grid-area: email;
+    min-width: 0;
+    margin: 0;
+    font-weight: 700;
+    font-size: 0.95rem;
+    overflow-wrap: normal;
+}
+.contact-mail .contact-copy {
+    grid-area: copy;
+    gap: 0.35rem;
+}
+.contact-copy .icon {
+    width: 0.95rem;
+    height: 0.95rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+}
+.contact-links {
+    display: grid;
+    gap: 0.15rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.contact-links a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.45rem 0.55rem;
+    border-radius: 0.6rem;
+    color: var(--text);
+    text-decoration: none;
+    transition: background 0.15s;
+}
+.contact-links a:hover,
+.contact-links a:focus-visible {
+    background: color-mix(in srgb, var(--brand) 10%, var(--surface));
+}
+.contact-links .icon {
+    flex: 0 0 auto;
+    width: 1.35rem;
+    height: 1.35rem;
+    color: var(--brand);
+}
+.contact-link-text {
+    display: grid;
+    min-width: 0;
+    line-height: 1.25;
+}
+.contact-link-name {
+    font-weight: 700;
+}
+.contact-link-about {
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+.contact-links a[data-brand="linkedin"]   { --brand: var(--brand-linkedin); }
+.contact-links a[data-brand="itch"]       { --brand: var(--brand-itch); }
+.contact-links a[data-brand="github"]     { --brand: var(--brand-github); }
+.contact-links a[data-brand="artstation"] { --brand: var(--brand-artstation); }
+.contact-links a[data-brand="soundcloud"] { --brand: var(--brand-soundcloud); }
+.contact-links a[data-brand="instagram"]  { --brand: var(--brand-instagram); }
+.contact-links a[data-brand="youtube"]    { --brand: var(--brand-youtube); }
+.contact-page .contact-form,
+.contact-page .contact-form:is(*) {
+    grid-template-areas:
+        "name"
+        "message"
+        "button"
+        "note";
+}
+@media (max-width: 48rem) {
+    .contact-page {
+        width: min(100%, 38rem);
+    }
+    .contact-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .contact-aside {
+        padding: 1rem;
+    }
+    .contact-links {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 24rem) {
+    .contact-links {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+.contact-layout {
+    grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+}
+@media (max-width: 48rem) {
+    .contact-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* The filter bar docks exactly under the header (its height plus the 1px bottom border), so it no longer jumps 1px on the first scroll. */
+.filter-bar {
+    top: calc(var(--bar) + 1px);
+}
+/* Where the filter bar docks under the header, the header casts no shadow over it while scrolling. */
+body:has(main:not([hidden]) .filter-bar) .site-header.is-scrolled {
+    box-shadow: none;
+}
+
+/* Once the page scrolls, the docked filter bar stands out: a deeper zone tint and a soft shadow under it. */
+.filter-bar .filter-tray::before {
+    transition: background-color 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+body:has(.site-header.is-scrolled) main:not([hidden]) .filter-bar .filter-tray::before {
+    background: color-mix(in srgb, var(--zone-accent) calc(var(--zone-tray-tint, 26%) + 14%), var(--surface));
+    box-shadow: 0 6px 18px rgb(23 48 79 / 0.2);
+}
+@media (prefers-reduced-motion: reduce) {
+    .filter-bar .filter-tray::before { transition: none; }
+}
+/* At the very top the bar sits flat against the header. */
+body:not(:has(.site-header.is-scrolled)) main:not([hidden]) .filter-bar .filter-tray::before {
+    box-shadow: none;
+}
+/* The full-width layer carries the colour; the tray itself stays clear so both shades always match. */
+.filter-bar .filter-tray,
+html.is-filter-scrolled main:not([hidden]) .filter-bar .filter-tray {
+    background: transparent;
+}
+/* A shadow that still reads over white cards: a thin zone-coloured edge, a close shade and a wider soft one. */
+body:has(.site-header.is-scrolled) main:not([hidden]) .filter-bar .filter-tray::before {
+    box-shadow:
+        0 1px 0 color-mix(in srgb, var(--zone-accent) 45%, transparent),
+        0 3px 6px rgb(23 48 79 / 0.16),
+        0 10px 24px rgb(23 48 79 / 0.2);
+}
+/* The deeper zone tint is the bar's colour from the start; only the shadow waits for the scroll. */
+.filter-bar .filter-tray::before {
+    background: color-mix(in srgb, var(--zone-accent) calc(var(--zone-tray-tint, 26%) + 14%), var(--surface));
 }

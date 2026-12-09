@@ -21,24 +21,27 @@
     <meta property="og:description" content="Game developer from Vigo, Spain: games in Unity and C#, code, art and music.">
     <meta property="og:url" content="https://miguelrg14.github.io/">
     <meta property="og:image" content="https://miguelrg14.github.io/assets/img/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Miguel Rodríguez Gallego, game developer: games, code, art and music">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="assets/img/favicon.png" sizes="32x32" type="image/png">
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/style.min.css?v=20261127b270">
-    <script src="data/project-media.min.js?v=20261127b270" defer></script>
-    <script src="data/projects.min.js?v=20261127b270" defer></script>
-    <script src="data/audio.min.js?v=20261127b270" defer></script>
-    <script src="data/thumbs.min.js?v=20261127b270" defer></script>
+    <link rel="stylesheet" href="css/style.min.css?v=20261127b297">
+    <script src="data/project-media.min.js?v=20261127b297" defer></script>
+    <script src="data/projects.min.js?v=20261127b297" defer></script>
+    <script src="data/audio.min.js?v=20261127b297" defer></script>
+    <script src="data/thumbs.min.js?v=20261127b297" defer></script>
     <script>
         (function () {
             if (location.protocol === "file:") {
                 var pagesRoot = document.documentElement.dataset.root === "../" ? "../" : "";
-                document.write('<script src="' + pagesRoot + 'js/pages.min.js?v=20261127b270"><\/script>');
+                document.write('<script src="' + pagesRoot + 'js/pages.min.js?v=20261127b297"><\/script>');
             }
         }());
     </script>
-    <script src="js/router.min.js?v=20261127b270" defer></script>
+    <script src="js/router.min.js?v=20261127b297" defer></script>
 </head>
 <body class="home">
 <svg xmlns="http://www.w3.org/2000/svg" data-icon-sprite aria-hidden="true">
@@ -156,7 +159,7 @@
             <img class="portrait" src="assets/img/portrait.webp" alt="Miguel sitting on a wall above the coast of Positano" width="800" height="800" fetchpriority="high" decoding="async">
             <div>
                 <h1 id="title">Hi, I'm Miguel Rodríguez Gallego!</h1>
-                <p class="lead">Game Developer &amp; Software Engineer | C#, Unity, C++ | Gameplay, AI &amp; Graphics Programming. Located in Vigo, Spain.</p>
+                <p class="lead">Game developer from Vigo, Spain. I build gameplay, AI and graphics systems, mostly in C# and Unity, and this is where I keep my games, code, art and music.</p>
                 <div class="actions">
                     <a class="button" href="games/index.html"><svg class="icon" aria-hidden="true"><use href="#play"></use></svg>See my games</a>
                     <a class="button ghost" href="contact/index.html"><svg class="icon" aria-hidden="true"><use href="#mail"></use></svg>Contact me</a>
@@ -179,18 +182,72 @@
             <noscript><p>The project list needs JavaScript. Browse it on <a href="https://github.com/miguelrg14">GitHub</a>.</p></noscript>
         </section>
 
+        <section class="latest" aria-labelledby="latest" hidden>
+            <div class="section-head">
+                <h2 id="latest">Latest updates</h2>
+            </div>
+            <ul class="latest-list" data-latest></ul>
+        </section>
+
         <section class="split about" aria-labelledby="about">
             <div>
                 <h2 id="about">About me</h2>
-                <p>I studied Computer Science and Video Game Engineering at ESNE in Oviedo and graduated in Video Game Design and Development at UDIT in Madrid in 2025, specialising in graphics and AI. My thesis was a procedural sticky-fabric solver in C#/Unity, kept free of Unity references so the same tests run in .NET and in the editor.</p>
-                <p>I started as a Unity intern at ESDAC and built <a href="games/index.html#z-battle-yard">Z Battle Yard</a>, a horde shooter playtested at CometCon Gijón 2023. I handled gameplay, AI, UI and optimisation, then split the rules into a tested engine-free core and set up CI that builds WebGL, Windows and Linux.</p>
-                <p>In team projects I've also produced: <a href="games/index.html#ivers-tales">Iver's Tales</a> went to PS Talents and Match in Games 2024, where I ran 17 sprints, talked to publishers and programmed UI and audio. I've made horror and mobile prototypes too, usually composing their music and sound. I draw, model and DJ outside work, and speak Spanish and Galician natively plus English at B2.</p>
+                <p class="about-lead">Game developer from Vigo who likes the systems behind the fun: gameplay, AI and graphics, mostly in C# and Unity.</p>
+                <dl class="about-facts">
+                    <div><dt>Studies</dt><dd>Computer Science and Video Game Engineering at ESNE Oviedo, then Video Game Design and Development at UDIT Madrid (2025), specialising in graphics and AI.</dd></div>
+                    <div><dt>Thesis</dt><dd>A procedural sticky-fabric solver in C#/Unity, kept free of Unity references so the same tests run in .NET and in the editor.</dd></div>
+                    <div><dt>Internship</dt><dd>Unity intern at ESDAC, where I built <a href="games/index.html#z-battle-yard">Z Battle Yard</a>: gameplay, AI, UI and optimisation, playtested at CometCon Gijón 2023, with CI builds for WebGL, Windows and Linux.</dd></div>
+                    <div><dt>Team work</dt><dd>Producer of <a href="games/index.html#ivers-tales">Iver's Tales</a> (PS Talents, Match in Games 2024): 17 sprints, publisher meetings, UI and audio programming.</dd></div>
+                    <div><dt>Also</dt><dd>Horror and mobile prototypes with my own music and sound. Outside work I draw, model and DJ.</dd></div>
+                    <div><dt>Languages</dt><dd>Spanish and Galician (native), English (B2).</dd></div>
+                </dl>
                 <nav class="social about-social" aria-label="Instagram and YouTube">
                     <a href="https://www.instagram.com/miguel_rg14/" title="Instagram"><svg class="icon" aria-hidden="true"><use href="#instagram"></use></svg><span class="visually-hidden">Instagram</span></a>
                     <a href="https://www.youtube.com/channel/UC5S4QAl611cfyK8YukGAZYg" title="YouTube"><svg class="icon" aria-hidden="true"><use href="#youtube"></use></svg><span class="visually-hidden">YouTube</span></a>
                 </nav>
             </div>
             <img src="assets/img/about.webp" alt="Miguel smiling in sunglasses by the sea" width="640" height="640" loading="lazy" decoding="async">
+        </section>
+
+        <section class="tools-used" aria-labelledby="tools">
+            <div class="section-head">
+                <h2 id="tools">Tools I use</h2>
+            </div>
+            <div class="tools-groups">
+                <div class="tools-group">
+                    <h3>Engines</h3>
+                    <ul>
+                        <li data-tool="unity"><svg class="icon" aria-hidden="true"><use href="#unity"></use></svg>Unity</li>
+                        <li data-tool="unreal"><svg class="icon" aria-hidden="true"><use href="#unreal"></use></svg>Unreal Engine</li>
+                        <li data-tool="blueprints"><svg class="icon" aria-hidden="true"><use href="#blueprints"></use></svg>Blueprints</li>
+                    </ul>
+                </div>
+                <div class="tools-group">
+                    <h3>Code and graphics</h3>
+                    <ul>
+                        <li data-tool="csharp"><svg class="icon" aria-hidden="true"><use href="#csharp"></use></svg>C#</li>
+                        <li data-tool="cplusplus"><svg class="icon" aria-hidden="true"><use href="#cplusplus"></use></svg>C++</li>
+                        <li data-tool="dotnet"><svg class="icon" aria-hidden="true"><use href="#dotnet"></use></svg>.NET</li>
+                        <li data-tool="opengl"><svg class="icon" aria-hidden="true"><use href="#opengl"></use></svg>OpenGL</li>
+                    </ul>
+                </div>
+                <div class="tools-group">
+                    <h3>Art and audio</h3>
+                    <ul>
+                        <li data-tool="blender"><svg class="icon" aria-hidden="true"><use href="#blender"></use></svg>Blender</li>
+                        <li data-tool="photoshop"><svg class="icon" aria-hidden="true"><use href="#photoshop"></use></svg>Photoshop</li>
+                        <li data-tool="illustrator"><svg class="icon" aria-hidden="true"><use href="#illustrator"></use></svg>Illustrator</li>
+                        <li data-tool="flstudio"><svg class="icon" aria-hidden="true"><use href="#flstudio"></use></svg>FL Studio</li>
+                    </ul>
+                </div>
+                <div class="tools-group">
+                    <h3>Workflow</h3>
+                    <ul>
+                        <li data-tool="git"><svg class="icon" aria-hidden="true"><use href="#git"></use></svg>Git</li>
+                        <li data-tool="github"><svg class="icon" aria-hidden="true"><use href="#github"></use></svg>GitHub</li>
+                    </ul>
+                </div>
+            </div>
         </section>
     </main>
 

@@ -27,27 +27,6 @@ function filterParamsFromState(state, base = new URLSearchParams()) {
 }
 
 export function createFilterStore({ VIEW_IDS, normaliseOrder, tagLabel, orderStatesFor }) {
-const onlyModeKey = (page) => `site-only:${page}`;
-function readOnlyMode(page) {
-    try { return sessionStorage.getItem(onlyModeKey(page)) === "true"; } catch { return false; }
-}
-function writeOnlyMode(page, on) {
-    try { sessionStorage.setItem(onlyModeKey(page), String(on)); } catch { /* private mode */ }
-}
-const compactKey = (page) => `site-compact:${page}`;
-function readCompact(page) {
-    try { return sessionStorage.getItem(compactKey(page)) === "true"; } catch { return false; }
-}
-function writeCompact(page, on) {
-    try { sessionStorage.setItem(compactKey(page), String(on)); } catch { /* private mode */ }
-}
-const listKey = (page) => `site-list:${page}`;
-function readList(page) {
-    try { return sessionStorage.getItem(listKey(page)) === "true"; } catch { return false; }
-}
-function writeList(page, on) {
-    try { sessionStorage.setItem(listKey(page), String(on)); } catch { /* private mode */ }
-}
 const UNDO_LIMIT = 20;
 const undoStorageKey = (page) => `site-undo:${page}`;
 function readUndoHistory(page) {
@@ -229,30 +208,6 @@ const filterSignature = (state) => JSON.stringify({
     query: String(state.query || "").trim(),
     sort: state.sort || "alpha"
 });
-function recentChoicesFor(current, history, groupLabel, scope) {
-    const currentSignature = filterSignature(current);
-    const seen = new Set();
-    return [current, ...[...history].reverse()].map((state) => ({ state, signature: filterSignature(state) }))
-        .filter(({ state, signature }) => {
-            if (signature === EMPTY_FILTER_SIGNATURE || seen.has(signature)) return false;
-            seen.add(signature);
-            return true;
-        })
-        .slice(0, 4)
-        .map(({ state, signature }) => {
-            const parts = [];
-            if (state.view === "grouped") parts.push("Grouped");
-            else if (state.view === "toolbox") parts.push("Toolbox");
-            if (state.groups?.length) parts.push(state.groups.map(groupLabel).join(", "));
-            if (state.tags?.length) parts.push(state.tags.map(tagLabel).join(", "));
-            if (state.query) parts.push(`“${state.query}”`);
-            if (state.sort && state.sort !== "alpha") {
-                parts.push(orderStatesFor(scope).find((entry) => entry.id === state.sort)?.label || state.sort);
-            }
-            return { state, signature, label: parts.join(" · ") || "All", current: signature === currentSignature };
-        });
-}
-
 // Tag choices follow you across the four filter pages.
 const SHARED_FILTER_KEY = "site-filters:shared";
 function readSharedTags() {
@@ -278,15 +233,12 @@ function writeSearchHistory(page, saved) {
 }
 
 return {
-    readOnlyMode, writeOnlyMode,
-    readCompact, writeCompact,
-    readList, writeList,
     readUndoHistory, writeUndoHistory, UNDO_LIMIT,
     readFilterState, hasCarriedFilters, currentFilterState,
     routeHashParts, setRouteHash, pageKeyFromRoute, hashRouteForPage,
     filterParamsFromState,
     flushFilterState, writeFilterState,
-    filterSignature, recentChoicesFor,
+    filterSignature,
     readSharedTags, writeSharedTags,
     readSearchHistory, writeSearchHistory,
     SEARCH_HISTORY_LIMIT

@@ -127,7 +127,6 @@ helpDialog.innerHTML = `
             <div><dt>/</dt><dd>Search projects and filters</dd></div>
             <div><dt>J</dt><dd>Skip to the first visible result</dd></div>
             <div><dt>1–5</dt><dd>Toggle one of the first five categories</dd></div>
-            <div><dt>Shift+1–4</dt><dd>Apply a quick filter from anywhere (1–4 while its row has focus)</dd></div>
             <div><dt>Enter</dt><dd>Apply the only matching filter, or open the only matching project</dd></div>
             <div><dt>C</dt><dd>Copy the link to the open project</dd></div>
             <div><dt>Media keys</dt><dd>Play, pause or skip tracks while the audio player is open</dd></div>
@@ -176,7 +175,7 @@ document.addEventListener("keydown", (event) => {
 });
 document.addEventListener("keydown", (event) => {
     if (!/^[1-5]$/.test(event.key) || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-    if (event.target instanceof Element && event.target.closest("input, textarea, [contenteditable], dialog[open], .filter-presets")) return;
+    if (event.target instanceof Element && event.target.closest("input, textarea, [contenteditable], dialog[open]")) return;
     const main = document.querySelector("main:not([hidden])");
     const menu = main?.querySelector(".filter-menu.combined-filters");
     if (menu && !menu.open) menu.open = true;
@@ -205,12 +204,10 @@ window.addEventListener("routechange", () => {
     heading.focus({ preventScroll: true });
 });
 
-// Header shadow and a 2px scroll-progress line share one passive scroll pass.
+// Header shadow and the back-to-top button share one passive scroll pass.
 const syncScrollUI = () => {
     siteHeader?.classList.toggle("is-scrolled", window.scrollY > 8);
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-    document.documentElement.style.setProperty("--scroll-progress", progress.toFixed(4));
     const showTop = window.scrollY > Math.min(480, Math.max(80, max * 0.35));
     toTop.classList.toggle("is-visible", showTop);
     toTop.tabIndex = showTop ? 0 : -1;
@@ -721,15 +718,12 @@ const { ORDER_STATES, orderStatesFor, normaliseOrder } = createFilterOrders({ fi
 // Filter persistence and history live in js/state/filters.js; the DOM code
 // below only asks this store to read or write the current page's state.
 const {
-    readOnlyMode, writeOnlyMode,
-    readCompact, writeCompact,
-    readList, writeList,
     readUndoHistory, writeUndoHistory, UNDO_LIMIT,
     readFilterState, hasCarriedFilters, currentFilterState,
     routeHashParts, setRouteHash, hashRouteForPage,
     filterParamsFromState,
     flushFilterState, writeFilterState,
-    filterSignature, recentChoicesFor,
+    filterSignature,
     readSharedTags, writeSharedTags,
     readSearchHistory, writeSearchHistory,
     SEARCH_HISTORY_LIMIT
@@ -763,9 +757,7 @@ const {
     VIEW_IDS, TAG_VISIBLE_LIMIT
 });
 const { ensurePanelTools } = createFilterPanelTools({
-    sortFilterChips, applyFilterSearch, searchValue,
-    filterPageKey, writeOnlyMode, writeCompact, writeList,
-    fitPreviews, esc
+    sortFilterChips, applyFilterSearch, searchValue
 });
 const {
     ensurePanelCopyLink, ensureFilterUndo, syncUndoButton,
@@ -1105,19 +1097,57 @@ function media(p, dialog = false, index = 0, withActions = false, eager = false)
         if (item.kind === "youtube") return trailerSlide(item, p, hidden);
         if (item.kind === "video") {
             const poster = item.poster ? ` poster="${esc(item.poster)}"` : "";
-            return `<video data-media-slide${hidden} data-media-open data-src="${esc(item.src)}"${poster} muted playsinline controls preload="none" aria-label="Enlarge video: ${esc(item.alt)}"></video>`;
+            return `<video data-media-slide${hidden} data-src="${esc(item.src)}"${poster} muted playsinline controls preload="none" aria-label="${esc(item.alt)}"></video>`;
         }
-        return `<img data-media-slide${hidden} data-media-open role="button" tabindex="-1" aria-label="Enlarge image: ${esc(item.alt || p.title)}" data-src="${esc(item.src)}" alt="${esc(item.alt)}" loading="lazy" decoding="async" width="640" height="360">`;
+        return `<img data-media-slide${hidden} data-src="${esc(item.src)}" alt="${esc(item.alt || p.title)}" loading="lazy" decoding="async" width="640" height="360">`;
     }).join("");
     const controls = `${items.length < 2 ? "" : `
-        <button type="button" class="media-arrow media-prev" data-media-step="-1" aria-label="Previous media of ${esc(p.title)}" title="Previous media of ${esc(p.title)}"><svg class="media-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
-        <button type="button" class="media-arrow media-next" data-media-step="1" aria-label="Next media of ${esc(p.title)}" title="Next media of ${esc(p.title)}"><svg class="media-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 17 12l-8 8"/></svg></button>
-        <span class="media-count" aria-live="polite" aria-label="Media ${index + 1} of ${items.length}">${index + 1} / ${items.length}</span>
-        <span class="media-progress" aria-hidden="true"></span>
-        <button type="button" class="media-autoplay" data-autoplay aria-label="Pause automatic slides" title="Pause automatic slides" aria-pressed="true"><svg class="auto-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="auto-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>`}`;
-    return `<div class="media dialog-media${p.contain ? " contain" : ""}" data-media-carousel data-media-index="${index}" style="--cover: url('${esc(items[0].poster || items[0].src)}')">
+        <button type="button" class="media-arrow media-prev" data-media-step="-1" aria-label="Previous media of ${esc(p.title)}" title="Previous media of ${esc(p.title)}"><svg class="media-chevron tall-chevron" viewBox="0 0 32 48" aria-hidden="true"><path d="M25 6 8 24l17 18"/></svg></button>
+        <button type="button" class="media-arrow media-next" data-media-step="1" aria-label="Next media of ${esc(p.title)}" title="Next media of ${esc(p.title)}"><svg class="media-chevron tall-chevron" viewBox="0 0 32 48" aria-hidden="true"><path d="M7 6 24 24 7 42"/></svg></button>
+        <span class="media-count" aria-live="polite" aria-label="Media ${index + 1} of ${items.length}" hidden>${index + 1} / ${items.length}</span>`}
+        <div class="fs-controls">
+            <button type="button" class="media-tool fs-tool" data-media-expand aria-label="Cinema view" title="Cinema view"><svg class="dialog-chevron" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3 9.7h4.5M3 14.3h4.5M16.5 9.7H21M16.5 14.3H21"/></svg></button>
+            <button type="button" class="media-tool fs-tool" data-media-cinema aria-label="Exit full screen" title="Exit full screen" aria-pressed="true">
+                <svg class="dialog-chevron icon-enter" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+                <svg class="dialog-chevron icon-exit" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5"/></svg>
+            </button>
+        </div>`;
+    const strip = items.length < 2 ? "" : `<div class="media-strip" aria-label="Media thumbnails">
+        <button type="button" class="media-strip-arrow" data-strip-step="-1" aria-label="Previous media of ${esc(p.title)}" title="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+        <div class="media-strip-track">
+        ${items.map((item, i) => {
+            const thumb = item.poster || item.src || "";
+            const selected = i === index;
+            const kind = item.kind === "youtube" ? "video" : (item.kind === "video" ? "video" : "image");
+            const label = item.kind === "youtube" ? `Trailer ${i + 1}` : (item.kind === "video" ? `Video ${i + 1}` : `Image ${i + 1}`);
+            return `<button type="button" class="media-thumb${selected ? " is-active" : ""}" data-media-pick="${i}" aria-label="${esc(label)}" aria-pressed="${selected}" title="${esc(label)}">
+                <img src="${esc(thumb)}" alt="" loading="lazy" decoding="async">
+                ${kind === "video" ? '<span class="media-thumb-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span>' : ""}
+            </button>`;
+        }).join("")}
+        </div>
+        <button type="button" class="media-strip-arrow" data-strip-step="1" aria-label="Next media of ${esc(p.title)}" title="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>`;
+    const toolbar = `<div class="media-toolbar" aria-label="Media controls">
+        <span class="media-toolbar-left">${items.length > 1 ? `<button type="button" class="media-tool media-autoplay" data-autoplay aria-label="Pause automatic slides" title="Pause automatic slides" aria-pressed="true"><svg class="auto-icon-pause dialog-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="auto-icon-play dialog-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>` : ""}</span>
+        <span class="media-toolbar-count" aria-live="polite">${items.length > 1 ? `1 / ${items.length}` : ""}</span>
+        <span class="media-toolbar-actions">
+            <button type="button" class="media-tool" data-media-expand aria-label="Cinema view" title="Cinema view">
+                <svg class="dialog-chevron" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3 9.7h4.5M3 14.3h4.5M16.5 9.7H21M16.5 14.3H21"/></svg>
+            </button>
+            <button type="button" class="media-tool" data-media-cinema aria-label="Full screen" title="Full screen" aria-pressed="false">
+                <svg class="dialog-chevron icon-enter" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+                <svg class="dialog-chevron icon-exit" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5"/></svg>
+            </button>
+        </span>
+    </div>`;
+    return `<div class="dialog-media-shell">
+    <div class="media dialog-media${p.contain ? " contain" : ""}" data-media-carousel data-media-index="${index}" style="--cover: url('${esc(items[0].poster || items[0].src)}')">
         <span class="media-backdrop" style="background-image: url('${esc(items[0].poster || items[0].src)}')" aria-hidden="true"></span>
         ${slides}${controls}
+    </div>
+    ${toolbar}
+    ${strip}
     </div>`;
 }
 
@@ -1178,6 +1208,9 @@ const projectHitFields = (p) => JSON.stringify({ Year: p.year, Team: p.team, Rol
 const audioHitFields = (a) => JSON.stringify({ Summary: a.summary });
 // Shared card markup lives in js/ui/cards.js. The helpers are injected so the
 // generated HTML stays byte-for-byte identical to the old inline renderers.
+// Pages the router keeps hidden in the background never fetch their first pictures
+// eagerly: a high index makes every card lazy until that page is opened.
+const eagerIndex = (box, index) => (box.closest("main[hidden]") ? Infinity : index);
 const { tagStrip, trailerSlide, cardLinks, cardMetaLine, card, gameRow, audioCard, zoneCard } = createCardRenderers({
     esc, asset, coverSrcSet, thumbOf, searchableText,
     isOfficialTag, tagLabel, tagFilterLabel, tagIcon, toolColorStyle,
@@ -1229,7 +1262,7 @@ document.querySelectorAll("[data-featured]").forEach((list) => {
             icon: "code",
             context: "Engines, graphics and AI projects.",
             href: new URL("code/index.html", siteBase).href,
-            cta: "View Code",
+            cta: "View all code",
             count: counts.code
         }, cards.length === 0));
     }
@@ -1238,7 +1271,7 @@ document.querySelectorAll("[data-featured]").forEach((list) => {
         icon: "art",
         context: "Digital art, pixel art and 3D models.",
         href: new URL("art/index.html", siteBase).href,
-        cta: "View Art",
+        cta: "View all art",
         count: counts.art
     }));
     if (audio) {
@@ -1258,11 +1291,38 @@ document.querySelectorAll("[data-featured]").forEach((list) => {
             icon: "music",
             context: "Music, game audio and studio work.",
             href: new URL("music/index.html", siteBase).href,
-            cta: "View Audio",
+            cta: "View all audio",
             count: counts.audio
         }));
     }
     list.innerHTML = cards.join("");
+});
+
+// Home: the most recently updated projects, from the "updated" field of the data,
+// so the row refreshes itself whenever a project is added or pushed again.
+document.querySelectorAll("[data-latest]").forEach((list) => {
+    const latest = (window.PROJECTS || [])
+        .filter((p) => p.updated && p.image)
+        .sort((a, b) => b.updated.localeCompare(a.updated))
+        .slice(0, 4);
+    const section = list.closest(".latest");
+    if (!latest.length) return;
+    const when = (iso) => {
+        const date = new Date(`${iso}T12:00:00`);
+        return Number.isNaN(date.getTime()) ? iso : date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+    };
+    list.innerHTML = latest.map((p) => {
+        const cover = thumbOf(p.image) || p.image;
+        const zone = p.kind === "game" ? "game" : "code";
+        return `<li class="latest-item" data-project="${esc(p.id)}" data-zone="${zone}">
+            <img src="${esc(asset(cover))}" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <div class="latest-text">
+                <h3><button type="button" data-open-project="${esc(p.id)}">${esc(p.title)}</button></h3>
+                <p>${zone === "game" ? "Game" : "Code"} · <time datetime="${esc(p.updated)}">${esc(when(p.updated))}</time></p>
+            </div>
+        </li>`;
+    }).join("");
+    if (section) section.hidden = false;
 });
 
 // Games page: grouped by solo/team work, using the Code page's section layout.
@@ -1280,9 +1340,54 @@ document.querySelectorAll("[data-games]").forEach((box) => {
                 <h2 id="games-${g.id}">${g.title}</h2>
                 <p class="group-intro">${g.intro}</p>
             </div>
-            <div class="games">${items.map(gameRow).join("")}</div>
+            <div class="games">${items.map((p, i) => gameRow(p, eagerIndex(box, i))).join("")}</div>
         </section>`;
     }).join("") + `<p class="empty" hidden>No results for that combination. <button type="button" class="button ghost small empty-reset">Show all</button></p>`;
+});
+
+// Games page: one featured game as a wide banner above the shelf, like a store front.
+// It hides while a filter or search is active (see CSS), so results stay first.
+document.querySelectorAll("[data-games]").forEach((box) => {
+    const p = (window.PROJECTS || []).find((item) => item.kind === "game" && item.featured);
+    if (!p || box.parentElement.querySelector(".featured-banner")) return;
+    const play = (p.links || []).find((link) => link.kind === "play");
+    const metaText = [p.year, p.team].filter(Boolean).join(" · ");
+    const section = document.createElement("section");
+    section.className = "featured-banner";
+    section.dataset.project = p.id;
+    section.setAttribute("aria-labelledby", `featured-${p.id}`);
+    section.innerHTML = `
+        <div class="featured-media">
+            <img src="${esc(asset(p.image))}" alt="${esc(p.alt || "")}" width="1280" height="720" decoding="async" ${box.closest("main[hidden]") ? 'loading="lazy"' : 'fetchpriority="high"'}>
+            ${p.video ? `<video muted loop playsinline preload="none" aria-hidden="true" data-src="${esc(asset(p.video))}"></video>` : ""}
+        </div>
+        <div class="featured-body">
+            <p class="featured-kicker">Featured game</p>
+            <h2 id="featured-${esc(p.id)}">${esc(p.title)}</h2>
+            ${metaText ? `<p class="featured-meta">${esc(metaText)}</p>` : ""}
+            <p class="featured-summary">${esc(p.summary || "")}</p>
+            <div class="featured-actions">
+                ${play ? `<a class="button" href="${esc(play.url)}" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#play"></use></svg>Play in the browser<span class="visually-hidden"> (opens in a new tab)</span></a>` : ""}
+                <button type="button" class="button ghost" data-open-project="${esc(p.id)}">See details</button>
+            </div>
+        </div>`;
+    box.before(section);
+    // Hovering (or focusing) the banner plays the muted gameplay clip over the picture.
+    const clip = section.querySelector("video");
+    if (clip) {
+        const start = () => {
+            if (!clip.src) clip.src = clip.dataset.src;
+            clip.play().then(() => section.classList.add("is-playing")).catch(() => {});
+        };
+        const stop = () => {
+            section.classList.remove("is-playing");
+            clip.pause();
+        };
+        section.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") start(); });
+        section.addEventListener("pointerleave", stop);
+        section.addEventListener("focusin", start);
+        section.addEventListener("focusout", (event) => { if (!section.contains(event.relatedTarget)) stop(); });
+    }
 });
 
 // Audio page: small square covers, a preview button and the same group filters.
@@ -1297,7 +1402,7 @@ if (audioBox) {
                 <h2 id="audio-${esc(g.id)}">${esc(g.title)}</h2>
                 <p class="group-intro">${esc(g.intro)}</p>
             </div>
-            <ul class="audio-grid">${inGroup.map(audioCard).join("")}</ul>
+            <ul class="audio-grid">${inGroup.map((a, i) => audioCard(a, eagerIndex(audioBox, i))).join("")}</ul>
         </section>`;
     }).join("") + `<p class="empty" hidden>No results for that combination. <button type="button" class="button ghost small empty-reset">Show all</button></p>`;
 }
@@ -1754,7 +1859,7 @@ if (codeBox) {
                 <h2 id="group-${g.id}">${esc(g.title)}</h2>
                 <p class="group-intro">${esc(g.intro)}</p>
             </div>
-            <ul class="cards">${items.map(card).join("")}</ul>
+            <ul class="cards">${items.map((p, i) => card(p, eagerIndex(codeBox, i))).join("")}</ul>
         </section>`;
     }).join("") + `<p class="empty" hidden>No results for that combination. <button type="button" class="button ghost small empty-reset">Show all</button></p>`;
 
@@ -1818,36 +1923,12 @@ if (codeBox) {
     });
     setFilterStatus(filterStatus, filterStatus?.textContent);
     ensureFilterSearch(sheet);
-    const { syncOrder, syncReset, syncOnly, syncCompact, syncList, syncPresets, syncRecent } = ensurePanelTools(sheet, (id) => {
+    const { syncOrder, syncReset } = ensurePanelTools(sheet, (id) => {
         pushHistory();
         sort = normaliseOrder(id, scope);
         applyFilters();
     }, () => clearFilters(), orderStatesFor(scope));
     ensurePanelCopyLink(sheet);
-    syncOnly(readOnlyMode(page));
-    syncCompact(readCompact(page));
-    syncList(readList(page));
-    sheet.addEventListener("filterrecent", (event) => {
-        if (!event.detail) return;
-        pushHistory();
-        restore(event.detail, "Recent filters applied");
-    });
-    sheet.addEventListener("filterpreset", (event) => {
-        const preset = event.detail;
-        if (!preset) { clearFilters(); return; }
-        pushHistory();
-        tags = [...(preset.tags || [])];
-        sort = normaliseOrder(preset.sort || "alpha", scope);
-        setFilterSearch(sheet, "", { notify: false });
-        writeSharedTags(tags, page);
-        syncTagChips();
-        syncOrder(sort);
-        applyFilters();
-        syncPresets?.({ tags, sort, query: "" });
-        syncRecent?.(recentChoices());
-        sortFilterChips(sheet, sort === "recent" ? "count" : sort);
-        applyFilterSearch(sheet, "");
-    });
     const summary = ensureFilterSummary(scope);
 
     const syncGroupChips = () => {
@@ -1865,16 +1946,12 @@ if (codeBox) {
         setFilterStatus(categoryStatus, categoryLabel());
         setFilterStatus(filterStatus, filterStatusLabel(tags, TAG_MATCH));
         setCombinedFilterStatus(scope, categoryLabel(), filterStatusLabel(tags, TAG_MATCH));
-        syncOnly?.();
-        syncPresets?.({ tags, sort, query: searchValue(sheet) });
-        syncRecent?.(recentChoices());
     };
 
     const history = readUndoHistory(page);
     const undoButton = ensureFilterUndo(scope, () => undo());
     syncUndoButton(undoButton, history.length);
     const snapshot = () => ({ view, lastView, groups: [...groups], tags: [...tags], sort, query: searchValue(sheet), more: expandedTagGroups(sheet) });
-    const recentChoices = () => recentChoicesFor(snapshot(), history, groupLabel, scope);
     const pushHistory = (query) => {
         history.push({ ...snapshot(), query: query ?? searchValue(sheet) });
         if (history.length > UNDO_LIMIT) history.shift();
@@ -1931,7 +2008,8 @@ if (codeBox) {
         const toolbox = view === "toolbox";
         codeBox.hidden = toolbox;
         // Toolbox is a separate view: the shelf hides but the filters stay put.
-        if (knowledge) knowledge.hidden = !(flat || view === "grouped" || toolbox);
+        // The Toolbox only shows in its own view (wrench button), not under every shelf.
+        if (knowledge) knowledge.hidden = !toolbox;
         if (tagFilters) tagFilters.hidden = toolbox;
         codeBox.classList.toggle("flat", flat);
         sortShelf(scope, sort, query);
@@ -2041,8 +2119,6 @@ if (codeBox) {
         tags = [];
         sort = "alpha";
         syncOrder?.("alpha");
-        syncOnly?.(false);
-        writeOnlyMode(page, false);
         setFilterSearch(sheet, "", { notify: false });
         setExpandedTagGroups(sheet, []);
         writeSharedTags([], page);
@@ -2232,36 +2308,12 @@ document.querySelectorAll("[data-group-filter]").forEach((box) => {
 
     const groupPanel = scope.querySelector(".filter-bar .group-filters .filters");
     ensureFilterSearch(sheet);
-    const { syncOrder, syncReset, syncOnly, syncCompact, syncList, syncPresets, syncRecent } = ensurePanelTools(sheet, (id) => {
+    const { syncOrder, syncReset } = ensurePanelTools(sheet, (id) => {
         pushHistory();
         sort = normaliseOrder(id, scope);
         applyFilters();
     }, () => clearFilters(), orderStatesFor(scope));
     ensurePanelCopyLink(sheet);
-    syncOnly(readOnlyMode(page));
-    syncCompact(readCompact(page));
-    syncList(readList(page));
-    sheet.addEventListener("filterrecent", (event) => {
-        if (!event.detail) return;
-        pushHistory();
-        restore(event.detail, "Recent filters applied");
-    });
-    sheet.addEventListener("filterpreset", (event) => {
-        const preset = event.detail;
-        if (!preset) { clearFilters(); return; }
-        pushHistory();
-        tags = [...(preset.tags || [])];
-        sort = normaliseOrder(preset.sort || "alpha", scope);
-        setFilterSearch(sheet, "", { notify: false });
-        writeSharedTags(tags, page);
-        syncTagChips();
-        syncOrder(sort);
-        applyFilters();
-        syncPresets?.({ tags, sort, query: "" });
-        syncRecent?.(recentChoices());
-        sortFilterChips(sheet, sort === "recent" ? "count" : sort);
-        applyFilterSearch(sheet, "");
-    });
     const summary = ensureFilterSummary(scope);
 
     const syncGroupChips = () => {
@@ -2279,16 +2331,12 @@ document.querySelectorAll("[data-group-filter]").forEach((box) => {
         setFilterStatus(categoryStatus, categoryLabel());
         setFilterStatus(filterStatus, filterStatusLabel(tags, TAG_MATCH));
         setCombinedFilterStatus(scope, categoryLabel(), filterStatusLabel(tags, TAG_MATCH));
-        syncOnly?.();
-        syncPresets?.({ tags, sort, query: searchValue(sheet) });
-        syncRecent?.(recentChoices());
     };
 
     const history = readUndoHistory(page);
     const undoButton = ensureFilterUndo(scope, () => undo());
     syncUndoButton(undoButton, history.length);
     const snapshot = () => ({ view, lastView, groups: [...activeGroups], tags: [...tags], sort, query: searchValue(sheet), more: expandedTagGroups(sheet) });
-    const recentChoices = () => recentChoicesFor(snapshot(), history, groupLabel, scope);
     const pushHistory = (query) => {
         history.push({ ...snapshot(), query: query ?? searchValue(sheet) });
         if (history.length > UNDO_LIMIT) history.shift();
@@ -2344,7 +2392,8 @@ document.querySelectorAll("[data-group-filter]").forEach((box) => {
         const flat = view === "all";
         const toolbox = view === "toolbox";
         box.hidden = toolbox;
-        if (knowledge) knowledge.hidden = !(flat || view === "grouped" || toolbox);
+        // The Toolbox only shows in its own view (wrench button), not under every shelf.
+        if (knowledge) knowledge.hidden = !toolbox;
         if (tagFilters) tagFilters.hidden = toolbox;
         box.classList.toggle("flat", flat);
         sortShelf(scope, sort, query);
@@ -2454,8 +2503,6 @@ document.querySelectorAll("[data-group-filter]").forEach((box) => {
         tags = [];
         sort = "alpha";
         syncOrder?.("alpha");
-        syncOnly?.(false);
-        writeOnlyMode(page, false);
         setFilterSearch(sheet, "", { notify: false });
         setExpandedTagGroups(sheet, []);
         writeSharedTags([], page);
@@ -2570,13 +2617,10 @@ let auto = { box: null, frame: 0, elapsed: 0, last: 0, paused: false };
 let autoReady = false;
 let autoPausedByUser = false;
 
-function autoBar(box, ratio) {
-    const bar = box?.querySelector(".media-progress");
-    if (bar) bar.style.setProperty("--progress", Math.min(1, Math.max(0, ratio)));
-}
-
 function autoButton(box, mode) {
-    const button = box?.querySelector("[data-autoplay]");
+    // The button lives in the toolbar next to the carousel, not inside it.
+    const button = box?.closest(".dialog-media-shell")?.querySelector("[data-autoplay]")
+        || box?.querySelector("[data-autoplay]");
     if (!button) return;
     const paused = mode !== "pause";
     button.classList.toggle("is-paused", paused);
@@ -2614,10 +2658,10 @@ motionQuery?.addEventListener?.("change", (event) => {
     document.querySelectorAll(".card-video.playing, .audio-cover.playing").forEach((box) => box.classList.remove("playing"));
 });
 
-function resumeAuto() {
+function resumeAuto(manual = false) {
     if (!auto.box) return;
     if (!auto.paused && auto.frame) return;
-    if (REDUCED_MOTION && !autoPausedByUser) return;
+    if (REDUCED_MOTION && !autoPausedByUser && !manual) return;
     autoPausedByUser = false;
     auto.paused = false;
     auto.last = performance.now();
@@ -2632,7 +2676,6 @@ function startAuto(box, manual = false) {
     const paused = REDUCED_MOTION && !manual;
     auto = { box, frame: 0, elapsed: 0, last: performance.now(), paused };
     box.classList.remove("auto-paused", "auto-video");
-    autoBar(box, 0);
     if (paused) {
         box.classList.add("auto-paused");
         autoButton(box, "play");
@@ -2677,7 +2720,6 @@ function autoTick(now) {
     if (active.dataset.mediaKind === "youtube") {
         // A trailer has no duration we can read; let the reader control it.
         box.classList.add("auto-video");
-        autoBar(box, 0);
         auto.frame = requestAnimationFrame(autoTick);
         return;
     }
@@ -2685,15 +2727,9 @@ function autoTick(now) {
         // Keep the video badges hidden even when the reader pauses playback,
         // but let the tour continue on its timer instead of freezing forever.
         box.classList.add("auto-video");
-        if (active.paused) {
-            autoBar(box, Math.min(1, auto.elapsed / AUTO_IMAGE_MS));
-            if (auto.elapsed >= AUTO_IMAGE_MS) advance = true;
-        } else {
-            autoBar(box, active.duration > 0 ? active.currentTime / active.duration : 0);
-        }
+        if (active.paused && auto.elapsed >= AUTO_IMAGE_MS) advance = true;
     } else {
         box.classList.remove("auto-video");
-        autoBar(box, Math.min(1, auto.elapsed / AUTO_IMAGE_MS));
         if (auto.elapsed >= AUTO_IMAGE_MS) advance = true;
     }
     if (advance && !advanceAuto()) return;
@@ -2734,7 +2770,7 @@ function setMedia(box, index, manual = false) {
         slide.hidden = i !== next;
         // A hidden trailer goes back to its poster so its audio cannot linger.
         if (slide.dataset.mediaKind === "youtube" && slide.hidden) resetTrailer(slide);
-        if (slide.hasAttribute("data-media-open")) slide.tabIndex = slide.hidden ? -1 : 0;
+        // Zoom is handled by the explicit expand button, not by clicking the media.
     });
     const active = slides[next];
     box.dataset.mediaIndex = String(next);
@@ -2742,22 +2778,51 @@ function setMedia(box, index, manual = false) {
     if (auto.box === box) {
         auto.elapsed = 0;
         auto.last = performance.now();
-        autoBar(box, 0);
         // Arriving at a new slide restarts the tour, even if the video was
         // paused or the tour was stopped while the previous slide was zoomed.
-        if (manual && projectDialog.open && !imageDialog.open && (auto.paused || !auto.frame)) {
+        // A slide chosen by hand never restarts a tour the reader paused with
+        // the button, and full screen always stays still.
+        const inFullscreen = !!(document.fullscreenElement || document.webkitFullscreenElement);
+        if (manual && projectDialog.open && !imageDialog.open && !autoPausedByUser && !inFullscreen
+            && (auto.paused || !auto.frame)) {
             resumeAuto();
         }
     }
     if (manual) box.dataset.mediaManual = "true";
     const navSlides = slides;
     const count = box.querySelector(".media-count");
+    const pos = navSlides.indexOf(active);
+    const position = Math.max(pos, 0) + 1;
     if (count) {
         count.hidden = false;
-        const pos = navSlides.indexOf(active);
-        const position = Math.max(pos, 0) + 1;
         count.textContent = `${position} / ${navSlides.length}`;
         count.setAttribute("aria-label", `Media ${position} of ${navSlides.length}`);
+    }
+    const shell = box.closest(".dialog-media-shell");
+    const toolbarCount = shell?.querySelector(".media-toolbar-count");
+    if (toolbarCount) {
+        toolbarCount.hidden = navSlides.length < 2;
+        toolbarCount.textContent = navSlides.length > 1 ? `${position} / ${navSlides.length}` : "";
+        toolbarCount.setAttribute("aria-label", navSlides.length > 1 ? `Media ${position} of ${navSlides.length}` : "");
+    }
+    shell?.querySelectorAll("[data-media-expand]").forEach((expandBtn) => {
+        const isYoutube = !!active.dataset.youtubeId;
+        const isVideo = active.tagName === "VIDEO";
+        expandBtn.hidden = isYoutube; // YouTube has its own controls; expand is for images/local video
+        const label = isVideo ? "Cinema view of this video" : "Cinema view of this image";
+        expandBtn.setAttribute("aria-label", label);
+        expandBtn.title = label;
+    });
+    shell?.querySelectorAll("[data-media-pick]").forEach((btn) => {
+        const on = Number(btn.dataset.mediaPick) === next;
+        btn.classList.toggle("is-active", on);
+        btn.setAttribute("aria-pressed", String(on));
+        if (on) btn.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+    });
+    const cinemaBtn = shell?.querySelector("[data-media-cinema]");
+    if (cinemaBtn) {
+        const req = shell?.requestFullscreen || shell?.webkitRequestFullscreen;
+        cinemaBtn.hidden = !req;
     }
     if (active.tagName === "IMG") {
         const src = active.currentSrc || active.src;
@@ -2842,12 +2907,17 @@ document.addEventListener("error", trailerLoaded, true);
 document.addEventListener("click", (event) => {
     const button = event.target.closest("[data-autoplay]");
     if (!button) return;
-    const box = button.closest(".dialog-media");
-    if (!box || auto.box !== box) return;
+    const shell = button.closest(".dialog-media-shell");
+    const box = shell?.querySelector("[data-media-carousel]") || button.closest(".dialog-media");
+    if (!box) return;
     event.stopPropagation();
-    if (auto.paused) {
-        autoPausedByUser = true;
-        resumeAuto();
+    if (auto.box !== box) {
+        startAuto(box, true);
+        return;
+    }
+    if (auto.paused || !auto.frame) {
+        autoPausedByUser = false; // explicit user resume
+        resumeAuto(true);
     } else {
         autoPausedByUser = true;
         pauseAuto();
@@ -2859,13 +2929,27 @@ const imageDialog = document.createElement("dialog");
 imageDialog.className = "image-lightbox";
 imageDialog.setAttribute("aria-label", "Enlarged image");
 imageDialog.innerHTML = `<span class="lightbox-backdrop" aria-hidden="true"></span>
-    <div class="lightbox-stage">
+    <div class="lightbox-bar">
+        <p class="lightbox-bar-title"></p>
         <button type="button" class="lightbox-close" data-image-close aria-label="Close enlarged image" title="Close enlarged image"><svg class="dialog-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-        <button type="button" class="dialog-arrow lightbox-arrow lightbox-prev" data-image-step="-1" aria-label="Previous image" title="Previous image"><svg class="dialog-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+    </div>
+    <div class="lightbox-stage">
+        <button type="button" class="dialog-arrow lightbox-arrow lightbox-prev" data-image-step="-1" aria-label="Previous image" title="Previous image"><svg class="media-chevron tall-chevron" viewBox="0 0 32 48" aria-hidden="true"><path d="M25 6 8 24l17 18"/></svg></button>
         <img class="lightbox-image" alt="" role="button" tabindex="0" aria-label="Close enlarged image" title="Click to close" data-image-close>
         <video class="lightbox-video" controls muted loop playsinline hidden aria-label="Enlarged video"></video>
-        <button type="button" class="dialog-arrow lightbox-arrow lightbox-next" data-image-step="1" aria-label="Next image" title="Next image"><svg class="dialog-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 17 12l-8 8"/></svg></button>
+        <button type="button" class="dialog-arrow lightbox-arrow lightbox-next" data-image-step="1" aria-label="Next image" title="Next image"><svg class="media-chevron tall-chevron" viewBox="0 0 32 48" aria-hidden="true"><path d="M7 6 24 24 7 42"/></svg></button>
+        <div class="fs-controls">
+            <button type="button" class="media-tool fs-tool" data-image-exit-fs aria-label="Cinema view" title="Cinema view"><svg class="dialog-chevron" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3 9.7h4.5M3 14.3h4.5M16.5 9.7H21M16.5 14.3H21"/></svg></button>
+            <button type="button" class="media-tool fs-tool" data-image-exit-fs aria-label="Exit full screen" title="Exit full screen"><svg class="dialog-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5"/></svg></button>
+        </div>
+    </div>
+    <div class="lightbox-bottom-bar">
         <p class="lightbox-count" aria-live="polite"></p>
+        <button type="button" class="lightbox-cinema" data-image-cinema-exit aria-label="Exit cinema view" title="Exit cinema view" aria-pressed="true"><svg class="dialog-chevron" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3 9.7h4.5M3 14.3h4.5M16.5 9.7H21M16.5 14.3H21"/></svg></button>
+        <button type="button" class="lightbox-fullscreen" data-image-fullscreen aria-label="Full screen" title="Full screen" aria-pressed="false">
+            <svg class="dialog-chevron icon-enter" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+            <svg class="dialog-chevron icon-exit" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5"/></svg>
+        </button>
     </div>`;
 document.body.appendChild(imageDialog);
 let imageOpener = null;
@@ -2878,6 +2962,13 @@ function startZoomVideo(video) {
     video.play().catch(() => {
         video.addEventListener("loadeddata", () => video.play().catch(() => {}), { once: true });
     });
+}
+
+// The cinema view reuses one <img>/<video>, so restart the fade by hand on each change.
+function fadeIn(element) {
+    element.classList.remove("media-fade");
+    void element.offsetWidth;
+    element.classList.add("media-fade");
 }
 
 function renderImage() {
@@ -2907,6 +2998,7 @@ function renderImage() {
             startZoomVideo(video);
         }
         backdrop.style.backgroundImage = "none";
+        fadeIn(video);
     } else {
         video.pause();
         video.hidden = true;
@@ -2921,6 +3013,7 @@ function renderImage() {
             img.removeAttribute("height");
         }
         img.src = src;
+        fadeIn(img);
         img.alt = slide.alt || "";
         backdrop.style.backgroundImage = `url("${src.replace(/"/g, "%22")}")`;
     }
@@ -2931,6 +3024,17 @@ function renderImage() {
         || "media").slice(0, 80).replace(/\s+/g, " ").trim();
     imageDialog.setAttribute("aria-label", isVideo ? `Enlarged video: ${imageTitle}` : `Enlarged image: ${imageTitle}`);
     video.setAttribute("aria-label", `Enlarged video: ${imageTitle}`);
+    const barTitle = imageDialog.querySelector(".lightbox-bar-title");
+    if (barTitle) {
+        const projectEl = slide.closest?.("[data-project]") || imageBox?.closest?.("[data-project]");
+        const p = projectEl?.dataset?.project ? projectsById.get(projectEl.dataset.project) : null;
+        const name = p?.title || imageTitle;
+        const kind = isVideo ? "Video" : "Image";
+        barTitle.textContent = name ? (name + " - " + kind) : kind;
+        barTitle.title = barTitle.textContent;
+    }
+    const fullBtn = imageDialog.querySelector("[data-image-fullscreen]");
+    if (fullBtn) fullBtn.hidden = !(imageDialog.requestFullscreen || imageDialog.webkitRequestFullscreen);
     const noun = isVideo ? "video" : "image";
     imageDialog.querySelectorAll("[data-image-step]").forEach((button) => {
         const label = `${button.dataset.imageStep === "-1" ? "Previous" : "Next"} ${noun}`;
@@ -2939,9 +3043,10 @@ function renderImage() {
     });
     count.textContent = `${imageIndex + 1} / ${imageSlides.length}`;
     count.setAttribute("aria-label", `Image ${imageIndex + 1} of ${imageSlides.length}`);
-    // The enlarged video has its own controls; a slide counter would only
-    // duplicate the badge already hidden on the video inside the sheet.
-    count.hidden = imageSlides.length < 2 || isVideo;
+    count.hidden = imageSlides.length < 2;
+    const bottomBar = imageDialog.querySelector(".lightbox-bottom-bar");
+    // The bar always holds the cinema button that leaves this view.
+    if (bottomBar) bottomBar.hidden = false;
     imageDialog.querySelectorAll("[data-image-step]").forEach((button) => {
         button.hidden = imageSlides.length < 2;
     });
@@ -2966,39 +3071,10 @@ async function openImage(opener, box, slide) {
     renderImage();
     imageOpener.focus({ preventScroll: true });
     imageDialog.showModal();
+    syncImageFullscreen();
 }
 
-document.addEventListener("click", async (event) => {
-    const slide = event.target.closest("[data-media-open]");
-    if (!slide || slide.hidden) return;
-    // A tap aimed at the sheet's X must not fall through to the image zoom.
-    const sheet = document.querySelector(".project-dialog");
-    if (sheet?.open && slide.closest(".dialog-media")) {
-        const close = sheet.querySelector(".dialog-close-form")?.getBoundingClientRect();
-        if (close && event.clientX >= close.left - 8 && event.clientX <= close.right + 8 &&
-            event.clientY >= close.top - 8 && event.clientY <= close.bottom + 8) return;
-    }
-    // Native video controls own the bottom strip; tapping there must not zoom.
-    if (slide.tagName === "VIDEO" && slide.controls) {
-        const rect = slide.getBoundingClientRect();
-        if (event.clientY > rect.bottom - 48) return;
-    }
-    const box = slide.closest("[data-media-carousel]");
-    if (!box) return;
-    await openImage(slide, box, slide);
-});
-
-document.addEventListener("keydown", async (event) => {
-    if (event.key !== "Enter" && event.key !== " ") return;
-    const slide = event.target.closest?.("[data-media-open]");
-    if (!slide || slide.hidden) return;
-    // Space belongs to the native video controls.
-    if (slide.tagName === "VIDEO" && event.key === " ") return;
-    event.preventDefault();
-    const box = slide.closest("[data-media-carousel]");
-    if (!box) return;
-    await openImage(slide, box, slide);
-});
+// Image/video zoom is opened only via the explicit expand button in the media toolbar.
 
 function stepZoom(step) {
     if (imageSlides.length < 2) return;
@@ -3017,8 +3093,73 @@ imageDialog.addEventListener("click", (event) => {
         stepZoom(Number(step.dataset.imageStep));
         return;
     }
+    const full = event.target.closest("[data-image-fullscreen]");
+    if (full) {
+        event.preventDefault();
+        event.stopPropagation();
+        const doc = document;
+        const fsEl = doc.fullscreenElement || doc.webkitFullscreenElement;
+        if (fsEl) {
+            const exit = doc.exitFullscreen || doc.webkitExitFullscreen;
+            if (exit) Promise.resolve(exit.call(doc)).catch(() => {});
+        } else {
+            // Full screen shows only the picture and the two arrows.
+            const target = imageDialog.querySelector(".lightbox-stage");
+            const req = target.requestFullscreen || target.webkitRequestFullscreen;
+            if (req) Promise.resolve(req.call(target)).catch(() => {});
+        }
+        return;
+    }
+    // The cinema button in the bottom bar leaves the cinema view.
+    if (event.target.closest("[data-image-cinema-exit]")) {
+        imageDialog.close();
+        return;
+    }
+    // Both corner tools of the clean full screen lead back to the cinema view.
+    if (event.target.closest("[data-image-exit-fs]")) {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exit) Promise.resolve(exit.call(document)).catch(() => {});
+        return;
+    }
+    // In full screen a click on the picture must not close the viewer behind it.
+    if (document.fullscreenElement || document.webkitFullscreenElement) return;
     if (event.target.closest("[data-image-close]")) imageDialog.close();
 });
+function syncImageFullscreen() {
+    const btn = imageDialog.querySelector("[data-image-fullscreen]");
+    if (!btn) return;
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    const on = !!fsEl && imageDialog.contains(fsEl);
+    btn.setAttribute("aria-pressed", String(on));
+    btn.setAttribute("aria-label", on ? "Exit full screen" : "Full screen");
+    btn.title = on ? "Exit full screen" : "Full screen";
+}
+function syncCinemaButtons() {
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    document.querySelectorAll("[data-media-cinema]").forEach((btn) => {
+        const shell = btn.closest(".dialog-media-shell");
+        const on = !!fsEl && fsEl === shell;
+        btn.setAttribute("aria-pressed", String(on));
+        btn.setAttribute("aria-label", on ? "Exit full screen" : "Full screen");
+        btn.title = on ? "Exit full screen" : "Full screen";
+    });
+}
+function onFullscreenChange(){
+    syncImageFullscreen();
+    syncCinemaButtons();
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    if (fsEl) {
+        // Automatic slide changes are distracting in fullscreen/cinema mode.
+        if (auto.box && !auto.paused) pauseAuto();
+    } else {
+        // Resume only if the user didn't pause manually.
+        if (!autoPausedByUser && auto.box && projectDialog.open && (auto.paused || !auto.frame)) {
+            resumeAuto();
+        }
+    }
+}
+document.addEventListener("fullscreenchange", onFullscreenChange);
+document.addEventListener("webkitfullscreenchange", onFullscreenChange);
 
 imageDialog.addEventListener("keydown", (event) => {
     if (event.target instanceof Element && event.target.closest("input, textarea, select, video, audio, [contenteditable]")) return;
@@ -3050,9 +3191,11 @@ function clearClickSuppression() {
 }
 
 /* A real tap produces a click after touchend, sometimes hundreds of ms later on
-   iOS. Suppress that one click, but clear it as soon as a new touch begins. */
+   iOS. Suppress that one click, but clear it as soon as a new touch begins.
+   Don't swallow explicit control buttons (close/fullscreen/arrows). */
 document.addEventListener("click", (event) => {
     if (Date.now() >= clickSuppressedUntil) return;
+    if (event.target.closest("[data-image-close], [data-image-fullscreen], [data-image-step], .lightbox-close, .lightbox-arrow, .lightbox-fullscreen, .lightbox-cinema, .dialog-close, .dialog-step, .media-arrow, .hero-dot, .hero-pause, .media-tool, .fs-tool, [data-media-expand], [data-media-cinema]")) return;
     clickSuppressedUntil = 0;
     event.preventDefault();
     event.stopPropagation();
@@ -3060,7 +3203,7 @@ document.addEventListener("click", (event) => {
 
 function swipeTarget(el, clientY) {
     if (!el || typeof el.closest !== "function") return null;
-    if (el.closest(".media-arrow, .dialog-step, .lightbox-close, .lightbox-arrow")) return null;
+    if (el.closest(".media-arrow, .dialog-step, .lightbox-close, .lightbox-arrow, .lightbox-fullscreen, [data-image-fullscreen]")) return null;
 
     const stage = el.closest(".image-lightbox .lightbox-stage");
     if (stage && imageDialog.open) {
@@ -3181,6 +3324,11 @@ document.addEventListener("keydown", (event) => {
 });
 
 imageDialog.addEventListener("close", () => {
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    if (fsEl && imageDialog.contains(fsEl)) {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exit) Promise.resolve(exit.call(document)).catch(() => {});
+    }
     const video = imageDialog.querySelector(".lightbox-video");
     video.pause();
     video.removeAttribute("src");
@@ -3253,8 +3401,13 @@ function wirePreview(el, { start, stop, arrowGuard = false }) {
         timer = setTimeout(() => { timer = 0; start(); }, PREVIEW_DELAY);
     }, options);
     el.addEventListener("pointerleave", cancel, options);
+    el.addEventListener("pointerout", (event) => {
+        if (!el.contains(event.relatedTarget)) cancel();
+    }, options);
+    el.addEventListener("pointercancel", cancel, options);
     el.addEventListener("focusin", (event) => {
         if (arrowGuard && event.target.closest(".media-arrow")) return;
+        if (!el.matches(":focus-visible")) return;
         clearTimeout(timer);
         timer = 0;
         start();
@@ -3270,6 +3423,17 @@ function wirePreview(el, { start, stop, arrowGuard = false }) {
         stop();
     };
 }
+function stopAllPreviews() {
+    document.querySelectorAll(".card, .game, .audio-card").forEach((el) => {
+        el.dispatchEvent(new PointerEvent("pointerleave"));
+        el.dispatchEvent(new Event("focusout"));
+    });
+    document.querySelectorAll(".card-video, .audio-cover video").forEach((video) => {
+        try { video.pause(); } catch {}
+    });
+    document.querySelectorAll(".card-video.playing, .audio-cover.playing").forEach((el) => el.classList.remove("playing"));
+}
+
 window.addEventListener("pagehide", () => {
     while (previewCleanups.length) previewCleanups.pop()();
 });
@@ -3281,12 +3445,21 @@ dataQuery?.addEventListener?.("change", (event) => {
 document.querySelectorAll(".card, .game").forEach((el) => {
     const video = el.querySelector(".card-video");
     if (video) {
+        let wantsPreview = false;
         const start = () => {
             if (!canPreview()) return;
+            wantsPreview = true;
             if (!video.src) video.src = video.dataset.src;
-            video.play().then(() => video.classList.add("playing")).catch(() => {});
+            video.play().then(() => {
+                if (wantsPreview) video.classList.add("playing");
+                else {
+                    video.pause();
+                    if (video.readyState > 0) video.currentTime = 0;
+                }
+            }).catch(() => {});
         };
         const stop = () => {
+            wantsPreview = false;
             video.classList.remove("playing");
             video.pause();
             if (video.readyState > 0) video.currentTime = 0;
@@ -3298,12 +3471,23 @@ document.querySelectorAll(".audio-card").forEach((el) => {
     const box = el.querySelector(".audio-cover");
     const video = box && box.querySelector("video");
     if (!video) return;
+    let wantsPreview = false;
     const start = () => {
         if (!canPreview()) return;
+        wantsPreview = true;
         if (!video.src) video.src = video.dataset.src;
-        video.play().then(() => box.classList.add("playing")).catch(() => {});
+        video.play().then(() => {
+            const hovering = el.matches(":hover");
+            const focused = el.contains(document.activeElement) && (document.activeElement?.matches?.(":focus-visible") ?? false);
+            if (wantsPreview && (hovering || focused)) box.classList.add("playing");
+            else {
+                box.classList.remove("playing");
+                video.pause();
+            }
+        }).catch(() => {});
     };
     const stop = () => {
+        wantsPreview = false;
         box.classList.remove("playing");
         video.pause();
     };
@@ -3358,11 +3542,11 @@ document.querySelectorAll(".gallery [data-cover]").forEach((button) => {
 const projectDialog = document.createElement("dialog");
 projectDialog.className = "project-dialog";
 projectDialog.setAttribute("aria-label", "Project details");
-// The close button stays on the sheet, not in the scrolling content, so it
-// remains in the same spot however far the details are scrolled.
+// A small top bar (Steam-like) stays above the content for every project.
 const dialogClose = `<form method="dialog" class="dialog-close-form"><button type="submit" class="dialog-close" autofocus aria-label="Close project details" aria-keyshortcuts="Escape" title="Close project details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>`;
-const dialogPager = `<div class="dialog-pager" role="group" aria-label="Project navigation" aria-keyshortcuts="ArrowLeft ArrowRight" title="Project navigation">
+const dialogPager = `<div class="dialog-pager" role="group" aria-label="Project navigation" aria-keyshortcuts="ArrowLeft ArrowRight">
         <button type="button" class="dialog-step" data-dialog-step="-1" aria-label="Previous project" aria-keyshortcuts="ArrowLeft" title="Previous project"><svg class="dialog-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+        <p class="dialog-bar-title" aria-hidden="true"></p>
         <span class="dialog-counter" aria-live="polite"></span>
         <button type="button" class="dialog-step" data-dialog-step="1" aria-label="Next project" aria-keyshortcuts="ArrowRight" title="Next project"><svg class="dialog-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 17 12l-8 8"/></svg></button>
     </div>`;
@@ -3370,10 +3554,13 @@ const shareLabel = canNativeShare() ? "Share" : "Copy link";
 const shareTitle = `${canNativeShare() ? "Share this project" : "Copy a link to this project"} (C)`;
 const dialogTools = `<div class="dialog-tools">
         <button type="button" class="button ghost small dialog-copy" data-dialog-copy title="${shareTitle}" aria-label="${shareTitle}" aria-keyshortcuts="C"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#share"></use></svg><span class="dialog-copy-label">${shareLabel}</span></button>
-        ${dialogPager}
         <span class="visually-hidden" data-copy-status aria-live="polite"></span>
     </div>`;
-projectDialog.innerHTML = `${dialogClose}
+projectDialog.innerHTML = `<div class="dialog-bar">
+        <div class="dialog-bar-left">${dialogTools}</div>
+        ${dialogPager}
+        ${dialogClose}
+    </div>
     <div class="dialog-scroll" id="dialog-scroll"><div class="dialog-content"></div></div>
     <div class="dialog-scrollbar" role="scrollbar" tabindex="-1" aria-label="Scroll project details" aria-controls="dialog-scroll" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>`;
 document.body.appendChild(projectDialog);
@@ -3450,6 +3637,15 @@ const renderProject = (index, mediaIndex = 0) => {
     if (!p) return;
     dialogIndex = index;
     projectDialog.dataset.zone = p.isAudio ? "audio" : p.id === "home-art" ? "art" : p.kind || "code";
+    const dialogBarTitle = projectDialog.querySelector(".dialog-bar-title");
+    if (dialogBarTitle) {
+        const media = mediaItems(p, true);
+        const hasVid = media.some((m) => m.kind === "video");
+        const hasImg = media.some((m) => m.kind === "image");
+        const mediaLabel = p.isAudio ? "Audio" : (hasVid && hasImg ? "Trailers & screenshots" : hasVid ? "Trailer" : "Screenshots");
+        dialogBarTitle.textContent = `${p.title} - ${mediaLabel}`;
+        dialogBarTitle.title = dialogBarTitle.textContent;
+    }
     // Keep the sound bar above the modal dialog while the sheet is open.
     if (soundBar.parentElement !== projectDialog) projectDialog.appendChild(soundBar);
     projectDialog.querySelectorAll("[data-media-carousel] video").forEach((video) => video.pause());
@@ -3494,42 +3690,40 @@ const renderProject = (index, mediaIndex = 0) => {
             <li><button type="button" class="related-link" data-related-project="${esc(q.id)}" title="Open ${esc(q.title)}" aria-label="Open ${esc(q.title)}">${esc(q.title)}<svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></button></li>`).join("")}</ul></section>`
         : "";
     projectDialog.setAttribute("aria-label", `${p.title} details`);
-    // A previous trailer sheet kept the X inside the (replaced) content, so
-    // restore the pinned copy before rendering the next project.
-    if (![...projectDialog.children].some((el) => el.classList.contains("dialog-close-form"))) {
-        projectDialog.insertAdjacentHTML("afterbegin", dialogClose);
-    }
+    // The close button lives in the persistent top bar (.dialog-bar).
     const content = projectDialog.querySelector(".dialog-content");
     content.innerHTML = `
-        ${hero ? `<div class="dialog-hero">${hero}</div>` : ""}
-        <div class="dialog-heading">
-            <div class="dialog-title">
-                <h2>${esc(p.title)}</h2>
-                <p class="meta">${meta(p)}</p>
+        <div class="dialog-layout">
+            <div class="dialog-layout-media">
+                ${hero ? `<div class="dialog-hero">${hero}</div>` : ""}
+                ${p.highlights?.length ? `<section class="dialog-about" aria-label="What I did"><h3>What I did</h3><ul class="dialog-highlights">${p.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul></section>` : ""}
             </div>
-            ${dialogTools}
-        </div>
-        <div class="dialog-body">
-            <section class="dialog-block dialog-overview">
-                <h3>Overview</h3>
-                ${p.summary ? `<p class="summary" title="${esc(p.summary)}">${esc(p.summary)}</p>` : ""}
-                ${p.role ? `<p class="role" title="${esc(p.role)}"><span class="role-label">My contribution:</span> ${esc(p.role)}</p>` : ""}
-            </section>
-            <div class="dialog-side">
-                ${madeWith(p, activeTags)}
-                ${p.tags?.some((tag) => !isOfficialTag(tag)) ? `<section class="dialog-block"><h3>Tags</h3>${tags(p, activeTags)}</section>` : ""}
-                ${extras}
+            <div class="dialog-layout-info">
+                <div class="dialog-heading">
+                    <div class="dialog-title">
+                        <h2>${esc(p.title)}</h2>
+                        <p class="meta">${meta(p)}</p>
+                    </div>
+                </div>
+                <div class="dialog-body">
+                    <section class="dialog-block dialog-overview">
+                        <h3>Overview</h3>
+                        ${p.summary ? `<p class="summary" title="${esc(p.summary)}">${esc(p.summary)}</p>` : ""}
+                        ${p.role ? `<p class="role" title="${esc(p.role)}"><span class="role-label">My contribution:</span> ${esc(p.role)}</p>` : ""}
+                        ${p.highlights?.length ? `<ul class="dialog-highlights dialog-highlights-inline" aria-label="Highlights">${p.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
+                    </section>
+                    <div class="dialog-side">
+                        ${madeWith(p, activeTags)}
+                        ${p.tags?.some((tag) => !isOfficialTag(tag)) ? `<section class="dialog-block"><h3>Tags</h3>${tags(p, activeTags)}</section>` : ""}
+                        ${extras}
+                    </div>
+                </div>
+                ${p.links?.length ? `<nav class="dialog-links" aria-label="Links for ${esc(p.title)}"><h3>Links</h3>${actions(p)}</nav>` : ""}
+                ${relatedBlock}
             </div>
         </div>
-        ${playerBlock}
-        ${p.links?.length ? `<nav class="dialog-links" aria-label="Links for ${esc(p.title)}">${actions(p)}</nav>` : ""}
-        ${relatedBlock}`;
-    // A trailer fills the hero edge-to-edge: move the X into the heading row
-    // so it never sits over YouTube's own corner controls.
-    if (content.querySelector(".trailer-stage")) {
-        const closeForm = [...projectDialog.children].find((el) => el.classList.contains("dialog-close-form"));
-        if (closeForm) content.querySelector(".dialog-tools")?.prepend(closeForm);
-    }
+        ${playerBlock}`;
+    // Close lives in the top bar for every card (including trailers).
     const searchTerm = document.querySelector("main:not([hidden]) .filter-search")?.value?.trim() || "";
     markSearchHits(projectDialog, searchTerm);
     markSearchIcons(projectDialog, searchTerm);
@@ -3546,7 +3740,7 @@ const renderProject = (index, mediaIndex = 0) => {
     const counter = projectDialog.querySelector(".dialog-counter");
     counter.textContent = `${index + 1} / ${dialogOrder.length}`;
     counter.setAttribute("aria-label", `Project ${index + 1} of ${dialogOrder.length}`);
-    projectDialog.querySelector(".dialog-pager").hidden = dialogOrder.length < 2;
+    projectDialog.querySelectorAll(".dialog-pager .dialog-step, .dialog-counter").forEach((el) => { el.hidden = dialogOrder.length < 2; });
     [-1, 1].forEach((step) => {
         const neighbor = (index + step + dialogOrder.length) % dialogOrder.length;
         const title = projectsById.get(dialogOrder[neighbor])?.title || (step < 0 ? "Previous project" : "Next project");
@@ -3592,12 +3786,79 @@ const stepProject = (delta) => {
     renderProject((dialogIndex + delta + dialogOrder.length) % dialogOrder.length, 0);
 };
 
-projectDialog.addEventListener("click", (event) => {
+projectDialog.addEventListener("click", async (event) => {
+    // A click on the picture itself opens the cinema view (not in full screen,
+    // where the picture is already as large as it gets).
+    const slideImage = event.target.closest(".dialog-media img[data-media-slide]");
+    if (slideImage && !(document.fullscreenElement || document.webkitFullscreenElement)) {
+        const box = slideImage.closest("[data-media-carousel]");
+        if (box) openImage(slideImage, box, slideImage);
+        return;
+    }
+    const stripStep = event.target.closest("[data-strip-step]");
+    if (stripStep) {
+        const box = stripStep.closest(".dialog-media-shell")?.querySelector("[data-media-carousel]");
+        if (box) stepMedia(box, Number(stripStep.dataset.stripStep));
+        return;
+    }
+    const pick = event.target.closest("[data-media-pick]");
+    if (pick) {
+        const shell = pick.closest(".dialog-media-shell");
+        const box = shell?.querySelector("[data-media-carousel]");
+        if (box) setMedia(box, Number(pick.dataset.mediaPick), true);
+        return;
+    }
+    const expand = event.target.closest("[data-media-expand]");
+    if (expand) {
+        event.preventDefault();
+        event.stopPropagation();
+        const shell = expand.closest(".dialog-media-shell");
+        const box = shell?.querySelector("[data-media-carousel]");
+        if (box) {
+            const active = [...box.querySelectorAll("[data-media-slide]")].find((s) => !s.hidden) || box.querySelector("[data-media-slide]");
+            if (active) {
+                // If cinema/fullscreen is active, exit it first so the lightbox can open cleanly.
+                const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+                if (fsEl) {
+                    const exit = document.exitFullscreen || document.webkitExitFullscreen;
+                    if (exit) try { await exit.call(document); } catch {}
+                    await new Promise((r) => setTimeout(r, 60));
+                }
+                openImage(active, box, active);
+            }
+        }
+        return;
+    }
+    const cinema = event.target.closest("[data-media-cinema]");
+    if (cinema) {
+        event.preventDefault();
+        event.stopPropagation();
+        const shell = cinema.closest(".dialog-media-shell");
+        if (!shell) return;
+        const doc = document;
+        const fsEl = doc.fullscreenElement || doc.webkitFullscreenElement;
+        if (fsEl) {
+            // Exit current fullscreen (toggle off if it's this shell, or leave other fullscreen first).
+            const exit = doc.exitFullscreen || doc.webkitExitFullscreen;
+            if (exit) try { await exit.call(doc); } catch {}
+            if (fsEl === shell) return;
+        }
+        const req = shell.requestFullscreen || shell.webkitRequestFullscreen;
+        if (req) try { await req.call(shell); } catch {}
+        // The toolbar is hidden in full screen, so keep focus on the picture:
+        // the arrow keys keep working and Escape leaves full screen.
+        const box = shell.querySelector("[data-media-carousel]");
+        if (box && (document.fullscreenElement || document.webkitFullscreenElement) === shell) {
+            box.tabIndex = -1;
+            box.focus({ preventScroll: true });
+        }
+        return;
+    }
     if (event.target === projectDialog) projectDialog.close();
     const arrow = event.target.closest("[data-dialog-step]");
     if (arrow) stepProject(Number(arrow.dataset.dialogStep));
 });
-const keepsAutoTour = "[data-autoplay], [data-media-step], [data-media-open]";
+const keepsAutoTour = "[data-autoplay], [data-media-step], [data-strip-step]";
 projectDialog.addEventListener("pointerdown", (event) => {
     if (!autoReady || !auto.box || !event.target.closest(".dialog-media")) return;
     if (event.target.closest(keepsAutoTour)) return;
@@ -3618,14 +3879,22 @@ projectDialog.addEventListener("play", (event) => {
     if (auto.paused || !auto.frame) resumeAuto();
 }, true);
 projectDialog.addEventListener("keydown", (event) => {
+    if (imageDialog.open) return; // image lightbox owns arrow keys
     if (event.target instanceof Element && event.target.closest("input, textarea, select, video, audio, [contenteditable]")) return;
-    if (event.key === "ArrowLeft") {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        const step = event.key === "ArrowLeft" ? -1 : 1;
+        // In cinema/fullscreen (or when media has focus context), arrows navigate media slides, not projects.
+        const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+        const shell = projectDialog.querySelector(".dialog-media-shell");
+        const box = shell?.querySelector("[data-media-carousel]");
+        if (box && fsEl && shell && (fsEl === shell || shell.contains(fsEl) || fsEl === projectDialog)) {
+            event.preventDefault();
+            stepMedia(box, step);
+            return;
+        }
         event.preventDefault();
-        stepProject(-1);
-    }
-    if (event.key === "ArrowRight") {
-        event.preventDefault();
-        stepProject(1);
+        stepProject(step);
+        return;
     }
     if (event.key.toLowerCase() === "c" && !event.ctrlKey && !event.metaKey && !event.altKey) {
         if (event.target instanceof Element && event.target.closest("input, textarea, [contenteditable]")) return;
@@ -3665,10 +3934,11 @@ projectDialog.addEventListener("close", () => {
 // A link from the player can land on the exact item page and open its sheet.
 const openItemById = (id) => {
     if (!id || !projectsById.has(id)) return false;
-    const opener = [...document.querySelectorAll("[data-project], [data-open-audio]")]
+    // The Games banner repeats a grid card: open from the card so arrows walk the page's shelf.
+    const opener = [...document.querySelectorAll("[data-project]:not(.featured-banner), [data-open-audio]")]
         .find((el) => (el.dataset.project || el.dataset.openAudio) === id && !el.closest("main[hidden]"));
     if (!opener) return false;
-    const scope = opener.closest("[data-featured], [data-code], [data-games], [data-audio], [data-group-filter]") || document;
+    const scope = opener.closest("[data-featured], [data-latest], [data-code], [data-games], [data-audio], [data-group-filter]") || document;
     dialogOrder = [...new Set([...scope.querySelectorAll("[data-project]")]
         .filter((el) => !el.hidden)
         .map((el) => el.dataset.project))];
@@ -3682,7 +3952,8 @@ const openItemById = (id) => {
     renderProject(index, mediaBox ? Number(mediaBox.dataset.mediaIndex || 0) : 0);
     opener.scrollIntoView({ block: "center" });
     if (!projectDialog.open) {
-        projectDialog.showModal();
+        stopAllPreviews();
+    projectDialog.showModal();
         dialogScroll.scrollTop = 0;
     }
     requestAnimationFrame(() => {
@@ -3980,7 +4251,7 @@ document.addEventListener("click", (event) => {
         applyDialogTag(tagButton.dataset.tagButton, project);
         return;
     }
-    if (event.target.closest("a, [data-media-step], [data-trailer-play], img[data-media-open], .media-arrow")) return;
+    if (event.target.closest("a, [data-media-step], [data-trailer-play], .media-arrow")) return;
     const opener = event.target.closest("[data-open-project], [data-project], [data-open-audio]");
     if (!opener || projectDialog.contains(opener)) return;
     const id = opener.dataset.openProject || opener.dataset.project || opener.dataset.openAudio;
@@ -4012,7 +4283,7 @@ function copyText(text) {
 
 // Contact and footer email links copy the address instead of opening a mail
 // app. The toast is announced politely and reused across SPA navigations.
-const emailCopySelector = ".contact-email a[href^='mailto:'], .site-footer a[href^='mailto:']";
+const emailCopySelector = ".contact-email a[href^='mailto:'], .site-footer a[href^='mailto:'], [data-copy-email]";
 let emailCopyToast;
 let emailCopyTimer;
 function showEmailCopyStatus(message, failed = false) {
@@ -4037,7 +4308,7 @@ document.addEventListener("click", (event) => {
     const link = event.target.closest?.(emailCopySelector);
     if (!link) return;
     event.preventDefault();
-    const href = link.getAttribute("href") || "";
+    const href = link.dataset.copyEmail ? `mailto:${link.dataset.copyEmail}` : link.getAttribute("href") || "";
     let address = href.replace(/^mailto:/i, "").split("?")[0];
     try {
         address = decodeURIComponent(address);
@@ -4053,6 +4324,27 @@ document.addEventListener("click", (event) => {
 });
 
 // Contact form: copy the message so it works without an email app installed.
+// ---------- Optional services ----------
+// Both stay off while empty, and the site works exactly as before.
+// CONTACT_FORM_KEY: a Web3Forms access key (web3forms.com, free). With it, the
+//   contact form sends the message straight to your inbox without leaving the page.
+// GOATCOUNTER_CODE: your GoatCounter site code (the "code" in code.goatcounter.com).
+//   With it, visits are counted without cookies, so no consent banner is needed.
+const CONTACT_FORM_KEY = "";
+const GOATCOUNTER_CODE = "";
+
+if (GOATCOUNTER_CODE && !document.querySelector("script[data-goatcounter]")) {
+    const counter = document.createElement("script");
+    counter.async = true;
+    counter.src = "https://gc.zgo.at/count.js";
+    counter.dataset.goatcounter = `https://${GOATCOUNTER_CODE}.goatcounter.com/count`;
+    document.head.appendChild(counter);
+    // In-site navigation swaps pages without a reload, so count those views too.
+    window.addEventListener("routechange", () => {
+        window.goatcounter?.count?.({ path: location.pathname + location.search });
+    });
+}
+
 const form = document.getElementById("contact-form");
 if (form) {
     const formStatus = form.querySelector("[data-form-status]");
@@ -4095,10 +4387,38 @@ if (form) {
             form.elements.message.select();
         }
     };
-    form.addEventListener("submit", (event) => {
+    if (CONTACT_FORM_KEY && formStatus) {
+        formStatus.textContent = "Your message goes straight to my inbox.";
+    }
+    // Direct sending through Web3Forms; any failure falls back to the email apps below.
+    const sendDirect = async (name, message) => {
+        const submit = form.querySelector("[type='submit']");
+        submit.disabled = true;
+        formStatus.classList.remove("is-error");
+        formStatus.textContent = "Sending…";
+        try {
+            const response = await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                headers: { "Content-Type": "application/json", Accept: "application/json" },
+                body: JSON.stringify({ access_key: CONTACT_FORM_KEY, subject: `Portfolio message from ${name}`, name, message })
+            });
+            const result = await response.json().catch(() => ({}));
+            if (!response.ok || result.success === false) throw new Error(result.message || "Send failed");
+            form.reset();
+            syncCount();
+            formStatus.textContent = "Message sent. Thanks, I'll get back to you soon.";
+            return true;
+        } catch {
+            return false;
+        } finally {
+            submit.disabled = false;
+        }
+    };
+    form.addEventListener("submit", async (event) => {
         event.preventDefault();
         const name = form.elements.name.value.trim();
         const message = form.elements.message.value.trim();
+        if (CONTACT_FORM_KEY && await sendDirect(name, message)) return;
         const text = `Message from ${name}\n\n${message}`;
         const subject = encodeURIComponent(`Message from ${name}`);
         const body = encodeURIComponent(text);
