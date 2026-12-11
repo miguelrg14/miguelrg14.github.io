@@ -1081,16 +1081,19 @@ section + section {
     display: none !important;
 }
 
-/* Same arrow button for card/dialog media and the lightbox: tall hit area, no filled background. */
+/* Same arrow button for card/dialog media and the lightbox: no filled background.
+   The hit area is only the chevron, centred, so it never covers video controls
+   such as the YouTube full-screen button in the corners. */
 .media-arrow {
     position: absolute;
-    top: 0;
-    bottom: 0;
+    top: 50%;
+    bottom: auto;
     z-index: 4;
     display: grid;
     place-items: center;
     width: 3.75rem;
-    height: auto;
+    height: 3rem;
+    translate: 0 -50%;
     padding: 0;
     border: 0;
     border-radius: 0;
@@ -3220,14 +3223,15 @@ body[data-zone] .filters button[aria-pressed="true"],
     display: none;
 }
 
-/* Tall arrow hit area, no filled background: same style as card/dialog media arrows. */
+/* Arrow hit area the size of the chevron, no filled background: same style as card/dialog media arrows. */
 .image-lightbox .lightbox-arrow {
     position: absolute;
-    top: 0;
-    bottom: 0;
+    top: 50%;
+    bottom: auto;
     z-index: 2;
     width: 3.75rem;
-    height: auto;
+    height: 3rem;
+    translate: 0 -50%;
     transform: none;
     border: 0;
     border-radius: 0;
@@ -6781,10 +6785,11 @@ button.focus-quiet:focus-visible {
 /* Taller chevrons so the arrows read clearly over any picture. */
 .dialog-media .media-arrow,
 .image-lightbox .lightbox-arrow {
-    top: 0;
-    bottom: 0;
-    width: 4rem;
-    height: auto;
+    top: 50%;
+    bottom: auto;
+    width: 3.6rem;
+    height: 4.8rem;
+    translate: 0 -50%;
     opacity: 0;
     transition: opacity 0.2s, color 0.15s;
 }
