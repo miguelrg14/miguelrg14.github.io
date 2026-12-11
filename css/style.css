@@ -45,6 +45,7 @@
     --brand-linkedin: #0a66c2;
     --brand-itch: #fa5c5c;
     --brand-github: #181717;
+    --brand-artstation: #13aff0;
     --brand-soundcloud: #ff5500;
     --brand-instagram: #e1306c;
     --brand-youtube: #ff0033;
@@ -771,6 +772,7 @@ body[data-zone] .button[aria-current="page"] {
 .social a:has(use[href="#linkedin"])  { color: var(--brand-linkedin); }
 .social a:has(use[href="#itch"])      { color: var(--brand-itch); }
 .social a:has(use[href="#github"])    { color: var(--brand-github); }
+.social a:has(use[href="#artstation"]){ color: var(--brand-artstation); }
 .social a:has(use[href="#soundcloud"]){ color: var(--brand-soundcloud); }
 .social a:has(use[href="#instagram"]) { color: var(--brand-instagram); }
 .social a:has(use[href="#youtube"])   { color: var(--brand-youtube); }
@@ -786,7 +788,8 @@ body[data-zone] .button[aria-current="page"] {
 }
 
 .social .icon:has(use[href="#linkedin"]),
-.social .icon:has(use[href="#itch"]) {
+.social .icon:has(use[href="#itch"]),
+.social .icon:has(use[href="#artstation"]) {
     width: 1.28rem;
     height: 1.28rem;
 }
@@ -1606,6 +1609,7 @@ section + section {
 :is(.icon-link, .dialog-links .button):has(use[href="#github"])    { --link-color: var(--brand-github); }
 :is(.icon-link, .dialog-links .button):has(use[href="#youtube"])   { --link-color: var(--brand-youtube); }
 :is(.icon-link, .dialog-links .button):has(use[href="#linkedin"])  { --link-color: var(--brand-linkedin); }
+:is(.icon-link, .dialog-links .button):has(use[href="#artstation"]){ --link-color: var(--brand-artstation); }
 :is(.icon-link, .dialog-links .button):has(use[href="#soundcloud"]){ --link-color: var(--brand-soundcloud); }
 :is(.icon-link, .dialog-links .button):has(use[href="#instagram"]) { --link-color: var(--brand-instagram); }
 
@@ -3175,7 +3179,8 @@ body[data-zone] .filters button[aria-pressed="true"],
 }
 
 .image-lightbox .lightbox-stage > img,
-.image-lightbox .lightbox-stage > video {
+.image-lightbox .lightbox-stage > video,
+.image-lightbox .lightbox-stage > iframe {
     display: block;
     flex: 1 1 auto;
     min-width: 0;
@@ -3191,6 +3196,21 @@ body[data-zone] .filters button[aria-pressed="true"],
 
 .image-lightbox .lightbox-stage > video {
     background: #232323;
+}
+
+/* YouTube in the cinema view: a 16:9 player as large as the stage allows. */
+.image-lightbox .lightbox-stage > iframe {
+    flex: 0 1 auto;
+    align-self: center;
+    margin: auto;
+    width: min(100%, (100dvh - 7rem) * 16 / 9);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    background: #000;
+}
+.image-lightbox .lightbox-stage > iframe[hidden] {
+    display: none;
 }
 
 /* Small bottom bar: page count centered, fullscreen button on the right. */
@@ -6717,8 +6737,8 @@ button.focus-quiet:focus-visible {
     box-sizing: border-box;
     padding-bottom: var(--fs-bar);
 }
-.image-lightbox .lightbox-stage:fullscreen :is(.lightbox-image, .lightbox-video),
-.image-lightbox .lightbox-stage:-webkit-full-screen :is(.lightbox-image, .lightbox-video) {
+.image-lightbox .lightbox-stage:fullscreen :is(.lightbox-image, .lightbox-video, .lightbox-youtube),
+.image-lightbox .lightbox-stage:-webkit-full-screen :is(.lightbox-image, .lightbox-video, .lightbox-youtube) {
     width: 100vw !important;
     max-width: 100vw !important;
     object-fit: contain;
@@ -6886,7 +6906,9 @@ button.focus-quiet:focus-visible {
     --fs-bar: 2.6rem;
 }
 .dialog-media-shell:fullscreen .dialog-media :is(img, video),
-.dialog-media-shell:-webkit-full-screen .dialog-media :is(img, video) {
+.dialog-media-shell:-webkit-full-screen .dialog-media :is(img, video),
+.dialog-media-shell:fullscreen .dialog-media .trailer-stage,
+.dialog-media-shell:-webkit-full-screen .dialog-media .trailer-stage {
     height: calc(100% - var(--fs-bar));
 }
 .dialog-media-shell:fullscreen .fs-controls,
@@ -7995,6 +8017,7 @@ html:has(:fullscreen) {
 .contact-links a[data-brand="linkedin"]   { --brand: var(--brand-linkedin); }
 .contact-links a[data-brand="itch"]       { --brand: var(--brand-itch); }
 .contact-links a[data-brand="github"]     { --brand: var(--brand-github); }
+.contact-links a[data-brand="artstation"] { --brand: var(--brand-artstation); }
 .contact-links a[data-brand="soundcloud"] { --brand: var(--brand-soundcloud); }
 .contact-links a[data-brand="instagram"]  { --brand: var(--brand-instagram); }
 .contact-links a[data-brand="youtube"]    { --brand: var(--brand-youtube); }
@@ -8087,4 +8110,13 @@ body:has(.site-header.is-scrolled) main:not([hidden]) .filter-bar .filter-tray::
 /* The deeper zone tint is the bar's colour from the start; only the shadow waits for the scroll. */
 .filter-bar .filter-tray::before {
     background: color-mix(in srgb, var(--zone-accent) calc(var(--zone-tray-tint, 26%) + 14%), var(--surface));
+}
+
+/* SoundCloud widget for tracks that only live on SoundCloud (data/auto.js). */
+.dialog-soundcloud {
+    display: block;
+    width: 100%;
+    height: 166px;
+    border: 0;
+    border-radius: var(--radius);
 }

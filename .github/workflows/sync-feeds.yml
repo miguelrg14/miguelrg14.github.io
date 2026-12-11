@@ -1,0 +1,55 @@
+name: Sync feeds
+
+# Looks for new work on GitHub, itch.io, SoundCloud and ArtStation once a day and
+# opens a pull request with the updated data/auto.js. Nothing is published until
+# that pull request is merged.
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-feeds
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Fetch new work
+        run: npm run sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Optional: add it under Settings > Secrets and variables > Actions.
+          ITCH_API_KEY: ${{ secrets.ITCH_API_KEY }}
+      - name: Bump the cache version and rebuild when something changed
+        id: changes
+        run: |
+          if git diff --quiet -- data/auto.js; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            npm run bump
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Open or update the pull request
+        if: steps.changes.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: auto/sync-feeds
+          delete-branch: true
+          commit-message: Add new work from GitHub, itch.io, SoundCloud and ArtStation
+          title: New work found by the feed sync
+          body: |
+            `npm run sync` found new public work and updated `data/auto.js`.
+            Review the new cards, then merge to publish them.
+            To change a card, copy it into `data/projects.js`, `data/audio.js` or `art/index.html` (that copy wins).
+            To hide one, add its URL to `ignore` in `tools/feeds.json`.

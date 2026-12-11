@@ -8,7 +8,8 @@
     "audit": "npm run check && npm run validate && npm run build",
     "build": "node tools/build-assets.js",
     "bump": "node tools/bump-version.js",
-    "start": "npx --yes http-server -c-1 -p 8080 ."
+    "start": "npx --yes http-server -c-1 -p 8080 .",
+    "sync": "node tools/sync-feeds.js"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

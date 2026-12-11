@@ -16,6 +16,48 @@ import { createGroupHeaderUI } from "./ui/group-heads.js";
 const { groupIcons, groupIconFor, allHead, decorateGroupHeads, setGroupHeadCount } = createGroupHeaderUI();
 const { keepFilterPanelInView, linkFilterMenus, wireFilterMenuDismiss } = createFilterMenuInteractions();
 
+// Work found by tools/sync-feeds.js (data/auto.js) joins the hand-written lists
+// before anything renders. Hand-written entries keep their place and win on id.
+(function mergeAutoFeed() {
+    const feed = window.AUTO_FEED;
+    if (!feed || feed.merged) return;
+    feed.merged = true;
+    const addNew = (list, items) => {
+        if (!Array.isArray(list)) return;
+        const ids = new Set(list.map((item) => item.id));
+        (items || []).forEach((item) => { if (!ids.has(item.id)) list.push(item); });
+    };
+    addNew(window.PROJECTS, feed.projects);
+    addNew(window.AUDIO_ITEMS, feed.audio);
+    // Art pieces are static HTML, so ArtStation work gets its own section in
+    // every Art gallery already in the document (the router caches all pages).
+    const art = feed.art || [];
+    if (!art.length) return;
+    const attr = (value) => String(value ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/'/g, "&#39;");
+    const pieces = art.map((a) => `
+                    <li data-item data-tags='${attr(JSON.stringify(a.tags || []))}' data-link="${attr(a.links?.[0]?.url)}">
+                        <figure>
+                            <button type="button" aria-label="Enlarge ${attr(a.title)}" data-cover="${attr(a.id)}"><img src="${attr(a.thumb || a.image)}" data-full="${attr(a.image)}" alt="${attr(a.alt || a.title)}" width="1200" height="900" loading="lazy" decoding="async"></button>
+                            <figcaption><strong>${attr(a.title)}</strong>${attr(a.summary)}</figcaption>
+                        </figure>
+                    </li>`).join("");
+    document.querySelectorAll("[data-group-filter]").forEach((box) => {
+        if (!box.querySelector(".gallery") || box.querySelector('[data-group="artstation"]')) return;
+        const section = document.createElement("section");
+        section.className = "group";
+        section.dataset.group = "artstation";
+        section.setAttribute("aria-labelledby", "art-artstation");
+        section.innerHTML = `
+                <div class="group-head">
+                    <h2 id="art-artstation">On ArtStation</h2>
+                    <p class="group-intro">Latest work posted on ArtStation.</p>
+                </div>
+                <ul class="gallery">${pieces}</ul>`;
+        const empty = box.querySelector(":scope > .empty");
+        box.insertBefore(section, empty);
+    });
+})();
+
 const root = document.documentElement.dataset.root || "";
 // All generated URLs are absolute against the site root, so they keep working
 // when the router swaps the visible page without reloading the document.
@@ -1175,7 +1217,7 @@ function madeWith(p, active = new Set()) {
     return `<section class="dialog-block"><h3>Technologies</h3><ul class="tags dialog-tags made-with" aria-label="Technologies used">${items}</ul></section>`;
 }
 
-const linkIcons = { play: "play", itch: "itch", video: "youtube", source: "github", download: "download" };
+const linkIcons = { play: "play", itch: "itch", video: "youtube", source: "github", download: "download", soundcloud: "soundcloud", artstation: "artstation" };
 const isExternalLink = (url) => {
     try {
         const target = new URL(url, location.href);
@@ -1185,7 +1227,7 @@ const isExternalLink = (url) => {
 const linkTargetAttrs = (url) => isExternalLink(url) ? ' target="_blank" rel="noopener noreferrer"' : "";
 const linkTargetSuffix = (url) => isExternalLink(url) ? " (opens in a new tab)" : "";
 // Video links are trailer slides in the media player, not action-row buttons.
-const linkOrder = { video: -1, play: 0, itch: 1, source: 2, download: 4 };
+const linkOrder = { video: -1, play: 0, itch: 1, soundcloud: 1, artstation: 1, source: 2, download: 4 };
 const orderedLinks = (p) => [...(p.links || [])]
     .filter((link) => link.kind !== "video")
     .sort((a, b) => (linkOrder[a.kind] ?? 9) - (linkOrder[b.kind] ?? 9));
@@ -2761,9 +2803,9 @@ function setMedia(box, index, manual = false) {
         toolbarCount.setAttribute("aria-label", navSlides.length > 1 ? `Media ${position} of ${navSlides.length}` : "");
     }
     shell?.querySelectorAll("[data-media-expand]").forEach((expandBtn) => {
-        const isYoutube = !!active.dataset.youtubeId;
-        const isVideo = active.tagName === "VIDEO";
-        expandBtn.hidden = isYoutube; // YouTube has its own controls; expand is for images/local video
+        // YouTube trailers open in the cinema view too, in their own player.
+        const isVideo = active.tagName === "VIDEO" || active.dataset.mediaKind === "youtube";
+        expandBtn.hidden = false;
         const label = isVideo ? "Cinema view of this video" : "Cinema view of this image";
         expandBtn.setAttribute("aria-label", label);
         expandBtn.title = label;
@@ -2892,6 +2934,7 @@ imageDialog.innerHTML = `<span class="lightbox-backdrop" aria-hidden="true"></sp
         <button type="button" class="dialog-arrow lightbox-arrow lightbox-prev" data-image-step="-1" aria-label="Previous image" title="Previous image"><svg class="media-chevron tall-chevron" viewBox="0 0 32 48" aria-hidden="true"><path d="M25 6 8 24l17 18"/></svg></button>
         <img class="lightbox-image" alt="" role="button" tabindex="0" aria-label="Close enlarged image" title="Click to close" data-image-close>
         <video class="lightbox-video" controls muted loop playsinline hidden aria-label="Enlarged video"></video>
+        <iframe class="lightbox-youtube" title="Enlarged trailer" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
         <button type="button" class="dialog-arrow lightbox-arrow lightbox-next" data-image-step="1" aria-label="Next image" title="Next image"><svg class="media-chevron tall-chevron" viewBox="0 0 32 48" aria-hidden="true"><path d="M7 6 24 24 7 42"/></svg></button>
         <div class="fs-controls">
             <button type="button" class="media-tool fs-tool" data-image-exit-fs aria-label="Cinema view" title="Cinema view"><svg class="dialog-chevron" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3 9.7h4.5M3 14.3h4.5M16.5 9.7H21M16.5 14.3H21"/></svg></button>
@@ -2929,9 +2972,15 @@ function fadeIn(element) {
 function renderImage() {
     const slide = imageSlides[imageIndex];
     if (!slide) return;
-    const isVideo = slide.tagName === "VIDEO";
+    const isYoutube = slide.dataset.mediaKind === "youtube";
+    const isVideo = slide.tagName === "VIDEO" || isYoutube;
     const img = imageDialog.querySelector(".lightbox-image");
     const video = imageDialog.querySelector(".lightbox-video");
+    const youtube = imageDialog.querySelector(".lightbox-youtube");
+    // YouTube trailers play in their own frame; leaving them stops the sound.
+    const trailerSrc = isYoutube ? slide.querySelector(".trailer-frame")?.dataset.src || "" : "";
+    if (!isYoutube && youtube.hasAttribute("src")) youtube.removeAttribute("src");
+    youtube.hidden = !isYoutube;
     const backdrop = imageDialog.querySelector(".lightbox-backdrop");
     const count = imageDialog.querySelector(".lightbox-count");
     const src = slide.currentSrc || slide.src || slide.dataset.src;
@@ -2940,7 +2989,19 @@ function renderImage() {
     const ratio = naturalW && naturalH ? naturalW / naturalH : 16 / 9;
     imageDialog.style.setProperty("--media-ratio", Math.min(3.2, Math.max(0.45, ratio)).toFixed(4));
 
-    if (isVideo) {
+    if (isYoutube) {
+        img.hidden = true;
+        img.removeAttribute("src");
+        video.pause();
+        video.hidden = true;
+        video.removeAttribute("src");
+        const next = `${trailerSrc}&autoplay=1`;
+        if (youtube.getAttribute("src") !== next) youtube.src = next;
+        youtube.title = slide.querySelector(".trailer-frame")?.title || "Trailer";
+        const poster = slide.dataset.poster || "";
+        backdrop.style.backgroundImage = poster ? `url("${poster.replace(/"/g, "%22")}")` : "none";
+        fadeIn(youtube);
+    } else if (isVideo) {
         img.hidden = true;
         img.removeAttribute("src");
         video.hidden = false;
@@ -3288,6 +3349,9 @@ imageDialog.addEventListener("close", () => {
     video.pause();
     video.removeAttribute("src");
     video.load();
+    const youtube = imageDialog.querySelector(".lightbox-youtube");
+    youtube.removeAttribute("src");
+    youtube.hidden = true;
     // Whatever was last shown in the zoom becomes the image in the sheet behind it.
     const chosen = imageSlides[imageIndex];
     if (imageStepped && imageBox?.isConnected && chosen?.isConnected) {
@@ -3464,7 +3528,11 @@ const projectsById = new Map([...(window.PROJECTS || []), homeArtProject].map((p
         preview: a.preview,
         tracks: a.tracks || [],
         extra: a.extra,
-        links: a.link ? [{ kind: "view", label: "See it on Games", url: new URL(a.link, siteBase).href }] : []
+        soundcloud: a.soundcloud,
+        links: [
+            ...(a.links || []),
+            ...(a.link ? [{ kind: "view", label: "See it on Games", url: new URL(a.link, siteBase).href }] : [])
+        ]
     });
 });
 // Art gallery pieces get the same detail sheet as the Home art card.
@@ -3484,12 +3552,14 @@ document.querySelectorAll(".gallery [data-cover]").forEach((button) => {
         id,
         kind: "art",
         title: li.querySelector("figcaption strong")?.textContent.trim() || img.alt,
-        meta: li.closest(".group")?.querySelector("h2")?.textContent.trim() || "Art",
+        // The heading also holds a project count; only its own text names the section.
+        meta: li.closest(".group")?.querySelector("h2")?.firstChild?.textContent.trim() || "Art",
         summary: caption?.textContent.trim() || "",
         tags: JSON.parse(li.dataset.tags || "[]"),
         image: (img.dataset.full || img.getAttribute("src")).replace(/^\.\.\//, ""),
         alt: img.alt,
-        contain: true
+        contain: true,
+        links: li.dataset.link ? [{ kind: "artstation", label: "See it on ArtStation", url: li.dataset.link }] : []
     });
     li.dataset.project = id;
 });
@@ -3619,7 +3689,7 @@ const renderProject = (index, mediaIndex = 0) => {
             ? `<video class="dialog-preview" controls loop preload="none" src="${esc(asset(p.preview))}">Your browser can't play this video.</video>`
             : `<audio class="dialog-preview" controls preload="none" src="${esc(asset(p.preview))}">Your browser can't play this audio.</audio>`)
         : "";
-    const note = !hasTracks && !p.preview && p.isAudio
+    const note = !hasTracks && !p.preview && p.isAudio && !p.soundcloud
         ? `<p class="track-note">The audio files for this folder are not added yet.</p>`
         : "";
     // The player is the point of an audio sheet, so it spans the whole card.
@@ -3627,7 +3697,10 @@ const renderProject = (index, mediaIndex = 0) => {
         ? `<section class="dialog-block dialog-player-block"><h3>Tracks</h3>${trackList}</section>`
         : preview
             ? `<section class="dialog-block dialog-player-block"><h3>Preview</h3>${preview}</section>`
-            : "";
+            : p.soundcloud
+                // Tracks found on SoundCloud play in its own widget.
+                ? `<section class="dialog-block dialog-player-block"><h3>Listen</h3><iframe class="dialog-soundcloud" title="${esc(p.title)} on SoundCloud" loading="lazy" allow="autoplay" src="https://w.soundcloud.com/player/?url=${encodeURIComponent(p.soundcloud)}&amp;color=%23ff5500&amp;show_comments=false&amp;show_reposts=false&amp;visual=false"></iframe></section>`
+                : "";
     const extras = !hasTracks && !preview && note
         ? `<section class="dialog-block">${note}</section>`
         : "";
@@ -3779,6 +3852,7 @@ projectDialog.addEventListener("click", async (event) => {
                     if (exit) try { await exit.call(document); } catch {}
                     await new Promise((r) => setTimeout(r, 60));
                 }
+                if (active.dataset.mediaKind === "youtube") resetTrailer(active);
                 openImage(active, box, active);
             }
         }

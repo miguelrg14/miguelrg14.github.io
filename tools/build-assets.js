@@ -17,6 +17,7 @@ const assets = [
   'js/router.js',
   'js/pages.js',
   'data/audio.js',
+  'data/auto.js',
   'data/project-media.js',
   'data/projects.js',
   'data/thumbs.js'

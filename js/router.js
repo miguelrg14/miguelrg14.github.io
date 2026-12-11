@@ -285,7 +285,9 @@
       { path: "data/project-media.min.js", ready: () => !!window.PROJECT_MEDIA },
       { path: "data/projects.min.js", ready: () => !!window.PROJECTS && !!window.PROJECT_GROUPS },
       { path: "data/audio.min.js", ready: () => !!window.AUDIO_GROUPS && !!window.AUDIO_ITEMS },
-      { path: "data/thumbs.min.js", ready: () => !!window.THUMBS }
+      { path: "data/thumbs.min.js", ready: () => !!window.THUMBS },
+      // Work found by npm run sync; main.js merges it into the lists above.
+      { path: "data/auto.min.js", ready: () => !!window.AUTO_FEED }
     ];
     await Promise.all(dataFiles.filter((file) => !file.ready())
       .map((file) => loadScript(new URL(withVersion(file.path), siteRoot).href)));
