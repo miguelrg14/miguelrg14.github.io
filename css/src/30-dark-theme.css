@@ -1,0 +1,96 @@
+/* ---------- Dark theme ----------
+   A head script sets data-theme from the reader's choice or the system setting,
+   before the first paint. Everything below only swaps the palette variables;
+   the few hard-coded light colours get their own overrides at the end. */
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0e1620;
+    --surface: #16212f;
+    --line: #263a52;
+    --text: #e4edf7;
+    --muted: #a3b6cc;
+    --link: #74bbff;
+    --sky: #5aaef0;
+    --sky-soft: #1d3149;
+    --header: #0a1119;
+    --sky-deep: #7cc4ff;
+    --block-sky: #15273a;
+    --block-butter: #2a2414;
+    --block-sky-edge: #3d77a8;
+    --block-butter-edge: #8d7433;
+    --zone-game: #2ec4b0;
+    --zone-code: #8f9cff;
+    --zone-art: #f0a44a;
+    --zone-audio: #52b2ff;
+    --brand-github: #e6edf3;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 8px 24px rgb(0 0 0 / 0.35);
+    --icon-search-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a3b6cc' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='m16 16 4 4'/%3E%3C/svg%3E");
+}
+html[data-theme="dark"]:has(body[data-zone]) {
+    --bg: #0e1620;
+    --line: #243649;
+    --sky-soft: #1d3149;
+    --block-sky: #15273a;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 18px rgb(0 0 0 / 0.3);
+}
+html[data-theme="dark"]:has(body[data-zone="game"])  { --page-bg: color-mix(in srgb, var(--zone-game) 6%, #0d141c); }
+html[data-theme="dark"]:has(body[data-zone="code"])  { --page-bg: color-mix(in srgb, var(--zone-code) 6%, #0d141c); }
+html[data-theme="dark"]:has(body[data-zone="art"])   { --page-bg: color-mix(in srgb, var(--zone-art) 6%, #0d141c); }
+html[data-theme="dark"]:has(body[data-zone="audio"]) { --page-bg: color-mix(in srgb, var(--zone-audio) 6%, #0d141c); }
+
+html[data-theme="dark"] .filter-menu .filters .tag-group[data-tag-theme="sky"]   { --tag-ink: #74bbff; --tag-tint: #173452; }
+html[data-theme="dark"] .filter-menu .filters .tag-group[data-tag-theme="mint"]  { --tag-ink: #5fd3a6; --tag-tint: #143a2d; }
+html[data-theme="dark"] .filter-menu .filters .tag-group[data-tag-theme="amber"] { --tag-ink: #f0a44a; --tag-tint: #43300f; }
+html[data-theme="dark"] .filter-menu .filters .tag-group[data-tag-theme="lilac"] { --tag-ink: #b9a2f0; --tag-tint: #2e2547; }
+
+/* Filled buttons keep dark ink on their bright fill. */
+html[data-theme="dark"] .button:not(.ghost) {
+    color: #0b1622;
+}
+/* The QR code must stay dark on white to scan. */
+html[data-theme="dark"] .share-qr {
+    background: #fff;
+}
+html[data-theme="dark"] img:not(.icon) {
+    color-scheme: light;
+}
+
+/* Theme switch in the header: a moon in light mode, a sun in dark mode. */
+.theme-toggle,
+.header-search {
+    display: inline-grid;
+    place-items: center;
+    /* Same round pill as Share and Help. */
+    width: 2.4rem;
+    height: 2.4rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--sky) 28%, transparent);
+    color: var(--sky);
+    cursor: pointer;
+}
+.theme-toggle:hover,
+.header-search:hover,
+.header-search:focus-visible,
+.theme-toggle:focus-visible {
+    background: color-mix(in srgb, var(--sky) 44%, transparent);
+    color: #fff;
+}
+.theme-toggle svg,
+.header-search svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.theme-toggle .theme-sun,
+html[data-theme="dark"] .theme-toggle .theme-moon {
+    display: none;
+}
+html[data-theme="dark"] .theme-toggle .theme-sun {
+    display: block;
+}

@@ -1,0 +1,32 @@
+/* ---------- Grids: a centred block whose last row starts on the left, like a store shelf ---------- */
+.flat,
+.group .cards,
+.group .games,
+.group .gallery,
+.group .audio-grid {
+    --shelf-card: var(--card);
+    --shelf-max: var(--card);
+}
+body[data-zone="audio"] :is(.flat, .group .audio-grid) {
+    --shelf-card: var(--audio-card);
+    --shelf-max: var(--audio-card);
+}
+.flat,
+.group:not(.flat .group) :is(.cards, .games, .gallery, .audio-grid) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--shelf-card)), var(--shelf-max)));
+    justify-content: center;
+    align-items: stretch;
+}
+.flat > *,
+.group :is(.cards, .games, .gallery, .audio-grid) > * {
+    width: auto;
+    max-width: none;
+    min-width: 0;
+}
+@media (max-width: 700px) {
+    .flat,
+    .group :is(.cards, .games, .gallery, .audio-grid) {
+        --shelf-max: 1fr;
+    }
+}

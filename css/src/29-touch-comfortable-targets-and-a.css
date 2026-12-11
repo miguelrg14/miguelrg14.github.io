@@ -1,0 +1,29 @@
+/* ---------- Touch: comfortable targets and a lighter header ---------- */
+.nav-mobile-only {
+    display: none;
+}
+@media (max-width: 36.5rem) {
+    .site-nav .nav-mobile-only {
+        display: list-item;
+    }
+    /* Share moves into the menu; keyboard shortcuts mean nothing without a keyboard. */
+    .bar-actions .header-share,
+    .bar-actions .header-help {
+        display: none;
+    }
+}
+@media (pointer: coarse) {
+    .bar-actions .header-help {
+        display: none;
+    }
+    /* About 44 px, the size a fingertip can hit without aiming. */
+    .project-dialog :is(.dialog-close, .dialog-step),
+    .media-tool,
+    .image-lightbox :is(.lightbox-close, .fs-tool) {
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+    }
+    .media-arrow {
+        width: 2.75rem;
+    }
+}

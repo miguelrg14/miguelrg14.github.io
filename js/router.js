@@ -258,6 +258,20 @@
     return true;
   };
 
+  // Page swaps cross-fade where the browser supports view transitions. The
+  // browser runs the swap a frame later, so whatever must follow the new page
+  // (the anchor scroll) goes in "after".
+  const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+  const swap = (page, targetScroll, after) => {
+    if (!routePages[page.key]) return false;
+    const run = () => {
+      if (activate(page, targetScroll)) after?.();
+    };
+    if (!document.startViewTransition || reducedMotion?.matches || document.hidden) run();
+    else document.startViewTransition(run);
+    return true;
+  };
+
   const go = (page, url, push) => {
     if (!routePages[page.key]) return false;
     // Save where the reader was before the address (and the visible page)
@@ -275,9 +289,7 @@
         history.pushState({ route: page.key, scroll: 0, id: newEntryId() }, "", url.pathname + url.search + url.hash);
       }
     }
-    const ok = activate(page, 0);
-    if (ok) announceAnchor(url);
-    return ok;
+    return swap(page, 0, () => announceAnchor(url));
   };
 
   const ensureData = async () => {
@@ -365,8 +377,8 @@
       const target = isFile
         ? scrollByRoute.get(location.hash) || 0
         : scrollByEntry.has(id) ? scrollByEntry.get(id) : Number(event?.state?.scroll) || 0;
-      if (!page || !activate(page, target)) location.reload();
-      else announceAnchor(new URL(location.href));
+      const here = new URL(location.href);
+      if (!page || !swap(page, target, () => announceAnchor(here))) location.reload();
     };
     if (isFile) window.addEventListener("hashchange", onHistoryChange);
     else window.addEventListener("popstate", onHistoryChange);
@@ -374,15 +386,18 @@
     // Every page is cached and rendered up front, so all datasets are needed
     // sooner or later; what used to cost time was fetching them in sequence.
     const dataReady = ensureData();
-    // In file:// the bundle is written during parsing, so it is already here.
-    const pagesScriptReady = isFile && !window.SITE_PAGES
-      ? loadScript(new URL(withVersion("js/pages.min.js"), siteRoot).href)
-      : Promise.resolve();
-    const pagesReady = isFile
+    // All the other pages come in one small generated script (about 6 KB
+    // gzipped) instead of seven full HTML files that each repeat the icon
+    // sprite. In file:// the bundle is written during parsing, so it is
+    // already here.
+    const pagesScriptReady = window.SITE_PAGES
       ? Promise.resolve()
-      : Promise.allSettled(pages.filter((page) => page.key !== currentKey).map(fetchPage));
+      : loadScript(new URL(withVersion("js/pages.min.js"), siteRoot).href);
     await Promise.all([dataReady, pagesScriptReady]);
-    const results = isFile ? bundlePages() : await pagesReady;
+    // If the bundle failed to load, fall back to fetching each page.
+    const results = window.SITE_PAGES || isFile
+      ? bundlePages()
+      : await Promise.allSettled(pages.filter((page) => page.key !== currentKey).map(fetchPage));
 
     results.forEach((result) => {
       if (result.status !== "fulfilled") return;

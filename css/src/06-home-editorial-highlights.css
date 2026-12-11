@@ -1,0 +1,245 @@
+/* ---------- Home: editorial highlights ---------- */
+
+:is([data-featured], [data-code]) .card {
+    position: relative;
+    --card-accent: var(--sky);
+    width: 100%;
+    max-width: 24rem;
+    min-width: 0;
+    overflow: hidden;
+    padding: 0.9rem 1rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    transition: transform 0.18s, box-shadow 0.18s;
+}
+
+/* A thin colour strip ties each card to its zone without adding a gradient. */
+/* Drawn as a rounded top border over the whole card so the strip follows the
+   corners instead of stopping where the radius clips a straight bar. */
+:is([data-featured], [data-code]) .card::before,
+.games .game::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-top: 3px solid var(--card-accent);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+:is([data-featured], [data-code]) .card[data-zone="game"] { --card-accent: var(--zone-game); }
+:is([data-featured], [data-code]) .card[data-zone="code"] { --card-accent: var(--zone-code); }
+:is([data-featured], [data-code]) .card[data-zone="art"] { --card-accent: var(--zone-art); }
+:is([data-featured], [data-code]) .card[data-zone="music"],
+:is([data-featured], [data-code]) .card[data-zone="audio"] { --card-accent: var(--zone-audio); }
+
+/* Games, Art and Music get the same strip so every page carries its zone colour. */
+.games .game {
+    position: relative;
+    --card-accent: var(--zone-game);
+}
+
+.audio-card,
+.audio-art { --card-accent: var(--zone-audio); }
+.gallery > li,
+.gallery figure > button[data-cover] { --card-accent: var(--zone-art); }
+
+/* Audio and Art draw the same rounded strip on the card itself, not on the picture. */
+.audio-card,
+.gallery > li {
+    position: relative;
+}
+
+.audio-card::before,
+.gallery > li::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-top: 3px solid var(--card-accent);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+/* The ring, glow and action icons reuse the zone colour instead of navy. */
+:is([data-featured], [data-code]) .card,
+.games .game,
+.audio-card,
+.gallery > li {
+    --card-ring: color-mix(in srgb, var(--card-accent) 38%, transparent);
+    --card-shadow: color-mix(in srgb, var(--card-accent) 26%, transparent);
+}
+
+/* Card previews and sheet links use the same official glyph palette as Home.
+   Brand buttons keep their own colour; unbranded glyphs stay black. */
+:is(.icon-link, .dialog-links .button):has(use[href="#itch"])      { --link-color: var(--brand-itch); }
+:is(.icon-link, .dialog-links .button):has(use[href="#github"])    { --link-color: var(--brand-github); }
+:is(.icon-link, .dialog-links .button):has(use[href="#youtube"])   { --link-color: var(--brand-youtube); }
+:is(.icon-link, .dialog-links .button):has(use[href="#linkedin"])  { --link-color: var(--brand-linkedin); }
+:is(.icon-link, .dialog-links .button):has(use[href="#artstation"]){ --link-color: var(--brand-artstation); }
+:is(.icon-link, .dialog-links .button):has(use[href="#soundcloud"]){ --link-color: var(--brand-soundcloud); }
+:is(.icon-link, .dialog-links .button):has(use[href="#instagram"]) { --link-color: var(--brand-instagram); }
+
+/* Cards and detail sheets: brands keep their colour, everything else is black. */
+:is(.card, .games .game) .card-details .icon,
+:is(.card, .games .game) .icon-link .icon {
+    color: var(--link-color, #000);
+}
+
+[data-featured] .zone-link .icon {
+    color: var(--link-color, var(--card-accent));
+}
+
+:is([data-featured], [data-code]) .card:has(:focus-visible:not(.focus-quiet)) {
+    box-shadow: 0 0 0 1px var(--card-ring), 0 10px 22px var(--card-shadow);
+}
+
+:is([data-featured], [data-code]) .card:has(:focus-visible:not(.focus-quiet)) .media {
+    box-shadow: none;
+}
+
+@media (hover: hover) {
+    :is([data-featured], [data-code]) .card:hover {
+        box-shadow: 0 0 0 1px var(--card-ring), 0 10px 22px var(--card-shadow);
+    }
+
+    :is([data-featured], [data-code]) .card:hover .media {
+        box-shadow: none;
+    }
+}
+
+:is([data-featured], [data-code]) .media {
+    margin: -0.9rem -1rem var(--card-gap);
+    border-radius: 0;
+    aspect-ratio: 16 / 9;
+}
+
+:is([data-featured], [data-code]) .card h3 {
+    margin: 0 0 0.2rem;
+    font-size: 1.05rem;
+    line-height: 1.25;
+}
+
+:is([data-featured], [data-code]) .card .meta,
+:is([data-featured], [data-code]) .card .summary {
+    margin-bottom: var(--card-gap);
+}
+
+:is([data-featured], [data-code]) .card .meta {
+    font-size: 0.78rem;
+}
+
+:is([data-featured], [data-code]) .card .summary {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.45;
+}
+
+/* Clamped contributions keep their full wording in the title tooltip. */
+.role[title] {
+    cursor: help;
+}
+
+:is([data-featured], [data-code]) .card .tags {
+    gap: 0.25rem;
+    margin-bottom: 0.55rem;
+}
+
+:is([data-featured], [data-code]) .card .tags li {
+    font-size: 0.72rem;
+}
+
+:is([data-featured], [data-code]) .card .actions {
+    gap: 0.3rem 0.4rem;
+}
+
+:is([data-featured], [data-code]) .card .actions .button {
+    padding: 0.22em 0.55em;
+    font-size: 0.72rem;
+}
+
+/* Home zone cards: the zone name sits just above the card, outside its frame. */
+[data-featured] .zone-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    min-width: 0;
+}
+
+/* On a wide phone the item can outgrow the card's max width: keep it centred. */
+[data-featured] .zone-item > .card {
+    margin-inline: auto;
+}
+
+[data-featured] .zone-label {
+    display: inline-flex;
+    align-items: center;
+    align-self: center;
+    gap: 0.35rem;
+    margin: 0;
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+[data-featured] .zone-label .icon {
+    width: 1.1em;
+    height: 1.1em;
+    stroke: currentColor;
+}
+
+/* Each zone keeps the same label ink; only the icon carries its colour. */
+[data-featured] .zone-label.zone-game .icon { color: var(--zone-game); }
+[data-featured] .zone-label.zone-code .icon { color: var(--zone-code); }
+[data-featured] .zone-label.zone-art .icon { color: var(--zone-art); }
+[data-featured] .zone-label.zone-music .icon { color: var(--zone-audio); }
+
+[data-featured] .zone-card .context {
+    margin-bottom: 0;
+}
+
+[data-featured] .zone-item[data-zone="game"]  { --card-accent: var(--zone-game); }
+[data-featured] .zone-item[data-zone="code"]  { --card-accent: var(--zone-code); }
+[data-featured] .zone-item[data-zone="art"]   { --card-accent: var(--zone-art); }
+[data-featured] .zone-item[data-zone="music"],
+[data-featured] .zone-item[data-zone="audio"] { --card-accent: var(--zone-audio); }
+
+/* The zone link is an action under the card, not part of the card itself. */
+[data-featured] .zone-item > .zone-link {
+    position: relative;
+    z-index: 1;
+    align-self: center;
+    gap: 0.35rem;
+    margin-top: 0.75rem;
+    border-color: var(--card-accent);
+    background: var(--surface);
+    box-shadow: 0 3px 10px rgb(23 48 79 / 0.14);
+}
+
+[data-featured] .zone-link .zone-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5em;
+    padding: 0 0.35em;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--card-accent) 14%, var(--surface));
+    color: var(--card-accent);
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+[data-featured] .zone-item > .zone-link:hover,
+[data-featured] .zone-item > .zone-link:focus-visible {
+    border-color: var(--card-accent);
+    background: color-mix(in srgb, var(--card-accent) 12%, var(--surface));
+}

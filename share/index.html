@@ -3,6 +3,14 @@
 <head>
     <script>
         (function () {
+            var saved = null;
+            try { saved = localStorage.getItem("mrg14-theme"); } catch (e) { /* private mode */ }
+            var dark = saved ? saved === "dark" : !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+            document.documentElement.dataset.theme = dark ? "dark" : "light";
+        }());
+    </script>
+    <script>
+        (function () {
             document.documentElement.classList.add("route-booting");
             window.__routeBootTimer = setTimeout(function () {
                 document.documentElement.classList.remove("route-booting");
@@ -27,6 +35,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="../assets/img/favicon.png" sizes="32x32" type="image/png">
     <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+    <link rel="manifest" href="../manifest.webmanifest">
     <link rel="preload" href="../assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../css/style.min.css?v=20261127b297">
     <script>
@@ -161,7 +171,7 @@
         <h1 id="title" class="visually-hidden">Share</h1>
 
         <section class="share-card" aria-labelledby="share-name">
-            <img class="share-portrait" src="../assets/img/portrait.webp" alt="Miguel smiling in sunglasses by the sea" width="800" height="800" fetchpriority="high" decoding="async">
+            <img class="share-portrait" src="../assets/img/portrait-480.webp" alt="Miguel smiling in sunglasses by the sea" width="800" height="800" fetchpriority="high" decoding="async">
             <h2 id="share-name">Miguel Rodríguez Gallego</h2>
             <p class="share-role">Game Developer &amp; Software Engineer — Vigo, Spain</p>
 

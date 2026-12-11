@@ -1,0 +1,203 @@
+/* ---------- Contact: other ways to reach me on the left, the form on the right ---------- */
+.contact-head p {
+    max-width: 34rem;
+}
+.contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+}
+.contact-aside {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+    padding: 1.2rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+.contact-mail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.75rem;
+    row-gap: 0.15rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+    grid-template-areas:
+        "label copy"
+        "email email";
+}
+.contact-mail-label {
+    grid-area: label;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+.contact-mail .contact-email {
+    grid-area: email;
+    min-width: 0;
+    margin: 0;
+    font-weight: 700;
+    font-size: 0.95rem;
+    overflow-wrap: normal;
+}
+.contact-mail .contact-copy {
+    grid-area: copy;
+    gap: 0.35rem;
+}
+.contact-copy .icon {
+    width: 0.95rem;
+    height: 0.95rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+}
+.contact-links {
+    display: grid;
+    gap: 0.15rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.contact-links a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.45rem 0.55rem;
+    border-radius: 0.6rem;
+    color: var(--text);
+    text-decoration: none;
+    transition: background 0.15s;
+}
+.contact-links a:hover,
+.contact-links a:focus-visible {
+    background: color-mix(in srgb, var(--brand) 10%, var(--surface));
+}
+.contact-links .icon {
+    flex: 0 0 auto;
+    width: 1.35rem;
+    height: 1.35rem;
+    color: var(--brand);
+}
+.contact-link-text {
+    display: grid;
+    min-width: 0;
+    line-height: 1.25;
+}
+.contact-link-name {
+    font-weight: 700;
+}
+.contact-link-about {
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+.contact-links a[data-brand="linkedin"]   { --brand: var(--brand-linkedin); }
+.contact-links a[data-brand="itch"]       { --brand: var(--brand-itch); }
+.contact-links a[data-brand="github"]     { --brand: var(--brand-github); }
+.contact-links a[data-brand="artstation"] { --brand: var(--brand-artstation); }
+.contact-links a[data-brand="soundcloud"] { --brand: var(--brand-soundcloud); }
+.contact-links a[data-brand="instagram"]  { --brand: var(--brand-instagram); }
+.contact-links a[data-brand="youtube"]    { --brand: var(--brand-youtube); }
+/* Name and email share a row; phones stack them. */
+.contact-page .contact-form,
+.contact-page .contact-form:is(*) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+        "name    email"
+        "message message"
+        "button  button"
+        "note    note";
+}
+@media (max-width: 36rem) {
+    .contact-page .contact-form,
+    .contact-page .contact-form:is(*) {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "name"
+            "email"
+            "message"
+            "button"
+            "note";
+    }
+}
+@media (max-width: 48rem) {
+    .contact-page {
+        width: min(100%, 38rem);
+    }
+    .contact-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .contact-aside {
+        padding: 1rem;
+    }
+    .contact-links {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 24rem) {
+    .contact-links {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+.contact-layout {
+    grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+}
+@media (max-width: 48rem) {
+    .contact-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* The filter bar docks exactly under the header (its height plus the 1px bottom border), so it no longer jumps 1px on the first scroll. */
+.filter-bar {
+    top: calc(var(--bar) + 1px);
+}
+/* Where the filter bar docks under the header, the header casts no shadow over it while scrolling. */
+body:has(main:not([hidden]) .filter-bar) .site-header.is-scrolled {
+    box-shadow: none;
+}
+
+/* Once the page scrolls, the docked filter bar stands out: a deeper zone tint and a soft shadow under it. */
+.filter-bar .filter-tray::before {
+    transition: background-color 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+body:has(.site-header.is-scrolled) main:not([hidden]) .filter-bar .filter-tray::before {
+    background: color-mix(in srgb, var(--zone-accent) calc(var(--zone-tray-tint, 26%) + 14%), var(--surface));
+    box-shadow: 0 6px 18px rgb(23 48 79 / 0.2);
+}
+@media (prefers-reduced-motion: reduce) {
+    .filter-bar .filter-tray::before { transition: none; }
+}
+/* At the very top the bar sits flat against the header. */
+body:not(:has(.site-header.is-scrolled)) main:not([hidden]) .filter-bar .filter-tray::before {
+    box-shadow: none;
+}
+/* The full-width layer carries the colour; the tray itself stays clear so both shades always match. */
+.filter-bar .filter-tray,
+html.is-filter-scrolled main:not([hidden]) .filter-bar .filter-tray {
+    background: transparent;
+}
+/* A shadow that still reads over white cards: a thin zone-coloured edge, a close shade and a wider soft one. */
+body:has(.site-header.is-scrolled) main:not([hidden]) .filter-bar .filter-tray::before {
+    box-shadow:
+        0 1px 0 color-mix(in srgb, var(--zone-accent) 45%, transparent),
+        0 3px 6px rgb(23 48 79 / 0.16),
+        0 10px 24px rgb(23 48 79 / 0.2);
+}
+/* The deeper zone tint is the bar's colour from the start; only the shadow waits for the scroll. */
+.filter-bar .filter-tray::before {
+    background: color-mix(in srgb, var(--zone-accent) calc(var(--zone-tray-tint, 26%) + 14%), var(--surface));
+}
+
+/* SoundCloud widget for tracks that only live on SoundCloud (data/auto.js). */
+.dialog-soundcloud {
+    display: block;
+    width: 100%;
+    height: 166px;
+    border: 0;
+    border-radius: var(--radius);
+}

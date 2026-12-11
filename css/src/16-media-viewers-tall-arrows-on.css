@@ -1,0 +1,339 @@
+/* ---------- Media viewers: tall arrows on hover, Steam-like full screen tools ---------- */
+
+/* Taller chevrons so the arrows read clearly over any picture. */
+.dialog-media .media-arrow,
+.image-lightbox .lightbox-arrow {
+    top: 50%;
+    bottom: auto;
+    width: 3.6rem;
+    height: 4.8rem;
+    translate: 0 -50%;
+    opacity: 0;
+    transition: opacity 0.2s, color 0.15s;
+}
+.dialog-media .media-arrow .tall-chevron,
+.image-lightbox .lightbox-arrow .tall-chevron {
+    width: 2.8rem;
+    height: 4.2rem;
+    stroke-width: 2.6;
+    filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.55));
+}
+
+/* The arrows (and the full-screen tools) appear only while the pointer is over the picture. */
+.dialog-media:hover .media-arrow,
+.dialog-media .media-arrow:focus-visible,
+.image-lightbox .lightbox-stage:hover .lightbox-arrow,
+.image-lightbox .lightbox-arrow:focus-visible {
+    opacity: 1;
+}
+
+/* Touch screens have no hover: keep them visible there. */
+@media (hover: none) {
+    .dialog-media .media-arrow,
+    .image-lightbox .lightbox-arrow {
+        opacity: 1;
+    }
+}
+
+/* Clicking the picture opens the cinema view. */
+.dialog-media img[data-media-slide] {
+    cursor: pointer;
+}
+.dialog-media-shell:fullscreen .dialog-media img[data-media-slide],
+.dialog-media-shell:-webkit-full-screen .dialog-media img[data-media-slide] {
+    cursor: default;
+}
+
+/* Cinema view and exit full screen, bottom right, only in full screen. */
+.fs-controls {
+    display: none;
+}
+.dialog-media-shell:fullscreen .fs-controls,
+.dialog-media-shell:-webkit-full-screen .fs-controls,
+.image-lightbox .lightbox-stage:fullscreen .fs-controls,
+.image-lightbox .lightbox-stage:-webkit-full-screen .fs-controls {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 7;
+    display: flex;
+    gap: 0.4rem;
+    padding: 0.3rem;
+    border-radius: 0.5rem;
+    background: rgb(0 0 0 / 0.55);
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+.dialog-media-shell:fullscreen .dialog-media:hover .fs-controls,
+.dialog-media-shell:-webkit-full-screen .dialog-media:hover .fs-controls,
+.dialog-media-shell:fullscreen .fs-controls:focus-within,
+.image-lightbox .lightbox-stage:fullscreen:hover .fs-controls,
+.image-lightbox .lightbox-stage:-webkit-full-screen:hover .fs-controls,
+.image-lightbox .lightbox-stage:fullscreen .fs-controls:focus-within {
+    opacity: 1;
+}
+@media (hover: none) {
+    .dialog-media-shell:fullscreen .fs-controls,
+    .image-lightbox .lightbox-stage:fullscreen .fs-controls {
+        opacity: 1;
+    }
+}
+.fs-controls .fs-tool {
+    color: rgba(255,255,255,0.85);
+    width: 1.9rem;
+    height: 1.9rem;
+}
+.fs-controls .fs-tool:hover,
+.fs-controls .fs-tool:focus-visible {
+    color: #fff;
+    background: rgba(255,255,255,0.15);
+}
+.fs-controls .fs-tool .dialog-chevron {
+    width: 1.05rem;
+    height: 1.05rem;
+}
+.fs-controls .fs-tool[hidden] {
+    display: none;
+}
+
+/* Full screen: a slim bar under the media holds the tools, so they never cover a video's own controls. */
+.dialog-media-shell:fullscreen,
+.dialog-media-shell:-webkit-full-screen,
+.image-lightbox .lightbox-stage:fullscreen,
+.image-lightbox .lightbox-stage:-webkit-full-screen {
+    --fs-bar: 2.6rem;
+}
+.dialog-media-shell:fullscreen .dialog-media :is(img, video),
+.dialog-media-shell:-webkit-full-screen .dialog-media :is(img, video),
+.dialog-media-shell:fullscreen .dialog-media .trailer-stage,
+.dialog-media-shell:-webkit-full-screen .dialog-media .trailer-stage {
+    height: calc(100% - var(--fs-bar));
+}
+.dialog-media-shell:fullscreen .fs-controls,
+.dialog-media-shell:-webkit-full-screen .fs-controls,
+.image-lightbox .lightbox-stage:fullscreen .fs-controls,
+.image-lightbox .lightbox-stage:-webkit-full-screen .fs-controls {
+    inset: auto 0 0 0;
+    height: var(--fs-bar);
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 0.6rem;
+    border-radius: 0;
+    background: #16191f;
+    border-top: 1px solid rgb(255 255 255 / 0.06);
+    opacity: 1;
+}
+
+/* The whole media area takes a dark tint of its zone colour: green for games, purple for code... */
+.project-dialog,
+.image-lightbox {
+    --media-bg: color-mix(in srgb, var(--card-accent, var(--zone-accent)) 24%, #15171a);
+    --media-deep: color-mix(in srgb, var(--card-accent, var(--zone-accent)) 16%, #0f1012);
+    --media-raised: color-mix(in srgb, var(--card-accent, var(--zone-accent)) 34%, #24272b);
+    --media-line: color-mix(in srgb, var(--card-accent, var(--zone-accent)) 30%, rgb(255 255 255 / 0.08));
+}
+.project-dialog .dialog-media-shell,
+.project-dialog .dialog-media,
+.project-dialog .media-toolbar,
+.project-dialog .media-strip {
+    background: var(--media-bg);
+}
+.project-dialog .media-toolbar,
+.project-dialog .media-strip {
+    border-top-color: var(--media-line);
+}
+.project-dialog .media-thumb,
+.project-dialog .media-strip-arrow {
+    background: var(--media-deep);
+}
+.project-dialog .media-strip-arrow:hover,
+.project-dialog .media-strip-arrow:focus-visible {
+    background: color-mix(in srgb, var(--card-accent, var(--zone-accent)) 80%, #2a2d31);
+}
+.project-dialog .media-thumb.is-active {
+    border-color: color-mix(in srgb, var(--card-accent, var(--zone-accent)) 35%, #fff);
+}
+.project-dialog .media-strip-track {
+    scrollbar-color: var(--media-raised) var(--media-deep);
+}
+.project-dialog .media-strip-track::-webkit-scrollbar-track {
+    background: var(--media-deep);
+}
+.project-dialog .media-strip-track::-webkit-scrollbar-thumb {
+    background: var(--media-raised);
+}
+.project-dialog .media-strip-track::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--card-accent, var(--zone-accent)) 50%, #3a3d42);
+}
+.image-lightbox .lightbox-bar,
+.image-lightbox .lightbox-bottom-bar,
+.image-lightbox .lightbox-stage,
+.image-lightbox:fullscreen .lightbox-bar,
+.image-lightbox:fullscreen .lightbox-bottom-bar,
+.image-lightbox:fullscreen .lightbox-stage {
+    background: var(--media-bg);
+}
+.image-lightbox .lightbox-bar {
+    border-bottom-color: var(--media-line);
+}
+.image-lightbox .lightbox-bottom-bar {
+    border-top-color: var(--media-line);
+}
+/* Full screen stays black around the picture; only its slim tool bar is tinted. */
+.dialog-media-shell:fullscreen .dialog-media,
+.dialog-media-shell:-webkit-full-screen .dialog-media,
+.image-lightbox .lightbox-stage:fullscreen,
+.image-lightbox .lightbox-stage:-webkit-full-screen {
+    background: #000;
+}
+.dialog-media-shell:fullscreen .fs-controls,
+.dialog-media-shell:-webkit-full-screen .fs-controls,
+.image-lightbox .lightbox-stage:fullscreen .fs-controls,
+.image-lightbox .lightbox-stage:-webkit-full-screen .fs-controls {
+    background: var(--media-bg);
+    border-top-color: var(--media-line);
+}
+
+/* Top bar: zone tint like the media below, and the project arrows framing the title in the middle. */
+.project-dialog .dialog-bar {
+    background: var(--media-bg);
+    border-bottom-color: var(--media-line);
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr);
+}
+.project-dialog .dialog-bar .dialog-bar-title {
+    grid-column: auto;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.88);
+}
+.project-dialog .dialog-bar .dialog-step {
+    flex: 0 0 auto;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 0.3rem;
+    background: var(--media-deep);
+}
+.project-dialog .dialog-bar .dialog-step[hidden],
+.project-dialog .dialog-bar .dialog-counter[hidden] {
+    display: none;
+}
+@media (max-width: 700px) {
+    .project-dialog .dialog-bar {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+}
+
+/* Audio sheets: the track list sits under the cover and text with its own breathing room. */
+.project-dialog .dialog-player-block {
+    margin: 0;
+    padding: 1rem 1.5rem 1.4rem;
+    border-top: 1px solid var(--line);
+}
+@media (max-width: 700px) {
+    .project-dialog .dialog-player-block {
+        padding-inline: 1.25rem;
+    }
+}
+
+/* Thumbnail strip arrows: filled with the zone colour so they read as buttons, not gaps. */
+.project-dialog .media-strip-arrow {
+    background: color-mix(in srgb, var(--card-accent, var(--zone-accent)) 55%, #1f2226);
+    color: #fff;
+}
+.project-dialog .dialog-bar .dialog-copy .icon {
+    width: 0.95rem;
+    height: 0.95rem;
+    margin: 0;
+}
+.project-dialog .dialog-bar .dialog-copy-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+/* Equal side columns and padding keep the arrows and title truly centred, on phones too. */
+.project-dialog .dialog-bar,
+.project-dialog .dialog-bar:is(*) {
+    grid-template-columns: minmax(2.4rem, 1fr) minmax(0, auto) minmax(2.4rem, 1fr);
+    padding-inline: 0.6rem;
+}
+
+/* Filter tray docked to the header, like a store sub-menu: no gap, square top, rounded bottom. */
+main:has(> .filter-bar) {
+    padding-top: 0;
+}
+.filter-bar {
+    margin-top: 0;
+}
+.filter-bar .filter-tray {
+    border-top: 0;
+    border-radius: 0 0 var(--radius) var(--radius);
+}
+@media (max-width: 700px) {
+    .filter-bar .filter-tray {
+        border-radius: 0 0 0.8rem 0.8rem;
+    }
+}
+
+/* The media column runs the full height of the sheet in the zone tint, so a single short picture never leaves white below. */
+.project-dialog .dialog-layout {
+    align-items: stretch;
+}
+.project-dialog .dialog-layout-media {
+    background: var(--media-bg);
+}
+
+/* A clearer close button: same square as the other bar tools, red on hover like a window close. */
+.project-dialog .dialog-bar .dialog-close {
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.3rem;
+    background: var(--media-deep);
+    color: #fff;
+    opacity: 1;
+}
+.project-dialog .dialog-bar .dialog-close svg {
+    width: 1rem;
+    height: 1rem;
+    stroke: currentColor;
+    stroke-width: 2.4;
+}
+.project-dialog .dialog-bar .dialog-close:hover,
+.project-dialog .dialog-bar .dialog-close:focus-visible {
+    background: #c62f2f;
+    color: #fff;
+}
+
+/* The docked tray runs edge to edge under the header; its controls stay aligned with the content.
+   The full-width colour is a layer behind the tray, so menus that drop from it are never cut. */
+.filter-bar .filter-tray,
+html.is-filter-scrolled main:not([hidden]) .filter-bar .filter-tray {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+.filter-bar .filter-tray::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(50% - 50vw) 0;
+    z-index: -1;
+    background: color-mix(in srgb, var(--zone-accent) var(--zone-tray-tint, 24%), var(--surface));
+    pointer-events: none;
+}
+html.is-filter-scrolled main:not([hidden]) .filter-bar .filter-tray::before {
+    box-shadow: 0 4px 14px rgb(23 48 79 / 0.12);
+}
+html:has(.filter-bar),
+body:has(.filter-bar) {
+    overflow-x: clip;
+}
+@media (max-width: 700px) {
+    .filter-bar .filter-tray {
+        border-radius: 0;
+    }
+}

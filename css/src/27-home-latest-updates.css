@@ -1,0 +1,281 @@
+/* ---------- Home: latest updates ---------- */
+/* One row that scrolls sideways: three items fill the width on desktop, so no
+   card is ever left alone on a second line. */
+.latest-list {
+    --latest-gap: 0.9rem;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 2 * var(--latest-gap)) / 3);
+    gap: var(--latest-gap);
+    min-height: 5.6rem;
+    margin: 0;
+    padding: 0.2rem 0.15rem 0.7rem;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+}
+.latest-list > li {
+    scroll-snap-align: start;
+}
+@media (max-width: 900px) {
+    .latest-list { grid-auto-columns: calc((100% - var(--latest-gap)) / 2); }
+}
+@media (max-width: 560px) {
+    .latest-list { grid-auto-columns: 85%; }
+}
+.latest-item {
+    --card-accent: var(--zone-code);
+    position: relative;
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.55rem;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--card-accent);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.latest-item[data-zone="game"] { --card-accent: var(--zone-game); }
+.latest-item img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: calc(var(--radius) - 6px);
+    object-fit: cover;
+    background: #000;
+}
+.latest-text {
+    min-width: 0;
+}
+.latest-text h3 {
+    margin: 0 0 0.15rem;
+    font-size: var(--step-0);
+    line-height: 1.2;
+}
+.latest-text h3 button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    font-weight: 800;
+    text-align: left;
+    cursor: pointer;
+}
+/* The whole row is the target; the title button stays the keyboard stop. */
+.latest-text h3 button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+.latest-text h3 button:focus-visible {
+    outline: none;
+}
+.latest-item:has(button:focus-visible) {
+    outline: 3px solid var(--card-accent);
+    outline-offset: 2px;
+}
+.latest-text p {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--step--1);
+}
+@media (hover: hover) {
+    .latest-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 2px 4px rgb(23 48 79 / 0.08), 0 10px 24px color-mix(in srgb, var(--card-accent) 28%, transparent);
+    }
+}
+/* Keep the right-hand controls clear of the rounded corner and of the sheet's own scrollbar. */
+.project-dialog .dialog-bar {
+    padding-right: 0.75rem;
+}
+.project-dialog .dialog-bar .dialog-close-form {
+    right: calc(0.6rem + 6px);
+}
+@media (max-width: 980px) {
+    /* One column: the media spans the sheet, so its right edge sits under the scrollbar. */
+    .project-dialog .media-strip {
+        padding-right: calc(0.35rem + 10px);
+    }
+    .project-dialog .media-toolbar-actions {
+        right: calc(0.35rem + 10px);
+    }
+    .project-dialog .dialog-media .media-next {
+        right: 10px;
+    }
+}
+
+/* Cinema view close: the same square as the card's X. */
+.image-lightbox .lightbox-bar .lightbox-close {
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    right: 0.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.3rem;
+    background: var(--media-deep);
+    color: #fff;
+}
+.image-lightbox .lightbox-bar .lightbox-close svg {
+    width: 1rem;
+    height: 1rem;
+    stroke: currentColor;
+    stroke-width: 2.4;
+}
+.image-lightbox .lightbox-bar .lightbox-close:hover,
+.image-lightbox .lightbox-bar .lightbox-close:focus-visible {
+    background: #c62f2f;
+    color: #fff;
+}
+.image-lightbox .lightbox-bar {
+    min-height: 2.5rem;
+}
+
+/* Pixel art stays crisp when it is shown larger than its native size. */
+:is(.project-dialog, .image-lightbox) img[src*="last-grounds/preview"],
+:is(.project-dialog, .image-lightbox) img[src*="zombie-game"],
+.image-lightbox img[src*="hospital-pixel-art"] {
+    image-rendering: pixelated;
+}
+@media (max-width: 700px) {
+    /* Phones scroll with a finger: no drawn scrollbar, and roomier edges for the top bar. */
+    .project-dialog .dialog-scrollbar {
+        display: none;
+    }
+    .project-dialog .dialog-bar {
+        min-height: 3.1rem;
+        padding-inline: 0.9rem;
+    }
+    .project-dialog .dialog-bar .dialog-close-form {
+        right: 0.9rem;
+    }
+    .project-dialog .media-strip {
+        padding-right: 0.35rem;
+    }
+    .project-dialog .media-toolbar-actions {
+        right: 0.35rem;
+    }
+    .project-dialog .dialog-media .media-next {
+        right: 0;
+    }
+}
+
+/* Size the sheet to the visible area, not 100vw, so it never slides under the page scrollbar. */
+.project-dialog {
+    width: min(100% - 2rem, 100rem);
+    max-width: min(100% - 2rem, 100rem);
+}
+@media (max-width: 700px) {
+    .project-dialog,
+    .project-dialog[open] {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+/* A short fade when the picture changes, in the card, in full screen and in the cinema view. */
+@keyframes media-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+.dialog-media [data-media-slide]:not([hidden]),
+.image-lightbox .media-fade {
+    animation: media-fade-in 0.3s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+    .dialog-media [data-media-slide]:not([hidden]),
+    .image-lightbox .media-fade {
+        animation: none;
+    }
+}
+
+/* Wide sheets: the "what I did" list sits under the carousel, like Steam's "About this game", so the media column no longer ends in empty space. */
+.project-dialog .dialog-about {
+    padding: 1.1rem 1.4rem 1.4rem;
+    border-top: 1px solid var(--media-line);
+    color: rgb(255 255 255 / 0.88);
+}
+.project-dialog .dialog-about h3 {
+    margin: 0 0 0.6rem;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+.project-dialog .dialog-about .dialog-highlights {
+    margin: 0;
+    gap: 0.55rem;
+    max-width: 62rem;
+}
+.project-dialog .dialog-about .dialog-highlights li::before {
+    background: color-mix(in srgb, var(--card-accent, var(--zone-accent)) 55%, #fff);
+}
+.project-dialog .dialog-highlights-inline { display: none; }
+@media (max-width: 980px) {
+    .project-dialog .dialog-about { display: none; }
+    .project-dialog .dialog-highlights-inline { display: grid; }
+}
+.media-strip .media-thumb { width: var(--thumb-w); }
+.media-strip .media-strip-arrow {
+    align-self: flex-start;
+    box-sizing: border-box;
+    height: calc(var(--thumb-w) * 9 / 16);
+}
+@media (max-width: 700px) {
+    .media-strip { --thumb-w: 5.5rem; }
+}
+
+/* Home columns: centred section name above, the same height for every card, and "View all" lined up underneath. */
+[data-featured] .zone-item > .card {
+    flex: 1 1 auto;
+    width: 100%;
+}
+[data-featured] .zone-item > .zone-link {
+    color: color-mix(in srgb, var(--card-accent) 72%, #000);
+}
+
+/* The keyboard-only Details item takes no space in the floating link pill, so the padding is even on both sides. */
+@media (hover: hover) {
+    :is(.card, .games .game) .card-links > li:has(.card-details) {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+    }
+}
+
+/* Full screen fills the whole screen: 100vw can leave out the page scrollbar's width on the right. */
+.dialog-media-shell:fullscreen {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+}
+.dialog-media-shell:-webkit-full-screen {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+}
+/* The page keeps a stable scrollbar gutter, and the full-screen layer leaves that strip empty on the right; drop it while something is full screen. */
+html:has(:fullscreen) {
+    scrollbar-gutter: auto;
+}
+
+/* Top bar pager: plain arrows and a plain counter, no dark boxes; the arrows only get a soft fill on hover. */
+.project-dialog .dialog-bar .dialog-step {
+    background: transparent;
+}

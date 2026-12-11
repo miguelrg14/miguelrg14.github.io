@@ -45,7 +45,7 @@ function trailerSlide(item, p, hidden = "") {
     return `<div class="trailer-stage" data-media-slide${hidden} data-media-kind="youtube" data-poster="${esc(item.poster)}" style="--trailer-cover: url('${esc(item.poster)}')">
         <img class="trailer-poster" src="${esc(item.poster)}" alt="" loading="lazy" decoding="async" width="1280" height="720">
         <button type="button" class="trailer-play" data-trailer-play aria-label="${esc(label)}" title="${esc(label)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span class="visually-hidden">Play trailer</span></button>
-        <iframe class="trailer-frame" data-src="${esc(item.src)}" title="${esc(item.alt)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
+        <iframe class="trailer-frame" data-src="${esc(item.src)}" title="${esc(item.alt)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
     </div>`;
 }
 

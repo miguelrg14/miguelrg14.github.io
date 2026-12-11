@@ -1,0 +1,107 @@
+/* ---------- "Play in browser" badge on the pictures of playable projects ---------- */
+[data-playable] > .card-media::after {
+    content: "Play in browser";
+    position: absolute;
+    left: 0.5rem;
+    bottom: 0.5rem;
+    z-index: 2;
+    padding: 0.2rem 0.55rem 0.2rem 1.35rem;
+    border-radius: 999px;
+    background: rgb(16 22 32 / 0.75) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5l11 7-11 7z'/%3E%3C/svg%3E") no-repeat 0.45rem 50% / 0.7rem;
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    pointer-events: none;
+}
+
+/* Section pages: a clearer tint of their colour (the near-white version read as washed out). */
+html:has(body[data-zone]) { --zone-tray-tint: 26%; }
+html:has(body[data-zone="game"])  { --page-bg: color-mix(in srgb, var(--zone-game) 12%, #f7fafc); }
+html:has(body[data-zone="code"])  { --page-bg: color-mix(in srgb, var(--zone-code) 12%, #f7fafc); }
+html:has(body[data-zone="art"])   { --page-bg: color-mix(in srgb, var(--zone-art) 12%, #f7fafc); }
+html:has(body[data-zone="audio"]) { --page-bg: color-mix(in srgb, var(--zone-audio) 12%, #f7fafc); }
+
+/* Bigger media tools under the picture and in the cinema view. */
+.media-toolbar {
+    min-height: 2.3rem;
+}
+.media-tool,
+.media-toolbar .media-autoplay,
+.image-lightbox .lightbox-cinema,
+.image-lightbox .lightbox-fullscreen {
+    width: 1.9rem;
+    height: 1.9rem;
+}
+.media-tool .dialog-chevron,
+.image-lightbox :is(.lightbox-cinema, .lightbox-fullscreen) :is(svg, .dialog-chevron) {
+    width: 1.15rem;
+    height: 1.15rem;
+}
+.media-toolbar .media-autoplay svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    stroke-width: 2.2;
+}
+.image-lightbox .lightbox-cinema {
+    right: 2.7rem;
+}
+
+/* Featured banner hover: lifts with a glow of its colour and the gameplay clip fades in over the picture. */
+.featured-banner {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.featured-media video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+.featured-banner.is-playing .featured-media video {
+    opacity: 1;
+}
+@media (hover: hover) {
+    .featured-banner:hover,
+    .featured-banner:focus-within {
+        transform: translateY(-3px);
+        box-shadow: 0 2px 4px rgb(23 48 79 / 0.08), 0 14px 34px color-mix(in srgb, var(--card-accent) 35%, transparent);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .featured-banner,
+    .featured-media video {
+        transition: none;
+    }
+    .featured-banner:hover,
+    .featured-banner:focus-within {
+        transform: none;
+    }
+}
+
+/* Project details: a short list of what is worth noticing in the work. */
+.dialog-highlights {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+.dialog-highlights li {
+    position: relative;
+    padding-left: 1.1rem;
+    line-height: 1.45;
+}
+.dialog-highlights li::before {
+    content: "";
+    position: absolute;
+    left: 0.15rem;
+    top: 0.55em;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 2px;
+    background: var(--card-accent, var(--link));
+    transform: rotate(45deg);
+}

@@ -1,0 +1,374 @@
+/* ---------- Header and footer ---------- */
+
+/* The bar stays at the top while scrolling. */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid rgb(255 255 255 / 0.16);
+    background: var(--header);
+    box-shadow: 0 4px 18px rgb(23 48 79 / 0);
+    transition: box-shadow 0.2s ease-out;
+}
+
+.site-header.is-scrolled {
+    box-shadow: 0 4px 18px rgb(23 48 79 / 0.22);
+}
+
+/* Router: only the current page is visible; the others stay in the same document. */
+.route-page[hidden] {
+    display: none !important;
+}
+
+/* The router focuses this container programmatically; that must not draw a ring. */
+.route-page:focus {
+    outline: none;
+}
+
+/* The served page is hidden while the router swaps in the requested one. */
+.route-page.route-pending {
+    visibility: hidden;
+}
+
+/* Added in <head>, before the browser can paint the file it happened to open. */
+html.route-booting main {
+    visibility: hidden;
+}
+
+.bar,
+main,
+.site-footer {
+    width: min(100% - 2 * var(--gutter), var(--wrap));
+    margin-inline: auto;
+}
+
+.bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 0.5rem 2rem;
+    min-height: var(--bar);
+}
+
+.brand {
+    justify-self: start;
+    color: #fff;
+    font-weight: 900;
+    font-size: 1.25rem;
+    text-decoration: none;
+}
+
+.brand span {
+    color: var(--sky);
+}
+
+.site-nav {
+    justify-self: center;
+}
+
+/* Share icon and Contact button stay together on the right. */
+.bar-actions {
+    display: flex;
+    align-items: center;
+    justify-self: end;
+    gap: 0.75rem;
+}
+
+/* A soft sky pill sets Share apart from the plain white nav without bringing
+   back the white outline the header did not need. */
+.header-share {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 0;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--sky) 28%, transparent);
+    color: var(--sky);
+    opacity: 1;
+    text-decoration: none;
+}
+
+.header-share:hover,
+.header-share:focus-visible {
+    background: color-mix(in srgb, var(--sky) 44%, transparent);
+    color: #fff;
+}
+
+.header-share .icon {
+    width: 1.15rem;
+    height: 1.15rem;
+}
+
+/* The help control uses the same pill as Share, but with a plain glyph. */
+.header-help {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--sky) 28%, transparent);
+    color: var(--sky);
+    font: 700 1rem / 1 var(--font);
+    cursor: pointer;
+}
+
+.header-help:hover,
+.header-help:focus-visible {
+    background: color-mix(in srgb, var(--sky) 44%, transparent);
+    color: #fff;
+}
+
+/* A small badge confirms the playlist survived a route change. */
+.header-audio {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 0;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--sky) 28%, transparent);
+    color: var(--sky);
+    text-decoration: none;
+}
+
+.header-audio:hover,
+.header-audio:focus-visible {
+    background: color-mix(in srgb, var(--sky) 44%, transparent);
+    color: #fff;
+}
+
+.header-audio .icon {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.header-audio::after {
+    content: "";
+    width: 0.35rem;
+    height: 0.35rem;
+    margin-left: -0.45rem;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* The header Contact button should match the size of the nav links. */
+.bar-actions .button.small {
+    font-size: 1.05rem;
+}
+
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+}
+
+.nav-toggle span {
+    display: block;
+    width: 1.15rem;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+}
+
+.nav-toggle:hover {
+    background: rgb(255 255 255 / 0.12);
+}
+
+.site-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-nav a {
+    --nav-accent: var(--sky);
+    position: relative;
+    color: rgb(255 255 255 / 0.82);
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-decoration: none;
+}
+
+/* Each destination keeps its own zone colour, even from another page. */
+.site-nav a[href*="games/index.html"] { --nav-accent: var(--zone-game); }
+.site-nav a[href*="code/index.html"]  { --nav-accent: var(--zone-code); }
+.site-nav a[href*="art/index.html"]   { --nav-accent: var(--zone-art); }
+.site-nav a[href*="music/index.html"] { --nav-accent: var(--zone-audio); }
+
+.site-nav a:hover {
+    color: #fff;
+}
+
+.site-nav a[aria-current="page"] {
+    color: #fff;
+}
+
+/* The underline is drawn on hover/focus and stays drawn on the current page. */
+.site-nav a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -0.3rem;
+    height: 2px;
+    border-radius: 2px;
+    background-image: linear-gradient(var(--nav-accent), var(--nav-accent));
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 0 100%;
+    transition: background-size 0.1s ease-out;
+}
+
+/* Hover is only a hint; the full underline belongs to the current page. */
+.site-nav a:hover::after {
+    background-size: 45% 100%;
+    opacity: 0.65;
+}
+
+.site-nav a:focus-visible::after,
+.site-nav a[aria-current="page"]::after {
+    background-size: 100% 100%;
+    opacity: 1;
+}
+
+/* The router wraps every page in this div; it must be the flex item that grows,
+   so the visible <main> fills the spare height and the footer stays at the end. */
+#route-pages {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+    padding-block: 1.25rem 2.5rem;
+}
+
+/* Home has a taller hero, so it keeps a slightly wider gap under the bar. */
+body.home main {
+    padding-top: 2.5rem;
+}
+
+/* Full-width band: the footer inherits the page hue without changing its shape. */
+.footer-band {
+    width: 100%;
+    background: color-mix(in srgb, var(--footer-accent) 22%, var(--page-bg, var(--bg)));
+}
+
+.site-footer {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: start;
+    gap: 0.75rem 1rem;
+    padding-block: 1rem;
+    color: color-mix(in srgb, var(--footer-accent) 20%, var(--text));
+    font-size: var(--step--1);
+}
+
+.site-footer p,
+.site-footer a {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin: 0;
+}
+
+.site-footer a {
+    color: inherit;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    text-decoration-thickness: 1px;
+    transition: text-decoration-color 0.1s ease-out, text-decoration-thickness 0.1s ease-out;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+}
+
+.site-footer .icon {
+    flex: none;
+    width: 0.9rem;
+    height: 0.9rem;
+}
+
+.site-footer a:has(use[href="#github"]) .icon { color: var(--brand-github); }
+.site-footer a:has(use[href="#mail"]) .icon { color: var(--sky-deep); }
+
+.site-footer .footer-center {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
+}
+
+.site-footer .footer-source {
+    justify-content: flex-end;
+}
+
+.site-footer .footer-share {
+    color: #0b457d;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Back to top: appears quietly once the page has been scrolled. */
+.to-top {
+    position: fixed;
+    right: var(--gutter);
+    bottom: calc(0.75rem + var(--soundbar-space, 0px));
+    z-index: 60;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--page-accent, var(--zone-accent));
+    box-shadow: 0 6px 18px rgb(23 48 79 / 0.16);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease-out;
+}
+
+.to-top.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.to-top .icon {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+@media (max-width: 52rem) {
+    .site-footer {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+
+    .site-footer .footer-copy,
+    .site-footer .footer-center,
+    .site-footer .footer-source {
+        justify-content: center;
+        text-align: center;
+    }
+}

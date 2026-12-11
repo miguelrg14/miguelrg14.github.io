@@ -1,0 +1,29 @@
+/* ---------- Section pages: a short title and one line of context under the filter bar ---------- */
+.page-head {
+    margin: 1.75rem 0 1.5rem;
+}
+.page-head h1 {
+    margin: 0 0 0.3rem;
+    color: var(--text);
+    font-size: var(--step-3);
+    line-height: 1.1;
+}
+.page-head p {
+    max-width: 44rem;
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--step-1);
+    line-height: 1.45;
+}
+.page-head h1::after {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: 0.25rem;
+    margin-top: 0.45rem;
+    border-radius: 999px;
+    background: var(--page-accent, var(--link));
+}
+.filter-bar + .page-head {
+    margin-top: 0;
+}

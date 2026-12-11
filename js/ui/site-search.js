@@ -1,0 +1,139 @@
+// Site-wide search: Ctrl/⌘ + K (or the header button) opens one box that finds
+// any game, code project, art piece, track or page. Results are plain links, so
+// the router handles them like any other navigation and ?open= shows the sheet.
+
+const PAGES = [
+    { title: "Home", meta: "Page", path: "index.html", words: "start about me tools" },
+    { title: "Games", meta: "Page", path: "games/index.html", words: "play unity" },
+    { title: "Code", meta: "Page", path: "code/index.html", words: "github source engine" },
+    { title: "Art", meta: "Page", path: "art/index.html", words: "illustration drawing 3d models pixel" },
+    { title: "Audio", meta: "Page", path: "music/index.html", words: "music tracks sound soundcloud" },
+    { title: "Contact", meta: "Page", path: "contact/index.html", words: "email message hire" },
+    { title: "Share", meta: "Page", path: "share/index.html", words: "qr link" }
+];
+
+const KIND_LABEL = { game: "Game", code: "Code", art: "Art", audio: "Audio" };
+
+export function createSiteSearch({ items, fold, esc, asset, thumbOf, itemPage, siteBase, beforeOpen }) {
+    const entries = [
+        ...items.map((p) => {
+            const kind = p.isAudio ? "audio" : p.kind || "code";
+            return {
+                title: p.title || "",
+                meta: KIND_LABEL[kind] || "Project",
+                href: itemPage(p),
+                image: p.image ? asset(thumbOf(p.image) || p.image) : "",
+                haystack: fold([p.title, p.tags, p.meta, p.team, p.role, p.year, p.summary].flat().filter(Boolean).join(" "))
+            };
+        }),
+        ...PAGES.map((page) => ({
+            title: page.title,
+            meta: page.meta,
+            href: new URL(page.path, siteBase).href,
+            image: "",
+            haystack: fold(`${page.title} ${page.words}`)
+        }))
+    ].map((entry) => ({
+        ...entry,
+        titleKey: fold(entry.title),
+        // Words match from their start, so "ai" finds "AI" but not "painting".
+        tokens: entry.haystack.split(/[^a-z0-9+#]+/).filter(Boolean)
+    }));
+
+    const dialog = document.createElement("dialog");
+    dialog.className = "site-search";
+    dialog.setAttribute("aria-label", "Search the site");
+    dialog.innerHTML = `
+        <div class="site-search-box">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+            <input type="search" class="site-search-input" placeholder="Search games, code, art, audio…" aria-label="Search the site" autocomplete="off" spellcheck="false">
+            <kbd class="site-search-esc">Esc</kbd>
+        </div>
+        <ul class="site-search-results" role="list"></ul>
+        <p class="site-search-empty" hidden>Nothing matches. Try a tool like “Unity” or a word like “AI”.</p>
+        <p class="site-search-status visually-hidden" role="status" aria-live="polite"></p>`;
+    document.body.appendChild(dialog);
+
+    const input = dialog.querySelector(".site-search-input");
+    const list = dialog.querySelector(".site-search-results");
+    const empty = dialog.querySelector(".site-search-empty");
+    const status = dialog.querySelector(".site-search-status");
+
+    const score = (entry, words) => {
+        if (!words.every((word) => entry.tokens.some((token) => token.startsWith(word)))) return -1;
+        let points = 0;
+        words.forEach((word) => {
+            if (entry.titleKey.startsWith(word)) points += 4;
+            else if (entry.titleKey.includes(word)) points += 2;
+        });
+        return points;
+    };
+
+    const render = () => {
+        const words = fold(input.value).split(/\s+/).filter(Boolean);
+        const found = words.length
+            ? entries
+                .map((entry) => ({ entry, points: score(entry, words) }))
+                .filter((hit) => hit.points >= 0)
+                .sort((a, b) => b.points - a.points)
+                .slice(0, 8)
+                .map((hit) => hit.entry)
+            : entries.filter((entry) => entry.meta === "Page");
+        list.innerHTML = found.map((entry) => `<li>
+            <a class="site-search-hit" href="${esc(entry.href)}">
+                ${entry.image
+                    ? `<img src="${esc(entry.image)}" alt="" width="64" height="36" loading="lazy" decoding="async">`
+                    : `<span class="site-search-glyph" aria-hidden="true">${esc(entry.title.slice(0, 1))}</span>`}
+                <span class="site-search-text"><strong>${esc(entry.title)}</strong><span>${esc(entry.meta)}</span></span>
+            </a>
+        </li>`).join("");
+        empty.hidden = found.length > 0;
+        status.textContent = words.length ? `${found.length} result${found.length === 1 ? "" : "s"}` : "";
+    };
+
+    const hits = () => [...list.querySelectorAll(".site-search-hit")];
+
+    const open = () => {
+        if (dialog.open) return;
+        beforeOpen?.();
+        document.querySelectorAll("dialog[open]").forEach((other) => other.close());
+        input.value = "";
+        render();
+        dialog.showModal();
+        input.focus();
+    };
+
+    input.addEventListener("input", render);
+    dialog.addEventListener("keydown", (event) => {
+        const links = hits();
+        const at = links.indexOf(document.activeElement);
+        if (event.key === "ArrowDown" && links.length) {
+            event.preventDefault();
+            links[Math.min(at + 1, links.length - 1)].focus();
+        } else if (event.key === "ArrowUp" && links.length) {
+            event.preventDefault();
+            if (at <= 0) input.focus();
+            else links[at - 1].focus();
+        } else if (event.key === "Enter" && document.activeElement === input && links.length) {
+            event.preventDefault();
+            links[0].click();
+        }
+    });
+    // A click on a result is a normal link; the router swaps the page and
+    // closes open dialogs. Close here too, for the current page's own links.
+    list.addEventListener("click", (event) => {
+        if (event.target.closest("a")) dialog.close();
+    });
+    dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key.toLowerCase() !== "k" || !(event.ctrlKey || event.metaKey) || event.altKey) return;
+        event.preventDefault();
+        if (dialog.open) dialog.close();
+        else open();
+    });
+
+    return { open, dialog };
+}

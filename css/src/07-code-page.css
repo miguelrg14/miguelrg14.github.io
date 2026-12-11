@@ -1,0 +1,1040 @@
+/* ---------- Code page ---------- */
+
+/* The filters stay within reach while the cards scroll, just under the header. */
+.filter-bar {
+    position: sticky;
+    top: var(--bar);
+    z-index: 40;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 1.5rem;
+}
+
+html:has(main:not([hidden]) .filter-bar) {
+    scroll-padding-top: calc(var(--bar) + 4.75rem);
+}
+
+/* The docked tray keeps its exact size: changing padding or margins here made
+   the bar jump when scrolling back up. Only a soft shadow marks the state. */
+html.is-filter-scrolled main:not([hidden]) .filter-tray {
+    box-shadow: 0 4px 14px rgb(23 48 79 / 0.12);
+}
+
+/* Keep the tray on a single thin row; long labels truncate instead of wrapping. */
+.filter-controls {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.filter-bar .filter-menu {
+    flex: 0 1 auto;
+    min-width: 0;
+    margin: 0;
+}
+
+/* One icon size for every control in the tray, shrinking with the compact UI. */
+.filter-bar {
+    --filter-icon: 1rem;
+}
+
+.filter-bar .icon {
+    width: var(--filter-icon);
+    height: var(--filter-icon);
+}
+
+/* The external link carries a small arrow badge: it leaves this page. */
+.filter-bar .filter-external {
+    position: relative;
+}
+
+.filter-bar .filter-external .icon-ext {
+    position: absolute;
+    top: 0.05rem;
+    right: 0.05rem;
+    width: calc(var(--filter-icon) * 0.55);
+    height: calc(var(--filter-icon) * 0.55);
+    padding: 1px;
+    border-radius: 50%;
+    background: var(--surface);
+    opacity: 0.9;
+}
+
+.filter-bar .filter-external {
+    flex: 0 0 auto;
+    align-self: center;
+    margin-left: 0;
+    padding: 0.4em;
+    color: var(--page-accent, var(--sky));
+    transition: transform 0.15s;
+}
+
+/* Outbound glyphs keep their network colour even though zones changed. */
+body[data-zone="game"] .filter-bar .filter-external  { color: #fa5c5c; }
+body[data-zone="code"] .filter-bar .filter-external  { color: #181717; }
+body[data-zone="art"] .filter-bar .filter-external   { color: #13aff0; }
+body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
+
+/* Both view icons stay black on every page. */
+
+/* All three icon buttons are the same pill; the pair simply sits closer together. */
+
+.filter-bar .filter-external:hover,
+.filter-bar .filter-external:focus-visible {
+    border-color: var(--line);
+    background: var(--surface);
+    transform: translateY(-2px);
+}
+
+/* The active shortcut marks which view the shelf is showing. */
+
+/* The external link keeps its accent outline in every state. */
+.filter-bar .filter-external,
+.filter-bar .filter-external:hover,
+.filter-bar .filter-external:focus-visible {
+    border-color: var(--page-accent, var(--sky));
+}
+
+/* Menus are controls, not icon actions: softer rectangular pills. */
+.filter-bar .filter-menu > summary {
+    border-radius: var(--radius);
+}
+
+/* A soft zone-coloured tray holding the external link, the views and the menus. */
+.filter-tray {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 0.55rem 0.5rem;
+    border: 1px solid color-mix(in srgb, var(--zone-accent) 55%, var(--line));
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--zone-accent) var(--zone-tray-tint, 24%), var(--surface));
+}
+
+/* The outbound link gets its own compartment, with a light island and a divider. */
+.filter-tray .external-slot {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    align-self: center;
+    /* Room on both sides of the divider so the link never touches Filters. */
+    margin-right: 0.2rem;
+    padding: 0 0.55rem 0 0.15rem;
+    border-right: 1px solid color-mix(in srgb, var(--zone-accent) 50%, var(--line));
+}
+
+.filter-tray .external-slot .filter-external {
+    background: var(--surface);
+}
+
+.filter-tray .external-slot .filter-external:hover,
+.filter-tray .external-slot .filter-external:focus-visible {
+    background: var(--zone-accent-soft);
+}
+
+/* Compact escape hatch, shown only while a real filter is applied. */
+.filter-bar .filter-clear {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    margin-left: 0;
+    padding: 0.25em 0.6em;
+    font-size: var(--step--2, 0.75rem);
+    color: var(--header);
+}
+
+.filter-bar .filter-clear[hidden] {
+    display: none;
+}
+
+/* The readout follows the last control, exactly where the user left off. */
+.filter-bar .filter-result {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    order: 5;
+    margin-left: 0.35rem;
+    font-size: var(--step--2, 0.75rem);
+    color: var(--header);
+    white-space: nowrap;
+}
+
+.filter-bar .filter-result[hidden] {
+    display: none;
+}
+
+/* Keyboard and mobile shortcut to the first visible result. */
+.filter-bar .filter-jump {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    order: 6;
+    gap: 0.25rem;
+    margin-left: 0.2rem;
+    padding: 0.25em 0.55em;
+    font-size: var(--step--2, 0.75rem);
+    color: var(--header);
+}
+
+.filter-bar .filter-jump .icon {
+    width: 0.85em;
+    height: 0.85em;
+}
+
+.filter-bar .filter-jump[hidden] {
+    display: none;
+}
+
+/* Small tray tool: undo the last change. */
+.filter-bar .filter-undo {
+    flex: 0 0 auto;
+    margin-left: 0;
+    padding: 0.25em 0.6em;
+    font-size: var(--step--2, 0.75rem);
+    color: var(--muted);
+}
+
+.filter-bar .filter-undo[hidden] {
+    display: none;
+}
+
+/* Removable pills show what is narrowing the shelf, outside the panel. */
+.active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    margin: -0.75rem 0 1.25rem;
+}
+
+.active-filters[hidden] {
+    display: none;
+}
+
+.filter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 1.6rem;
+    padding: 0.22em 0.55em;
+    font-size: 0.74rem;
+    line-height: 1.2;
+    border-radius: 999px;
+}
+
+.filter-pill .tool-icon {
+    width: 0.9rem;
+    height: 0.9rem;
+}
+
+.filter-pill::after {
+    content: "×";
+    margin-left: 0.4em;
+    font-weight: 700;
+    opacity: 0.85;
+}
+
+/* Whole-row shortcuts are actions, not removable chips. */
+.filter-pill.filter-quick-clear {
+    border-style: dashed;
+}
+
+.filter-pill.filter-quick-clear::after {
+    content: none;
+}
+
+.sheet-footer {
+    display: none;
+}
+
+/* Panel search and tools sit above the chips without stealing their layout. */
+.filter-search-wrap {
+    position: relative;
+    display: block;
+    flex: 0 0 100%;
+}
+
+.filter-search-field {
+    display: block;
+}
+
+.filter-search {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.35em 2.1em 0.35em 2em;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--icon-search-ink) left 0.6em center / 0.95em 0.95em no-repeat, var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.78rem;
+}
+
+/* The explicit button replaces the browser's inconsistent native clear icon. */
+.filter-search::-webkit-search-cancel-button {
+    display: none;
+}
+
+.filter-search-clear {
+    position: absolute;
+    top: 50%;
+    right: 0.35em;
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    min-height: 1.6rem;
+    padding: 0;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.9rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.filter-search-clear:hover {
+    color: var(--text);
+}
+
+.filter-search-clear[hidden] {
+    display: none;
+}
+
+.filter-sheet mark {
+    padding: 0 0.1em;
+    border-radius: 0.2em;
+    background: var(--sky-soft);
+    color: var(--header);
+    font-weight: 700;
+}
+
+.filter-search-empty {
+    flex: 0 0 100%;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.72rem;
+}
+
+.filter-search-empty[hidden] {
+    display: none;
+}
+
+.filter-sheet .filter-close,
+.filter-sheet .filter-order {
+    min-width: 1.6rem;
+}
+
+.filter-sheet .filter-close {
+    justify-self: end;
+}
+
+.filter-toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--soundbar-space, 0px) + 1rem);
+    z-index: 120;
+    max-width: min(90vw, 24rem);
+    margin: 0;
+    padding: 0.6em 1em;
+    transform: translateX(-50%);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--header);
+    box-shadow: 0 8px 24px rgb(9 20 35 / 0.2);
+    color: #fff;
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.filter-toast.has-action {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    text-align: left;
+}
+
+.filter-toast-action {
+    flex: none;
+    min-height: 1.6rem;
+    margin: -0.2em -0.35em -0.2em 0;
+    padding: 0.22em 0.55em;
+    border: 1px solid rgb(255 255 255 / 0.4);
+    border-radius: 999px;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    font-size: 0.74rem;
+    cursor: pointer;
+}
+
+.filter-toast-action:hover,
+.filter-toast-action:focus-visible {
+    background: #fff;
+    color: var(--header);
+}
+
+/* Empty combinations stay visible but are not clickable dead ends. */
+.filter-menu .filters button[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.filter-menu .filters button[aria-disabled="true"]:hover {
+    border-color: var(--line);
+}
+
+.filter-menu {
+    position: relative;
+    margin: 0 0 1.5rem;
+    border-radius: var(--radius);
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+/* Inline flex keeps the label, value and caret on one line at every width. */
+.filter-menu > summary {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    width: fit-content;
+    min-width: 0;
+    max-width: 8.5rem;
+    padding: 0.32em 0.6em;
+    overflow: hidden;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    list-style: none;
+    /* No background transition: opening must never show white text on white. */
+    transition: border-color 0.15s, transform 0.15s;
+}
+
+.filter-menu > summary > * {
+    flex: 0 0 auto;
+    vertical-align: middle;
+}
+
+.combined-filters > summary::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 0.95em;
+    height: 0.95em;
+    margin-inline-end: 0.35em;
+    background: currentColor;
+    -webkit-mask: var(--icon-filter) center / contain no-repeat;
+    mask: var(--icon-filter) center / contain no-repeat;
+}
+
+.filter-menu > summary [data-category-status],
+.filter-menu > summary [data-filter-status],
+.filter-menu > summary [data-filter-summary] {
+    flex: 0 1 auto;
+}
+
+.filter-menu > summary .menu-label {
+    margin-inline-end: 0.25rem;
+}
+
+.filter-menu > summary:hover {
+    border-color: var(--zone-accent);
+    background: var(--zone-accent-soft);
+    transform: translateY(-1px);
+}
+
+.filter-menu[open] > summary {
+    border-color: var(--zone-accent);
+    background: var(--zone-accent);
+    color: #fff;
+}
+
+.filter-menu > summary {
+    border-width: 1px;
+    background: transparent;
+}
+
+.filter-bar .filter-menu > summary {
+    background: var(--surface);
+}
+
+/* Keep the label readable when a menu is open, not white on white. */
+.filter-bar .filter-menu[open] > summary {
+    border-color: var(--zone-accent);
+    background: var(--zone-accent);
+    color: #fff;
+}
+
+/* Both menus open inside the tray, whichever one is active. */
+.filter-menu[open] .filter-sheet {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    right: auto;
+    z-index: 5;
+    box-sizing: border-box;
+    width: min(40rem, 100%);
+    min-width: 0;
+    max-width: 100%;
+    max-height: min(85dvh, 40rem);
+    overflow-y: auto;
+    overscroll-behavior-x: none;
+    overscroll-behavior-y: contain;
+    gap: 0.2rem 0.3rem;
+    padding: 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: 0 10px 24px rgb(23 48 79 / 0.18);
+}
+
+.filter-menu > summary::-webkit-details-marker {
+    display: none;
+}
+
+.filter-menu > summary::after {
+    content: "\25BE";
+    display: inline-block;
+    flex: 0 0 auto;
+    margin-inline-start: 0.25rem;
+    font-size: 0.7rem;
+    line-height: 1;
+    transition: transform 0.15s;
+}
+
+.filter-menu[open] {
+    position: static;
+    z-index: 5;
+}
+
+.filter-menu[open] > summary {
+    max-width: none;
+    overflow: visible;
+}
+
+.filter-menu[open] > summary::after {
+    transform: rotate(180deg);
+}
+
+.filter-menu [data-category-status],
+.filter-menu [data-filter-status],
+.filter-menu [data-filter-summary] {
+    display: inline-block;
+    max-width: 4.5rem;
+    margin-inline-start: 0.25rem;
+    padding: 0 0.5em;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--page-accent-soft, var(--sky-soft));
+    color: var(--text);
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.filter-menu[open] [data-category-status],
+.filter-menu[open] [data-filter-status],
+.filter-menu[open] [data-filter-summary] {
+    max-width: none;
+    overflow: visible;
+    background: var(--surface);
+    white-space: normal;
+}
+
+/* The idle chip keeps its space (and accessible name) but stays visually quiet. */
+.filter-menu [data-idle="true"] {
+    opacity: 0;
+}
+
+/* One sheet stacks a tidy toolbar, search, shortcuts and the two sections. */
+.filter-sheet {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+    align-content: start;
+}
+
+.filter-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+    grid-column: 1 / -1;
+    flex: 0 0 100%;
+    min-width: 0;
+}
+
+.filter-toolbar .filter-order {
+    margin-inline-end: auto;
+}
+
+.filter-toolbar .filter-close {
+    order: 1;
+}
+
+.filter-sheet .filter-order::before,
+.filter-sheet .filter-close::before {
+    content: "";
+    display: inline-block;
+    width: 0.9em;
+    height: 0.9em;
+    margin-inline-end: 0.3em;
+    background: currentColor;
+    -webkit-mask: var(--icon-sort) center / contain no-repeat;
+    mask: var(--icon-sort) center / contain no-repeat;
+    vertical-align: -0.1em;
+}
+
+.filter-sheet .filter-close::before {
+    -webkit-mask-image: var(--icon-close);
+    mask-image: var(--icon-close);
+    margin-inline-end: 0;
+}
+
+.filter-sheet .filter-order[data-order="recent"]::before {
+    -webkit-mask-image: var(--icon-clock);
+    mask-image: var(--icon-clock);
+}
+
+.filter-sheet .filter-search-wrap,
+.filter-sheet .filter-search-empty,
+.filter-sheet .filter-section {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+/* Two tinted cards make Category and Tags read as separate decisions at a glance. */
+.filter-sheet .filter-section {
+    padding: 0.18rem 0.25rem 0.2rem;
+    border: 1px solid var(--line);
+    border-left-width: 3px;
+    border-radius: 0.6rem;
+}
+
+.filter-sheet > .group-filters {
+    border-color: var(--block-sky-edge);
+    border-left-color: var(--sky-deep);
+    background: var(--block-sky);
+}
+
+.filter-sheet > .tag-filters {
+    border-color: var(--block-butter-edge);
+    border-left-color: #b8871a;
+    background: var(--block-butter);
+}
+
+.filter-sheet .filter-section .filters > legend {
+    width: auto;
+    margin: 0 0 0.2rem;
+    color: var(--header);
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.filter-sheet .filter-section .filters > legend::before {
+    content: "";
+    display: inline-block;
+    width: 0.5em;
+    height: 0.5em;
+    margin-inline-end: 0.4em;
+    border-radius: 50%;
+    background: var(--sky-deep);
+    vertical-align: 0.05em;
+}
+
+.filter-sheet > .tag-filters .filters > legend::before {
+    background: #b8871a;
+}
+
+.filter-menu .filters {
+    margin: 0;
+    gap: 0.3rem;
+}
+
+.filter-menu .filters legend {
+    margin: 0;
+}
+
+/* One button scale for category chips, tag chips and the panel tools. */
+.filter-menu .filters button {
+    min-height: 1.6rem;
+    padding: 0.22em 0.55em;
+    border-width: 1px;
+    font-size: 0.74rem;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+/* Tag chips are filed under headings by kind. */
+.filter-menu .filters.grouped-tags {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, clamp(9rem, 26vw, 13rem)), 1fr));
+    align-content: start;
+    gap: 0.24rem;
+    margin-bottom: 0.25rem;
+}
+
+.grouped-tags > legend {
+    grid-column: 1 / -1;
+}
+
+.filter-menu .filters .tag-group {
+    --tag-ink: var(--header);
+    --tag-tint: var(--sky-soft);
+    display: flex;
+    flex-wrap: wrap;
+    align-content: start;
+    gap: 0.08rem;
+    min-width: 0;
+    padding: 0.07rem 0.14rem 0.09rem;
+    border: 1px solid color-mix(in srgb, var(--tag-ink) 20%, var(--surface));
+    border-left: 3px solid var(--tag-ink);
+    border-radius: 0.45rem;
+    background: color-mix(in srgb, var(--tag-tint) 55%, var(--surface));
+}
+
+.filter-menu .filters .tag-group[data-tag-theme="sky"] {
+    --tag-ink: #0b5f9e;
+    --tag-tint: #d9edff;
+}
+
+.filter-menu .filters .tag-group[data-tag-theme="mint"] {
+    --tag-ink: #1f6b4f;
+    --tag-tint: #d9f3e8;
+}
+
+/* Amber is deliberately deeper than the Tags card's cream, so it never blends. */
+.filter-menu .filters .tag-group[data-tag-theme="amber"] {
+    --tag-ink: #8a4b00;
+    --tag-tint: #ffd6a0;
+}
+
+.filter-menu .filters .tag-group[data-tag-theme="lilac"] {
+    --tag-ink: #5a3d8a;
+    --tag-tint: #ece3ff;
+}
+
+.filter-menu .filters .tag-group[hidden] {
+    display: none;
+}
+
+.filter-menu .filters .tag-group-title {
+    flex: 0 0 100%;
+    margin: 0;
+    color: var(--tag-ink);
+    font-size: 0.64rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+/* The overflow control stays a quiet outline, not another selected tag. */
+.filter-menu .filters .tag-group-more {
+    border-style: dashed;
+    border-color: var(--tag-ink);
+    background: transparent;
+    color: var(--tag-ink);
+    font-weight: 700;
+}
+
+/* A quiet inset badge reads as part of the option, not as loose text. */
+.filter-menu .count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.3em;
+    margin-left: 0.35em;
+    padding: 0.05em 0.35em;
+    border-radius: 999px;
+    background: rgb(9 20 35 / 0.07);
+    color: var(--muted);
+    font-size: 0.85em;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.filter-menu button[aria-pressed="true"] .count {
+    background: rgb(255 255 255 / 0.22);
+    color: #fff;
+}
+
+/* Panel chips park their count in a fixed right slot too, so a changing
+   number never nudges the category or tag label it belongs to. */
+.filter-menu .filters button[data-group]:not([data-group="grouped"]),
+.filter-menu .filters button[data-tag] {
+    position: relative;
+    justify-content: center;
+    padding-inline: 0.7em 1.7em;
+}
+
+.filter-menu .filters button[data-group] .count,
+.filter-menu .filters button[data-tag] .count {
+    position: absolute;
+    right: 0.35em;
+    top: 50%;
+    width: 1.6em;
+    margin-left: 0;
+    padding-inline: 0;
+    transform: translateY(-50%);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    border: 0;
+}
+
+.filters legend:not(.visually-hidden) {
+    width: 100%;
+    margin-bottom: 0.5rem;
+    color: var(--muted);
+}
+
+.filter-sheet .filter-close,
+.filter-sheet .filter-order,
+.filter-sheet .filter-reset,
+.filters button {
+    padding: 0.35em 0.9em;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.filter-sheet .filter-close:hover,
+.filter-sheet .filter-order:hover,
+.filters button:hover {
+    border-color: var(--page-accent, var(--sky));
+}
+
+/* Panel tools share the chip metrics after the base button rule. */
+.filter-sheet .filter-close,
+.filter-sheet .filter-order,
+.filter-sheet .filter-reset {
+    min-height: 1.6rem;
+    padding: 0.22em 0.55em;
+    border-width: 1px;
+    font-size: 0.74rem;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+/* A search match stays visible even in Active mode, so the chip the reader
+   is looking for cannot be hidden by a filter they have not chosen yet. */
+
+.filters button[aria-pressed="true"] {
+    background: var(--page-accent, var(--sky));
+    border-color: var(--page-accent, var(--sky));
+}
+
+body[data-zone] .filters button[aria-pressed="true"],
+.group-filters button[aria-pressed="true"] {
+    color: #fff;
+}
+
+/* Category is the primary filter, so its active pill echoes the page colour. */
+.group-filters button[aria-pressed="true"] {
+    background: var(--page-accent, var(--header));
+    border-color: var(--page-accent, var(--header));
+}
+
+.group-filters button[aria-pressed="true"] .count {
+    color: #fff;
+}
+
+/* Grouped changes the layout, not the selection: keep it on its own row. */
+.filter-menu .filters .category-chips,
+.filter-menu .filters .category-view {
+    display: flex;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+    min-width: 0;
+}
+
+.filter-menu .filters .category-view {
+    margin-top: 0.1rem;
+    padding-top: 0.28rem;
+    border-top: 1px solid var(--block-sky-edge);
+}
+
+.filter-menu .filters .category-chips[hidden],
+.filter-menu .filters .category-view[hidden] {
+    display: none;
+}
+
+.filter-menu .filters .category-view-label {
+    color: var(--muted);
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.filter-menu .filters .category-view button {
+    border-color: var(--sky-deep);
+    background: transparent;
+    color: var(--sky-deep);
+}
+
+.filter-menu .filters .category-view button[aria-pressed="true"] {
+    border-color: var(--sky-deep);
+    background: var(--sky-deep);
+    color: #fff;
+}
+
+.filter-menu .filters .tag-group button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+}
+
+.filter-menu .filters .tag-group button .tool-icon {
+    width: 0.9rem;
+    height: 0.9rem;
+    flex: none;
+}
+
+/* A selected tag keeps its group's colour, so a choice stays traceable. */
+.filter-menu .filters .tag-group button[aria-pressed="true"] {
+    background: var(--tag-ink);
+    border-color: var(--tag-ink);
+    color: #fff;
+}
+
+.filter-menu .filters .tag-group button[aria-pressed="true"] .count {
+    background: rgb(255 255 255 / 0.22);
+    color: #fff;
+}
+
+/* Resets are actions, not choices: square-ish, navy outline, no pastel fill. */
+.filter-bar .filter-clear[data-reset],
+.empty .empty-reset {
+    border-style: solid;
+    border-color: var(--header);
+    border-radius: 0.45rem;
+    background: transparent;
+    color: var(--header);
+}
+
+/* The panel's Reset needs its own light fill: the sheet is white too, so a
+   transparent button vanished among the choices when the list was scrolled. */
+.filter-sheet .filter-reset[data-reset],
+.filter-menu .filters button[data-reset] {
+    border-style: solid;
+    border-color: var(--header);
+    border-radius: 0.45rem;
+    background: var(--sky-soft);
+    color: var(--header);
+}
+
+.filter-menu .filters button[data-reset]::before,
+.filter-bar .filter-clear[data-reset]::before,
+.filter-sheet .filter-reset[data-reset]::before,
+.empty .empty-reset::before {
+    content: "↺";
+    margin-inline-end: 0.25em;
+    font-size: 0.9em;
+    line-height: 1;
+}
+
+.filter-menu .filters button[data-reset][aria-pressed="true"] {
+    background: var(--sky-soft);
+    color: var(--header);
+}
+
+.filter-menu .filters button[data-reset][aria-pressed="true"] .count {
+    background: rgb(23 48 79 / 0.08);
+    color: var(--header);
+}
+
+/* Hover or focus fills the action with navy and flips the ink. */
+.filter-menu .filters button[data-reset]:is(:hover, :focus-visible),
+.filter-bar .filter-clear[data-reset]:is(:hover, :focus-visible),
+.filter-sheet .filter-reset[data-reset]:is(:hover, :focus-visible):not(:disabled),
+.empty .empty-reset:is(:hover, :focus-visible) {
+    border-color: var(--header);
+    background: var(--header);
+    color: #fff;
+}
+
+.filter-menu .filters button[data-reset]:is(:hover, :focus-visible) .count {
+    background: rgb(255 255 255 / 0.2);
+    color: #fff;
+}
+
+/* Disabled keeps a readable muted ink instead of fading into the panel. */
+.filter-sheet .filter-reset:disabled {
+    border-color: var(--line);
+    color: var(--muted);
+    cursor: default;
+}
+
+.group[hidden] {
+    display: none;
+}
+
+.group-intro {
+    color: var(--muted);
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.empty {
+    max-width: 28rem;
+    margin: 1rem auto 0;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--muted);
+    text-align: center;
+}
+
+.empty .button {
+    margin-top: 0.75rem;
+}
+
+.empty-partial {
+    display: block;
+    margin-top: 0.5rem;
+}
+
+.empty-partial .button,
+.empty-suggest .button {
+    margin-top: 0;
+}
+
+.empty-suggest {
+    display: block;
+    margin-top: 0.5rem;
+}

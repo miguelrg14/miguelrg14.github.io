@@ -1,0 +1,20 @@
+/* ---------- Page transitions ----------
+   The header and the audio bar stay put; only the page underneath cross-fades. */
+.site-header {
+    view-transition-name: site-header;
+}
+.soundbar {
+    view-transition-name: soundbar;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.22s;
+    animation-timing-function: ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}

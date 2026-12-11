@@ -10,53 +10,23 @@ import { createFilterGroups } from "./ui/filter-groups.js";
 import { createFilterMenuInteractions } from "./ui/filter-menu.js";
 import { createFilterSummary } from "./ui/filter-summary.js";
 import { createGroupHeaderUI } from "./ui/group-heads.js";
+import { createSiteSearch } from "./ui/site-search.js";
+import { mergeAutoFeed } from "./data/auto-feed.js";
+import { createThemeToggle } from "./ui/theme.js";
+import { createClipboard } from "./ui/clipboard.js";
+import { initContact } from "./ui/contact.js";
+import { createHeroReel } from "./ui/hero-reel.js";
 
 // Presentation-only factories have no injected dependencies. They are created
 // here so the rest of main.js only orchestrates state and events.
 const { groupIcons, groupIconFor, allHead, decorateGroupHeads, setGroupHeadCount } = createGroupHeaderUI();
 const { keepFilterPanelInView, linkFilterMenus, wireFilterMenuDismiss } = createFilterMenuInteractions();
 
-// Work found by tools/sync-feeds.js (data/auto.js) joins the hand-written lists
-// before anything renders. Hand-written entries keep their place and win on id.
-(function mergeAutoFeed() {
-    const feed = window.AUTO_FEED;
-    if (!feed || feed.merged) return;
-    feed.merged = true;
-    const addNew = (list, items) => {
-        if (!Array.isArray(list)) return;
-        const ids = new Set(list.map((item) => item.id));
-        (items || []).forEach((item) => { if (!ids.has(item.id)) list.push(item); });
-    };
-    addNew(window.PROJECTS, feed.projects);
-    addNew(window.AUDIO_ITEMS, feed.audio);
-    // Art pieces are static HTML, so ArtStation work gets its own section in
-    // every Art gallery already in the document (the router caches all pages).
-    const art = feed.art || [];
-    if (!art.length) return;
-    const attr = (value) => String(value ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/'/g, "&#39;");
-    const pieces = art.map((a) => `
-                    <li data-item data-tags='${attr(JSON.stringify(a.tags || []))}' data-link="${attr(a.links?.[0]?.url)}">
-                        <figure>
-                            <button type="button" aria-label="Enlarge ${attr(a.title)}" data-cover="${attr(a.id)}"><img src="${attr(a.thumb || a.image)}" data-full="${attr(a.image)}" alt="${attr(a.alt || a.title)}" width="1200" height="900" loading="lazy" decoding="async"></button>
-                            <figcaption><strong>${attr(a.title)}</strong>${attr(a.summary)}</figcaption>
-                        </figure>
-                    </li>`).join("");
-    document.querySelectorAll("[data-group-filter]").forEach((box) => {
-        if (!box.querySelector(".gallery") || box.querySelector('[data-group="artstation"]')) return;
-        const section = document.createElement("section");
-        section.className = "group";
-        section.dataset.group = "artstation";
-        section.setAttribute("aria-labelledby", "art-artstation");
-        section.innerHTML = `
-                <div class="group-head">
-                    <h2 id="art-artstation">On ArtStation</h2>
-                    <p class="group-intro">Latest work posted on ArtStation.</p>
-                </div>
-                <ul class="gallery">${pieces}</ul>`;
-        const empty = box.querySelector(":scope > .empty");
-        box.insertBefore(section, empty);
-    });
-})();
+// Work found by tools/sync-feeds.js joins the hand-written lists first.
+mergeAutoFeed();
+
+// projectDialog is created further down; the getter reads it when copying.
+const { copyText } = createClipboard(() => (projectDialog?.open ? projectDialog : null));
 
 const root = document.documentElement.dataset.root || "";
 // All generated URLs are absolute against the site root, so they keep working
@@ -77,6 +47,16 @@ if (siteHeader && siteNav) {
     navToggle.setAttribute("aria-controls", "site-menu");
     navToggle.innerHTML = "<span></span><span></span><span></span>";
     siteHeader.querySelector(".bar")?.append(navToggle);
+
+    // On phones the share icon leaves the crowded bar and joins the menu.
+    const shareItem = document.createElement("li");
+    shareItem.className = "nav-mobile-only";
+    const shareLink = document.createElement("a");
+    shareLink.dataset.siteHref = "share/index.html";
+    shareLink.href = new URL("share/index.html", window.__siteBase || location.href).href;
+    shareLink.textContent = "Share";
+    shareItem.append(shareLink);
+    siteNav.querySelector("ul")?.append(shareItem);
 
     const setMenu = (open) => {
         siteHeader.classList.toggle("nav-open", open);
@@ -132,6 +112,8 @@ helpButton.setAttribute("aria-haspopup", "dialog");
 helpButton.setAttribute("aria-keyshortcuts", "?");
 document.querySelector(".bar-actions")?.prepend(helpButton);
 
+createThemeToggle(document.querySelector(".bar-actions"));
+
 // The static .skip link lives in every HTML page; make its target focusable.
 document.getElementById("main")?.setAttribute("tabindex", "-1");
 
@@ -164,7 +146,8 @@ helpDialog.innerHTML = `
             <div><dt>← / →</dt><dd>Previous or next item in a project or image sheet</dd></div>
             <div><dt>Page Up / Page Down</dt><dd>Scroll the project details sheet when its side bar has focus</dd></div>
             <div><dt>Home / End</dt><dd>First or last filter option, or top or bottom of the details sheet</dd></div>
-            <div><dt>/</dt><dd>Search projects and filters</dd></div>
+            <div><dt>Ctrl / ⌘ + K</dt><dd>Search the whole site</dd></div>
+            <div><dt>/</dt><dd>Search projects and filters on this page (the whole site where there are no filters)</dd></div>
             <div><dt>J</dt><dd>Skip to the first visible result</dd></div>
             <div><dt>1–5</dt><dd>Toggle one of the first five categories</dd></div>
             <div><dt>Enter</dt><dd>Apply the only matching filter, or open the only matching project</dd></div>
@@ -206,7 +189,12 @@ document.addEventListener("keydown", (event) => {
     if (event.target instanceof Element && event.target.closest("input, textarea, select, [contenteditable], dialog[open]")) return;
     const menu = [...document.querySelectorAll(".filter-menu")].find((el) =>
         !el.closest("main[hidden]") && el.querySelector(".filter-search"));
-    if (!menu) return;
+    if (!menu) {
+        // Pages without filters (Home, Contact, Share) search the whole site.
+        event.preventDefault();
+        siteSearch?.open();
+        return;
+    }
     event.preventDefault();
     menu.open = true;
     const search = menu.querySelector(".filter-search");
@@ -1344,7 +1332,7 @@ document.querySelectorAll("[data-latest]").forEach((list) => {
     const latest = (window.PROJECTS || [])
         .filter((p) => p.updated && p.image)
         .sort((a, b) => b.updated.localeCompare(a.updated))
-        .slice(0, 4);
+        .slice(0, 6);
     const section = list.closest(".latest");
     if (!latest.length) return;
     const when = (iso) => {
@@ -2934,7 +2922,7 @@ imageDialog.innerHTML = `<span class="lightbox-backdrop" aria-hidden="true"></sp
         <button type="button" class="dialog-arrow lightbox-arrow lightbox-prev" data-image-step="-1" aria-label="Previous image" title="Previous image"><svg class="media-chevron tall-chevron" viewBox="0 0 32 48" aria-hidden="true"><path d="M25 6 8 24l17 18"/></svg></button>
         <img class="lightbox-image" alt="" role="button" tabindex="0" aria-label="Close enlarged image" title="Click to close" data-image-close>
         <video class="lightbox-video" controls muted loop playsinline hidden aria-label="Enlarged video"></video>
-        <iframe class="lightbox-youtube" title="Enlarged trailer" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
+        <iframe class="lightbox-youtube" title="Enlarged trailer" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
         <button type="button" class="dialog-arrow lightbox-arrow lightbox-next" data-image-step="1" aria-label="Next image" title="Next image"><svg class="media-chevron tall-chevron" viewBox="0 0 32 48" aria-hidden="true"><path d="M7 6 24 24 7 42"/></svg></button>
         <div class="fs-controls">
             <button type="button" class="media-tool fs-tool" data-image-exit-fs aria-label="Cinema view" title="Cinema view"><svg class="dialog-chevron" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3 9.7h4.5M3 14.3h4.5M16.5 9.7H21M16.5 14.3H21"/></svg></button>
@@ -3379,6 +3367,14 @@ const finePointer = window.matchMedia?.("(hover: hover) and (pointer: fine)");
 const dataQuery = window.matchMedia?.("(prefers-reduced-data: reduce)");
 const saveData = () => !!dataQuery?.matches || navigator.connection?.saveData === true;
 const canPreview = () => !REDUCED_MOTION && !saveData() && (finePointer?.matches ?? true);
+
+createHeroReel({
+    src: asset("assets/projects/z-battle-yard.mp4"),
+    reducedMotion: () => REDUCED_MOTION,
+    saveData,
+    motionQuery
+});
+
 // Scrolling away with a still pointer must not leave a preview running unseen.
 // One observer serves every card; the map holds each element's cancel hooks.
 let offscreenObserver = null;
@@ -4189,6 +4185,27 @@ function clearOpenParam() {
     history.replaceState(history.state, "", url.pathname + url.search + url.hash);
 }
 
+// The site search indexes every sheet the dialog can open (not the Home art
+// card, which repeats a gallery piece).
+const siteSearch = createSiteSearch({
+    items: [...projectsById.values()].filter((p) => p.id !== homeArtProject.id),
+    fold,
+    esc,
+    asset,
+    thumbOf,
+    itemPage,
+    siteBase
+});
+const searchButton = document.createElement("button");
+searchButton.type = "button";
+searchButton.className = "header-search";
+searchButton.setAttribute("aria-label", "Search the site");
+searchButton.setAttribute("aria-keyshortcuts", "Control+K Meta+K");
+searchButton.title = "Search the site (Ctrl+K)";
+searchButton.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>`;
+searchButton.addEventListener("click", () => siteSearch.open());
+document.querySelector(".bar-actions")?.prepend(searchButton);
+
 const syncOpenParam = () => {
     const id = openIdFromUrl();
     if (id && !projectDialog.open && openItemById(id)) urlOpenTrigger = id;
@@ -4247,6 +4264,8 @@ document.addEventListener("error", (event) => showCoverFallback(event.target), t
 // at load and when a routed page becomes visible.
 function repairFailedCovers(scope = document) {
     scope.querySelectorAll("img, video").forEach((source) => {
+        // Slides that wait in data-src have no src yet: not loaded is not failed.
+        if (source instanceof HTMLImageElement && !source.getAttribute("src")) return;
         const failed = source instanceof HTMLImageElement
             ? source.complete && source.naturalWidth === 0
             : !!source.error;
@@ -4289,187 +4308,7 @@ document.addEventListener("click", (event) => {
 
 // Clipboard helper shared by the contact form and the share page.
 // file:// pages often lack the async Clipboard API, so keep the legacy fallback.
-function copyFallback(text) {
-    const field = document.createElement("textarea");
-    field.value = text;
-    field.setAttribute("readonly", "");
-    field.style.position = "fixed";
-    field.style.opacity = "0";
-    // A modal dialog blocks copies from the document body; use its own top layer.
-    (projectDialog.open ? projectDialog : document.body).appendChild(field);
-    field.focus();
-    field.select();
-    const copied = document.execCommand("copy");
-    field.remove();
-    return copied;
-}
-
-function copyText(text) {
-    return navigator.clipboard?.writeText
-        ? navigator.clipboard.writeText(text).then(() => true, () => copyFallback(text))
-        : Promise.resolve(copyFallback(text));
-}
-
-// Contact and footer email links copy the address instead of opening a mail
-// app. The toast is announced politely and reused across SPA navigations.
-const emailCopySelector = ".contact-email a[href^='mailto:'], .site-footer a[href^='mailto:'], [data-copy-email]";
-let emailCopyToast;
-let emailCopyTimer;
-function showEmailCopyStatus(message, failed = false) {
-    if (!emailCopyToast) {
-        emailCopyToast = document.createElement("p");
-        emailCopyToast.className = "copy-toast";
-        emailCopyToast.setAttribute("role", "status");
-        emailCopyToast.setAttribute("aria-live", "polite");
-        emailCopyToast.setAttribute("aria-atomic", "true");
-        document.body.append(emailCopyToast);
-    }
-    emailCopyToast.textContent = message;
-    emailCopyToast.classList.toggle("is-error", failed);
-    emailCopyToast.classList.add("is-visible");
-    clearTimeout(emailCopyTimer);
-    emailCopyTimer = setTimeout(() => {
-        emailCopyToast.classList.remove("is-visible");
-    }, 2600);
-}
-
-document.addEventListener("click", (event) => {
-    const link = event.target.closest?.(emailCopySelector);
-    if (!link) return;
-    event.preventDefault();
-    const href = link.dataset.copyEmail ? `mailto:${link.dataset.copyEmail}` : link.getAttribute("href") || "";
-    let address = href.replace(/^mailto:/i, "").split("?")[0];
-    try {
-        address = decodeURIComponent(address);
-    } catch {
-        // Keep the raw address if it contains a malformed escape sequence.
-    }
-    copyText(address).then((copied) => {
-        showEmailCopyStatus(
-            copied ? `Email copied: ${address}` : `Copy failed. Email: ${address}`,
-            !copied
-        );
-    });
-});
-
-// Contact form: copy the message so it works without an email app installed.
-// ---------- Optional services ----------
-// Both stay off while empty, and the site works exactly as before.
-// CONTACT_FORM_KEY: a Web3Forms access key (web3forms.com, free). With it, the
-//   contact form sends the message straight to your inbox without leaving the page.
-// GOATCOUNTER_CODE: your GoatCounter site code (the "code" in code.goatcounter.com).
-//   With it, visits are counted without cookies, so no consent banner is needed.
-const CONTACT_FORM_KEY = "";
-const GOATCOUNTER_CODE = "";
-
-if (GOATCOUNTER_CODE && !document.querySelector("script[data-goatcounter]")) {
-    const counter = document.createElement("script");
-    counter.async = true;
-    counter.src = "https://gc.zgo.at/count.js";
-    counter.dataset.goatcounter = `https://${GOATCOUNTER_CODE}.goatcounter.com/count`;
-    document.head.appendChild(counter);
-    // In-site navigation swaps pages without a reload, so count those views too.
-    window.addEventListener("routechange", () => {
-        window.goatcounter?.count?.({ path: location.pathname + location.search });
-    });
-}
-
-const form = document.getElementById("contact-form");
-if (form) {
-    const formStatus = form.querySelector("[data-form-status]");
-    const messageField = form.elements.message;
-    const counter = form.querySelector("[data-message-count]");
-    const syncCount = () => {
-        if (!counter) return;
-        const used = messageField.value.length;
-        const left = messageField.maxLength - used;
-        counter.textContent = left <= 100 ? `${used}/${messageField.maxLength} · ${left} left` : `${used}/${messageField.maxLength}`;
-        counter.classList.toggle("near-limit", left <= 100);
-    };
-    messageField?.addEventListener("input", syncCount);
-    syncCount();
-    const report = (copied, links) => {
-        formStatus.replaceChildren();
-        formStatus.append(
-            copied
-                ? "Message copied. "
-                : "Your message is selected: press Ctrl+C. "
-        );
-        formStatus.append("Opening Gmail to send it. If it didn't open, use ");
-        Object.entries(links).forEach(([label, href], index, entries) => {
-            const link = document.createElement("a");
-            link.href = href;
-            link.textContent = label;
-            if (label !== "your email app") {
-                link.target = "_blank";
-                link.rel = "noopener noreferrer";
-            }
-            formStatus.append(link);
-            if (index < entries.length - 1) {
-                formStatus.append(index < entries.length - 2 ? ", " : " or ");
-            }
-        });
-        formStatus.append(".");
-        formStatus.classList.toggle("is-error", !copied);
-        if (!copied) {
-            form.elements.message.focus();
-            form.elements.message.select();
-        }
-    };
-    if (CONTACT_FORM_KEY && formStatus) {
-        formStatus.textContent = "Your message goes straight to my inbox.";
-    }
-    // Direct sending through Web3Forms; any failure falls back to the email apps below.
-    const sendDirect = async (name, email, message) => {
-        const submit = form.querySelector("[type='submit']");
-        submit.disabled = true;
-        formStatus.classList.remove("is-error");
-        formStatus.textContent = "Sending…";
-        try {
-            const response = await fetch("https://api.web3forms.com/submit", {
-                method: "POST",
-                headers: { "Content-Type": "application/json", Accept: "application/json" },
-                body: JSON.stringify({
-                    access_key: CONTACT_FORM_KEY,
-                    subject: `Portfolio message from ${name}`,
-                    from_name: name,
-                    name,
-                    // Web3Forms uses this as the reply-to address.
-                    ...(email ? { email } : {}),
-                    message
-                })
-            });
-            const result = await response.json().catch(() => ({}));
-            if (!response.ok || result.success === false) throw new Error(result.message || "Send failed");
-            form.reset();
-            syncCount();
-            formStatus.textContent = "Message sent. Thanks, I'll get back to you soon.";
-            return true;
-        } catch {
-            return false;
-        } finally {
-            submit.disabled = false;
-        }
-    };
-    form.addEventListener("submit", async (event) => {
-        event.preventDefault();
-        const name = form.elements.name.value.trim();
-        const email = form.elements.email?.value.trim() || "";
-        const message = form.elements.message.value.trim();
-        if (CONTACT_FORM_KEY && await sendDirect(name, email, message)) return;
-        const text = `Message from ${name}${email ? ` <${email}>` : ""}\n\n${message}`;
-        const subject = encodeURIComponent(`Message from ${name}`);
-        const body = encodeURIComponent(text);
-        const to = "miguelrodriguezgallego1@gmail.com";
-        const links = {
-            Gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}&body=${body}`,
-            Outlook: `https://outlook.live.com/owa/?path=/mail/action/compose&to=${to}&subject=${subject}&body=${body}`,
-            "your email app": `mailto:${to}?subject=${subject}&body=${body}`
-        };
-        copyText(text).then((copied) => report(copied, links));
-        window.open(links.Gmail, "_blank", "noopener,noreferrer");
-    });
-}
+initContact({ copyText });
 
 // The Share head script only runs on a full load. Keep the capability in sync
 // with the visible page so SPA navigation cannot leave a stale native label.

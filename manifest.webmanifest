@@ -1,0 +1,16 @@
+{
+  "name": "Miguel Rodríguez Gallego — Portfolio",
+  "short_name": "Miguel RG",
+  "description": "Game developer from Vigo, Spain: games in Unity and C#, code, art and music.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#eaf4ff",
+  "theme_color": "#17304f",
+  "icons": [
+    { "src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -155,7 +155,7 @@ window.PROJECTS = [
             "Plays with keyboard, gamepad and touch; CI builds WebGL, Windows, Linux and Android."
         ],
         tags: ["browser", "arcade shooter", "top-down", "zombies", "pixel art", "2d", "mobile", "unity", "c#"],
-        image: "assets/projects/readme/last-grounds/preview.png",
+        image: "assets/projects/readme/last-grounds/preview.webp",
         alt: "Title, gameplay and game over screens of Last Grounds",
         contain: true,
         links: [
@@ -235,7 +235,7 @@ window.PROJECTS = [
             "Procedurally generated textures, a shared demo menu and a playable WebGL build."
         ],
         tags: ["browser", "shaders", "vfx", "unity", "c#", "3d"],
-        image: "assets/projects/readme/u-shaders-vfx/menu.jpg",
+        image: "assets/projects/readme/u-shaders-vfx/menu.webp",
         alt: "Main menu of the shaders and VFX demo library",
         links: [
             { kind: "play", label: "Play demos", url: "https://miguelrg14.github.io/U_Shaders-and-VFX/" },

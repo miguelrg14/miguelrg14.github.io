@@ -1,0 +1,599 @@
+/* ---------- Project cards (home, Code page) ---------- */
+
+/* Flex keeps the fixed card size and centers every row, including the last one. */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* List view trades the poster grid for one compact, scannable row per item. */
+
+.cards > *,
+.group .games > *,
+.gallery > * {
+    flex: 0 1 var(--card);
+    min-width: 0;
+}
+
+.audio-grid > * {
+    flex: 0 1 var(--audio-card);
+    min-width: 0;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Large shelves skip layout and paint for cards that are still off screen. */
+.card,
+.games .game,
+.audio-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 320px;
+}
+
+.media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--page-accent-soft, var(--surface));
+    transition: box-shadow 0.18s;
+}
+
+/* If a cover cannot load, keep the card legible with its zone icon and title. */
+.cover-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 1rem;
+    background: var(--page-accent-soft, var(--sky-soft));
+    color: var(--page-accent, var(--header));
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.cover-fallback .icon {
+    width: 2rem;
+    height: 2rem;
+}
+
+.media-backdrop {
+    display: block;
+    position: absolute;
+    inset: -12%;
+    z-index: 0;
+    background-image: var(--cover, none);
+    background-position: center;
+    background-size: cover;
+    filter: blur(16px) brightness(0.82) saturate(1.1);
+    transform: scale(1.06);
+}
+
+.media [data-media-slide] {
+    z-index: 1;
+}
+
+/* A trailer shows its thumbnail and a play control before YouTube is loaded. */
+.media .trailer-stage[data-media-slide] {
+    z-index: 3;
+}
+
+.trailer-stage {
+    /* The blurred media backdrop fills the sides; the poster stays uncropped. */
+    background: transparent;
+}
+
+.trailer-poster {
+    object-fit: contain;
+}
+
+.trailer-frame {
+    z-index: 1;
+    border: 0;
+}
+
+.trailer-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #000;
+    color: #fff;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    transition: background 0.15s, transform 0.15s;
+}
+
+.trailer-play:hover,
+.trailer-play:focus-visible {
+    background: #111;
+    transform: translate(-50%, -50%) scale(1.06);
+}
+
+.trailer-play:focus-visible {
+    outline: 3px solid var(--sky);
+    outline-offset: 3px;
+}
+
+.trailer-play svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-left: 0.1rem;
+    fill: currentColor;
+}
+
+.trailer-stage.is-loading .trailer-play {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.trailer-stage.has-started .trailer-poster,
+.trailer-stage.has-started .trailer-play {
+    display: none;
+}
+
+.media img,
+.media video,
+.media iframe,
+.media .trailer-stage,
+.media .card-cover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Cards use one fixed 16:9 cover; the blurred copy is only a load fallback. */
+.media:not(.dialog-media) .card-cover {
+    object-fit: cover;
+    object-position: var(--cover-position, center);
+    border-radius: 0;
+}
+
+/* A cover that fills the frame does not need a blurred copy underneath. */
+.card-media:not(.contain) .media-backdrop {
+    display: none;
+}
+
+/* Card previews stay invisible and undownloaded until hover or focus asks. */
+.card-video {
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .card-video.playing {
+        opacity: 1;
+    }
+}
+
+/* Tall artwork (for example Rope Monster) keeps its full frame over a blurred copy. */
+.media.contain:not(.dialog-media) .card-cover {
+    object-fit: contain;
+}
+
+/* Artwork covers keep the subject in frame while the zoom shows the whole piece. */
+.card[data-project="home-art"] .card-cover { --cover-position: 50% 42%; }
+.card[data-project="cowboy-digital"] .card-cover { --cover-position: 50% 42%; }
+.card[data-project="explorer"] .card-cover { --cover-position: 50% 32%; }
+.card[data-project="cowboy-drawing"] .card-cover { --cover-position: 50% 45%; }
+
+.media video {
+    object-fit: cover;
+}
+
+/* Dialog stills keep the whole frame; only the card cover is cropped. */
+.dialog-media img,
+.dialog-media video {
+    object-fit: contain;
+}
+
+.media video {
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.media.playing video {
+    opacity: 1;
+}
+
+.media video[data-media-slide]:not([hidden]),
+.dialog-media video[data-media-slide]:not([hidden]) {
+    opacity: 1;
+}
+
+.media [hidden],
+.dialog-media [hidden] {
+    display: none !important;
+}
+
+/* Same arrow button for card/dialog media and the lightbox: no filled background.
+   The hit area is only the chevron, centred, so it never covers video controls
+   such as the YouTube full-screen button in the corners. */
+.media-arrow {
+    position: absolute;
+    top: 50%;
+    bottom: auto;
+    z-index: 4;
+    display: grid;
+    place-items: center;
+    width: 3.75rem;
+    height: 3rem;
+    translate: 0 -50%;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: rgba(255, 255, 255, 0.94);
+    cursor: pointer;
+    transform: none;
+    transition: color 0.15s;
+}
+
+.media-prev { left: 0; }
+.media-next { right: 0; }
+
+.media-arrow .media-chevron {
+    width: 2.1rem;
+    height: 2.1rem;
+    filter: none;
+}
+
+.media-arrow:hover,
+.media-arrow:focus-visible {
+    background: transparent;
+    color: #fff;
+    outline: none;
+    box-shadow: none;
+}
+
+.media-arrow:hover .media-chevron,
+.media-arrow:focus-visible .media-chevron {
+    filter: none;
+}
+
+/* Detail hero: a pause control sharing the zone colour. */
+.media-autoplay {
+    display: grid;
+    place-items: center;
+    width: 1.45rem;
+    height: 1.45rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.35rem;
+    background: transparent;
+    color: rgba(255,255,255,0.72);
+    cursor: pointer;
+    transition: color 0.15s, background-color 0.15s;
+}
+.media-toolbar .media-autoplay {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    z-index: 1;
+}
+
+.media-autoplay:hover,
+.media-autoplay:focus-visible {
+    color: #fff;
+    background: rgba(255,255,255,0.1);
+}
+
+.media-autoplay svg {
+    width: 0.8rem;
+    height: 0.8rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+}
+
+.media-autoplay .auto-icon-play {
+    display: none;
+    fill: currentColor;
+    stroke: none;
+}
+
+.media-autoplay.is-paused .auto-icon-pause { display: none; }
+.media-autoplay.is-paused .auto-icon-play { display: block; }
+
+/* A video already owns play/pause and fills the frame, so none of the tour
+   badges belong on top of it. */
+.dialog-media.auto-video .media-count {
+    display: none;
+}
+
+.image-lightbox > img:focus-visible,
+.image-lightbox .lightbox-stage > img:focus-visible {
+    outline: 3px solid var(--sky);
+    outline-offset: -3px;
+}
+
+.media-chevron {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Page count is shown in the bottom toolbar/bar, not over the image. */
+.media-count {
+    display: none !important;
+}
+
+/* The artwork itself is the single way into the details. */
+.media-open {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    cursor: pointer;
+}
+
+.media-open:focus-visible {
+    outline: 3px solid var(--sky);
+    outline-offset: -3px;
+}
+
+/* The small Details pill makes the whole card's purpose obvious. */
+.card-links {
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0;
+}
+
+.card-details {
+    height: 1.55rem;
+    padding: 0 0.6rem;
+    border-width: 1px;
+    border-color: color-mix(in srgb, var(--card-accent) 55%, var(--line));
+    background: color-mix(in srgb, var(--card-accent) 10%, var(--surface));
+    font-size: 0.72rem;
+}
+
+.card-links > li {
+    display: flex;
+    align-items: center;
+}
+
+.card-details .icon {
+    width: 0.8rem;
+    height: 0.8rem;
+}
+
+.card-details:focus-visible {
+    border-color: var(--card-accent);
+    background: color-mix(in srgb, var(--card-accent) 22%, var(--surface));
+}
+
+@media (hover: hover) {
+    :is(.card, .games .game):hover .card-details {
+        border-color: var(--card-accent);
+        background: color-mix(in srgb, var(--card-accent) 22%, var(--surface));
+    }
+}
+
+.icon-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.55rem;
+    height: 1.55rem;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+    transition: transform 0.15s, border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.icon-link:hover,
+.icon-link:focus-visible {
+    border-color: var(--card-accent, var(--zone-accent));
+    background: color-mix(in srgb, var(--card-accent, var(--zone-accent)) 14%, var(--surface));
+    color: var(--card-accent, var(--zone-accent));
+    transform: translateY(-2px);
+}
+
+.icon-link .icon {
+    width: 0.8rem;
+    height: 0.8rem;
+    fill: currentColor;
+}
+
+/* When the action row cannot fit, keep one line and show a quiet +/− control. */
+.link-overflow-item {
+    display: flex;
+    align-items: center;
+}
+
+.card-links .link-overflow-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.55rem;
+    height: 1.55rem;
+    padding: 0 0.45rem;
+    border: 1px dashed var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--header);
+    font: inherit;
+    font-size: 0.72rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.card-links.is-expanded .link-overflow-button {
+    border-style: solid;
+}
+
+.card-links .link-overflow-button:hover,
+.card-links .link-overflow-button:focus-visible {
+    border-color: var(--card-accent, var(--sky));
+    background: color-mix(in srgb, var(--card-accent, var(--sky)) 14%, var(--surface));
+    color: var(--card-accent, var(--sky));
+}
+
+/* Small, quiet motion on carousel arrows only; button icons stay put. */
+.media-arrow svg,
+.lightbox-arrow svg,
+.dialog-step svg,
+.dialog-arrow svg {
+    transition: transform 0.15s ease-out;
+}
+
+[data-media-step="1"]:hover svg,
+[data-media-step="1"]:focus-visible svg,
+[data-dialog-step="1"]:hover svg,
+[data-dialog-step="1"]:focus-visible svg,
+[data-image-step="1"]:hover svg,
+[data-image-step="1"]:focus-visible svg {
+    transform: translateX(2px);
+}
+
+[data-media-step="-1"]:hover svg,
+[data-media-step="-1"]:focus-visible svg,
+[data-dialog-step="-1"]:hover svg,
+[data-dialog-step="-1"]:focus-visible svg,
+[data-image-step="-1"]:hover svg,
+[data-image-step="-1"]:focus-visible svg {
+    transform: translateX(-2px);
+}
+
+@media (hover: none) {
+    .media-arrow { opacity: 1; }
+}
+
+.card:has(:focus-visible:not(.focus-quiet)) .media {
+    box-shadow: 0 0 0 1px var(--card-ring), 0 8px 18px var(--card-shadow);
+}
+
+@media (hover: hover) {
+    .card:hover .media {
+        box-shadow: 0 0 0 1px var(--card-ring), 0 8px 18px var(--card-shadow);
+    }
+}
+
+/* Let the browser keep vertical scrolling while horizontal gestures reach the carousel. */
+.media,
+.image-lightbox .lightbox-stage {
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Keyboard focus still lifts the card; a touch tap must not leave it lifted. */
+:is(.card, .games .game, .audio-card, .gallery > li):has(:focus-visible:not(.focus-quiet)) {
+    transform: translateY(-3px) scale(1.02);
+}
+
+@media (hover: hover) {
+    :is(.card, .games .game, .audio-card, .gallery > li):hover {
+        transform: translateY(-3px) scale(1.02);
+    }
+}
+
+@keyframes gridEnter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+:is([data-featured], [data-code], [data-games], [data-audio], [data-group-filter]).is-entering {
+    animation: gridEnter 180ms ease-out both;
+}
+
+.card h3,
+.games .game h2 {
+    display: -webkit-box;
+    overflow: hidden;
+    margin-bottom: 0.2rem;
+    font-size: 1.1rem;
+    line-height: 1.25;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+/* Year, team and role give the card context without opening the sheet. */
+.card-meta-line {
+    overflow: hidden;
+    margin: 0 0 0.25rem;
+    color: var(--muted);
+    font-size: 0.72rem;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.card-search-hit {
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.3;
+}
+
+.card-search-hit[hidden] {
+    display: none;
+}
+
+.card-search-hit mark,
+.audio-meta mark {
+    padding: 0 0.1em;
+    border-radius: 0.2em;
+    background: var(--sky-soft);
+    color: var(--header);
+    font-weight: 700;
+}
+
+.card .context,
+.games .game .context {
+    display: block;
+    overflow: hidden;
+    margin: 0 0 var(--card-gap);
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.card .tags,
+.games .game .tags {
+    margin-bottom: 0.55rem;
+}
+
+.card .actions,
+.games .game .actions {
+    margin-top: 0;
+}

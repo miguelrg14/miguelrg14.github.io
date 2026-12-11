@@ -1,0 +1,179 @@
+/* ---------- Share page ---------- */
+
+.not-found-hint {
+    color: var(--muted);
+}
+
+.not-found-links {
+    margin-top: 1.25rem;
+}
+
+.share-card {
+    display: grid;
+    justify-items: center;
+    gap: 0.85rem;
+    width: min(100%, 26rem);
+    margin-inline: auto;
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    text-align: center;
+}
+
+.share-portrait {
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.share-card h2 {
+    margin: 0;
+    font-size: var(--step-1);
+}
+
+.share-role,
+.share-hint {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--step--1);
+}
+
+.share-role {
+    margin-top: -0.4rem;
+}
+
+.share-actions {
+    display: grid;
+    width: 100%;
+    gap: 1.1rem;
+}
+
+.share-copy {
+    position: relative;
+    display: grid;
+    justify-items: center;
+}
+
+.copy-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--link);
+    font: inherit;
+    font-size: var(--step--1);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.copy-link:hover {
+    border-color: var(--sky);
+    background: var(--sky-soft);
+}
+
+.copy-link .icon {
+    flex: none;
+    width: 0.95rem;
+    height: 0.95rem;
+}
+
+/* The same button becomes "Share" when the device offers a native share sheet. */
+.copy-link .native-icon,
+.copy-link .native-text { display: none; }
+
+.has-native-share .copy-link .copy-icon,
+.has-native-share .copy-link .copy-text { display: none; }
+
+.has-native-share .copy-link .native-icon { display: block; }
+.has-native-share .copy-link .native-text { display: inline; }
+
+.copy-status {
+    position: absolute;
+    inset: calc(100% + 0.2rem) 0 auto;
+    color: var(--muted);
+    font-size: var(--step--1);
+    text-align: center;
+    pointer-events: none;
+}
+
+main:has(.share-card) {
+    padding-bottom: 1rem;
+}
+
+.share-qr {
+    display: block;
+    width: 13rem;
+    padding: 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: #fff;
+}
+
+.share-qr img {
+    width: 100%;
+}
+
+.share-links {
+    display: grid;
+    width: min(100%, 19rem);
+    margin-inline: auto;
+    gap: 0.5rem;
+}
+
+.share-link {
+    display: grid;
+    grid-template-columns: 1.15rem 1fr 1.15rem;
+    align-items: center;
+    gap: 0.5rem;
+    padding-block: 0.8rem;
+    padding-inline: 0.71rem 1rem;
+    border: 1px solid var(--line);
+    border-left: 0.35rem solid var(--accent, var(--sky));
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.share-link:hover {
+    border-color: var(--sky);
+    border-left-color: var(--accent, var(--sky));
+    background: var(--sky-soft);
+}
+
+.share-link .icon {
+    width: 1.05rem;
+    height: 1.05rem;
+}
+
+.share-link .icon:first-child { justify-self: start; color: var(--accent, var(--sky)); }
+.share-link .icon:last-child { justify-self: end; opacity: 0.65; }
+.share-link span { justify-self: center; }
+
+.share-link.game { --accent: var(--zone-game); }
+.share-link.code { --accent: var(--zone-code); }
+.share-link.art { --accent: var(--zone-art); }
+.share-link.audio { --accent: var(--zone-audio); }
+.share-link.contact { --accent: var(--sky-deep); }
+
+.share-card .social {
+    justify-content: center;
+    margin-top: -0.35rem;
+    margin-bottom: -0.2rem;
+}
+
+@media (max-width: 30rem) {
+    .share-card {
+        padding: 1.15rem;
+    }
+
+    .share-qr {
+        width: min(100%, 11rem);
+    }
+}

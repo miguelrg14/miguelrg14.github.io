@@ -1,0 +1,897 @@
+/* ---------- Project details dialog ---------- */
+
+[data-project] {
+    cursor: pointer;
+}
+
+.project-dialog {
+    --card-accent: var(--zone-code);
+    --card-ring: color-mix(in srgb, var(--card-accent) 38%, transparent);
+    --card-shadow: color-mix(in srgb, var(--card-accent) 26%, transparent);
+    width: min(96vw, 92rem);
+    max-height: 94vh;
+    max-height: 94dvh;
+    padding: 0;
+    border: 1px solid var(--card-ring);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 10px 22px var(--card-shadow);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    container-type: inline-size;
+    container-name: project;
+}
+
+.project-dialog:not([open]) {
+    display: none;
+}
+
+/* The sheet inherits the colour of the zone the project belongs to. */
+.project-dialog[data-zone="game"]  { --card-accent: var(--zone-game); }
+.project-dialog[data-zone="art"]   { --card-accent: var(--zone-art); }
+.project-dialog[data-zone="audio"] { --card-accent: var(--zone-audio); }
+
+/* The native bar is hidden inside the sheet; ours floats above the edge. */
+.dialog-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    overflow: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0;
+    background: var(--surface);
+}
+
+.dialog-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.dialog-scrollbar {
+    position: absolute;
+    z-index: 9;
+    top: 0.4rem;
+    right: 0;
+    bottom: 0.4rem;
+    width: 6px;
+    border-radius: 999px;
+    cursor: pointer;
+    touch-action: none;
+}
+
+.dialog-scrollbar[hidden] {
+    display: none;
+}
+
+.dialog-scrollbar span {
+    position: absolute;
+    left: 1px;
+    right: 1px;
+    border-radius: 999px;
+    background: rgb(23 48 79 / 0.22);
+    transition: background 0.15s;
+}
+
+.dialog-scrollbar:hover span,
+.dialog-scrollbar span:active {
+    background: var(--card-accent);
+}
+
+.dialog-scrollbar:focus-visible {
+    outline: 2px solid var(--sky-deep);
+    outline-offset: 2px;
+}
+
+.dialog-scrollbar:focus-visible span {
+    background: var(--card-accent);
+}
+
+.dialog-content {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    background: var(--surface);
+}
+
+/* Only while the player is open: extra scroll room sits behind the bar, and
+   the negative margin keeps the sheet at its natural height. */
+.project-dialog:has(> .soundbar:not([hidden])) .dialog-content {
+    padding-bottom: calc(var(--soundbar-space, 6rem) / 2);
+    margin-bottom: calc(-1 * (var(--soundbar-space, 6rem) / 2));
+}
+
+.project-dialog::backdrop {
+    background: rgb(23 48 79 / 0.75);
+}
+
+/* Compact shortcut card; it shares the dark backdrop with the other sheets. */
+.help-dialog {
+    width: min(92vw, 30rem);
+    max-height: 90vh;
+    max-height: 90dvh;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 10px 22px color-mix(in srgb, var(--header) 26%, transparent);
+    overflow: auto;
+}
+
+.help-dialog::backdrop {
+    background: rgb(23 48 79 / 0.75);
+}
+
+.help-content {
+    padding: 1.25rem;
+}
+
+.help-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.help-head h2 {
+    margin: 0;
+    font-size: var(--step-1);
+}
+
+.help-close {
+    min-width: 2rem;
+    min-height: 2rem;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.help-close:hover,
+.help-close:focus-visible {
+    border-color: var(--header);
+    background: var(--sky-soft);
+}
+
+.help-list {
+    display: grid;
+    gap: 0.55rem;
+    margin: 1rem 0 0;
+}
+
+.help-list > div {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+    gap: 0.2rem 1rem;
+}
+
+.help-list dt {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.help-list dd {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--step--1);
+}
+
+.dialog-tools {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    justify-self: end;
+    gap: 0.5rem;
+}
+
+/* With a trailer the X lives beside Share instead of over the player. */
+.dialog-tools .dialog-close-form {
+    position: static;
+    min-height: 0;
+    padding: 0;
+    background: transparent;
+    border-bottom: 0;
+}
+
+.dialog-tools .dialog-close {
+    width: 1.35rem;
+    height: 1.35rem;
+}
+
+.dialog-copy {
+    white-space: nowrap;
+    min-height: 2.2rem;
+    padding: 0.35rem 0.8rem;
+    box-sizing: border-box;
+}
+
+.dialog-pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 7rem;
+    min-height: 2.2rem;
+    gap: 0.2rem;
+    padding: 0.1rem 0.35rem;
+    border: 1px solid color-mix(in srgb, var(--card-accent) 55%, var(--line));
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--card-accent) 10%, var(--surface));
+    color: var(--text);
+    box-sizing: border-box;
+}
+
+.dialog-pager .dialog-chevron {
+    color: var(--card-accent);
+    width: 1rem;
+    height: 1rem;
+}
+
+.dialog-step {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.dialog-step:hover,
+.dialog-step:focus-visible {
+    background: rgb(255 255 255 / 0.2);
+}
+
+/* A small, quiet top bar for the close button above the content (Steam-like). */
+.dialog-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    flex: 0 0 auto;
+    min-height: 1.8rem;
+    padding: 0.2rem 2rem;
+    background: #232323;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.dialog-bar-title {
+    margin: 0;
+    min-width: 0;
+    flex: 0 1 auto;
+    text-align: center;
+    color: rgba(255,255,255,0.78);
+    font-size: 0.72rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: 0.01em;
+}
+.dialog-bar .dialog-close-form,
+.image-lightbox .dialog-close-form {
+    position: absolute;
+    right: 0.35rem;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
+}
+
+.dialog-bar .dialog-close {
+    color: rgba(255,255,255,0.72);
+}
+.dialog-bar .dialog-close:hover,
+.dialog-bar .dialog-close:focus-visible {
+    color: #fff;
+    background: rgba(255,255,255,0.1);
+}
+
+.dialog-arrow {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 1px solid rgb(23 48 79 / 0.35);
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.6);
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.dialog-arrow:hover,
+.dialog-arrow:focus-visible {
+    border-color: var(--text);
+    background: rgb(255 255 255 / 0.85);
+}
+
+.dialog-chevron {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.dialog-counter {
+    color: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.dialog-close {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.35rem;
+    background: transparent;
+    color: color-mix(in srgb, var(--text) 45%, transparent);
+    cursor: pointer;
+    transition: color 0.15s, background-color 0.15s;
+}
+
+/* Keep the tap target a bit larger than the visible icon. */
+.dialog-close::before {
+    content: "";
+    position: absolute;
+    inset: -0.35rem;
+    border-radius: inherit;
+}
+
+.dialog-close svg {
+    display: block;
+    width: 0.75rem;
+    height: 0.75rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+}
+
+.dialog-close:hover,
+.dialog-close:focus-visible {
+    color: var(--text);
+    background: color-mix(in srgb, var(--text) 7%, transparent);
+}
+
+/* The image leads; the title and its links sit right underneath. */
+.dialog-hero {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    background: #232323;
+    line-height: 0;
+}
+.dialog-hero > * { line-height: normal; }
+
+/* The heading fits its content: no empty band under a title without a role. */
+.dialog-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    column-gap: 1rem;
+    padding: 1rem 1.25rem 0.25rem;
+    background: var(--surface);
+}
+
+.dialog-title {
+    min-width: 0;
+}
+
+.dialog-heading .meta {
+    margin: 0.3rem 0 0;
+    color: var(--card-accent);
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+.dialog-heading h2 {
+    margin: 0;
+    font-size: 1.7rem;
+    line-height: 1.15;
+}
+
+.dialog-overview .role {
+    margin: 0.9rem 0 0;
+    padding-left: 0.75rem;
+    border-left: 3px solid var(--sky);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.dialog-overview .role .role-label {
+    color: var(--muted);
+    font-weight: 800;
+}
+
+/* Tags in the sheet are real filters, not just labels. */
+.dialog-tags li {
+    padding: 0;
+}
+
+.dialog-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    padding: 0.1em 0.6em;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.dialog-tag .tool-icon {
+    width: 0.95rem;
+    height: 0.95rem;
+}
+
+.dialog-tag[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--card-accent, var(--zone-accent)) 26%, var(--surface));
+    color: var(--card-accent, var(--zone-accent));
+    font-weight: 800;
+}
+
+.dialog-tag:hover,
+.dialog-tag:focus-visible {
+    background: color-mix(in srgb, var(--card-accent, var(--zone-accent)) 28%, var(--surface));
+}
+
+.dialog-related {
+    margin: -0.5rem 1.5rem 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+}
+
+.dialog-related ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.related-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25em 0.6em;
+    border: 1px solid color-mix(in srgb, var(--card-accent, var(--zone-accent)) 45%, var(--line));
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--card-accent, var(--zone-accent)) 10%, var(--surface));
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.related-link:hover,
+.related-link:focus-visible {
+    background: color-mix(in srgb, var(--card-accent, var(--zone-accent)) 24%, var(--surface));
+}
+
+.related-link .icon {
+    width: 0.9em;
+    height: 0.9em;
+    color: var(--card-accent, var(--zone-accent));
+}
+
+/* Compact sky-tinted pills close the sheet after the project information. */
+.dialog-links {
+    margin: 0 1.25rem 1.25rem;
+}
+
+.dialog-links .actions {
+    justify-content: flex-start;
+}
+
+.dialog-links .actions > li {
+    flex: 1 1 5.5rem;
+    max-width: 8rem;
+    min-width: 0;
+}
+
+.dialog-links .button {
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 2rem;
+    padding: 0.3rem 0.5rem;
+    overflow: hidden;
+    border-width: 1px;
+    border-color: color-mix(in srgb, var(--card-accent) 55%, var(--line));
+    background: color-mix(in srgb, var(--card-accent) 10%, var(--surface));
+    font-size: 0.8rem;
+}
+
+.dialog-link-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dialog-links .button:hover {
+    border-color: var(--card-accent);
+    background: color-mix(in srgb, var(--card-accent) 22%, var(--surface));
+}
+
+.dialog-links .button .icon {
+    width: 0.9rem;
+    height: 0.9rem;
+    color: var(--link-color, #000);
+}
+
+/* A short overview on the left; tags and extras get their own column. */
+.dialog-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
+    gap: 0;
+    align-items: start;
+    padding: 0;
+}
+.dialog-layout-media {
+    min-width: 0;
+    background: #232323;
+}
+.dialog-layout-info {
+    min-width: 0;
+    padding: 0.25rem 0 0;
+    border-left: 1px solid var(--line);
+    background: var(--surface);
+}
+.dialog-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 0.75rem;
+    padding: 0.25rem 1.25rem 1rem;
+}
+
+.dialog-block {
+    min-width: 0;
+}
+
+.dialog-block h3,
+.dialog-links > h3 {
+    margin: 0 0 0.4rem;
+    color: var(--link);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.dialog-overview .summary {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* Even gaps between the right-hand blocks, whatever each one contains. */
+.dialog-side {
+    display: grid;
+    align-content: start;
+    gap: 0.65rem;
+}
+
+/* The page-wide section rhythm must not leak into this compact column. */
+.dialog-side > section + section {
+    margin-top: 0;
+}
+
+.dialog-side .tags,
+.dialog-side .dialog-tracks,
+.dialog-side .dialog-preview,
+.dialog-side .track-note {
+    margin: 0;
+}
+
+.dialog-side .track-name {
+    max-width: none;
+}
+
+.dialog-media-shell {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    border-radius: 0;
+    overflow: hidden;
+    background: #232323;
+    border: 0;
+}
+
+.dialog-media {
+    position: relative;
+    width: 100%;
+    height: auto;
+    max-height: min(68vh, 46rem);
+    aspect-ratio: 16 / 9;
+    margin: 0;
+    overflow: hidden;
+    background: #232323;
+}
+.dialog-media-shell .dialog-media {
+    border: 0;
+    border-radius: 0;
+    max-height: min(68vh, 46rem);
+}
+
+.media-toolbar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    flex: 0 0 auto;
+    min-height: 1.8rem;
+    padding: 0.2rem 2rem;
+    background: #232323;
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+.media-toolbar-left {
+    position: absolute;
+    left: 0.35rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+.media-toolbar-count {
+    margin: 0;
+    text-align: center;
+    color: rgba(255,255,255,0.78);
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+.media-toolbar-count:empty { display: none; }
+.media-toolbar-actions {
+    position: absolute;
+    right: 0.35rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+}
+.media-tool {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 1.45rem;
+    height: 1.45rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.35rem;
+    background: transparent;
+    color: rgba(255,255,255,0.72);
+    cursor: pointer;
+    transition: color 0.15s, background-color 0.15s;
+}
+.media-tool:hover,
+.media-tool:focus-visible {
+    color: #fff;
+    background: rgba(255,255,255,0.1);
+}
+.media-tool .dialog-chevron { width: 0.85rem; height: 0.85rem; stroke-width: 1.8; }
+.media-tool .icon-exit { display: none; }
+.media-tool[aria-pressed="true"] .icon-enter { display: none; }
+.media-tool[aria-pressed="true"] .icon-exit { display: block; }
+.media-tool[hidden] { display: none !important; }
+
+.dialog-media-shell:fullscreen,
+.dialog-media-shell:-webkit-full-screen {
+    width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh;
+    border-radius: 0; border: 0; background: #232323;
+    display: flex; flex-direction: column;
+}
+.dialog-media-shell:fullscreen .dialog-media,
+.dialog-media-shell:-webkit-full-screen .dialog-media {
+    flex: 1 1 auto; height: auto !important; max-height: none !important; width: 100%; aspect-ratio: auto;
+}
+.dialog-media-shell:fullscreen .media-toolbar,
+.dialog-media-shell:-webkit-full-screen .media-toolbar {
+    display: flex !important;
+    flex: 0 0 auto;
+    background: #232323; border-top-color: rgba(255,255,255,0.08);
+}
+.dialog-media-shell:fullscreen .media-toolbar-count,
+.dialog-media-shell:-webkit-full-screen .media-toolbar-count,
+.dialog-media-shell:fullscreen .media-tool,
+.dialog-media-shell:-webkit-full-screen .media-tool { color: rgba(255,255,255,0.78); }
+.dialog-media-shell:fullscreen .media-tool:hover,
+.dialog-media-shell:-webkit-full-screen .media-tool:hover,
+.dialog-media-shell:fullscreen .media-tool:focus-visible,
+.dialog-media-shell:-webkit-full-screen .media-tool:focus-visible { color: #fff; background: rgba(255,255,255,0.1); }
+
+.dialog-media img,
+.dialog-media video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.dialog-preview {
+    display: block;
+    width: 100%;
+    max-height: 15rem;
+    margin-bottom: 1rem;
+    border-radius: calc(var(--radius) - 2px);
+}
+
+.dialog-tracks {
+    display: grid;
+    gap: 0.2rem;
+    overflow: hidden;
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.track-row {
+    display: grid;
+    grid-template-columns: 2rem 1.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.35rem 0.5rem;
+    min-height: 3rem;
+    padding: 0.25rem 0.75rem;
+    background: var(--surface);
+}
+
+.track-row + .track-row {
+    border-top: 1px solid var(--line);
+}
+
+.track-row:hover,
+.track-row.is-current {
+    background: color-mix(in srgb, var(--card-accent) 10%, var(--surface));
+}
+
+.track-num {
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.track-row.is-current .track-num {
+    color: var(--card-accent);
+    font-weight: 800;
+}
+
+.track-name {
+    overflow: hidden;
+    max-width: 12rem;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.track-trigger {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--card-accent) 12%, var(--surface));
+    color: var(--card-accent);
+    cursor: pointer;
+}
+
+.track-row:hover .track-trigger,
+.track-row.is-current .track-trigger {
+    background: color-mix(in srgb, var(--card-accent) 22%, var(--surface));
+}
+
+.track-trigger .icon {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* The active row stays intact: playback now lives in the bottom sound bar. */
+.track-row.is-current .track-name {
+    color: var(--card-accent);
+    font-weight: 800;
+}
+
+/* Audio players live in their own full-width band under the project text. */
+.dialog-player-block {
+    margin: 0 1.5rem 1.25rem;
+}
+
+.dialog-player-block .dialog-tracks {
+    margin-bottom: 0;
+}
+
+.dialog-player-block .track-name {
+    max-width: none;
+}
+
+/* The two text columns stack before the dialog gets cramped. */
+@container project (max-width: 48rem) {
+    .dialog-body {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+
+@container project (max-width: 44rem) {
+    /* The title leads; Copy link and the pager share the row underneath it. */
+    .dialog-heading {
+        grid-template-columns: 1fr;
+        min-height: 0;
+        row-gap: 0.5rem;
+        padding: 1rem 1.25rem 0.5rem;
+    }
+
+    .dialog-tools {
+        grid-column: 1;
+        grid-row: 2;
+        justify-self: start;
+        flex-wrap: wrap;
+    }
+
+    .dialog-title {
+        grid-row: 1;
+    }
+
+    .dialog-body {
+        padding: 0.5rem 1.25rem 1.25rem;
+    }
+
+    .dialog-links,
+    .dialog-player-block,
+    .dialog-related {
+        margin-inline: 1.25rem;
+    }
+
+    .dialog-links .actions {
+        justify-content: flex-start;
+    }
+
+    .dialog-media {
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+}
+
+/* Narrow dialogs: let long track titles use the whole row. */
+@container project (max-width: 34rem) {
+    .track-name {
+        max-width: none;
+    }
+}
+
+.track-note {
+    margin: 0 0 1rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+}

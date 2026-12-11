@@ -1,0 +1,1299 @@
+/* ---------- Small screens ---------- */
+
+@media (max-width: 52rem) {
+    .split.about,
+    [data-featured] {
+        grid-template-columns: 1fr;
+    }
+
+    [data-featured] > .card:first-child {
+        grid-row: auto;
+    }
+
+    .split.about img {
+        max-width: 20rem;
+        justify-self: center;
+    }
+
+    .bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+        padding-block: 0.6rem;
+    }
+
+    .bar-actions {
+        justify-self: auto;
+        margin-left: auto;
+    }
+
+    .site-nav ul {
+        justify-content: center;
+        gap: 0.2rem 1.2rem;
+    }
+
+    .site-nav {
+        flex: 1 1 auto;
+        min-width: 0;
+        justify-self: auto;
+        margin-left: 0;
+    }
+
+}
+
+/* Once the hero stacks, centre the portrait and the greeting as one block. */
+@media (max-width: 44rem) {
+    .intro {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 1.35rem;
+        text-align: center;
+    }
+
+    .intro > div {
+        width: 100%;
+        max-width: 34rem;
+    }
+
+    .intro .lead {
+        margin-inline: auto;
+    }
+
+    .intro .actions,
+    .intro .social {
+        justify-content: center;
+    }
+
+    .portrait {
+        max-width: 9rem;
+    }
+}
+
+@media (max-width: 48rem) {
+    /* Keep summaries fixed-width while open so the tools never leave the bar. */
+    .filter-menu[open] > summary {
+        max-width: 10rem;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    .filter-menu[open] [data-category-status],
+    .filter-menu[open] [data-filter-status],
+    .filter-menu[open] [data-filter-summary] {
+        max-width: 4rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    html:has(.filter-menu[open]) .filter-bar {
+        z-index: 100;
+    }
+
+    .filter-menu[open]::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 101;
+        background: rgb(9 20 35 / 0.45);
+    }
+
+    /* A bottom sheet keeps every choice on screen, whatever the summary width. */
+    .filter-menu[open] .filter-sheet {
+        position: fixed;
+        inset: auto 0 0;
+        z-index: 102;
+        box-sizing: border-box;
+        width: auto;
+        max-width: none;
+        min-width: 0;
+        max-height: min(90dvh, 42rem);
+        overflow: auto;
+        overscroll-behavior: contain;
+        padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
+        border-bottom: 0;
+        border-radius: 1rem 1rem 0 0;
+        box-shadow: 0 -12px 32px rgb(9 20 35 / 0.25);
+        transform: none !important;
+        display: flex;
+        flex-wrap: wrap;
+        align-content: start;
+    }
+
+    /* The full selection is still readable inside the sheet, not in the bar. */
+    .filter-menu[open] .filter-sheet:not([data-full-status-idle="true"])::before {
+        content: attr(data-full-status);
+        display: block;
+        flex: 0 0 100%;
+        margin: -0.15rem 0 0.45rem;
+        color: var(--muted);
+        font-size: 0.75rem;
+        font-weight: 700;
+    }
+
+    .filter-toolbar,
+    .filter-sheet .filter-search-wrap,
+    .filter-sheet .filter-search-empty {
+        position: sticky;
+        background: var(--surface);
+    }
+
+    .filter-toolbar {
+        top: 0;
+        z-index: 2;
+    }
+
+    .filter-sheet .filter-search-wrap,
+    .filter-sheet .filter-search-empty,
+    .filter-sheet .filter-section {
+        flex: 0 0 100%;
+    }
+
+    .filter-sheet .filter-search-wrap {
+        top: 2.55rem;
+        z-index: 1;
+        padding-block: 0.2rem;
+    }
+
+    .filter-sheet .filter-search-empty {
+        top: 4.65rem;
+        z-index: 1;
+        padding-block: 0.15rem;
+    }
+
+}
+
+@media (max-width: 36.5rem) {
+    /* One-line bar: brand + Contact + menu button; links open below on demand. */
+    .bar {
+        flex-wrap: nowrap;
+        gap: 0.4rem;
+        padding-block: 0.5rem;
+    }
+
+    .brand {
+        font-size: 1rem;
+        white-space: nowrap;
+    }
+
+    .bar-actions {
+        order: 1;
+        margin-left: auto;
+        gap: 0.55rem;
+    }
+
+    .bar-actions .button.small {
+        font-size: 0.9rem;
+        padding: 0.3em 0.55em;
+        white-space: nowrap;
+    }
+
+    .header-share {
+        width: 1.9rem;
+        height: 1.9rem;
+    }
+
+    .header-share .icon {
+        width: 1rem;
+        height: 1rem;
+    }
+
+    /* Help matches the Share pill once the header goes compact. */
+    .header-help {
+        width: 1.9rem;
+        height: 1.9rem;
+        font-size: 0.9rem;
+    }
+
+    .nav-toggle {
+        order: -1;
+        display: flex;
+        margin-right: 0.35rem;
+    }
+
+    .site-nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 60;
+        display: none;
+        width: auto;
+        min-width: 0;
+        margin: 0;
+        padding: 0.5rem var(--gutter) 0.75rem;
+        border-top: 1px solid rgb(255 255 255 / 0.16);
+        background: var(--header);
+        box-shadow: 0 4px 18px rgb(23 48 79 / 0.22);
+    }
+
+    .site-header.nav-open .site-nav {
+        display: block;
+    }
+
+    .site-nav ul {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 0.35rem 1rem;
+    }
+
+    .site-nav a {
+        display: block;
+        padding: 0.25rem 0;
+        font-size: 1rem;
+    }
+
+    /* Keep a visible breath between the link, the switch and the menus. */
+    .filter-bar,
+    .filter-tray {
+        gap: 0.35rem;
+    }
+
+    .filter-controls {
+        gap: 0.2rem;
+    }
+
+    /* Icons follow the compact pills instead of staying at desktop size. */
+    .filter-bar {
+        --filter-icon: 0.9rem;
+    }
+
+    .filter-bar .filter-external {
+        padding: 0.2em;
+    }
+
+    /* Small glyphs, but a comfortable tap target on every icon button. */
+    .filter-bar .filter-external,
+    .filter-bar .filter-clear,
+    .filter-bar .filter-jump,
+    .filter-bar .filter-undo {
+        min-width: 1.55rem;
+        min-height: 1.55rem;
+        padding: 0.2em;
+    }
+
+    .filter-bar .filter-clear,
+    .filter-bar .filter-jump {
+        gap: 0;
+    }
+
+    .filter-bar .filter-result {
+        margin-left: 0.2rem;
+    }
+
+    .filter-bar .filter-clear-label,
+    .filter-bar .filter-jump span {
+        position: absolute;
+        width: 1px;
+        min-width: 0;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    /* The order chip must never become an empty square: icon plus short state. */
+
+    /* Cat / Tags keep one line; the value truncates until the menu opens. */
+    .filter-bar .filter-menu > summary {
+        max-width: 6.5rem;
+        padding: 0.28em 0.4em;
+        font-size: 0.75rem;
+    }
+
+    .filter-menu > summary::after {
+        font-size: 0.65rem;
+    }
+
+    .filter-menu .menu-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    /* The unified button has one short word, so its label never hides. */
+    .filter-menu.combined-filters .menu-label {
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        clip-path: none;
+    }
+
+    .filter-menu [data-category-status],
+    .filter-menu [data-filter-status],
+    .filter-menu [data-filter-summary] {
+        min-width: 0;
+        max-width: 2.5rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .filter-menu [data-idle="true"] {
+        width: 0;
+        max-width: 0;
+        margin-inline-start: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .filter-menu[open] > summary {
+        max-width: 6.5rem;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    .filter-menu[open] [data-category-status],
+    .filter-menu[open] [data-filter-status],
+    .filter-menu[open] [data-filter-summary] {
+        max-width: 2.5rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .filter-menu .filters button {
+        padding: 0.22em 0.55em;
+        font-size: 0.74rem;
+    }
+
+    /* Counts stay readable on phones; only their type is smaller. */
+    .filter-menu .count {
+        font-size: 0.68rem;
+    }
+}
+
+@media (max-width: 22rem) {
+    /* The whole sheet fits without scrolling even at the smallest widths. */
+    .filter-menu[open] .filter-sheet {
+        max-height: min(90dvh, 42rem);
+        gap: 0.2rem 0.35rem;
+        padding: 0.6rem 0.6rem calc(0.6rem + env(safe-area-inset-bottom));
+    }
+
+    /* Keep the tag grid on the same rhythm without shrinking its padding. */
+    .filter-menu .filters.grouped-tags {
+        gap: 0.2rem 0.35rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filter-menu .filters.grouped-tags button {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .filter-menu .filters .tag-group {
+        gap: 0.15rem;
+        padding-top: 0;
+    }
+
+    .filter-menu .filters .tag-group-title {
+        font-size: 0.6rem;
+        line-height: 1.1;
+    }
+
+    /* Even tighter labels and no external icon at the smallest widths. */
+    .filter-bar .filter-menu > summary {
+        max-width: 5.5rem;
+    }
+
+    .filter-menu [data-category-status],
+    .filter-menu [data-filter-status],
+    .filter-menu [data-filter-summary] {
+        max-width: 1.5rem;
+    }
+
+    .filter-tray .external-slot {
+        display: none;
+    }
+
+    /* Four link icons still fit beside a square Details at 304 px. */
+    .card-links {
+        gap: 0.1rem;
+    }
+
+    .group .card .actions .card-details,
+    .group .games .game .actions .card-details {
+        width: 2.4rem;
+        min-width: 2.4rem;
+        height: 2.4rem;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .card-details-label {
+        display: none;
+    }
+
+    .card-details .icon {
+        width: 1rem;
+        height: 1rem;
+    }
+
+    /* Copy link and the pager share one tidy row under the title. */
+    .dialog-tools {
+        gap: 0.35rem;
+        align-items: stretch;
+    }
+
+    .dialog-copy {
+        min-width: 2.4rem;
+        min-height: 2.4rem;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .dialog-pager {
+        min-width: 7rem;
+        min-height: 2.4rem;
+    }
+
+    .dialog-copy-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 22rem) {
+    /* Help and Contact turn into icon-only pills before the one-line bar overflows. */
+    .header-help {
+        width: 1.9rem;
+        height: 1.9rem;
+    }
+
+    .bar-actions {
+        gap: 0.4rem;
+    }
+
+    .bar-actions .button.small {
+        width: 1.9rem;
+        height: 1.9rem;
+        justify-content: center;
+        padding: 0;
+        font-size: 0;
+    }
+
+    .bar-actions .button.small .icon {
+        width: 1rem;
+        height: 1rem;
+    }
+}
+
+@media (max-width: 19rem) {
+    /* Below this the share pill would push the one-line header past the viewport. */
+    .header-share {
+        display: none;
+    }
+
+    .filter-menu [data-category-status],
+    .filter-menu [data-filter-status],
+    .filter-menu [data-filter-summary] {
+        max-width: 1rem;
+    }
+
+    /* Three icon buttons need a hair more room on the tiniest screens. */
+    .filter-bar,
+    .filter-tray {
+        gap: 0.25rem;
+    }
+
+    .filter-controls {
+        gap: 0.15rem;
+    }
+
+    .filter-bar {
+        --filter-icon: 0.8rem;
+    }
+
+    /* At the narrowest width the arrow would crowd the pill: colour still marks it. */
+    .filter-bar .filter-external .icon-ext {
+        display: none;
+    }
+}
+
+@media (max-width: 30rem) {
+    .gallery {
+        gap: 0.9rem;
+    }
+
+    /* Art matches Code and Games: one readable card per row on a phone. */
+    .gallery > * {
+        flex-basis: 100%;
+    }
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* "All" is a single flat shelf: every card together, with no category heads.
+   "None" restores the grouped view with the heads visible. */
+.flat {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem 1.25rem;
+}
+
+.flat > .group:not([hidden]) {
+    display: contents;
+}
+
+.flat > .group > .group-head,
+.flat > .group > .cards,
+.flat > .group > .games,
+.flat > .group > .gallery,
+.flat > .group > .audio-grid {
+    display: none;
+}
+
+.flat > .group:not([hidden]) > .cards,
+.flat > .group:not([hidden]) > .games,
+.flat > .group:not([hidden]) > .gallery,
+.flat > .group:not([hidden]) > .audio-grid {
+    display: contents;
+}
+
+/* Groups: spacing alone separates zones; no full-width divider line. */
+.group + .group {
+    margin-top: 2.5rem;
+}
+
+/* Three tracks keep the badge at the title's left without shifting the title off-centre. */
+.group-head {
+    --ink: var(--zone-accent);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 0 0.6rem;
+    margin: 0 0 1rem;
+    text-align: center;
+}
+
+.group-head::after {
+    content: "";
+    grid-column: 3;
+}
+
+.group-badge {
+    grid-column: 1;
+    justify-self: end;
+    align-self: start;
+    margin-top: 0.1rem;
+    display: inline-flex;
+    align-items: center;
+    color: var(--ink);
+}
+
+.group-head h2 {
+    grid-column: 2;
+    min-width: 0;
+    position: relative;
+}
+
+/* The heading is centred on its label alone; the live count lives just
+   outside it, so going from 5 to 15 never nudges the name off centre. */
+.group-head h2 .group-count {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    margin-left: 0.35em;
+    font-size: 0.85em;
+    line-height: inherit;
+    white-space: nowrap;
+}
+
+.group-head h2 .group-count-value {
+    display: inline-block;
+    min-width: 1.1em;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Subcategories are shades of the page hue, never another colour. */
+.group-head.tone-mid { --ink: var(--zone-accent-mid); }
+.group-head.tone-deep { --ink: var(--zone-accent-deep); }
+
+.group-badge .icon {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.group .group-intro {
+    display: none;
+    flex: 1 1 24rem;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+/* Flat mode hides the section heads; one All head labels the whole shelf.
+   The negative margin cancels the flex row-gap so every mode leaves 1rem
+   between a head and its cards, just like the category sections. */
+.all-head {
+    display: none;
+}
+
+.flat > .all-head:not([hidden]) {
+    display: grid;
+    flex: 0 0 100%;
+    width: 100%;
+    margin: 0 0 -0.5rem;
+    grid-column: 1 / -1;
+}
+
+.group .cards,
+.group .games {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+@media (max-width: 30rem) {
+    /* The filter bar outranks the player while a sheet is open. */
+    html:has(.filter-menu[open]) .filter-bar {
+        z-index: 100;
+    }
+
+    .filter-menu[open]::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 101;
+        background: rgb(9 20 35 / 0.45);
+    }
+
+    /* A bottom sheet gives both menus room for counts and search on a phone. */
+    .filter-menu[open] .filter-sheet {
+        position: fixed;
+        inset: auto 0 0;
+        z-index: 102;
+        width: auto;
+        max-width: none;
+        min-width: 0;
+        max-height: min(90dvh, 42rem);
+        overflow: auto;
+        overscroll-behavior: contain;
+        padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
+        border-bottom: 0;
+        border-radius: 1rem 1rem 0 0;
+        box-shadow: 0 -12px 32px rgb(9 20 35 / 0.25);
+        transform: none !important;
+    }
+
+    /* The tag sheet keeps the same spacing as the category sheet. */
+    .filter-menu .filters.grouped-tags {
+        gap: 0.3rem;
+    }
+
+    .filter-menu .filters .tag-group {
+        gap: 0.2rem;
+        padding-top: 0.15rem;
+    }
+
+    .filter-tray {
+        padding: 0.4rem 0.1rem;
+    }
+
+    .filter-tray .external-slot {
+        margin-right: 0.1rem;
+        padding: 0 0.4rem 0 0.2rem;
+    }
+
+    .filter-tray .filter-controls {
+        gap: 0.35rem;
+    }
+
+    /* Long active labels truncate inside the controls instead of wrapping. */
+    .filter-bar .filter-menu {
+        max-width: 100%;
+    }
+
+    .filter-bar .filter-menu > summary {
+        max-width: 6rem;
+    }
+
+    /* The count and undo are redundant here: chips show counts, Ctrl+Z undoes. */
+    .filter-bar .filter-result,
+    .filter-bar .filter-undo {
+        display: none;
+    }
+
+    /* Keep the icon beside the title while both side tracks stay equal. */
+    .group-head {
+        grid-template-columns: minmax(1.4rem, 1fr) auto minmax(1.4rem, 1fr);
+        gap: 0 0.35rem;
+    }
+
+    .group-badge .icon {
+        width: 1rem;
+        height: 1rem;
+    }
+
+    /* One full-width card per row: small previews are hard to read on a phone. */
+    [data-featured],
+    .group > .cards,
+    .group > .games {
+        gap: 0.9rem;
+    }
+
+    [data-featured] > *,
+    .group > .cards > *,
+    .group > .games > * {
+        flex-basis: 100%;
+    }
+
+    .group .card h3 {
+        font-size: 0.92rem;
+        line-height: 1.2;
+    }
+
+    .group .card .context {
+        margin-bottom: 0.5rem;
+        font-size: 0.72rem;
+    }
+
+    .card-links,
+    .games .game .card-links {
+        gap: 0.1rem;
+        flex-wrap: nowrap;
+    }
+
+    .icon-link {
+        width: 1.3rem;
+        min-width: 1.3rem;
+        height: 1.3rem;
+        padding: 0;
+    }
+
+    .card-details {
+        height: 1.3rem;
+        padding-inline: 0.45rem;
+    }
+
+    .icon-link .icon {
+        width: 0.7rem;
+        height: 0.7rem;
+    }
+
+    .group .card .actions {
+        gap: 0.3rem;
+    }
+
+    .group .card .actions .button {
+        width: 100%;
+        justify-content: center;
+        padding: 0.3em 0.45em;
+        font-size: 0.72rem;
+    }
+
+    .group .card .actions .card-details {
+        width: auto;
+        min-width: 2.4rem;
+        padding-inline: 0.45rem;
+    }
+
+    .group .card .context,
+    .group .games .game .context {
+        font-size: 0.75rem;
+    }
+}
+
+/* Focus returned by a closed viewer is transient: no halo on its card. */
+.focus-quiet:focus-visible,
+img.focus-quiet:focus-visible,
+button.focus-quiet:focus-visible {
+    outline: none;
+}
+
+/* Comfortable phone targets without bloating the filter tray. */
+@media (max-width: 48rem), (pointer: coarse) {
+    .filter-menu .filters button,
+    .filter-sheet .filter-order,
+    .filter-sheet .filter-reset,
+    .filter-sheet .filter-close,
+    .button.small,
+    .filter-menu > summary,
+    .header-help,
+    .bar-actions .button.small,
+    .card-details {
+        min-height: 2.4rem;
+    }
+
+    .filter-menu .filters button,
+    .filter-sheet .filter-order,
+    .filter-sheet .filter-reset,
+    .filter-sheet .filter-close {
+        padding: 0.35em 0.6em;
+        font-size: 0.8rem;
+        line-height: 1.2;
+        white-space: normal;
+        text-align: center;
+    }
+
+    /* The panel's order label is short; wrapping it looks like a blank chip. */
+    .filter-sheet .filter-order {
+        white-space: nowrap;
+    }
+
+    .button.small,
+    .filter-menu > summary,
+    .header-help,
+    .bar-actions .button.small {
+        min-width: 2.4rem;
+        padding-inline: 0.75em;
+    }
+
+    /* Icon-only controls get fixed boxes; text labels keep their natural width. */
+    .header-share,
+    .header-help,
+    .header-audio,
+    .filter-bar .filter-external,
+    .filter-bar .filter-clear,
+    .filter-bar .filter-jump,
+    .filter-bar .filter-undo,
+    .filter-sheet .filter-reset,
+    .dialog-step,
+    .media-arrow,
+    .tag-icon-button {
+        width: 2.4rem;
+        height: 2.4rem;
+        justify-content: center;
+        padding: 0;
+    }
+
+    .filter-sheet .filter-reset .filter-reset-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .filter-bar .filter-jump .icon {
+        width: 1rem;
+        height: 1rem;
+        margin-right: 0;
+    }
+
+    .tag-text-button,
+    .tag-overflow-button {
+        min-height: 2.4rem;
+        padding-inline: 0.7rem;
+    }
+
+    /* The action row closes the sheet, but stays in flow: a sticky footer
+       covered the options as they scrolled past it. */
+    .sheet-footer {
+        display: flex;
+        flex: 0 0 100%;
+        box-sizing: border-box;
+        width: 100%;
+        margin: 0.5rem 0 0;
+        padding: 0.6rem 0 0;
+        border-top: 1px solid var(--line);
+        background: var(--surface);
+    }
+
+    .sheet-apply {
+        width: 100%;
+        min-height: 2.4rem;
+        justify-content: center;
+    }
+
+    /* Icon-only card links keep the same 38 px target as the other controls. */
+    .icon-link {
+        width: 2.4rem;
+        min-width: 2.4rem;
+        height: 2.4rem;
+        padding: 0;
+    }
+
+    .filter-bar {
+        gap: 0.35rem;
+        --filter-icon: 1.1rem;
+    }
+
+    .filter-tray {
+        gap: 0.35rem;
+        padding: 0.45rem 0.3rem;
+        border-radius: 0.8rem;
+    }
+
+    .filter-controls {
+        gap: 0.3rem;
+    }
+
+    .filter-bar .filter-clear,
+    .filter-bar .filter-undo,
+    .filter-bar .filter-result {
+        font-size: 0.78rem;
+    }
+
+    .filter-bar .filter-menu > summary,
+    .filter-menu[open] > summary {
+        max-width: min(7.5rem, 38vw);
+        font-size: 0.78rem;
+    }
+
+    .filter-menu > summary::after {
+        font-size: 0.82rem;
+    }
+
+    .filter-menu [data-category-status],
+    .filter-menu [data-filter-status],
+    .filter-menu [data-filter-summary],
+    .filter-menu[open] [data-category-status],
+    .filter-menu[open] [data-filter-status],
+    .filter-menu[open] [data-filter-summary] {
+        max-width: 2.25rem;
+        font-size: 0.74rem;
+    }
+
+    .filter-menu[open] .filter-sheet {
+        gap: 0.35rem;
+        padding: 0.8rem 0.8rem calc(0.9rem + env(safe-area-inset-bottom));
+    }
+
+    .filter-menu[open] .filter-sheet:not([data-full-status-idle="true"])::before {
+        margin-bottom: 0.45rem;
+        font-size: 0.78rem;
+    }
+
+    .filter-search {
+        min-height: 2.4rem;
+        padding: 0.4em 2.6em 0.4em 2.2em;
+        background-size: 1em 1em;
+        background-position: left 0.6em center;
+        font-size: 0.86rem;
+    }
+
+    .filter-search-clear {
+        width: 2.4rem;
+        min-height: 2.4rem;
+        font-size: 1.1rem;
+    }
+
+    .filter-search-empty {
+        font-size: 0.78rem;
+    }
+
+    .filter-sheet .filter-section {
+        padding: 0.35rem 0.45rem 0.4rem;
+        border-radius: 0.6rem;
+    }
+
+    .filter-sheet .filter-section .filters > legend {
+        margin-bottom: 0.25rem;
+        font-size: 0.75rem;
+    }
+
+    .filter-menu .filters {
+        gap: 0.35rem;
+    }
+
+    .filter-menu .filters.grouped-tags {
+        gap: 0.3rem;
+    }
+
+    .filter-menu .filters .tag-group {
+        gap: 0.22rem;
+        padding: 0.22rem 0.28rem 0.26rem;
+        border-radius: 0.5rem;
+    }
+
+    .filter-menu .filters .tag-group-title,
+    .filter-menu .filters .category-view-label {
+        font-size: 0.74rem;
+        line-height: 1.2;
+    }
+
+    .filter-menu .count {
+        min-width: 1.4em;
+        font-size: 0.74rem;
+    }
+
+    .filter-toast {
+        font-size: 0.8rem;
+    }
+
+    .button .icon,
+    .bar-actions .button.small .icon,
+    .header-share .icon {
+        width: 1.05rem;
+        height: 1.05rem;
+    }
+
+    .icon-link .icon {
+        width: 0.9rem;
+        height: 0.9rem;
+    }
+
+    /* Touch and narrow layouts get real 38 px targets for the card actions. */
+    :is(.card, .games .game) .icon-link {
+        width: 2.4rem;
+        min-width: 2.4rem;
+        height: 2.4rem;
+    }
+
+    :is(.card, .games .game) .link-overflow-button {
+        min-width: 2.4rem;
+        height: 2.4rem;
+    }
+}
+
+/* At 304 px Details becomes an icon with the same 38 px target as its links. */
+@media (max-width: 22rem) {
+    .group .card .actions .card-details,
+    .group .games .game .actions .card-details {
+        width: 2.4rem;
+        min-width: 2.4rem;
+        height: 2.4rem;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .card-details .icon {
+        width: 1rem;
+        height: 1rem;
+    }
+
+}
+
+/* Readers who ask for less motion keep every control, but nothing moves on its
+   own: scroll jumps, card lift, entrance animation and carousel timers stop. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Windows high contrast keeps every focus ring, including on tinted cards. */
+@media (forced-colors: active) {
+    :is(button, a, input, select, textarea, summary, [role="button"]):focus-visible {
+        outline: 3px solid Highlight;
+        outline-offset: 2px;
+    }
+
+    :is(.card, .games .game, .audio-card, .gallery > li):has(:focus-visible:not(.focus-quiet)) {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+    }
+}
+
+/* A stronger-contrast request gets firm edges without changing the palette. */
+@media (prefers-contrast: more) {
+    .filter-menu button[data-group],
+    .filter-menu button[data-tag],
+    .icon-link,
+    .card-details {
+        border-color: var(--text);
+    }
+
+    .card,
+    .games .game,
+    .audio-card {
+        box-shadow: 0 0 0 1px var(--text);
+    }
+}
+
+/* Keep top-bar close button pinned right in fullscreen/cinema too. */
+.image-lightbox .lightbox-bar,
+.dialog-bar,
+.image-lightbox .lightbox-bottom-bar,
+.media-toolbar {
+    position: relative;
+}
+
+.image-lightbox .lightbox-bar .dialog-close-form,
+.dialog-bar .dialog-close-form {
+    position: absolute;
+    right: 0.35rem;
+    left: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
+}
+
+.image-lightbox:fullscreen .lightbox-bar,
+.image-lightbox:-webkit-full-screen .lightbox-bar,
+.dialog-media-shell:fullscreen .dialog-bar,
+.dialog-media-shell:-webkit-full-screen .dialog-bar {
+    position: relative;
+    justify-content: center;
+}
+.image-lightbox:fullscreen .lightbox-bar-title,
+.image-lightbox:-webkit-full-screen .lightbox-bar-title {
+    text-align: center;
+}
+.image-lightbox:fullscreen .lightbox-bar .dialog-close-form,
+.image-lightbox:-webkit-full-screen .lightbox-bar .dialog-close-form {
+    position: absolute;
+    right: 0.35rem;
+    left: auto;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.image-lightbox:fullscreen .lightbox-bottom-bar,
+.image-lightbox:-webkit-full-screen .lightbox-bottom-bar {
+    background: #232323;
+    border-top-color: rgba(255,255,255,0.08);
+}
+.image-lightbox:fullscreen .lightbox-bar,
+.image-lightbox:-webkit-full-screen .lightbox-bar {
+    background: #232323;
+    border-bottom-color: rgba(255,255,255,0.08);
+}
+.image-lightbox:fullscreen .lightbox-stage,
+.image-lightbox:-webkit-full-screen .lightbox-stage {
+    background: #1a1a1a;
+}
+
+/* Steam-like thumbnail strip under the main media. */
+.media-strip {
+    display: flex;
+    gap: 0.35rem;
+    padding: 0.5rem 0.35rem 0.6rem;
+    background: #232323;
+    border-top: 1px solid rgba(255,255,255,0.08); --thumb-w: 7.25rem; align-items: flex-start; padding-bottom: 0.15rem;
+}
+.media-strip-track {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 0.4rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #4b4f56 #1a1a1a;
+    padding-bottom: 0.35rem;
+}
+.media-strip-track::-webkit-scrollbar {
+    height: 0.5rem;
+}
+.media-strip-track::-webkit-scrollbar-track {
+    background: #1a1a1a;
+    border-radius: 999px;
+}
+.media-strip-track::-webkit-scrollbar-thumb {
+    background: #4b4f56;
+    border-radius: 999px;
+}
+.media-strip-track::-webkit-scrollbar-thumb:hover {
+    background: #6b717a;
+}
+/* Steam-like step buttons at both ends of the thumbnails. */
+.media-strip-arrow {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.2rem;
+    background: #1a1a1a;
+    color: rgba(255,255,255,0.7);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+.media-strip-arrow:hover,
+.media-strip-arrow:focus-visible {
+    background: #3a3a3a;
+    color: #fff;
+}
+.media-strip-arrow svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.media-thumb {
+    flex: 0 0 auto;
+    width: 7.25rem;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 0.2rem;
+    background: #1a1a1a;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    opacity: 0.72;
+    transition: opacity 0.15s, border-color 0.15s;
+}
+.media-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.media-thumb:hover,
+.media-thumb:focus-visible {
+    opacity: 1;
+}
+.media-thumb.is-active {
+    border-color: rgba(255,255,255,0.92);
+    opacity: 1;
+}
+.media-thumb-badge {
+    position: absolute;
+    right: 0.25rem;
+    bottom: 0.25rem;
+    display: grid;
+    place-items: center;
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 999px;
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+}
+.media-thumb-badge svg {
+    width: 0.65rem;
+    height: 0.65rem;
+    fill: currentColor;
+}
+
+@media (max-width: 980px) {
+    .dialog-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .dialog-layout-info {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+    }
+    .dialog-media {
+        max-height: min(56vh, 30rem);
+    }
+    .dialog-media-shell .dialog-media {
+        max-height: min(56vh, 30rem);
+    }
+}
+@media (max-width: 700px) {
+    .media-thumb { width: 5.5rem; }
+}

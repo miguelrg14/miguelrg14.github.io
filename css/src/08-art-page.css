@@ -1,0 +1,574 @@
+/* ---------- Art page ---------- */
+
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.gallery > li {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    transition: transform 0.18s, box-shadow 0.18s;
+}
+
+.gallery > li:hover,
+.gallery > li:has(:focus-visible:not(.focus-quiet)) {
+    box-shadow: 0 0 0 1px var(--card-ring), 0 10px 22px var(--card-shadow);
+}
+
+.gallery figure > button[data-cover] {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--page-accent-soft, var(--surface));
+    cursor: pointer;
+}
+
+/* Blurred copy of the artwork fills the letterbox; the real image stays whole. */
+.gallery figure > button[data-cover]::before {
+    content: "";
+    position: absolute;
+    inset: -12%;
+    background-image: var(--cover, none);
+    background-position: center;
+    background-size: cover;
+    filter: blur(12px) brightness(0.75);
+}
+
+/* Blurred covers come from data attributes so the HTML has no inline styles. */
+.gallery button[data-cover="cowboy-digital"]::before {
+    background-image: url("../assets/art/cowboy-digital.thumb.webp");
+}
+
+.gallery button[data-cover="explorer"]::before {
+    background-image: url("../assets/art/explorer.thumb.webp");
+}
+
+.gallery button[data-cover="cowboy-drawing"]::before {
+    background-image: url("../assets/art/cowboy-drawing.thumb.webp");
+}
+
+.gallery button[data-cover="hospital-pixel-art"]::before {
+    background-image: url("../assets/art/hospital-pixel-art.thumb.webp");
+}
+
+.gallery button[data-cover="zombie-game"]::before {
+    background-image: url("../assets/art/zombie-game.thumb.webp");
+}
+
+.gallery button[data-cover="alcatraz-1"]::before {
+    background-image: url("../assets/art/alcatraz-1.thumb.webp");
+}
+
+.gallery button[data-cover="alcatraz-2"]::before {
+    background-image: url("../assets/art/alcatraz-2.thumb.webp");
+}
+
+.gallery img {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.pixel img {
+    image-rendering: pixelated;
+}
+
+.gallery figcaption {
+    padding: 0.75rem 1rem 1rem;
+    font-size: 1rem;
+}
+
+.gallery figcaption strong {
+    display: block;
+    font-size: var(--step-1);
+    line-height: 1.2;
+}
+
+.gallery figure {
+    position: relative;
+    margin: 0;
+}
+
+/* Official tech is icon-only on cards; descriptive tags read as text labels. */
+.tag-strip,
+.made-with {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0.15rem 0 0.4rem;
+    padding: 0;
+    list-style: none;
+}
+
+.tag-icon-button,
+.made-with-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 1.6rem;
+    padding: 0.22em 0.4em;
+    border: 1px solid var(--line);
+    border-radius: 0.35rem;
+    background: var(--surface);
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.74rem;
+    cursor: pointer;
+}
+
+/* Official marks wear their own brand ink; hover and pressed states below
+   still win, so an active chip never loses its clear selection colour. */
+.tag-icon-button.is-tool,
+.filter-tag-tool .icon,
+.filter-pill .icon,
+.made-with-tag .icon {
+    color: var(--tool-color, var(--muted));
+}
+
+/* Icon chips share the exact box of the text chips; only their ink differs. */
+.tag-icon-button.is-tool {
+    padding-inline: 0.55em;
+    line-height: 1.2;
+}
+
+.tag-text-button,
+.tag-overflow-button {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    min-height: 1.6rem;
+    padding: 0.22em 0.55em;
+    border: 1px solid var(--line);
+    border-radius: 0.35rem;
+    background: var(--surface);
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.74rem;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+/* The preview control is quieter than a tag but still reads as clickable. */
+.tag-overflow-button {
+    border-style: dashed;
+    color: var(--header);
+}
+
+.tag-strip.is-expanded .tag-overflow-button {
+    border-style: solid;
+}
+
+.tag-icon-button:hover,
+.tag-text-button:hover,
+.tag-overflow-button:hover,
+.made-with-tag:hover,
+.tag-icon-button:focus-visible,
+.tag-text-button:focus-visible,
+.tag-overflow-button:focus-visible,
+.made-with-tag:focus-visible,
+.tag-icon-button.is-match {
+    border-color: var(--sky);
+    color: var(--header);
+}
+
+.tag-icon-button.is-match,
+.tag-icon-button[aria-pressed="true"],
+.tag-text-button[aria-pressed="true"],
+.made-with-tag[aria-pressed="true"] {
+    border-color: var(--sky-deep);
+    background: var(--sky-soft);
+    color: var(--header);
+}
+
+/* Selection changes the chip, never the brand ink of its symbol. */
+.tag-icon-button.is-tool:hover .icon,
+.tag-icon-button.is-tool:focus-visible .icon,
+.tag-icon-button.is-tool.is-match .icon,
+.tag-icon-button.is-tool[aria-pressed="true"] .icon,
+.made-with-tag[aria-pressed="true"] .icon {
+    color: var(--tool-color, var(--header));
+}
+
+.tool-icon {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+/* Tags read like the rest of the shelf: below the title, never over the art. */
+.audio-card > .tag-strip {
+    max-width: calc(100% - 2rem);
+    margin: 0.15rem 1rem 0.6rem;
+}
+
+.gallery figcaption .tag-strip {
+    max-width: 100%;
+    gap: 0.4rem;
+    margin: 0.15rem 0 0.4rem;
+}
+
+/* Art uses the same rectangular chips as Code; only the row spacing differs. */
+.gallery figcaption .tag-strip button {
+    border-radius: 0.35rem;
+    line-height: 1.2;
+}
+
+.tag-group-selected {
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.card mark,
+.game mark,
+.audio-card mark,
+.gallery mark,
+.tag-text-button mark,
+.project-dialog mark {
+    padding: 0 0.1em;
+    border-radius: 0.2em;
+    background: var(--sky-soft);
+    color: var(--header);
+    font-weight: 700;
+}
+
+.lightbox {
+    max-width: min(94vw, 80rem);
+    max-height: 94vh;
+    max-height: 94dvh;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: #000;
+    color: #fff;
+}
+
+.lightbox::backdrop {
+    background: rgb(23 48 79 / 0.75);
+}
+
+.lightbox img {
+    width: auto;
+    height: auto;
+    max-height: calc(94vh - 4.5rem);
+    max-height: calc(94dvh - 4.5rem);
+    margin-inline: auto;
+    object-fit: contain;
+}
+
+.lightbox-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+}
+
+.lightbox-bar p {
+    margin: 0;
+}
+
+/* The viewer takes the slide's own shape, so square covers fill the screen
+   instead of sitting inside a 16:9 frame with a blurred letterbox. */
+.image-lightbox {
+    --media-ratio: 1.7778;
+    --media-max-w: 80rem;
+    --media-max-h: 46rem;
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    width: min(94vw, calc(94vh * var(--media-ratio)), calc(var(--media-max-h) * var(--media-ratio)), var(--media-max-w));
+    width: min(94vw, calc(94dvh * var(--media-ratio)), calc(var(--media-max-h) * var(--media-ratio)), var(--media-max-w));
+    height: min(94vh, calc(94vw / var(--media-ratio)), calc(var(--media-max-w) / var(--media-ratio)), var(--media-max-h));
+    height: min(94dvh, calc(94vw / var(--media-ratio)), calc(var(--media-max-w) / var(--media-ratio)), var(--media-max-h));
+    max-width: 94vw;
+    max-height: 94vh;
+    max-height: 94dvh;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: #1a1a1a;
+    color: #f2f2f2;
+}
+
+.image-lightbox:not([open]) {
+    display: none;
+}
+
+.image-lightbox::backdrop {
+    background: rgb(23 48 79 / 0.75);
+}
+
+/* No blurred frame: the viewer is sized to the image, so nothing shows around it. */
+.image-lightbox .lightbox-backdrop {
+    display: none;
+}
+
+/* A tiny top bar for the close button, kept subtle so it doesn't compete with the image. */
+.image-lightbox .lightbox-bar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    flex: 0 0 auto;
+    min-height: 1.8rem;
+    padding: 0.2rem 2rem;
+    background: #232323;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.image-lightbox .lightbox-bar-title {
+    margin: 0;
+    min-width: 0;
+    flex: 0 1 auto;
+    text-align: center;
+    color: rgba(255,255,255,0.78);
+    font-size: 0.72rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: 0.01em;
+}
+
+.image-lightbox .lightbox-stage {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    background: #232323;
+}
+
+.image-lightbox .lightbox-stage > img,
+.image-lightbox .lightbox-stage > video,
+.image-lightbox .lightbox-stage > iframe {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.image-lightbox .lightbox-stage > img {
+    cursor: default;
+}
+
+.image-lightbox .lightbox-stage > video {
+    background: #232323;
+}
+
+/* YouTube in the cinema view: a 16:9 player as large as the stage allows. */
+.image-lightbox .lightbox-stage > iframe {
+    flex: 0 1 auto;
+    align-self: center;
+    margin: auto;
+    width: min(100%, (100dvh - 7rem) * 16 / 9);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    background: #000;
+}
+.image-lightbox .lightbox-stage > iframe[hidden] {
+    display: none;
+}
+
+/* Small bottom bar: page count centered, fullscreen button on the right. */
+.image-lightbox .lightbox-bottom-bar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    flex: 0 0 auto;
+    min-height: 1.8rem;
+    padding: 0.2rem 2rem;
+    background: #232323;
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+.image-lightbox .lightbox-bottom-bar[hidden] { display: none; }
+
+.image-lightbox .lightbox-count {
+    margin: 0;
+    text-align: center;
+    color: rgba(255,255,255,0.78);
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.image-lightbox .lightbox-count[hidden] {
+    display: none;
+}
+
+/* Arrow hit area the size of the chevron, no filled background: same style as card/dialog media arrows. */
+.image-lightbox .lightbox-arrow {
+    position: absolute;
+    top: 50%;
+    bottom: auto;
+    z-index: 2;
+    width: 3.75rem;
+    height: 3rem;
+    translate: 0 -50%;
+    transform: none;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: rgba(255, 255, 255, 0.94);
+}
+.image-lightbox .lightbox-arrow .dialog-chevron,
+.image-lightbox .lightbox-arrow .media-chevron {
+    width: 2.1rem;
+    height: 2.1rem;
+    filter: none;
+}
+.image-lightbox .lightbox-arrow:hover,
+.image-lightbox .lightbox-arrow:focus-visible {
+    background: transparent;
+    color: #fff;
+    outline: none;
+    box-shadow: none;
+}
+.image-lightbox .lightbox-arrow:hover .dialog-chevron,
+.image-lightbox .lightbox-arrow:focus-visible .dialog-chevron,
+.image-lightbox .lightbox-arrow:hover .media-chevron,
+.image-lightbox .lightbox-arrow:focus-visible .media-chevron {
+    filter: none;
+}
+
+/* A visible close affordance, but intentionally small and quiet. */
+.image-lightbox .lightbox-close {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.35rem;
+    background: transparent;
+    color: rgba(255,255,255,0.72);
+    cursor: pointer;
+    transition: color 0.15s, background-color 0.15s;
+}
+
+.image-lightbox .lightbox-close::before {
+    content: "";
+    position: absolute;
+    inset: -0.35rem;
+    border-radius: inherit;
+}
+
+.image-lightbox .lightbox-close .dialog-chevron {
+    width: 0.75rem;
+    height: 0.75rem;
+    stroke-width: 1.8;
+}
+
+.image-lightbox .lightbox-close:hover,
+.image-lightbox .lightbox-close:focus-visible {
+    color: #fff;
+    background: rgba(255,255,255,0.1);
+}
+
+.image-lightbox .lightbox-fullscreen {
+    position: absolute;
+    right: 0.35rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 1.45rem;
+    height: 1.45rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.35rem;
+    background: transparent;
+    color: rgba(255,255,255,0.72);
+    cursor: pointer;
+    transition: color 0.15s, background-color 0.15s;
+}
+
+.image-lightbox .lightbox-fullscreen:hover,
+.image-lightbox .lightbox-fullscreen:focus-visible {
+    color: #fff;
+    background: rgba(255,255,255,0.1);
+}
+
+.image-lightbox .lightbox-fullscreen .dialog-chevron {
+    width: 0.85rem;
+    height: 0.85rem;
+    stroke-width: 1.8;
+}
+
+.image-lightbox .lightbox-fullscreen .icon-exit { display: none; }
+.image-lightbox .lightbox-fullscreen[aria-pressed="true"] .icon-enter { display: none; }
+.image-lightbox .lightbox-fullscreen[aria-pressed="true"] .icon-exit { display: block; }
+.image-lightbox .lightbox-fullscreen[hidden] { display: none; }
+
+.image-lightbox:fullscreen,
+.image-lightbox:-webkit-full-screen {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 0;
+    margin: 0;
+    background: #232323;
+    display: flex;
+    flex-direction: column;
+}
+
+.image-lightbox:fullscreen .lightbox-stage,
+.image-lightbox:-webkit-full-screen .lightbox-stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto !important;
+    width: 100%;
+    background: #232323;
+}
+.image-lightbox:fullscreen .lightbox-bar,
+.image-lightbox:-webkit-full-screen .lightbox-bar,
+.image-lightbox:fullscreen .lightbox-bottom-bar,
+.image-lightbox:-webkit-full-screen .lightbox-bottom-bar {
+    display: flex !important;
+    flex: 0 0 auto;
+    background: #232323;
+}
+
+.image-lightbox .lightbox-prev {
+    left: 0.75rem;
+}
+
+.image-lightbox .lightbox-next {
+    right: 0.75rem;
+}
+
+.image-lightbox .dialog-arrow[hidden] {
+    display: none;
+}

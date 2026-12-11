@@ -1,0 +1,45 @@
+/* ---------- Home hero: gameplay loop behind the intro ---------- */
+.intro.has-reel {
+    position: relative;
+    isolation: isolate;
+    padding: 1.75rem;
+    border-radius: calc(var(--radius) + 6px);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+.intro-reel {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+/* The page colour covers the text side, so the words stay as readable as before;
+   the game shows through on the right. */
+.intro.has-reel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(90deg,
+            var(--bg) 0%,
+            color-mix(in srgb, var(--bg) 92%, transparent) 45%,
+            color-mix(in srgb, var(--bg) 70%, transparent) 75%,
+            color-mix(in srgb, var(--bg) 45%, transparent) 100%);
+}
+
+/* Dark theme: near-black tool and brand glyphs (Unity, Unreal, GitHub...) are lifted
+   towards white so they stay visible; coloured ones only brighten a little. */
+html[data-theme="dark"] :is(.made-with-tag .icon, .tools-used li .icon, .tool-icon) {
+    color: color-mix(in oklab, var(--tool-color, var(--muted)), white 45%);
+}
+html[data-theme="dark"] :is(.card, .games .game) :is(.card-details .icon, .icon-link .icon),
+html[data-theme="dark"] .dialog-links .button .icon {
+    color: var(--link-color, var(--text));
+}
+html[data-theme="dark"] body[data-zone="code"] .filter-bar .filter-external {
+    color: var(--brand-github);
+}

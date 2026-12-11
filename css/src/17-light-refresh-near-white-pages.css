@@ -1,0 +1,20 @@
+/* ---------- Light refresh: near-white pages with a hint of the section colour; strong colour only in details ----------
+   Only the section pages; Home, Share and Contact keep the original sky blue. */
+html:has(body[data-zone]) {
+    --bg: #f3f7fb;
+    --line: #d9e4ef;
+    --sky-soft: #e3f1fd;
+    --block-sky: #f2f8fe;
+    --shadow: 0 1px 2px rgb(23 48 79 / 0.05), 0 6px 18px rgb(23 48 79 / 0.07);
+}
+html:has(body[data-zone]) { --zone-tray-tint: 13%; }
+html:has(body[data-zone="game"])  { --page-bg: color-mix(in srgb, var(--zone-game) 5%, #fbfcfd); }
+html:has(body[data-zone="code"])  { --page-bg: color-mix(in srgb, var(--zone-code) 5%, #fbfcfd); }
+html:has(body[data-zone="art"])   { --page-bg: color-mix(in srgb, var(--zone-art) 5%, #fbfcfd); }
+html:has(body[data-zone="audio"]) { --page-bg: color-mix(in srgb, var(--zone-audio) 5%, #fbfcfd); }
+html:has(body[data-zone]) { --zone-tray-tint: 18%; }
+/* The zone stripe is drawn inside the card (see the ::before strips), so the top edge
+   keeps no border: a coloured top border met the grey sides in a diagonal at the corners. */
+:is(.card, .games .game, .audio-card, .gallery > li) {
+    border-top: 0;
+}

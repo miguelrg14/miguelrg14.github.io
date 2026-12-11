@@ -3,6 +3,14 @@
 <head>
     <script>
         (function () {
+            var saved = null;
+            try { saved = localStorage.getItem("mrg14-theme"); } catch (e) { /* private mode */ }
+            var dark = saved ? saved === "dark" : !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+            document.documentElement.dataset.theme = dark ? "dark" : "light";
+        }());
+    </script>
+    <script>
+        (function () {
             document.documentElement.classList.add("route-booting");
             window.__routeBootTimer = setTimeout(function () {
                 document.documentElement.classList.remove("route-booting");
@@ -27,6 +35,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="assets/img/favicon.png" sizes="32x32" type="image/png">
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
     <link rel="preload" href="assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.min.css?v=20261127b297">
     <script src="data/project-media.min.js?v=20261127b297" defer></script>
@@ -42,6 +52,57 @@
         }());
     </script>
     <script src="js/router.min.js?v=20261127b297" defer></script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Miguel Rodríguez Gallego",
+        "alternateName": "miguelrg14",
+        "jobTitle": "Game Developer",
+        "description": "Game developer from Vigo, Spain: gameplay, AI and graphics systems in C# and Unity.",
+        "url": "https://miguelrg14.github.io/",
+        "image": "https://miguelrg14.github.io/assets/img/portrait.webp",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Vigo",
+            "addressCountry": "ES"
+        },
+        "alumniOf": [
+            {
+                "@type": "CollegeOrUniversity",
+                "name": "UDIT, Universidad de Diseño, Innovación y Tecnología"
+            },
+            {
+                "@type": "CollegeOrUniversity",
+                "name": "ESNE"
+            }
+        ],
+        "knowsAbout": [
+            "Unity",
+            "C#",
+            "Game development",
+            "Gameplay programming",
+            "Game AI",
+            "Computer graphics",
+            "Unreal Engine",
+            "C++"
+        ],
+        "knowsLanguage": [
+            "es",
+            "gl",
+            "en"
+        ],
+        "sameAs": [
+            "https://www.linkedin.com/in/miguel-rodr%C3%ADguez-gallego-0a4599239/",
+            "https://github.com/miguelrg14",
+            "https://miguel-rg14.itch.io/",
+            "https://www.artstation.com/miguel_rg14",
+            "https://soundcloud.com/miguel_rg14",
+            "https://www.instagram.com/miguel_rg14/",
+            "https://www.youtube.com/channel/UC5S4QAl611cfyK8YukGAZYg"
+        ]
+    }
+    </script>
 </head>
 <body class="home">
 <svg xmlns="http://www.w3.org/2000/svg" data-icon-sprite aria-hidden="true">
@@ -156,7 +217,7 @@
 
     <main id="main">
         <section class="intro" aria-labelledby="title">
-            <img class="portrait" src="assets/img/portrait.webp" alt="Miguel sitting on a wall above the coast of Positano" width="800" height="800" fetchpriority="high" decoding="async">
+            <img class="portrait" src="assets/img/portrait-480.webp" alt="Miguel sitting on a wall above the coast of Positano" width="800" height="800" fetchpriority="high" decoding="async">
             <div>
                 <h1 id="title">Hi, I'm Miguel Rodríguez Gallego!</h1>
                 <p class="lead">Game developer from Vigo, Spain. I build gameplay, AI and graphics systems, mostly in C# and Unity, and this is where I keep my games, code, art and music.</p>

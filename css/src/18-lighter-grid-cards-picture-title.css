@@ -1,0 +1,79 @@
+/* ---------- Lighter grid cards: picture, title, one line and a few tags ----------
+   The whole card opens the details, so the Details pill is only kept for keyboards,
+   and the link icons float over the picture on hover instead of taking a row. */
+:is(.card, .games .game):has(.card-links) {
+    position: relative;
+    cursor: pointer;
+}
+:is(.card, .games .game) .card-links {
+    margin: 0;
+}
+:is(.card, .games .game) .card-links .card-details {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+:is(.card, .games .game):has(.card-details:focus-visible) {
+    outline: 3px solid var(--card-accent, var(--zone-accent));
+    outline-offset: 2px;
+}
+@media (hover: hover) {
+    :is(.card, .games .game) .card-links {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.5rem;
+        z-index: 3;
+        display: flex;
+        gap: 0.25rem;
+        padding: 0.25rem;
+        border-radius: 999px;
+        background: rgb(255 255 255 / 0.92);
+        box-shadow: 0 2px 10px rgb(23 48 79 / 0.25);
+        backdrop-filter: blur(4px);
+        opacity: 0;
+        transform: translateY(-0.2rem);
+        transition: opacity 0.15s, transform 0.15s;
+        pointer-events: none;
+    }
+    :is(.card, .games .game):is(:hover, :focus-within) .card-links {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+    }
+    :is(.card, .games .game) .card-links .icon-link {
+        width: 1.75rem;
+        height: 1.75rem;
+        border: 0;
+        background: transparent;
+    }
+    :is(.card, .games .game) .card-links .icon-link:hover,
+    :is(.card, .games .game) .card-links .icon-link:focus-visible {
+        background: color-mix(in srgb, var(--link-color, var(--card-accent)) 16%, transparent);
+    }
+    :is(.card, .games .game) .card-links:not(:has(.icon-link)) {
+        display: none;
+    }
+}
+/* On touch screens the card itself is the button; links live inside the details. */
+@media (hover: none) {
+    :is(.card, .games .game) .card-links > li:not(:has(.card-details)) {
+        display: none;
+    }
+}
+/* No "+…" chip on the grid: the full tag list is one tap away in the details. */
+:is(.card, .games .game, .audio-card, .gallery > li) .tag-strip .tag-overflow-item {
+    display: none;
+}
+@media (hover: hover) {
+    /* The floating overlay has room for every link, so no +/− toggle there. */
+    :is(.card, .games .game) .card-links > li[hidden]:not(.link-overflow-item):not(:has(.card-details)) {
+        display: flex !important;
+    }
+    :is(.card, .games .game) .card-links .link-overflow-item {
+        display: none !important;
+    }
+}

@@ -1,0 +1,180 @@
+/* ---------- About and contact ---------- */
+
+/* Contact uses the full page width; About keeps text and photo side by side. */
+.split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.split.about {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 23rem);
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.split img {
+    justify-self: end;
+    width: 100%;
+    max-width: 23rem;
+    border-radius: var(--radius);
+}
+
+/* The photo keeps its original size and sits centred against the copy, not in a corner. */
+
+.form {
+    display: grid;
+    gap: 1rem;
+}
+
+.form label {
+    display: grid;
+    gap: 0.35rem;
+    font-weight: 600;
+}
+
+.form input,
+.form textarea {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-weight: 400;
+}
+
+.form textarea {
+    min-height: 10rem;
+    resize: vertical;
+}
+
+.form input:focus,
+.form textarea:focus {
+    border-color: var(--sky);
+    outline: none;
+}
+
+.form .button {
+    justify-self: start;
+}
+
+.field-count {
+    justify-self: end;
+    color: var(--muted);
+    font-size: var(--step--2, 0.75rem);
+    font-weight: 400;
+}
+
+.field-count.near-limit {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.form-note {
+    color: var(--muted);
+    font-size: var(--step--1);
+}
+
+.form-note.is-error {
+    color: var(--text);
+    font-weight: 700;
+}
+
+/* One contact card spans the whole form: QR, social links and email together. */
+.contact-form {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    grid-template-areas:
+        "name    card"
+        "message card"
+        "button  card"
+        "note    card";
+    align-items: start;
+}
+
+.contact-form .field-name { grid-area: name; }
+.contact-form .field-email { grid-area: email; }
+.field-optional {
+    color: var(--muted);
+    font-size: var(--step--1);
+    font-weight: 400;
+}
+.contact-form .field-message { grid-area: message; }
+.contact-form .button { grid-area: button; }
+.contact-form .form-note { grid-area: note; }
+
+.contact-email a {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    transition: text-decoration-color 0.1s ease-out, text-decoration-thickness 0.1s ease-out;
+}
+
+.contact-email a:hover,
+.contact-email a:focus-visible {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+}
+
+/* Contact and footer emails copy the address instead of opening a mail app. */
+.copy-toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(1rem + var(--soundbar-space, 0px));
+    z-index: 95;
+    max-width: min(100% - 2 * var(--gutter), 22rem);
+    padding: 0.55rem 0.9rem;
+    border-radius: var(--radius);
+    background: var(--header);
+    color: #fff;
+    font-size: var(--step--1);
+    font-weight: 700;
+    text-align: center;
+    box-shadow: 0 12px 30px rgb(23 48 79 / 0.2);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 0.5rem);
+    transition: opacity 0.15s ease-out, transform 0.15s ease-out;
+}
+
+.copy-toast.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.copy-toast.is-error {
+    background: #8a2d2d;
+}
+
+@media (max-width: 36rem) {
+    .contact-form {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "name"
+            "message"
+            "button"
+            "note"
+            "card";
+    }
+
+    /* Phones get one generous card per row instead of a grid of thumbnails. */
+    [data-featured],
+    .group > .cards,
+    .group > .games {
+        gap: 1rem;
+    }
+
+    [data-featured] > *,
+    .group > .cards > *,
+    .group > .games > * {
+        flex-basis: 100%;
+    }
+}
+
+.split a[href^="mailto:"],
+.site-footer a[href^="mailto:"] {
+    overflow-wrap: anywhere;
+}

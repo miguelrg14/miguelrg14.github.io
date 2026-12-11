@@ -1,0 +1,57 @@
+/* ---------- Home: Tools I use ---------- */
+.tools-used .tools-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1rem;
+}
+.tools-used .tools-group {
+    padding: 1rem 1.1rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+.tools-used h3 {
+    margin: 0 0 0.7rem;
+    color: var(--link);
+    font-size: var(--step-0);
+}
+.tools-used ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.tools-used li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.65rem 0.3rem 0.45rem;
+    border: 1px solid color-mix(in srgb, var(--tool-color) 30%, var(--line));
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--tool-color) 7%, var(--surface));
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+.tools-used li .icon {
+    width: 1.05rem;
+    height: 1.05rem;
+    color: var(--tool-color);
+    fill: currentColor;
+}
+
+.tools-used li[data-tool="unity"] { --tool-color: #24292e; }
+.tools-used li[data-tool="unreal"] { --tool-color: #111827; }
+.tools-used li[data-tool="blueprints"] { --tool-color: #111827; }
+.tools-used li[data-tool="csharp"] { --tool-color: #68217a; }
+.tools-used li[data-tool="cplusplus"] { --tool-color: #00599c; }
+.tools-used li[data-tool="dotnet"] { --tool-color: #512bd4; }
+.tools-used li[data-tool="opengl"] { --tool-color: #5586a4; }
+.tools-used li[data-tool="blender"] { --tool-color: #e2761b; }
+.tools-used li[data-tool="photoshop"] { --tool-color: #31a8ff; }
+.tools-used li[data-tool="illustrator"] { --tool-color: #ff9a00; }
+.tools-used li[data-tool="flstudio"] { --tool-color: #f47b20; }
+.tools-used li[data-tool="git"] { --tool-color: #f05033; }
+.tools-used li[data-tool="github"] { --tool-color: #24292f; }

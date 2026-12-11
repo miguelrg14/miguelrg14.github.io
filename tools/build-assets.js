@@ -26,6 +26,7 @@ const assets = [
 // trigger the version warning on the next build.
 const watched = [
   ...assets,
+  ...cssPartsList(),
   'js/state/filters.js',
   'js/ui/cards.js',
   'js/ui/filters.js',
@@ -33,8 +34,20 @@ const watched = [
   'js/ui/filter-menu.js',
   'js/ui/filter-summary.js',
   'js/ui/group-heads.js',
-  'js/ui/panel-tools.js'
+  'js/ui/panel-tools.js',
+  'js/ui/site-search.js',
+  'js/ui/theme.js',
+  'js/ui/clipboard.js',
+  'js/ui/contact.js',
+  'js/ui/hero-reel.js',
+  'js/data/auto-feed.js',
+  'js/config.js'
 ];
+function cssPartsList() {
+  return fs.readFileSync(path.join(root, 'css/style.css'), 'utf8')
+    .match(/@import\s+"[^"]+";/g)
+    .map((line) => path.join('css', line.match(/"([^"]+)"/)[1]).replace(/\\/g, '/'));
+}
 const stateFile = path.join(__dirname, '.build-state.json');
 const versionPattern = /202\d{5}b\d+/g;
 const digest = (file) => crypto.createHash('sha256')
@@ -47,9 +60,29 @@ execFileSync(process.execPath, [path.join(__dirname, 'build-pages.js')], {
   stdio: 'inherit'
 });
 
+// style.css only lists the files in css/src, in cascade order. Join them here
+// (their url()s are written relative to css/, where the result lives) and
+// minify the whole sheet in one go.
+const cssParts = (file) => fs.readFileSync(path.join(root, file), 'utf8')
+  .match(/@import\s+"[^"]+";/g)
+  .map((line) => path.join('css', line.match(/"([^"]+)"/)[1]).replace(/\\/g, '/'));
+
 for (const asset of assets) {
   const source = path.join(root, asset);
   const output = source.replace(/(\.[^.]+)$/, '.min$1');
+  if (asset === 'css/style.css') {
+    const css = cssParts(asset).map((file) => fs.readFileSync(path.join(root, file), 'utf8')).join('\n');
+    const minified = execFileSync('npx', ['--yes', 'esbuild', '--loader=css', '--minify', '--target=es2020'], {
+      cwd: root,
+      input: css,
+      encoding: 'utf8',
+      maxBuffer: 64 * 1024 * 1024,
+      stdio: ['pipe', 'pipe', 'inherit'],
+      shell: true
+    });
+    fs.writeFileSync(output, minified);
+    continue;
+  }
   // main.js now imports the shared UI modules. Bundle them into the same
   // classic script so file:// keeps working without type="module".
   const bundles = asset === 'js/main.js' ? ['--bundle', '--format=iife'] : [];
@@ -73,6 +106,11 @@ for (const file of pages) {
   if (next !== html) fs.writeFileSync(target, next);
 }
 console.log('Minified assets are linked from every page.');
+
+execFileSync(process.execPath, [path.join(__dirname, 'build-sitemap.js')], {
+  cwd: root,
+  stdio: 'inherit'
+});
 
 // Cache busting still depends on the version in the HTML. Remember what was
 // built and warn if sources change without a new ?v=; npm run bump does both.

@@ -28,7 +28,7 @@ window.PROJECT_MEDIA = {
             "alt": "Library room in Ivers Tales"
         },
         {
-            "src": "assets/projects/readme/ivers-tales/main-menu.jpg",
+            "src": "assets/projects/readme/ivers-tales/main-menu.webp",
             "alt": "Main menu of Ivers Tales"
         },
         {
@@ -42,41 +42,41 @@ window.PROJECT_MEDIA = {
             "alt": "Options menu of Horror Project"
         },
         {
-            "src": "assets/projects/readme/horror-project/03-level1.jpg",
+            "src": "assets/projects/readme/horror-project/03-level1.webp",
             "alt": "First level of Horror Project"
         },
         {
-            "src": "assets/projects/readme/horror-project/04-pause-menu.jpg",
+            "src": "assets/projects/readme/horror-project/04-pause-menu.webp",
             "alt": "Pause menu of Horror Project"
         },
         {
-            "src": "assets/projects/readme/horror-project/05-level2.jpg",
+            "src": "assets/projects/readme/horror-project/05-level2.webp",
             "alt": "Second level of Horror Project"
         }
     ],
     "sticky-fabric": [
         {
-            "src": "assets/projects/readme/sticky-fabric/simulation.png",
+            "src": "assets/projects/readme/sticky-fabric/simulation.webp",
             "alt": "Fabric profile and stretch over time"
         }
     ],
     "ai-cookbook": [
         {
-            "src": "assets/projects/readme/ai-cookbook/procedural-generation.jpg",
+            "src": "assets/projects/readme/ai-cookbook/procedural-generation.webp",
             "alt": "Terrain generated with Perlin noise"
         }
     ],
     "unity-lab": [
         {
-            "src": "assets/projects/readme/unity-lab/racing-online.jpg",
+            "src": "assets/projects/readme/unity-lab/racing-online.webp",
             "alt": "Online race over TCP"
         },
         {
-            "src": "assets/projects/readme/unity-lab/rts-harvesting.jpg",
+            "src": "assets/projects/readme/unity-lab/rts-harvesting.webp",
             "alt": "RTS units harvesting resources"
         },
         {
-            "src": "assets/projects/readme/unity-lab/rts-battle.jpg",
+            "src": "assets/projects/readme/unity-lab/rts-battle.webp",
             "alt": "RTS battle against the AI"
         }
     ],
@@ -118,7 +118,7 @@ window.PROJECT_MEDIA = {
     ],
     "winforms-games": [
         {
-            "src": "assets/projects/readme/winforms-games/launcher.png",
+            "src": "assets/projects/readme/winforms-games/launcher.webp",
             "alt": "Launcher with the five WinForms games"
         },
         {
@@ -142,11 +142,11 @@ window.PROJECT_MEDIA = {
     ],
     "web-fundamentals": [
         {
-            "src": "assets/projects/readme/web-fundamentals/personal-site.jpg",
+            "src": "assets/projects/readme/web-fundamentals/personal-site.webp",
             "alt": "Personal site About page"
         },
         {
-            "src": "assets/projects/readme/web-fundamentals/dni-validator.jpg",
+            "src": "assets/projects/readme/web-fundamentals/dni-validator.webp",
             "alt": "DNI validator"
         },
         {
