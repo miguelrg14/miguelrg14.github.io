@@ -45,7 +45,6 @@
     --brand-linkedin: #0a66c2;
     --brand-itch: #fa5c5c;
     --brand-github: #181717;
-    --brand-artstation: #13aff0;
     --brand-soundcloud: #ff5500;
     --brand-instagram: #e1306c;
     --brand-youtube: #ff0033;
@@ -772,7 +771,6 @@ body[data-zone] .button[aria-current="page"] {
 .social a:has(use[href="#linkedin"])  { color: var(--brand-linkedin); }
 .social a:has(use[href="#itch"])      { color: var(--brand-itch); }
 .social a:has(use[href="#github"])    { color: var(--brand-github); }
-.social a:has(use[href="#artstation"]){ color: var(--brand-artstation); }
 .social a:has(use[href="#soundcloud"]){ color: var(--brand-soundcloud); }
 .social a:has(use[href="#instagram"]) { color: var(--brand-instagram); }
 .social a:has(use[href="#youtube"])   { color: var(--brand-youtube); }
@@ -788,8 +786,7 @@ body[data-zone] .button[aria-current="page"] {
 }
 
 .social .icon:has(use[href="#linkedin"]),
-.social .icon:has(use[href="#itch"]),
-.social .icon:has(use[href="#artstation"]) {
+.social .icon:has(use[href="#itch"]) {
     width: 1.28rem;
     height: 1.28rem;
 }
@@ -843,99 +840,13 @@ body[data-zone] .button[aria-current="page"] {
     margin: 0;
 }
 
-/* Toolbox closes the shelf with the same head as a category, then plain tags. */
-.knowledge {
-    margin: 2.5rem 0 0;
-}
-
-.knowledge .group-head {
-    margin-bottom: 0.85rem;
-}
-
-.knowledge-groups {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.45rem 1.1rem;
-}
-
-.knowledge-group {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.35rem 0.45rem;
-}
-
-.knowledge-group > svg {
-    flex: none;
-    width: 1rem;
-    height: 1rem;
-    color: var(--zone-accent);
-}
-
-.knowledge-group h3 {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.75rem;
-    font-weight: 800;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-}
-
-.knowledge-group ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.3rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.knowledge-group li {
-    padding: 0.2em 0.6em;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--surface);
-    color: var(--text);
-    font-size: 0.78rem;
-    font-weight: 700;
-    line-height: 1.3;
-}
-
 section + section {
     margin-top: 3rem;
 }
 
 @media (max-width: 36rem) {
-    .knowledge-groups {
-        gap: 0.8rem;
-    }
 
     /* Three tracks centre the label and let the icon sit beside it. */
-    .knowledge-group {
-        display: grid;
-        grid-template-columns: minmax(1.4rem, 1fr) auto minmax(1.4rem, 1fr);
-        align-items: center;
-        column-gap: 0.35rem;
-        row-gap: 0.35rem;
-        width: 100%;
-    }
-
-    .knowledge-group > svg {
-        grid-column: 1;
-        justify-self: end;
-    }
-
-    .knowledge-group h3 {
-        grid-column: 2;
-    }
-
-    .knowledge-group ul {
-        grid-column: 1 / -1;
-        width: 100%;
-        justify-content: center;
-    }
 }
 
 /* ---------- Project cards (home, Code page) ---------- */
@@ -1630,13 +1541,17 @@ section + section {
 }
 
 /* A thin colour strip ties each card to its zone without adding a gradient. */
-:is([data-featured], [data-code]) .card::before {
+/* Drawn as a rounded top border over the whole card so the strip follows the
+   corners instead of stopping where the radius clips a straight bar. */
+:is([data-featured], [data-code]) .card::before,
+.games .game::before {
     content: "";
     position: absolute;
-    inset: 0 0 auto;
+    inset: 0;
     z-index: 2;
-    height: 3px;
-    background: var(--card-accent);
+    border-top: 3px solid var(--card-accent);
+    border-radius: inherit;
+    pointer-events: none;
 }
 
 :is([data-featured], [data-code]) .card[data-zone="game"] { --card-accent: var(--zone-game); }
@@ -1656,15 +1571,21 @@ section + section {
 .gallery > li,
 .gallery figure > button[data-cover] { --card-accent: var(--zone-art); }
 
-.games .game::before,
-.audio-art::after,
-.gallery figure > button[data-cover]::after {
+/* Audio and Art draw the same rounded strip on the card itself, not on the picture. */
+.audio-card,
+.gallery > li {
+    position: relative;
+}
+
+.audio-card::before,
+.gallery > li::before {
     content: "";
     position: absolute;
-    inset: 0 0 auto;
+    inset: 0;
     z-index: 3;
-    height: 3px;
-    background: var(--card-accent);
+    border-top: 3px solid var(--card-accent);
+    border-radius: inherit;
+    pointer-events: none;
 }
 
 /* The ring, glow and action icons reuse the zone colour instead of navy. */
@@ -1682,7 +1603,6 @@ section + section {
 :is(.icon-link, .dialog-links .button):has(use[href="#github"])    { --link-color: var(--brand-github); }
 :is(.icon-link, .dialog-links .button):has(use[href="#youtube"])   { --link-color: var(--brand-youtube); }
 :is(.icon-link, .dialog-links .button):has(use[href="#linkedin"])  { --link-color: var(--brand-linkedin); }
-:is(.icon-link, .dialog-links .button):has(use[href="#artstation"]){ --link-color: var(--brand-artstation); }
 :is(.icon-link, .dialog-links .button):has(use[href="#soundcloud"]){ --link-color: var(--brand-soundcloud); }
 :is(.icon-link, .dialog-links .button):has(use[href="#instagram"]) { --link-color: var(--brand-instagram); }
 
@@ -1915,8 +1835,7 @@ html.is-filter-scrolled main:not([hidden]) .filter-tray {
     opacity: 0.9;
 }
 
-.filter-bar .filter-external,
-.filter-bar .filter-shortcut {
+.filter-bar .filter-external {
     flex: 0 0 auto;
     align-self: center;
     margin-left: 0;
@@ -1932,33 +1851,17 @@ body[data-zone="art"] .filter-bar .filter-external   { color: #13aff0; }
 body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
 
 /* Both view icons stay black on every page. */
-.filter-bar .filter-shortcut[data-view-shortcut="projects"],
-.filter-bar .filter-shortcut[data-view-shortcut="toolbox"] { color: #000; }
 
 /* All three icon buttons are the same pill; the pair simply sits closer together. */
-.view-switch {
-    display: flex;
-    flex: 0 0 auto;
-    align-self: center;
-    gap: 0.25rem;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--zone-accent) 14%, var(--surface));
-}
 
 .filter-bar .filter-external:hover,
-.filter-bar .filter-external:focus-visible,
-.filter-bar .filter-shortcut:hover,
-.filter-bar .filter-shortcut:focus-visible {
+.filter-bar .filter-external:focus-visible {
     border-color: var(--line);
     background: var(--surface);
     transform: translateY(-2px);
 }
 
 /* The active shortcut marks which view the shelf is showing. */
-.filter-bar .filter-shortcut[aria-pressed="true"] {
-    border-color: var(--zone-accent);
-    background: var(--zone-accent-soft);
-}
 
 /* The external link keeps its accent outline in every state. */
 .filter-bar .filter-external,
@@ -1992,7 +1895,9 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
     flex: 0 0 auto;
     align-items: center;
     align-self: center;
-    padding-right: 0.2rem;
+    /* Room on both sides of the divider so the link never touches Filters. */
+    margin-right: 0.2rem;
+    padding: 0 0.55rem 0 0.15rem;
     border-right: 1px solid color-mix(in srgb, var(--zone-accent) 50%, var(--line));
 }
 
@@ -2548,7 +2453,7 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
     white-space: nowrap;
 }
 
-/* Tag chips are filed under the same headings as the Toolbox. */
+/* Tag chips are filed under headings by kind. */
 .filter-menu .filters.grouped-tags {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, clamp(9rem, 26vw, 13rem)), 1fr));
@@ -5099,6 +5004,12 @@ body:has(> .soundbar:not([hidden])) {
 }
 
 .contact-form .field-name { grid-area: name; }
+.contact-form .field-email { grid-area: email; }
+.field-optional {
+    color: var(--muted);
+    font-size: var(--step--1);
+    font-weight: 400;
+}
 .contact-form .field-message { grid-area: message; }
 .contact-form .button { grid-area: button; }
 .contact-form .form-note { grid-area: note; }
@@ -5617,14 +5528,12 @@ main:has(.share-card) {
         --filter-icon: 0.9rem;
     }
 
-    .filter-bar .filter-external,
-    .filter-bar .filter-shortcut {
+    .filter-bar .filter-external {
         padding: 0.2em;
     }
 
     /* Small glyphs, but a comfortable tap target on every icon button. */
     .filter-bar .filter-external,
-    .filter-bar .filter-shortcut,
     .filter-bar .filter-clear,
     .filter-bar .filter-jump,
     .filter-bar .filter-undo {
@@ -5654,10 +5563,6 @@ main:has(.share-card) {
     }
 
     /* The order chip must never become an empty square: icon plus short state. */
-
-    .view-switch {
-        gap: 0.2rem;
-    }
 
     /* Cat / Tags keep one line; the value truncates until the menu opens. */
     .filter-bar .filter-menu > summary {
@@ -5882,10 +5787,6 @@ main:has(.share-card) {
     .filter-bar .filter-external .icon-ext {
         display: none;
     }
-
-    .view-switch {
-        gap: 0.125rem;
-    }
 }
 
 @media (max-width: 30rem) {
@@ -6079,7 +5980,8 @@ main:has(.share-card) {
     }
 
     .filter-tray .external-slot {
-        padding-right: 0.1rem;
+        margin-right: 0.1rem;
+        padding: 0 0.4rem 0 0.2rem;
     }
 
     .filter-tray .filter-controls {
@@ -6231,7 +6133,6 @@ button.focus-quiet:focus-visible {
     .header-help,
     .header-audio,
     .filter-bar .filter-external,
-    .filter-bar .filter-shortcut,
     .filter-bar .filter-clear,
     .filter-bar .filter-jump,
     .filter-bar .filter-undo,
@@ -7227,9 +7128,10 @@ html:has(body[data-zone="code"])  { --page-bg: color-mix(in srgb, var(--zone-cod
 html:has(body[data-zone="art"])   { --page-bg: color-mix(in srgb, var(--zone-art) 5%, #fbfcfd); }
 html:has(body[data-zone="audio"]) { --page-bg: color-mix(in srgb, var(--zone-audio) 5%, #fbfcfd); }
 html:has(body[data-zone]) { --zone-tray-tint: 18%; }
-/* Strong colour lives in the details: a clear zone stripe across the top of every card. */
+/* The zone stripe is drawn inside the card (see the ::before strips), so the top edge
+   keeps no border: a coloured top border met the grey sides in a diagonal at the corners. */
 :is(.card, .games .game, .audio-card, .gallery > li) {
-    border-top: 3px solid var(--card-accent, var(--zone-accent));
+    border-top: 0;
 }
 
 /* ---------- Lighter grid cards: picture, title, one line and a few tags ----------
@@ -7600,9 +7502,8 @@ body[data-zone="audio"] :is(.flat, .group .audio-grid) {
     flex-wrap: wrap;
     gap: 0.5rem;
 }
-/* Results come first while filtering or searching, and the Toolbox view stands alone. */
-main:has(.filter-clear:not([hidden])) .featured-banner,
-main:has([data-games][hidden]) .featured-banner {
+/* Results come first while filtering or searching. */
+main:has(.filter-clear:not([hidden])) .featured-banner {
     display: none;
 }
 @media (max-width: 860px) {
@@ -7723,11 +7624,6 @@ html:has(body[data-zone="audio"]) { --page-bg: color-mix(in srgb, var(--zone-aud
     border-radius: 2px;
     background: var(--card-accent, var(--link));
     transform: rotate(45deg);
-}
-
-/* Simpler filter bar: no Projects/Toolbox switch, only the external link, Filters and the count. */
-.filter-bar .view-switch {
-    display: none;
 }
 
 /* ---------- Home: latest updates ---------- */
@@ -8094,17 +7990,30 @@ html:has(:fullscreen) {
 .contact-links a[data-brand="linkedin"]   { --brand: var(--brand-linkedin); }
 .contact-links a[data-brand="itch"]       { --brand: var(--brand-itch); }
 .contact-links a[data-brand="github"]     { --brand: var(--brand-github); }
-.contact-links a[data-brand="artstation"] { --brand: var(--brand-artstation); }
 .contact-links a[data-brand="soundcloud"] { --brand: var(--brand-soundcloud); }
 .contact-links a[data-brand="instagram"]  { --brand: var(--brand-instagram); }
 .contact-links a[data-brand="youtube"]    { --brand: var(--brand-youtube); }
+/* Name and email share a row; phones stack them. */
 .contact-page .contact-form,
 .contact-page .contact-form:is(*) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
-        "name"
-        "message"
-        "button"
-        "note";
+        "name    email"
+        "message message"
+        "button  button"
+        "note    note";
+}
+@media (max-width: 36rem) {
+    .contact-page .contact-form,
+    .contact-page .contact-form:is(*) {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "name"
+            "email"
+            "message"
+            "button"
+            "note";
+    }
 }
 @media (max-width: 48rem) {
     .contact-page {

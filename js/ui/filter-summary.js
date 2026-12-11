@@ -150,8 +150,8 @@ export function createFilterSummary({
         }
         strip.onRemove = onRemove;
         const pills = [];
-        if (view === "grouped" || view === "toolbox") {
-            pills.push({ kind: "view", value: view, label: view === "grouped" ? "Grouped" : "Toolbox" });
+        if (view === "grouped") {
+            pills.push({ kind: "view", value: view, label: "Grouped" });
         }
         groups.forEach((id) => pills.push({ kind: "group", value: id, label: groupLabel(id) }));
         tags.forEach((tag) => pills.push({ kind: "tag", value: tag, label: tagLabel(tag) }));

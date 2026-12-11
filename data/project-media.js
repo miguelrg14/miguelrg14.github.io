@@ -100,19 +100,19 @@ window.PROJECT_MEDIA = {
     ],
     "csharp-fundamentals": [
         {
-            "src": "assets/projects/readme/csharp-fundamentals/battle-tower-demo.gif",
+            "src": "assets/projects/readme/csharp-fundamentals/battle-tower-demo.webp",
             "alt": "Battle Tower RPG demo"
         },
         {
-            "src": "assets/projects/readme/csharp-fundamentals/connect-four-demo.gif",
+            "src": "assets/projects/readme/csharp-fundamentals/connect-four-demo.webp",
             "alt": "Connect Four demo"
         },
         {
-            "src": "assets/projects/readme/csharp-fundamentals/data-structures-demo.gif",
+            "src": "assets/projects/readme/csharp-fundamentals/data-structures-demo.webp",
             "alt": "Generic data structures demo"
         },
         {
-            "src": "assets/projects/readme/csharp-fundamentals/fundamentals-demo.gif",
+            "src": "assets/projects/readme/csharp-fundamentals/fundamentals-demo.webp",
             "alt": "Exercise menu demo"
         }
     ],
@@ -122,21 +122,21 @@ window.PROJECT_MEDIA = {
             "alt": "Launcher with the five WinForms games"
         },
         {
-            "src": "assets/projects/readme/winforms-games/tower-demo.gif",
+            "src": "assets/projects/readme/winforms-games/tower-demo.webp",
             "alt": "Climbing the elemental tower"
         },
         {
-            "src": "assets/projects/readme/winforms-games/arena-demo.gif",
+            "src": "assets/projects/readme/winforms-games/arena-demo.webp",
             "alt": "Weapon arena battle"
         },
         {
-            "src": "assets/projects/readme/winforms-games/duel-demo.gif",
+            "src": "assets/projects/readme/winforms-games/duel-demo.webp",
             "alt": "Duel demo"
         }
     ],
     "csharp-networking": [
         {
-            "src": "assets/projects/readme/csharp-networking/threads-demo.gif",
+            "src": "assets/projects/readme/csharp-networking/threads-demo.webp",
             "alt": "Threads writing at different speeds"
         }
     ],

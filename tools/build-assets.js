@@ -32,8 +32,7 @@ const watched = [
   'js/ui/filter-menu.js',
   'js/ui/filter-summary.js',
   'js/ui/group-heads.js',
-  'js/ui/panel-tools.js',
-  'js/ui/view-shortcuts.js'
+  'js/ui/panel-tools.js'
 ];
 const stateFile = path.join(__dirname, '.build-state.json');
 const versionPattern = /202\d{5}b\d+/g;

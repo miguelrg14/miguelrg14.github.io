@@ -7,8 +7,8 @@ export function createFilterGroups({
     VIEW_IDS, TAG_VISIBLE_LIMIT
 }) {
     // Tags describe the work; Art also files the tools used to make it.
-    // The first four Code headings match Toolbox sections; Games adds the tags
-    // of the games listed as a Code category.
+    // Code keeps its own headings; Games adds the tags of the games listed
+    // as a Code category.
     const GAME_TAG_SECTIONS = [
         ["Technologies", ["unity", "c#", "unreal", "c++", "blueprints"]],
         ["Genre", ["horror", "dungeon crawler", "wave shooter", "arcade shooter", "casual"]],

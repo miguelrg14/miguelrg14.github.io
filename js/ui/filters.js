@@ -23,7 +23,7 @@ export function createFilterUI({
     matchesAll,
     ORDER_STATES
 }) {
-    const IDLE_FILTER_LABELS = new Set(["All", "Grouped", "Toolbox"]);
+    const IDLE_FILTER_LABELS = new Set(["All", "Grouped"]);
     const sharedPageNames = { code: "Code", games: "Games", art: "Art", music: "Audio" };
 
     // The count span is not part of the visible menu label. Reading only direct
@@ -246,18 +246,18 @@ export function createFilterUI({
         return button;
     }
 
-    function updateFilterFeedback(result, clear, shown, total, filtered, toolbox, sort = "alpha") {
+    function updateFilterFeedback(result, clear, shown, total, filtered, sort = "alpha") {
         const order = sort === "alpha" ? "" : ORDER_STATES.find((entry) => entry.id === sort)?.label || "";
         if (result) {
             result.textContent = `${shown} of ${total}${order ? ` · ${order}` : ""}`;
             result.title = `Showing ${shown} of ${total} projects${order ? `, ${order} first` : ""}`;
-            result.hidden = toolbox;
+            result.hidden = false;
         }
-        if (clear) clear.hidden = toolbox || !filtered;
+        if (clear) clear.hidden = !filtered;
         const bar = result?.closest(".filter-bar");
         const jump = bar?.querySelector(".filter-jump");
         if (jump) {
-            jump.hidden = toolbox || shown === 0 || !filtered;
+            jump.hidden = shown === 0 || !filtered;
             jump.title = `Skip to the first of ${shown} result${shown === 1 ? "" : "s"} (J)`;
         }
         const label = `View ${shown} result${shown === 1 ? "" : "s"}`;

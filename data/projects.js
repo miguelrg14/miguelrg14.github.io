@@ -280,6 +280,13 @@ window.PROJECTS = [
         year: "2022–2025",
         team: "Unity, C#, .NET 8 server",
         summary: "Physics racing against AI drivers and online over TCP against a dedicated .NET 8 server I wrote, plus an RTS with box selection, state-machine units, a vision system and an AI opponent.",
+        highlights: [
+            "WheelCollider cars with AI drivers that brake before corners and dodge obstacles with raycast whiskers.",
+            "Online races over TCP: a length-prefixed binary protocol shared by the Unity client and my .NET 8 server.",
+            "Server owns identities and slots; each client gets a bounded send queue, so a slow one never stalls the rest.",
+            "RTS units run state machines on a NavMesh; a vision matrix sends only enter/leave events instead of searching every frame.",
+            "Rules live in engine-free assemblies: the same NUnit tests run in Unity and with dotnet test."
+        ],
         tags: ["browser", "multiplayer", "ai", "unity", "c#", "3d"],
         image: "assets/projects/unity-lab.webp",
         alt: "Four low-poly cars racing on a white track",
@@ -372,6 +379,13 @@ window.PROJECTS = [
         year: "2020–2021",
         team: ".NET, xUnit",
         summary: "Battle Tower, a turn-based RPG, three board games, a library of generic data structures written from scratch and 29 exercises, with about 150 unit tests.",
+        highlights: [
+            "Battle Tower keeps every rule in TowerRun, apart from the console, with JSON save/load and a high-score table.",
+            "Generic stack, queue and sorted, doubly linked and circular lists written from scratch, with a guided demo app.",
+            "Tic-tac-toe, Connect Four and Battleship with board rules free of console code.",
+            "About 150 xUnit tests; randomness takes a seeded Random, so runs are reproducible.",
+            "Self-contained builds for Windows, Linux and macOS, no .NET install needed."
+        ],
         tags: ["net", "rpg", "tests", "c#"],
         image: "assets/projects/csharp-fundamentals.webp",
         contain: true,
@@ -391,6 +405,13 @@ window.PROJECTS = [
         year: "2020–2022",
         team: ".NET, Windows Forms",
         summary: "Object-oriented programming through five desktop games, from a duel to two-player Blackjack with trump cards, with every rule kept in a unit-tested library.",
+        highlights: [
+            "Five Windows Forms projects in one launcher, from inheritance basics to two-player Blackjack with trump cards.",
+            "Game rules live in a UI-free library and are unit tested on every push; the forms only call them and redraw.",
+            "Interfaces for behaviour: any IAttacker can hit any IDamageable, so one attack method serves every pair.",
+            "Forms built in code and sprites drawn at runtime with GDI+, with no third-party art.",
+            "A CI workflow plays each game through UI Automation to record the demos."
+        ],
         tags: ["net", "board games", "tests", "c#"],
         image: "assets/projects/winforms-games.webp",
         contain: true,
@@ -409,6 +430,13 @@ window.PROJECTS = [
         title: "C# Networking",
         team: ".NET, SQLite",
         summary: "Multi-client TCP group chat with async server, unique nicknames, commands, and history, search and stats stored in SQLite, plus the threading and socket exercises that led to it.",
+        highlights: [
+            "Async TcpListener server: one task per client, so a slow connection never blocks the rest.",
+            "Line-based framing over the TCP stream; writes go through a semaphore so broadcasts never mix bytes.",
+            "History in SQLite with parameterized queries; /search and /stats run as SQL (GROUP BY + COUNT).",
+            "Storage behind IMessageStore: the in-memory and SQLite stores pass the same contract tests.",
+            "End-to-end tests start a real server on a free port and connect real clients."
+        ],
         tags: ["net", "networking", "chat", "c#", "sqlite"],
         image: "assets/projects/csharp-networking.webp",
         alt: "Terminal windows with a chat server and two clients",
@@ -426,6 +454,13 @@ window.PROJECTS = [
         title: "Web Fundamentals",
         team: "HTML, CSS, JS, PHP, MySQL",
         summary: "Three static sites and an online furniture shop in PHP and MySQL with accounts, a cart and orders. The first version of this site started there.",
+        highlights: [
+            "Three static sites live on GitHub Pages: semantic, accessible HTML validated in CI.",
+            "Responsive CSS with flexbox, grid, clamp() font sizes and keyframe animations.",
+            "DNI/NIE letter calculator with the logic split from the page and covered by unit tests.",
+            "PHP 8.3 + MySQL furniture shop with accounts, sessions, cart and orders.",
+            "Runs with one docker compose command or in GitHub Codespaces, nothing to install."
+        ],
         tags: ["browser", "web", "tests", "html", "css", "javascript", "php", "mysql"],
         image: "assets/projects/web-fundamentals.webp",
         contain: true,

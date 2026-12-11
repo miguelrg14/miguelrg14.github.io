@@ -9,13 +9,11 @@ import { createFilterOrders, createFilterPanelTools } from "./ui/panel-tools.js"
 import { createFilterGroups } from "./ui/filter-groups.js";
 import { createFilterMenuInteractions } from "./ui/filter-menu.js";
 import { createFilterSummary } from "./ui/filter-summary.js";
-import { createViewShortcuts } from "./ui/view-shortcuts.js";
 import { createGroupHeaderUI } from "./ui/group-heads.js";
 
 // Presentation-only factories have no injected dependencies. They are created
 // here so the rest of main.js only orchestrates state and events.
 const { groupIcons, groupIconFor, allHead, decorateGroupHeads, setGroupHeadCount } = createGroupHeaderUI();
-const { syncViewShortcuts, wireViewShortcuts, setViewShortcutTitles } = createViewShortcuts();
 const { keepFilterPanelInView, linkFilterMenus, wireFilterMenuDismiss } = createFilterMenuInteractions();
 
 const root = document.documentElement.dataset.root || "";
@@ -665,7 +663,7 @@ function markSearchIcons(scope, term) {
 
 // Both menus are multi-choice now: a pick keeps the panel open for the next one.
 
-const VIEW_IDS = new Set(["all", "grouped", "toolbox"]);
+const VIEW_IDS = new Set(["all", "grouped"]);
 // One predictable rule per section: categories widen, tags narrow. No modes.
 const GROUP_MATCH = "any";
 const TAG_MATCH = "all";
@@ -1866,12 +1864,9 @@ if (codeBox) {
     const tabs = scope.querySelector("[data-group-tabs]");
     const categoryMenu = scope.querySelector(".filter-bar .group-filters");
     const sheet = scope.querySelector(".filter-bar .filter-sheet");
-    const knowledge = scope.querySelector(".knowledge");
     const categoryStatus = scope.querySelector("[data-category-status]");
     setFilterStatus(categoryStatus, categoryStatus.textContent);
     const total = orderedGroups.reduce((sum, g) => sum + projectsIn(g).length, 0);
-    const toolboxCount = knowledge ? knowledge.querySelectorAll("li").length : 0;
-    setViewShortcutTitles(scope, total, toolboxCount);
     if (tabs) {
         const options = orderedGroups.map((g) => ({ id: g.id, title: g.title, count: projectsIn(g).length }));
         tabs.innerHTML = `<legend>Category</legend>` +
@@ -1888,7 +1883,6 @@ if (codeBox) {
     let groups = [];
     let tags = [];
     let sort = "alpha";
-    let lastView = "all";
     const result = ensureFilterResult(scope);
     ensureSheetApply(scope);
     const clearButton = ensureFilterClear(scope);
@@ -1909,8 +1903,6 @@ if (codeBox) {
         let selected = joinedLabel(groups.map(groupLabel), GROUP_MATCH, "categories");
         if (view === "grouped" && selected !== "All") selected = `Grouped + ${selected}`;
         else if (view === "grouped") selected = "Grouped";
-        else if (view === "toolbox" && selected !== "All") selected = `Toolbox + ${selected}`;
-        else if (view === "toolbox") selected = "Toolbox";
         return selected;
     };
 
@@ -1951,7 +1943,7 @@ if (codeBox) {
     const history = readUndoHistory(page);
     const undoButton = ensureFilterUndo(scope, () => undo());
     syncUndoButton(undoButton, history.length);
-    const snapshot = () => ({ view, lastView, groups: [...groups], tags: [...tags], sort, query: searchValue(sheet), more: expandedTagGroups(sheet) });
+    const snapshot = () => ({ view, groups: [...groups], tags: [...tags], sort, query: searchValue(sheet), more: expandedTagGroups(sheet) });
     const pushHistory = (query) => {
         history.push({ ...snapshot(), query: query ?? searchValue(sheet) });
         if (history.length > UNDO_LIMIT) history.shift();
@@ -1959,8 +1951,7 @@ if (codeBox) {
         syncUndoButton(undoButton, history.length);
     };
     const restore = (state, message = "Last filter undone") => {
-        view = state.view;
-        lastView = VIEW_IDS.has(state.lastView) ? state.lastView : "all";
+        view = VIEW_IDS.has(state.view) ? state.view : "all";
         groups = [...state.groups];
         tags = [...state.tags];
         sort = normaliseOrder(state.sort, scope);
@@ -1995,7 +1986,6 @@ if (codeBox) {
 
     const setView = (id) => {
         view = id;
-        if (id !== "toolbox") lastView = id;
         syncGroupChips();
         syncStatuses();
         applyFilters();
@@ -2005,12 +1995,6 @@ if (codeBox) {
         let shown = 0;
         const query = searchValue(sheet);
         const flat = view === "all";
-        const toolbox = view === "toolbox";
-        codeBox.hidden = toolbox;
-        // Toolbox is a separate view: the shelf hides but the filters stay put.
-        // The Toolbox only shows in its own view (wrench button), not under every shelf.
-        if (knowledge) knowledge.hidden = !toolbox;
-        if (tagFilters) tagFilters.hidden = toolbox;
         codeBox.classList.toggle("flat", flat);
         sortShelf(scope, sort, query);
         codeBox.querySelectorAll(".group").forEach((group) => {
@@ -2030,7 +2014,6 @@ if (codeBox) {
         codeBox.querySelector(".empty").hidden = shown > 0;
         codeBox.querySelector(".all-head").hidden = shown === 0;
         setGroupHeadCount(codeBox.querySelector(".all-head"), shown);
-        syncViewShortcuts(scope, view);
         // syncCardTagLabels measures each strip once after ordering active tags.
         syncCardTagLabels(scope, tags);
         markSearchHits(scope, query);
@@ -2063,17 +2046,16 @@ if (codeBox) {
         syncReset?.(changed);
         // Order is not a filter: showing Clear for it alone would resize the
         // mobile bar on every tap. Reset in the panel still covers the order.
-        updateFilterFeedback(result, clearButton, shown, total, filtered, toolbox, sort);
+        updateFilterFeedback(result, clearButton, shown, total, filtered, sort);
         const parts = [];
         const category = categoryLabel();
         const tagStatus = filterStatusLabel(tags, TAG_MATCH);
         if (category && category !== "All") parts.push(category);
         if (tagStatus !== "All") parts.push(tagStatus);
         if (query) parts.push(`Search: ${query}`);
-        if (toolbox) announceFilters(scope, `Toolbox · ${toolboxCount} ${toolboxCount === 1 ? "item" : "items"}`);
-        else announceFilters(scope, `${parts.join(" · ") || "All"} · ${shown} ${shown === 1 ? "project" : "projects"}`);
+        announceFilters(scope, `${parts.join(" · ") || "All"} · ${shown} ${shown === 1 ? "project" : "projects"}`);
         syncFilteredTitle(changed ? `${shown} of ${total}${parts.length ? ` · ${parts.join(" · ")}` : ""}` : "", scope);
-        writeFilterState(scope, { view, prev: lastView, groups, tags, sort, query, more: expandedTagGroups(sheet) });
+        writeFilterState(scope, { view, groups, tags, sort, query, more: expandedTagGroups(sheet) });
     };
 
     groupPanel?.addEventListener("click", (event) => {
@@ -2091,10 +2073,6 @@ if (codeBox) {
         syncGroupChips();
         syncStatuses();
         applyFilters();
-    });
-    wireViewShortcuts(scope, {
-        toolbox: () => { pushHistory(); setView("toolbox"); },
-        projects: () => { pushHistory(); setView(lastView); }
     });
 
     tagPanel?.addEventListener("click", (event) => {
@@ -2114,7 +2092,6 @@ if (codeBox) {
     const clearFilters = () => {
         pushHistory();
         view = "all";
-        lastView = "all";
         groups = [];
         tags = [];
         sort = "alpha";
@@ -2150,7 +2127,7 @@ if (codeBox) {
             tags = [];
             writeSharedTags(tags, page);
         } else if (kind === "query") setFilterSearch(sheet, "", { notify: false });
-        else if (kind === "view") { view = "all"; lastView = "all"; }
+        else if (kind === "view") view = "all";
         else if (kind === "sort") {
             sort = "alpha";
             syncOrder?.("alpha");
@@ -2208,7 +2185,6 @@ if (codeBox) {
         groups = saved.groups;
         tags = saved.tags;
         sort = saved.sort;
-        lastView = VIEW_IDS.has(saved.prev) ? saved.prev : (view !== "toolbox" ? view : "all");
     }
     if (!hasCarriedFilters(saved)) restoreSharedTags();
     setFilterSearch(sheet, saved?.query || "", { notify: false });
@@ -2243,7 +2219,6 @@ document.querySelectorAll("[data-group-filter]").forEach((box) => {
     const groups = [...box.querySelectorAll(".group[data-group]")];
     const tabs = scope.querySelector("[data-section-tabs]");
     const sheet = scope.querySelector(".filter-bar .filter-sheet");
-    const knowledge = scope.querySelector(".knowledge");
     if (!groups.length || !tabs) return;
     // Grouped pages keep membership in the DOM; expose it to text search too.
     groups.forEach((group) => {
@@ -2258,8 +2233,6 @@ document.querySelectorAll("[data-group-filter]").forEach((box) => {
     box.insertAdjacentHTML("afterbegin", allHead());
     const count = (group) => group.querySelectorAll("[data-item]").length;
     const total = groups.reduce((sum, group) => sum + count(group), 0);
-    const toolboxCount = knowledge ? knowledge.querySelectorAll("li").length : 0;
-    setViewShortcutTitles(scope, total, toolboxCount);
     const options = groups.map((group) => ({
         id: group.dataset.group,
         title: group.querySelector("h2")?.textContent || group.dataset.group,
@@ -2287,7 +2260,6 @@ document.querySelectorAll("[data-group-filter]").forEach((box) => {
     let activeGroups = [];
     let tags = [];
     let sort = "alpha";
-    let lastView = "all";
     const result = ensureFilterResult(scope);
     ensureSheetApply(scope);
     const clearButton = ensureFilterClear(scope);
@@ -2301,8 +2273,6 @@ document.querySelectorAll("[data-group-filter]").forEach((box) => {
         let selected = joinedLabel(activeGroups.map(groupLabel), GROUP_MATCH, "categories");
         if (view === "grouped" && selected !== "All") selected = `Grouped + ${selected}`;
         else if (view === "grouped") selected = "Grouped";
-        else if (view === "toolbox" && selected !== "All") selected = `Toolbox + ${selected}`;
-        else if (view === "toolbox") selected = "Toolbox";
         return selected;
     };
 
@@ -2336,7 +2306,7 @@ document.querySelectorAll("[data-group-filter]").forEach((box) => {
     const history = readUndoHistory(page);
     const undoButton = ensureFilterUndo(scope, () => undo());
     syncUndoButton(undoButton, history.length);
-    const snapshot = () => ({ view, lastView, groups: [...activeGroups], tags: [...tags], sort, query: searchValue(sheet), more: expandedTagGroups(sheet) });
+    const snapshot = () => ({ view, groups: [...activeGroups], tags: [...tags], sort, query: searchValue(sheet), more: expandedTagGroups(sheet) });
     const pushHistory = (query) => {
         history.push({ ...snapshot(), query: query ?? searchValue(sheet) });
         if (history.length > UNDO_LIMIT) history.shift();
@@ -2344,8 +2314,7 @@ document.querySelectorAll("[data-group-filter]").forEach((box) => {
         syncUndoButton(undoButton, history.length);
     };
     const restore = (state, message = "Last filter undone") => {
-        view = state.view;
-        lastView = VIEW_IDS.has(state.lastView) ? state.lastView : "all";
+        view = VIEW_IDS.has(state.view) ? state.view : "all";
         activeGroups = [...state.groups];
         tags = [...state.tags];
         sort = normaliseOrder(state.sort, scope);
@@ -2380,7 +2349,6 @@ document.querySelectorAll("[data-group-filter]").forEach((box) => {
 
     const setView = (id) => {
         view = id;
-        if (id !== "toolbox") lastView = id;
         syncGroupChips();
         syncStatuses();
         applyFilters();
@@ -2390,11 +2358,6 @@ document.querySelectorAll("[data-group-filter]").forEach((box) => {
         let shown = 0;
         const query = searchValue(sheet);
         const flat = view === "all";
-        const toolbox = view === "toolbox";
-        box.hidden = toolbox;
-        // The Toolbox only shows in its own view (wrench button), not under every shelf.
-        if (knowledge) knowledge.hidden = !toolbox;
-        if (tagFilters) tagFilters.hidden = toolbox;
         box.classList.toggle("flat", flat);
         sortShelf(scope, sort, query);
         groups.forEach((group) => {
@@ -2415,7 +2378,6 @@ document.querySelectorAll("[data-group-filter]").forEach((box) => {
         box.querySelector(".empty")?.toggleAttribute("hidden", shown > 0);
         box.querySelector(".all-head")?.toggleAttribute("hidden", shown === 0);
         setGroupHeadCount(box.querySelector(".all-head"), shown);
-        syncViewShortcuts(scope, view);
         // syncCardTagLabels measures each strip once after ordering active tags.
         syncCardTagLabels(scope, tags);
         markSearchHits(scope, query);
@@ -2447,17 +2409,16 @@ document.querySelectorAll("[data-group-filter]").forEach((box) => {
         const changed = filtered || sort !== "alpha";
         syncReset?.(changed);
         // Keep the phone bar stable: Clear belongs to filters, not to ordering.
-        updateFilterFeedback(result, clearButton, shown, total, filtered, toolbox, sort);
+        updateFilterFeedback(result, clearButton, shown, total, filtered, sort);
         const parts = [];
         const category = categoryLabel();
         const tagStatus = filterStatusLabel(tags, TAG_MATCH);
         if (category && category !== "All") parts.push(category);
         if (tagStatus !== "All") parts.push(tagStatus);
         if (query) parts.push(`Search: ${query}`);
-        if (toolbox) announceFilters(scope, `Toolbox · ${toolboxCount} ${toolboxCount === 1 ? "item" : "items"}`);
-        else announceFilters(scope, `${parts.join(" · ") || "All"} · ${shown} ${shown === 1 ? "project" : "projects"}`);
+        announceFilters(scope, `${parts.join(" · ") || "All"} · ${shown} ${shown === 1 ? "project" : "projects"}`);
         syncFilteredTitle(changed ? `${shown} of ${total}${parts.length ? ` · ${parts.join(" · ")}` : ""}` : "", scope);
-        writeFilterState(scope, { view, prev: lastView, groups: activeGroups, tags, sort, query, more: expandedTagGroups(sheet) });
+        writeFilterState(scope, { view, groups: activeGroups, tags, sort, query, more: expandedTagGroups(sheet) });
     };
 
     groupPanel?.addEventListener("click", (event) => {
@@ -2475,10 +2436,6 @@ document.querySelectorAll("[data-group-filter]").forEach((box) => {
         syncGroupChips();
         syncStatuses();
         applyFilters();
-    });
-    wireViewShortcuts(scope, {
-        toolbox: () => { pushHistory(); setView("toolbox"); },
-        projects: () => { pushHistory(); setView(lastView); }
     });
 
     filters?.addEventListener("click", (event) => {
@@ -2498,7 +2455,6 @@ document.querySelectorAll("[data-group-filter]").forEach((box) => {
     const clearFilters = () => {
         pushHistory();
         view = "all";
-        lastView = "all";
         activeGroups = [];
         tags = [];
         sort = "alpha";
@@ -2534,7 +2490,7 @@ document.querySelectorAll("[data-group-filter]").forEach((box) => {
             tags = [];
             writeSharedTags(tags, page);
         } else if (kind === "query") setFilterSearch(sheet, "", { notify: false });
-        else if (kind === "view") { view = "all"; lastView = "all"; }
+        else if (kind === "view") view = "all";
         else if (kind === "sort") {
             sort = "alpha";
             syncOrder?.("alpha");
@@ -2590,7 +2546,6 @@ document.querySelectorAll("[data-group-filter]").forEach((box) => {
         activeGroups = saved.groups;
         tags = saved.tags;
         sort = saved.sort;
-        lastView = VIEW_IDS.has(saved.prev) ? saved.prev : (view !== "toolbox" ? view : "all");
     }
     if (!hasCarriedFilters(saved)) restoreSharedTags();
     setFilterSearch(sheet, saved?.query || "", { notify: false });
@@ -4391,7 +4346,7 @@ if (form) {
         formStatus.textContent = "Your message goes straight to my inbox.";
     }
     // Direct sending through Web3Forms; any failure falls back to the email apps below.
-    const sendDirect = async (name, message) => {
+    const sendDirect = async (name, email, message) => {
         const submit = form.querySelector("[type='submit']");
         submit.disabled = true;
         formStatus.classList.remove("is-error");
@@ -4400,7 +4355,15 @@ if (form) {
             const response = await fetch("https://api.web3forms.com/submit", {
                 method: "POST",
                 headers: { "Content-Type": "application/json", Accept: "application/json" },
-                body: JSON.stringify({ access_key: CONTACT_FORM_KEY, subject: `Portfolio message from ${name}`, name, message })
+                body: JSON.stringify({
+                    access_key: CONTACT_FORM_KEY,
+                    subject: `Portfolio message from ${name}`,
+                    from_name: name,
+                    name,
+                    // Web3Forms uses this as the reply-to address.
+                    ...(email ? { email } : {}),
+                    message
+                })
             });
             const result = await response.json().catch(() => ({}));
             if (!response.ok || result.success === false) throw new Error(result.message || "Send failed");
@@ -4417,9 +4380,10 @@ if (form) {
     form.addEventListener("submit", async (event) => {
         event.preventDefault();
         const name = form.elements.name.value.trim();
+        const email = form.elements.email?.value.trim() || "";
         const message = form.elements.message.value.trim();
-        if (CONTACT_FORM_KEY && await sendDirect(name, message)) return;
-        const text = `Message from ${name}\n\n${message}`;
+        if (CONTACT_FORM_KEY && await sendDirect(name, email, message)) return;
+        const text = `Message from ${name}${email ? ` <${email}>` : ""}\n\n${message}`;
         const subject = encodeURIComponent(`Message from ${name}`);
         const body = encodeURIComponent(text);
         const to = "miguelrodriguezgallego1@gmail.com";
