@@ -531,35 +531,6 @@
 .image-lightbox .lightbox-fullscreen[aria-pressed="true"] .icon-exit { display: block; }
 .image-lightbox .lightbox-fullscreen[hidden] { display: none; }
 
-.image-lightbox:fullscreen,
-.image-lightbox:-webkit-full-screen {
-    width: 100vw;
-    max-width: 100vw;
-    height: 100vh;
-    max-height: 100vh;
-    border-radius: 0;
-    margin: 0;
-    background: #232323;
-    display: flex;
-    flex-direction: column;
-}
-
-.image-lightbox:fullscreen .lightbox-stage,
-.image-lightbox:-webkit-full-screen .lightbox-stage {
-    flex: 1 1 auto;
-    min-height: 0;
-    height: auto !important;
-    width: 100%;
-    background: #232323;
-}
-.image-lightbox:fullscreen .lightbox-bar,
-.image-lightbox:-webkit-full-screen .lightbox-bar,
-.image-lightbox:fullscreen .lightbox-bottom-bar,
-.image-lightbox:-webkit-full-screen .lightbox-bottom-bar {
-    display: flex !important;
-    flex: 0 0 auto;
-    background: #232323;
-}
 
 .image-lightbox .lightbox-prev {
     left: 0.75rem;

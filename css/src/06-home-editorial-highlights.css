@@ -233,7 +233,9 @@
     padding: 0 0.35em;
     border-radius: 999px;
     background: color-mix(in srgb, var(--card-accent) 14%, var(--surface));
-    color: var(--card-accent);
+    /* Mixed with the text colour: the bare accent is too light for 0.7rem text
+       (dark navy in light mode, near-white in dark mode, both pass 4.5:1). */
+    color: color-mix(in srgb, var(--card-accent) 60%, var(--text));
     font-size: 0.7rem;
     font-weight: 800;
 }

@@ -14,7 +14,7 @@ const PAGES = [
 
 const KIND_LABEL = { game: "Game", code: "Code", art: "Art", audio: "Audio" };
 
-export function createSiteSearch({ items, fold, esc, asset, thumbOf, itemPage, siteBase, beforeOpen }) {
+export function createSiteSearch({ items, fold, esc, asset, thumbOf, itemPage, siteBase, beforeOpen, shareUrlFor, copyText }) {
     const entries = [
         ...items.map((p) => {
             const kind = p.isAudio ? "audio" : p.kind || "code";
@@ -22,6 +22,7 @@ export function createSiteSearch({ items, fold, esc, asset, thumbOf, itemPage, s
                 title: p.title || "",
                 meta: KIND_LABEL[kind] || "Project",
                 href: itemPage(p),
+                share: shareUrlFor?.(p) || itemPage(p),
                 image: p.image ? asset(thumbOf(p.image) || p.image) : "",
                 haystack: fold([p.title, p.tags, p.meta, p.team, p.role, p.year, p.summary].flat().filter(Boolean).join(" "))
             };
@@ -79,13 +80,14 @@ export function createSiteSearch({ items, fold, esc, asset, thumbOf, itemPage, s
                 .slice(0, 8)
                 .map((hit) => hit.entry)
             : entries.filter((entry) => entry.meta === "Page");
-        list.innerHTML = found.map((entry) => `<li>
+        list.innerHTML = found.map((entry) => `<li class="site-search-row">
             <a class="site-search-hit" href="${esc(entry.href)}">
                 ${entry.image
                     ? `<img src="${esc(entry.image)}" alt="" width="64" height="36" loading="lazy" decoding="async">`
                     : `<span class="site-search-glyph" aria-hidden="true">${esc(entry.title.slice(0, 1))}</span>`}
                 <span class="site-search-text"><strong>${esc(entry.title)}</strong><span>${esc(entry.meta)}</span></span>
             </a>
+            ${entry.share && copyText ? `<button type="button" class="site-search-copy" data-copy-share="${esc(entry.share)}" aria-label="Copy a link to ${esc(entry.title)}" title="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#link"></use></svg></button>` : ""}
         </li>`).join("");
         empty.hidden = found.length > 0;
         status.textContent = words.length ? `${found.length} result${found.length === 1 ? "" : "s"}` : "";
@@ -122,6 +124,16 @@ export function createSiteSearch({ items, fold, esc, asset, thumbOf, itemPage, s
     // A click on a result is a normal link; the router swaps the page and
     // closes open dialogs. Close here too, for the current page's own links.
     list.addEventListener("click", (event) => {
+        // Copy a result link without leaving the search.
+        const copy = event.target.closest("[data-copy-share]");
+        if (copy) {
+            copyText(copy.dataset.copyShare).then((copied) => {
+                status.textContent = copied ? "Link copied." : "Copy failed.";
+                copy.classList.toggle("is-copied", copied);
+                setTimeout(() => copy.classList.remove("is-copied"), 1500);
+            });
+            return;
+        }
         if (event.target.closest("a")) dialog.close();
     });
     dialog.addEventListener("click", (event) => {

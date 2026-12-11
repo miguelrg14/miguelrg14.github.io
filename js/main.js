@@ -3368,8 +3368,12 @@ const dataQuery = window.matchMedia?.("(prefers-reduced-data: reduce)");
 const saveData = () => !!dataQuery?.matches || navigator.connection?.saveData === true;
 const canPreview = () => !REDUCED_MOTION && !saveData() && (finePointer?.matches ?? true);
 
+// Every project with a gameplay clip joins the hero reel, games first.
 createHeroReel({
-    src: asset("assets/projects/z-battle-yard.mp4"),
+    clips: (window.PROJECTS || [])
+        .filter((p) => p.video)
+        .sort((a, b) => (a.kind === "game" ? 0 : 1) - (b.kind === "game" ? 0 : 1))
+        .map((p) => ({ src: asset(p.video), title: p.title, href: itemPage(p) })),
     reducedMotion: () => REDUCED_MOTION,
     saveData,
     motionQuery
@@ -4082,8 +4086,16 @@ function relatedProjects(p) {
 }
 
 // A direct link keeps the current shelf and its filters, adding only ?open=.
+// Online, a shared link points at the project share page (p/<id>/), which has
+// that project picture and summary for link previews and then opens the sheet.
+const shareUrlFor = (p) => (location.protocol === "file:" || p.id === homeArtProject.id
+    ? ""
+    : new URL(`p/${encodeURIComponent(p.id)}/`, siteBase).href);
+
 function directProjectUrl(p) {
     flushFilterState();
+    const shareUrl = shareUrlFor(p);
+    if (shareUrl) return shareUrl;
     const url = new URL(location.href);
     if (url.protocol === "file:" && url.hash.startsWith("#/")) {
         const { route, rawQuery, anchor } = routeHashParts(url);
@@ -4194,7 +4206,9 @@ const siteSearch = createSiteSearch({
     asset,
     thumbOf,
     itemPage,
-    siteBase
+    siteBase,
+    shareUrlFor,
+    copyText
 });
 const searchButton = document.createElement("button");
 searchButton.type = "button";
@@ -4204,6 +4218,10 @@ searchButton.setAttribute("aria-keyshortcuts", "Control+K Meta+K");
 searchButton.title = "Search the site (Ctrl+K)";
 searchButton.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>`;
 searchButton.addEventListener("click", () => siteSearch.open());
+// Any page can offer the search with a data-open-search button (the 404 does).
+document.addEventListener("click", (event) => {
+    if (event.target.closest?.("[data-open-search]")) siteSearch.open();
+});
 document.querySelector(".bar-actions")?.prepend(searchButton);
 
 const syncOpenParam = () => {
@@ -4370,3 +4388,15 @@ focusRouteAnchor(anchorIdFromLocation());
 
 // Reveal the routed page now that its content is fully rendered.
 window.__routeReveal?.();
+
+// Offline support and instant repeat visits (sw.js). Only on the real site:
+// on localhost a cached copy would hide edits made without npm run bump.
+if ("serviceWorker" in navigator && location.protocol === "https:" && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+    const version = new URL(document.querySelector("script[src*='router']")?.src || location.href).searchParams.get("v") || "dev";
+    const register = () => navigator.serviceWorker
+        .register(new URL(`sw.js?v=${version}`, siteBase).href, { scope: siteBase.pathname })
+        .catch(() => { /* the site works the same without it */ });
+    // main.js often runs after the load event (the router adds it late).
+    if (document.readyState === "complete") register();
+    else window.addEventListener("load", register, { once: true });
+}

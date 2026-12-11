@@ -1138,39 +1138,6 @@ button.focus-quiet:focus-visible {
     margin: 0;
 }
 
-.image-lightbox:fullscreen .lightbox-bar,
-.image-lightbox:-webkit-full-screen .lightbox-bar,
-.dialog-media-shell:fullscreen .dialog-bar,
-.dialog-media-shell:-webkit-full-screen .dialog-bar {
-    position: relative;
-    justify-content: center;
-}
-.image-lightbox:fullscreen .lightbox-bar-title,
-.image-lightbox:-webkit-full-screen .lightbox-bar-title {
-    text-align: center;
-}
-.image-lightbox:fullscreen .lightbox-bar .dialog-close-form,
-.image-lightbox:-webkit-full-screen .lightbox-bar .dialog-close-form {
-    position: absolute;
-    right: 0.35rem;
-    left: auto;
-    top: 50%;
-    transform: translateY(-50%);
-}
-.image-lightbox:fullscreen .lightbox-bottom-bar,
-.image-lightbox:-webkit-full-screen .lightbox-bottom-bar {
-    background: #232323;
-    border-top-color: rgba(255,255,255,0.08);
-}
-.image-lightbox:fullscreen .lightbox-bar,
-.image-lightbox:-webkit-full-screen .lightbox-bar {
-    background: #232323;
-    border-bottom-color: rgba(255,255,255,0.08);
-}
-.image-lightbox:fullscreen .lightbox-stage,
-.image-lightbox:-webkit-full-screen .lightbox-stage {
-    background: #1a1a1a;
-}
 
 /* Steam-like thumbnail strip under the main media. */
 .media-strip {

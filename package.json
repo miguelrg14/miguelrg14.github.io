@@ -9,10 +9,14 @@
     "build": "node tools/build-assets.js",
     "bump": "node tools/bump-version.js",
     "start": "npx --yes http-server -c-1 -p 8080 .",
-    "sync": "node tools/sync-feeds.js"
+    "sync": "node tools/sync-feeds.js",
+    "test": "playwright test",
+    "serve": "node tools/serve.js . 8080"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "esbuild": "0.28.2",
-    "html-validate": "^9.0.0"
+    "html-validate": "^9.0.0",
+    "sharp": "^0.34.5"
   }
 }

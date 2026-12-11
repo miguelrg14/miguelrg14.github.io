@@ -44,6 +44,12 @@
             }
         }());
     </script>
+    <!-- The 404 page is not routed, so it loads the data itself for the search and the latest projects. -->
+    <script src="/data/project-media.min.js?v=20261127b297" defer></script>
+    <script src="/data/projects.min.js?v=20261127b297" defer></script>
+    <script src="/data/audio.min.js?v=20261127b297" defer></script>
+    <script src="/data/thumbs.min.js?v=20261127b297" defer></script>
+    <script src="/data/auto.min.js?v=20261127b297" defer></script>
     <script src="/js/router.min.js?v=20261127b297" defer></script>
 </head>
 <body>
@@ -157,9 +163,11 @@
     </header>
 
     <main id="main">
-        <section aria-labelledby="title">
-            <h1 id="title">This page doesn't exist</h1>
-            <p class="not-found-hint">The link may be broken or the page may have moved. Pick a section below.</p>
+        <section class="not-found" aria-labelledby="title">
+            <p class="not-found-code" aria-hidden="true">404</p>
+            <h1 id="title">Game over: this page doesn't exist</h1>
+            <p class="not-found-hint">The link may be broken or the page may have moved. Search for what you were after, or pick a section.</p>
+            <button type="button" class="button not-found-search" data-open-search><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Search the site</button>
             <nav class="share-links not-found-links" aria-label="Site sections">
                 <a class="share-link" href="/index.html"><svg class="icon" aria-hidden="true"><use href="#link"></use></svg><span>Home</span><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></a>
                 <a class="share-link game" href="/games/index.html"><svg class="icon" aria-hidden="true"><use href="#play"></use></svg><span>Games</span><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></a>
@@ -167,6 +175,13 @@
                 <a class="share-link art" href="/art/index.html"><svg class="icon" aria-hidden="true"><use href="#palette"></use></svg><span>Art</span><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></a>
                 <a class="share-link audio" href="/music/index.html"><svg class="icon" aria-hidden="true"><use href="#music"></use></svg><span>Audio</span><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></a>
             </nav>
+        </section>
+
+        <section class="latest" aria-labelledby="latest" hidden>
+            <div class="section-head">
+                <h2 id="latest">Latest projects</h2>
+            </div>
+            <ul class="latest-list" data-latest></ul>
         </section>
     </main>
 

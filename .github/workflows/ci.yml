@@ -38,3 +38,14 @@ jobs:
             }
           }
           process.exit(missing ? 1 : 0);'
+      - name: Browser smoke tests (every page, sheets, search, dark mode, 404, share pages)
+        run: |
+          npx playwright install --with-deps chromium
+          npm test
+      - name: Keep the test trace when something fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results
+          path: test-results/
+          retention-days: 7

@@ -97,6 +97,12 @@
     window.dispatchEvent(new CustomEvent("routeanchor", { detail: { id: decodeURIComponent(id) } }));
   };
 
+  // Links name index.html so file:// works; the address bar shows the folder.
+  const cleanPath = (pathname) => pathname.replace(/\/index\.html$/, "/");
+  if (!isFile && /\/index\.html$/.test(location.pathname)) {
+    history.replaceState(history.state, "", cleanPath(location.pathname) + location.search + location.hash);
+  }
+
   const urlPage = pageFor(location.pathname);
   // The served file, not the URL, owns the main currently in the document.
   // This matters when file:// keeps one file alive and when a host rewrites
@@ -286,7 +292,7 @@
           location.hash = hash;
         }
       } else {
-        history.pushState({ route: page.key, scroll: 0, id: newEntryId() }, "", url.pathname + url.search + url.hash);
+        history.pushState({ route: page.key, scroll: 0, id: newEntryId() }, "", cleanPath(url.pathname) + url.search + url.hash);
       }
     }
     return swap(page, 0, () => announceAnchor(url));
@@ -352,7 +358,7 @@
       const url = new URL(link.href, location.href);
       if (location.protocol === "file:" ? url.protocol !== "file:" : url.origin !== location.origin) return;
       if (!/\.html?$/.test(url.pathname)) return;
-      const sameUrl = url.pathname === location.pathname && url.search === location.search && !url.hash;
+      const sameUrl = cleanPath(url.pathname) === cleanPath(location.pathname) && url.search === location.search && !url.hash;
       const page = pageFor(url.pathname);
       if (!page) return;
       event.preventDefault();

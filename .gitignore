@@ -1,2 +1,4 @@
 node_modules/
 tools/.build-state.json
+test-results/
+playwright-report/

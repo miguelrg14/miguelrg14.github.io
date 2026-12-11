@@ -1,0 +1,89 @@
+/* ---------- Print and "save as PDF" ----------
+   Paper is always light, controls and moving parts are left out, and an open
+   project sheet prints on its own, as a one-page summary of the project. */
+@media print {
+    html,
+    html[data-theme="dark"] {
+        color-scheme: light;
+        --bg: #fff;
+        --page-bg: #fff;
+        --surface: #fff;
+        --line: #ccd8e4;
+        --text: #111;
+        --muted: #444;
+        --link: #0b4f91;
+        --shadow: none;
+        background: #fff;
+    }
+    body {
+        background: #fff;
+        color: var(--text);
+    }
+    .site-header,
+    .site-footer,
+    .soundbar,
+    .to-top,
+    .skip,
+    .filter-bar,
+    .intro-reel,
+    .intro-reel-label,
+    .media-arrow,
+    .media-toolbar,
+    .media-strip,
+    .dialog-bar,
+    .dialog-scrollbar,
+    .fs-controls,
+    .trailer-play,
+    .latest,
+    button {
+        display: none !important;
+    }
+    .intro.has-reel {
+        padding: 0;
+        box-shadow: none;
+    }
+    .intro.has-reel::before {
+        display: none;
+    }
+    a {
+        color: var(--link);
+    }
+    :is(.card, .games .game, .audio-card, .gallery > li, .latest-item) {
+        break-inside: avoid;
+        box-shadow: none;
+    }
+
+    /* An open sheet: print only the sheet, unrolled. */
+    body:has(.project-dialog[open]) > :not(.project-dialog) {
+        display: none !important;
+    }
+    .project-dialog[open] {
+        position: static;
+        width: auto;
+        max-width: none;
+        height: auto;
+        max-height: none;
+        margin: 0;
+        border: 0;
+        box-shadow: none;
+        overflow: visible;
+    }
+    .project-dialog::backdrop {
+        display: none;
+    }
+    .project-dialog .dialog-scroll {
+        max-height: none;
+        overflow: visible;
+    }
+    .project-dialog .dialog-media {
+        max-height: 9cm;
+        break-inside: avoid;
+    }
+    /* Print the address after each link in the sheet, since paper cannot be clicked. */
+    .project-dialog .dialog-links a[href^="http"]::after {
+        content: " (" attr(href) ")";
+        color: var(--muted);
+        font-size: 0.8em;
+        font-weight: 400;
+    }
+}

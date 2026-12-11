@@ -255,25 +255,6 @@
     }
 }
 
-/* Full screen fills the whole screen: 100vw can leave out the page scrollbar's width on the right. */
-.dialog-media-shell:fullscreen {
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    max-height: none;
-}
-.dialog-media-shell:-webkit-full-screen {
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    max-height: none;
-}
-/* The page keeps a stable scrollbar gutter, and the full-screen layer leaves that strip empty on the right; drop it while something is full screen. */
-html:has(:fullscreen) {
-    scrollbar-gutter: auto;
-}
 
 /* Top bar pager: plain arrows and a plain counter, no dark boxes; the arrows only get a soft fill on hover. */
 .project-dialog .dialog-bar .dialog-step {

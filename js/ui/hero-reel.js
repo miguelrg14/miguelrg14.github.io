@@ -1,21 +1,45 @@
-// Home hero: a short muted gameplay loop behind the intro, so the first screen
-// already shows games. Skipped for reduced motion, data saving and small screens;
-// it only plays while Home is visible and the hero is on screen.
-export function createHeroReel({ src, reducedMotion, saveData, motionQuery }) {
+// Home hero: short muted gameplay clips play one after another behind the
+// intro, so the first screen already shows the work. A small label names the
+// clip and opens its project. Skipped for reduced motion, data saving and small
+// screens; it only plays while Home is visible and the hero is on screen.
+export function createHeroReel({ clips, reducedMotion, saveData, motionQuery }) {
+    if (!clips.length) return;
     document.querySelectorAll(".intro").forEach((intro) => {
         const wide = window.matchMedia?.("(min-width: 48rem)");
         if (reducedMotion() || saveData() || !wide?.matches) return;
         const reel = document.createElement("video");
         reel.className = "intro-reel";
         reel.muted = true;
-        reel.loop = true;
         reel.playsInline = true;
         reel.preload = "auto";
         reel.setAttribute("aria-hidden", "true");
         reel.tabIndex = -1;
-        reel.src = src;
+
+        const label = document.createElement("a");
+        label.className = "intro-reel-label";
+        label.innerHTML = '<span class="intro-reel-dot" aria-hidden="true"></span><span class="intro-reel-title"></span><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg>';
+
+        let index = 0;
+        const show = (next) => {
+            index = (next + clips.length) % clips.length;
+            const clip = clips[index];
+            reel.src = clip.src;
+            label.href = clip.href;
+            label.querySelector(".intro-reel-title").textContent = clip.title;
+            label.setAttribute("aria-label", `Open ${clip.title}`);
+            label.title = `Now showing: ${clip.title}`;
+        };
+        // One clip plays through, then the next one starts; a single clip loops.
+        reel.loop = clips.length === 1;
+        reel.addEventListener("ended", () => {
+            show(index + 1);
+            sync();
+        });
+        show(0);
         intro.classList.add("has-reel");
         intro.prepend(reel);
+        intro.append(label);
+
         let onScreen = true;
         const sync = () => {
             const shown = onScreen && !intro.closest("main[hidden]") && !document.hidden && !reducedMotion();

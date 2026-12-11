@@ -114,3 +114,45 @@
         display: none;
     }
 }
+.site-search-row {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+.site-search-row .site-search-hit {
+    flex: 1;
+    min-width: 0;
+}
+.site-search-copy {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+    opacity: 0.55;
+}
+.site-search-row:hover .site-search-copy,
+.site-search-copy:focus-visible,
+.site-search-copy.is-copied {
+    opacity: 1;
+}
+.site-search-copy:hover,
+.site-search-copy:focus-visible {
+    background: var(--sky-soft);
+    color: var(--link);
+}
+.site-search-copy.is-copied {
+    color: #1f9d55;
+}
+.site-search-copy svg {
+    width: 1.05rem;
+    height: 1.05rem;
+    fill: none;
+    stroke: currentColor;
+}

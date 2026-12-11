@@ -705,30 +705,6 @@
 .media-tool[aria-pressed="true"] .icon-exit { display: block; }
 .media-tool[hidden] { display: none !important; }
 
-.dialog-media-shell:fullscreen,
-.dialog-media-shell:-webkit-full-screen {
-    width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh;
-    border-radius: 0; border: 0; background: #232323;
-    display: flex; flex-direction: column;
-}
-.dialog-media-shell:fullscreen .dialog-media,
-.dialog-media-shell:-webkit-full-screen .dialog-media {
-    flex: 1 1 auto; height: auto !important; max-height: none !important; width: 100%; aspect-ratio: auto;
-}
-.dialog-media-shell:fullscreen .media-toolbar,
-.dialog-media-shell:-webkit-full-screen .media-toolbar {
-    display: flex !important;
-    flex: 0 0 auto;
-    background: #232323; border-top-color: rgba(255,255,255,0.08);
-}
-.dialog-media-shell:fullscreen .media-toolbar-count,
-.dialog-media-shell:-webkit-full-screen .media-toolbar-count,
-.dialog-media-shell:fullscreen .media-tool,
-.dialog-media-shell:-webkit-full-screen .media-tool { color: rgba(255,255,255,0.78); }
-.dialog-media-shell:fullscreen .media-tool:hover,
-.dialog-media-shell:-webkit-full-screen .media-tool:hover,
-.dialog-media-shell:fullscreen .media-tool:focus-visible,
-.dialog-media-shell:-webkit-full-screen .media-tool:focus-visible { color: #fff; background: rgba(255,255,255,0.1); }
 
 .dialog-media img,
 .dialog-media video {

@@ -39,45 +39,12 @@
 .dialog-media img[data-media-slide] {
     cursor: pointer;
 }
-.dialog-media-shell:fullscreen .dialog-media img[data-media-slide],
-.dialog-media-shell:-webkit-full-screen .dialog-media img[data-media-slide] {
-    cursor: default;
-}
 
 /* Cinema view and exit full screen, bottom right, only in full screen. */
 .fs-controls {
     display: none;
 }
-.dialog-media-shell:fullscreen .fs-controls,
-.dialog-media-shell:-webkit-full-screen .fs-controls,
-.image-lightbox .lightbox-stage:fullscreen .fs-controls,
-.image-lightbox .lightbox-stage:-webkit-full-screen .fs-controls {
-    position: absolute;
-    right: 1rem;
-    bottom: 1rem;
-    z-index: 7;
-    display: flex;
-    gap: 0.4rem;
-    padding: 0.3rem;
-    border-radius: 0.5rem;
-    background: rgb(0 0 0 / 0.55);
-    opacity: 0;
-    transition: opacity 0.2s;
-}
-.dialog-media-shell:fullscreen .dialog-media:hover .fs-controls,
-.dialog-media-shell:-webkit-full-screen .dialog-media:hover .fs-controls,
-.dialog-media-shell:fullscreen .fs-controls:focus-within,
-.image-lightbox .lightbox-stage:fullscreen:hover .fs-controls,
-.image-lightbox .lightbox-stage:-webkit-full-screen:hover .fs-controls,
-.image-lightbox .lightbox-stage:fullscreen .fs-controls:focus-within {
-    opacity: 1;
-}
-@media (hover: none) {
-    .dialog-media-shell:fullscreen .fs-controls,
-    .image-lightbox .lightbox-stage:fullscreen .fs-controls {
-        opacity: 1;
-    }
-}
+
 .fs-controls .fs-tool {
     color: rgba(255,255,255,0.85);
     width: 1.9rem;
@@ -96,33 +63,6 @@
     display: none;
 }
 
-/* Full screen: a slim bar under the media holds the tools, so they never cover a video's own controls. */
-.dialog-media-shell:fullscreen,
-.dialog-media-shell:-webkit-full-screen,
-.image-lightbox .lightbox-stage:fullscreen,
-.image-lightbox .lightbox-stage:-webkit-full-screen {
-    --fs-bar: 2.6rem;
-}
-.dialog-media-shell:fullscreen .dialog-media :is(img, video),
-.dialog-media-shell:-webkit-full-screen .dialog-media :is(img, video),
-.dialog-media-shell:fullscreen .dialog-media .trailer-stage,
-.dialog-media-shell:-webkit-full-screen .dialog-media .trailer-stage {
-    height: calc(100% - var(--fs-bar));
-}
-.dialog-media-shell:fullscreen .fs-controls,
-.dialog-media-shell:-webkit-full-screen .fs-controls,
-.image-lightbox .lightbox-stage:fullscreen .fs-controls,
-.image-lightbox .lightbox-stage:-webkit-full-screen .fs-controls {
-    inset: auto 0 0 0;
-    height: var(--fs-bar);
-    align-items: center;
-    justify-content: flex-end;
-    padding: 0 0.6rem;
-    border-radius: 0;
-    background: #16191f;
-    border-top: 1px solid rgb(255 255 255 / 0.06);
-    opacity: 1;
-}
 
 /* The whole media area takes a dark tint of its zone colour: green for games, purple for code... */
 .project-dialog,
@@ -167,30 +107,13 @@
 }
 .image-lightbox .lightbox-bar,
 .image-lightbox .lightbox-bottom-bar,
-.image-lightbox .lightbox-stage,
-.image-lightbox:fullscreen .lightbox-bar,
-.image-lightbox:fullscreen .lightbox-bottom-bar,
-.image-lightbox:fullscreen .lightbox-stage {
+.image-lightbox .lightbox-stage {
     background: var(--media-bg);
 }
 .image-lightbox .lightbox-bar {
     border-bottom-color: var(--media-line);
 }
 .image-lightbox .lightbox-bottom-bar {
-    border-top-color: var(--media-line);
-}
-/* Full screen stays black around the picture; only its slim tool bar is tinted. */
-.dialog-media-shell:fullscreen .dialog-media,
-.dialog-media-shell:-webkit-full-screen .dialog-media,
-.image-lightbox .lightbox-stage:fullscreen,
-.image-lightbox .lightbox-stage:-webkit-full-screen {
-    background: #000;
-}
-.dialog-media-shell:fullscreen .fs-controls,
-.dialog-media-shell:-webkit-full-screen .fs-controls,
-.image-lightbox .lightbox-stage:fullscreen .fs-controls,
-.image-lightbox .lightbox-stage:-webkit-full-screen .fs-controls {
-    background: var(--media-bg);
     border-top-color: var(--media-line);
 }
 

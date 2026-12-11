@@ -105,58 +105,6 @@
     border-top: 1px solid var(--line);
 }
 
-/* Full screen from the card: only the picture and the arrows, nothing else. */
-.dialog-media-shell:fullscreen,
-.dialog-media-shell:-webkit-full-screen {
-    background: #000;
-}
-.dialog-media-shell:fullscreen .media-toolbar,
-.dialog-media-shell:-webkit-full-screen .media-toolbar,
-.dialog-media-shell:fullscreen .media-strip,
-.dialog-media-shell:-webkit-full-screen .media-strip,
-.dialog-media-shell:fullscreen .media-count,
-.dialog-media-shell:-webkit-full-screen .media-count,
-.dialog-media-shell:fullscreen .media-backdrop,
-.dialog-media-shell:-webkit-full-screen .media-backdrop {
-    display: none !important;
-}
-.dialog-media-shell:fullscreen .dialog-media,
-.dialog-media-shell:-webkit-full-screen .dialog-media {
-    height: 100vh !important;
-    background: #000;
-}
-.dialog-media-shell:fullscreen .dialog-media :is(img, video),
-.dialog-media-shell:-webkit-full-screen .dialog-media :is(img, video) {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-/* Full screen from the cinema view: the stage alone, same clean look. */
-.image-lightbox .lightbox-stage:fullscreen,
-.image-lightbox .lightbox-stage:-webkit-full-screen {
-    display: grid;
-    place-items: center;
-    width: 100vw;
-    height: 100vh;
-    background: #000;
-    box-sizing: border-box;
-    padding-bottom: var(--fs-bar);
-}
-.image-lightbox .lightbox-stage:fullscreen :is(.lightbox-image, .lightbox-video, .lightbox-youtube),
-.image-lightbox .lightbox-stage:-webkit-full-screen :is(.lightbox-image, .lightbox-video, .lightbox-youtube) {
-    width: 100vw !important;
-    max-width: 100vw !important;
-    object-fit: contain;
-    cursor: default;
-    height: calc(100vh - var(--fs-bar)) !important;
-    max-height: calc(100vh - var(--fs-bar)) !important;
-}
-
-.image-lightbox .lightbox-stage:fullscreen > video,
-.image-lightbox .lightbox-stage:-webkit-full-screen > video {
-    background: #000;
-}
 
 /* The X of the cinema view sits at the right end of its bar, like the card's. */
 .image-lightbox .lightbox-bar {

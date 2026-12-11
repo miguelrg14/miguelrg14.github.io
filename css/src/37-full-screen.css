@@ -1,0 +1,98 @@
+/* ---------- Full screen ----------
+   Two things go full screen: the media of a project sheet (.dialog-media-shell)
+   and the stage of the cinema view (.lightbox-stage). Both show only the
+   picture or video on black, the arrows, and a slim tinted bar under the media
+   with the cinema view and exit buttons, so the tools never cover a video's own
+   controls. Every full-screen rule lives here. */
+:is(.dialog-media-shell, .image-lightbox .lightbox-stage):is(:fullscreen, :-webkit-full-screen) {
+    --fs-bar: 2.6rem;
+}
+
+/* Project sheet media. 100% instead of 100vw: 100vw can leave out the page
+   scrollbar's width on the right. */
+.dialog-media-shell:is(:fullscreen, :-webkit-full-screen) {
+    display: flex;
+    flex-direction: column;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+    background: var(--media-bg);
+}
+.dialog-media-shell:is(:fullscreen, :-webkit-full-screen) :is(.media-toolbar, .media-strip, .media-count, .media-backdrop) {
+    display: none !important;
+}
+.dialog-media-shell:is(:fullscreen, :-webkit-full-screen) .dialog-media {
+    flex: 1 1 auto;
+    width: 100%;
+    height: 100vh !important;
+    max-height: none !important;
+    aspect-ratio: auto;
+    background: #000;
+}
+.dialog-media-shell:is(:fullscreen, :-webkit-full-screen) .dialog-media :is(img, video, .trailer-stage) {
+    height: calc(100% - var(--fs-bar));
+}
+.dialog-media-shell:is(:fullscreen, :-webkit-full-screen) .dialog-media :is(img, video) {
+    width: 100%;
+    object-fit: contain;
+}
+/* In full screen a click on the picture does nothing (outside it opens the cinema view). */
+.dialog-media-shell:is(:fullscreen, :-webkit-full-screen) .dialog-media img[data-media-slide] {
+    cursor: default;
+}
+.dialog-media-shell:is(:fullscreen, :-webkit-full-screen) .media-tool {
+    color: rgba(255,255,255,0.78);
+}
+.dialog-media-shell:is(:fullscreen, :-webkit-full-screen) .media-tool:is(:hover, :focus-visible) {
+    color: #fff;
+    background: rgba(255,255,255,0.1);
+}
+
+/* Cinema view stage. */
+.image-lightbox .lightbox-stage:is(:fullscreen, :-webkit-full-screen) {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 100vw;
+    height: 100vh;
+    padding-bottom: var(--fs-bar);
+    background: #000;
+}
+.image-lightbox .lightbox-stage:is(:fullscreen, :-webkit-full-screen) :is(.lightbox-image, .lightbox-video, .lightbox-youtube) {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: calc(100vh - var(--fs-bar)) !important;
+    max-height: calc(100vh - var(--fs-bar)) !important;
+    object-fit: contain;
+    cursor: default;
+}
+.image-lightbox .lightbox-stage:is(:fullscreen, :-webkit-full-screen) > video {
+    background: #000;
+}
+
+/* The bar under the media, tinted with the zone colour. */
+:is(.dialog-media-shell, .image-lightbox .lightbox-stage):is(:fullscreen, :-webkit-full-screen) .fs-controls {
+    position: absolute;
+    inset: auto 0 0 0;
+    z-index: 7;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    height: var(--fs-bar);
+    padding: 0 0.6rem;
+    border-radius: 0;
+    border-top: 1px solid var(--media-line);
+    background: var(--media-bg);
+    transition: opacity 0.2s;
+}
+
+/* The page keeps a stable scrollbar gutter, and the full-screen layer leaves
+   that strip empty on the right; drop it while something is full screen. */
+html:has(:fullscreen) {
+    scrollbar-gutter: auto;
+}

@@ -107,6 +107,11 @@ for (const file of pages) {
 }
 console.log('Minified assets are linked from every page.');
 
+execFileSync(process.execPath, [path.join(__dirname, 'build-share-pages.js')], {
+  cwd: root,
+  stdio: 'inherit'
+});
+
 execFileSync(process.execPath, [path.join(__dirname, 'build-sitemap.js')], {
   cwd: root,
   stdio: 'inherit'

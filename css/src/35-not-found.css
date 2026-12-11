@@ -1,0 +1,26 @@
+/* ---------- 404: a "game over" screen with search and the latest projects ---------- */
+.not-found {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+}
+.not-found-code {
+    margin: 0;
+    font-size: clamp(4.5rem, 3rem + 8vw, 8rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    background: linear-gradient(135deg, var(--zone-game), var(--zone-code) 45%, var(--zone-art) 75%, var(--zone-audio));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.not-found h1 {
+    margin-top: 0.4rem;
+}
+.not-found-search {
+    margin: 0.4rem 0 1.4rem;
+}
+.not-found + .latest {
+    margin-top: 2.5rem;
+}
