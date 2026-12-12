@@ -1,0 +1,314 @@
+/* ---------- Modern motion ----------
+   Decoration only. Browsers without a feature skip it and the page looks as
+   before; reduced motion turns all of it off. */
+
+/* Sections and cards rise in as they scroll into view. Elements already on
+   screen when the page opens are past their entry range, so they show at once. */
+@keyframes scrollReveal {
+    from {
+        opacity: 0;
+        translate: 0 1.25rem;
+    }
+}
+
+/* The header gains a shadow and a frosted look once the page scrolls. */
+@keyframes headerCompact {
+    to {
+        background: color-mix(in srgb, var(--header) 84%, transparent);
+        box-shadow: 0 6px 22px rgb(10 22 40 / 0.28);
+        backdrop-filter: blur(12px) saturate(1.3);
+    }
+}
+@keyframes barCompact {
+    to {
+        min-height: calc(var(--bar) - 0.6rem);
+    }
+}
+
+/* Reading progress on the project pages. */
+@keyframes readProgress {
+    to {
+        scale: 1 1;
+    }
+}
+
+/* Shown only where scroll timelines work (below). */
+.case-progress {
+    display: none;
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 60;
+    height: 3px;
+    background: var(--zone-accent);
+    transform-origin: 0 50%;
+    scale: 0 1;
+    pointer-events: none;
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        main > section:not(.intro, .case-study),
+        :is(.card, .games .game, .audio-card, .gallery > li, .latest-item, .tools-used li, .case-section, .case-gallery li) {
+            animation: scrollReveal linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 35%;
+        }
+        /* Inside the sheet the cards sit in their own scroller: keep them still. */
+        dialog :is(.card, .games .game, .audio-card, .gallery > li) {
+            animation: none;
+        }
+
+        .site-header {
+            animation: headerCompact linear both;
+            animation-timeline: scroll(root);
+            animation-range: 0 8rem;
+        }
+        .site-header .bar {
+            animation: barCompact linear both;
+            animation-timeline: scroll(root);
+            animation-range: 0 8rem;
+        }
+
+        .case-progress {
+            display: block;
+            animation: readProgress linear both;
+            animation-timeline: scroll(root);
+        }
+    }
+}
+
+/* Cards: a soft light follows the pointer and the card tilts a little toward
+   it, like a game store shelf. main.js writes --mx/--my and --tilt-x/--tilt-y. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    :is(.card, .games .game, .audio-card, .gallery > li)::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        border-radius: inherit;
+        background: radial-gradient(20rem circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.18), transparent 45%);
+        opacity: 0;
+        transition: opacity 0.25s;
+        pointer-events: none;
+    }
+    :is(.card, .games .game, .audio-card, .gallery > li):hover::after {
+        opacity: 1;
+    }
+    :is(.card, .games .game, .audio-card, .gallery > li):hover {
+        transform: perspective(900px) rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg)) translateY(-3px) scale(1.02);
+    }
+    :root[data-theme="dark"] :is(.card, .games .game, .audio-card, .gallery > li)::after {
+        background: radial-gradient(20rem circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.1), transparent 45%);
+    }
+}
+
+/* Dialogs, pop-ups and the filter panel fade and rise in, and fade out. */
+@media (prefers-reduced-motion: no-preference) {
+    dialog {
+        transition: opacity 0.2s ease-out, translate 0.2s ease-out, overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+    }
+    dialog:not([open]) {
+        opacity: 0;
+        translate: 0 0.75rem;
+    }
+    @starting-style {
+        dialog[open] {
+            opacity: 0;
+            translate: 0 0.75rem;
+        }
+    }
+    dialog::backdrop {
+        transition: opacity 0.2s ease-out, overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+    }
+    dialog:not([open])::backdrop {
+        opacity: 0;
+    }
+    @starting-style {
+        dialog[open]::backdrop {
+            opacity: 0;
+        }
+    }
+
+    [popover] {
+        transition: opacity 0.18s ease-out, translate 0.18s ease-out, overlay 0.18s allow-discrete, display 0.18s allow-discrete;
+    }
+    [popover]:not(:popover-open) {
+        opacity: 0;
+        translate: 0 -0.4rem;
+    }
+    @starting-style {
+        [popover]:popover-open {
+            opacity: 0;
+            translate: 0 -0.4rem;
+        }
+    }
+
+    .filter-menu[open] > :not(summary) {
+        transition: opacity 0.18s ease-out, translate 0.18s ease-out;
+    }
+    @starting-style {
+        .filter-menu[open] > :not(summary) {
+            opacity: 0;
+            translate: 0 -0.4rem;
+        }
+    }
+}
+
+/* Theme switch: the new theme grows in a circle from the button (theme.js).
+   The header and sound bar join the same picture so the circle covers them too. */
+:root.theme-reveal :is(.site-header, .soundbar) {
+    view-transition-name: none;
+}
+:root.theme-reveal::view-transition-old(root),
+:root.theme-reveal::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+/* Home: a row of figures that count up when they come into view. */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 0.75rem;
+    margin: 0 0 2.5rem;
+    padding: 0;
+    list-style: none;
+}
+.stats li {
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    text-align: center;
+}
+.stats strong {
+    display: block;
+    color: var(--zone-accent-deep);
+    font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem);
+    font-weight: 900;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+.stats span {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+:root[data-theme="dark"] .stats strong {
+    color: var(--zone-accent);
+}
+@media (max-width: 40rem) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Paper has no scroll: print everything in place. */
+@media print {
+    * {
+        animation: none !important;
+    }
+    .case-progress {
+        display: none !important;
+    }
+}
+
+/* Card to sheet morph (main.js morphSheet). */
+::view-transition-group(project-cover) {
+    animation-duration: 0.34s;
+    animation-timing-function: cubic-bezier(.2, .8, .2, 1);
+}
+::view-transition-old(project-cover),
+::view-transition-new(project-cover) {
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Play in the browser inside the sheet (js/ui/play-stage.js): the game covers
+   the whole sheet, with a slim bar on top. */
+.play-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    background: var(--media-bg, #15171a);
+    border-radius: inherit;
+    overflow: hidden;
+}
+.play-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.55rem 0.9rem;
+    border-bottom: 1px solid var(--media-line, rgb(255 255 255 / 0.12));
+    color: #fff;
+}
+.play-title {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0;
+    font-size: 0.95rem;
+}
+.play-title .icon {
+    color: var(--card-accent, var(--zone-accent));
+}
+.play-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+.play-tools .button.ghost {
+    color: #fff;
+    border-color: rgb(255 255 255 / 0.28);
+    background: transparent;
+}
+.play-tools .button.ghost:hover {
+    background: rgb(255 255 255 / 0.1);
+}
+.play-frame-wrap {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    background: #000;
+}
+.play-frame-wrap iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #000;
+}
+/* A small hint while the build loads. */
+.play-hint {
+    position: absolute;
+    inset: auto 0 0.8rem;
+    margin: 0;
+    color: rgb(255 255 255 / 0.7);
+    font-size: 0.82rem;
+    text-align: center;
+    pointer-events: none;
+    transition: opacity 0.4s;
+}
+.play-stage.is-loaded .play-hint {
+    opacity: 0;
+    transition-delay: 4s;
+}
+.project-dialog.is-playing-game .dialog-scroll {
+    visibility: hidden;
+}
+
+/* Home hero: once the shader draws (js/ui/hero-shader.js), it replaces the
+   plain video, which keeps playing underneath as the shader's picture. */
+.intro-shader {
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+.intro.has-shader .intro-shader {
+    opacity: 1;
+}
+.intro.has-shader video.intro-reel {
+    opacity: 0;
+}

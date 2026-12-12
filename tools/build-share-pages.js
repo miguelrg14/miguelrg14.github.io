@@ -95,6 +95,19 @@ const linkIcon = { play: 'play', itch: 'itch', source: 'github', download: 'arro
 const tagText = (tag) => ({ 'c#': 'C#', 'c++': 'C++', net: '.NET', ai: 'AI', '2d': '2D', '3d': '3D', vfx: 'VFX', opengl: 'OpenGL', ui: 'UI' }[tag]
   || tag.replace(/\b\w/g, (c) => c.toUpperCase()));
 const indexable = (item) => item.folder === 'games' || item.folder === 'code';
+// Previous and next project in the same section, in the order of the data.
+function neighbours(item) {
+  const list = [...byId.values()].filter((other) => other.folder === item.folder);
+  const at = list.findIndex((other) => other.id === item.id);
+  if (list.length < 2 || at < 0) return [];
+  return [list[(at - 1 + list.length) % list.length], list[(at + 1) % list.length]];
+}
+// Prefetch section pages and prerender other project pages once the pointer
+// rests on a link, so the next page opens at once (Chromium; others ignore it).
+const speculation = JSON.stringify({
+  prerender: [{ where: { href_matches: '/p/*' }, eagerness: 'moderate' }],
+  prefetch: [{ where: { href_matches: '/*/index.html*' }, eagerness: 'moderate' }]
+});
 
 function page(item, image) {
   const open = `../../${item.folder}/index.html?open=${encodeURIComponent(item.id)}`;
@@ -123,7 +136,7 @@ function page(item, image) {
     keywords: (item.tags || []).join(', ') || undefined
   };
   return `<!DOCTYPE html>
-<html lang="en" data-page="case">
+<html lang="en" data-page="case" data-root="../../">
 <head>
     <script>
         (function () {
@@ -155,10 +168,12 @@ function page(item, image) {
     <link rel="preload" href="../../assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="${withV('css/style.min.css')}">
     <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
+    <script type="speculationrules">${speculation}</script>
 </head>
 <body data-zone="${zoneOf[item.folder] || 'code'}">
 ${sprite}
     <a class="skip" href="#main">Skip to content</a>
+    <div class="case-progress" aria-hidden="true"></div>
     <header class="site-header">
         <div class="bar">
             <a class="brand" href="../../index.html">Miguel<span>rg14</span></a>
@@ -172,6 +187,7 @@ ${sprite}
                 </ul>
             </nav>
             <div class="bar-actions">
+                <a class="header-share" href="../../share/index.html" aria-label="Share this portfolio" title="Share this portfolio"><svg class="icon" aria-hidden="true"><use href="#share"></use></svg></a>
                 <a class="button small" href="../../contact/index.html"><svg class="icon" aria-hidden="true"><use href="#mail"></use></svg>Contact</a>
             </div>
         </div>
@@ -201,6 +217,7 @@ ${sprite}
                 </aside>
             </div>
             ${pictures.length ? `<section class="case-gallery" aria-label="More pictures of ${esc(item.title)}"><ul>${pictures.map((src, i) => `<li><a href="${esc(local(src))}"><img src="${esc(local(src))}" alt="${esc(`${item.title}, picture ${i + 2}`)}" loading="lazy" decoding="async"></a></li>`).join('')}</ul></section>` : ''}
+            ${pager(item)}
         </article>
     </main>
 
@@ -209,9 +226,20 @@ ${sprite}
         <p class="footer-center"><a href="../../contact/index.html"><svg class="icon" aria-hidden="true"><use href="#mail"></use></svg>Contact</a></p>
         <p class="footer-source"><a href="https://github.com/miguelrg14/miguelrg14.github.io"><svg class="icon" aria-hidden="true"><use href="#github"></use></svg>Source of this site</a></p>
     </footer>
+    <script src="${withV('data/thumbs.min.js')}"></script>
+    <script src="${withV('data/projects.min.js')}"></script>
+    <script src="${withV('data/audio.min.js')}"></script>
+    <script src="${withV('js/case.min.js')}"></script>
 </body>
 </html>
 `;
+}
+
+function pager(item) {
+  const [prev, next] = neighbours(item);
+  if (!prev) return '';
+  const link = (other, label, cls) => `<a class="case-pager-link ${cls}" href="../${encodeURIComponent(other.id)}/"><span class="case-pager-label">${label}</span><span class="case-pager-title">${esc(other.title)}</span></a>`;
+  return `<nav class="case-pager" aria-label="More ${esc((sectionName[item.folder] || 'work').toLowerCase())}">${link(prev, 'Previous', 'prev')}${link(next, 'Next', 'next')}</nav>`;
 }
 
 // ---------- JSON-LD in the section pages ----------

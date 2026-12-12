@@ -14,6 +14,7 @@ const pages = [
 const assets = [
   'css/style.css',
   'js/main.js',
+  'js/case.js',
   'js/router.js',
   'js/pages.js',
   'data/audio.js',
@@ -40,6 +41,11 @@ const watched = [
   'js/ui/clipboard.js',
   'js/ui/contact.js',
   'js/ui/hero-reel.js',
+  'js/ui/category-bar.js',
+  'js/ui/card-glow.js',
+  'js/ui/stats.js',
+  'js/ui/play-stage.js',
+  'js/ui/nav-menu.js',
   'js/data/auto-feed.js',
   'js/config.js'
 ];
@@ -84,9 +90,9 @@ for (const asset of assets) {
     fs.writeFileSync(output, minified);
     continue;
   }
-  // main.js now imports the shared UI modules. Bundle them into the same
-  // classic script so file:// keeps working without type="module".
-  const bundles = asset === 'js/main.js' ? ['--bundle', '--format=iife'] : [];
+  // main.js (and case.js for the project pages) import the shared UI modules.
+  // Bundle them into one classic script so file:// keeps working without type="module".
+  const bundles = asset === 'js/main.js' || asset === 'js/case.js' ? ['--bundle', '--format=iife'] : [];
   execFileSync('npx', ['--yes', 'esbuild', source, ...bundles, '--minify', '--target=es2020', `--outfile=${output}`], {
     cwd: root,
     stdio: 'inherit',

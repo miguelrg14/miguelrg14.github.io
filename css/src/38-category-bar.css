@@ -98,3 +98,10 @@ main:has(.filter-sheet[data-full-status-idle="true"][data-search-query=""]) .is-
         scroll-snap-align: start;
     }
 }
+
+/* The card lists are drawn by JS. Until then the page is short and the footer
+   shows on the first screen, then jumps away: a layout shift. Reserve one
+   screen so the footer starts below the fold. */
+main:has(> [data-code], > [data-group-filter]) {
+    min-height: 100vh;
+}

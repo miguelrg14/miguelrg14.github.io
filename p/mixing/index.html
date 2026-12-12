@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-page="case">
+<html lang="en" data-page="case" data-root="../../">
 <head>
     <script>
         (function () {
@@ -32,6 +32,7 @@
     <link rel="preload" href="../../assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../css/style.min.css?v=20261127b297">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Mixing and DJing","description":"I shape sounds with reverb, delay, EQ and other plugins, and I check mixes on a spectrum analyser. DJing is a personal hobby that grew out of the same curiosity.","url":"https://miguelrg14.github.io/p/mixing/","image":"https://miguelrg14.github.io/p/mixing/og.jpg","author":{"@type":"Person","name":"Miguel Rodríguez Gallego","url":"https://miguelrg14.github.io/"}}</script>
+    <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/p/*"},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*/index.html*"},"eagerness":"moderate"}]}</script>
 </head>
 <body data-zone="audio">
 <svg xmlns="http://www.w3.org/2000/svg" data-icon-sprite aria-hidden="true">
@@ -124,6 +125,7 @@
 <symbol id="git" viewBox="0 0 24 24"><path d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z"/></symbol>
 </svg>
     <a class="skip" href="#main">Skip to content</a>
+    <div class="case-progress" aria-hidden="true"></div>
     <header class="site-header">
         <div class="bar">
             <a class="brand" href="../../index.html">Miguel<span>rg14</span></a>
@@ -137,6 +139,7 @@
                 </ul>
             </nav>
             <div class="bar-actions">
+                <a class="header-share" href="../../share/index.html" aria-label="Share this portfolio" title="Share this portfolio"><svg class="icon" aria-hidden="true"><use href="#share"></use></svg></a>
                 <a class="button small" href="../../contact/index.html"><svg class="icon" aria-hidden="true"><use href="#mail"></use></svg>Contact</a>
             </div>
         </div>
@@ -159,6 +162,7 @@
                     <a class="button" href="../../music/index.html?open=mixing"><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg>Open in the portfolio</a>
                 </aside>
             </div>
+            <nav class="case-pager" aria-label="More audio"><a class="case-pager-link prev" href="../ivers-audio/"><span class="case-pager-label">Previous</span><span class="case-pager-title">Iver's Tales</span></a><a class="case-pager-link next" href="../moving-on/"><span class="case-pager-label">Next</span><span class="case-pager-title">Moving on</span></a></nav>
         </article>
     </main>
 
@@ -167,5 +171,9 @@
         <p class="footer-center"><a href="../../contact/index.html"><svg class="icon" aria-hidden="true"><use href="#mail"></use></svg>Contact</a></p>
         <p class="footer-source"><a href="https://github.com/miguelrg14/miguelrg14.github.io"><svg class="icon" aria-hidden="true"><use href="#github"></use></svg>Source of this site</a></p>
     </footer>
+    <script src="../../data/thumbs.min.js?v=20261127b297"></script>
+    <script src="../../data/projects.min.js?v=20261127b297"></script>
+    <script src="../../data/audio.min.js?v=20261127b297"></script>
+    <script src="../../js/case.min.js?v=20261127b297"></script>
 </body>
 </html>

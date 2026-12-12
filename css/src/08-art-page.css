@@ -385,6 +385,9 @@
     margin: auto;
     width: min(100%, (100dvh - 7rem) * 16 / 9);
     height: auto;
+    /* Never taller than the stage: the player's own controls (play bar and
+       full-screen button) sit at its bottom and must not slip under the bar. */
+    max-height: 100%;
     aspect-ratio: 16 / 9;
     border: 0;
     background: #000;

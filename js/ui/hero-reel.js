@@ -2,6 +2,8 @@
 // intro, so the first screen already shows the work. A small label names the
 // clip and opens its project. Skipped for reduced motion, data saving and small
 // screens; it only plays while Home is visible and the hero is on screen.
+import { createHeroShader } from "./hero-shader.js";
+
 export function createHeroReel({ clips, reducedMotion, saveData, motionQuery }) {
     if (!clips.length) return;
     document.querySelectorAll(".intro").forEach((intro) => {
@@ -20,10 +22,16 @@ export function createHeroReel({ clips, reducedMotion, saveData, motionQuery }) 
         label.innerHTML = '<span class="intro-reel-dot" aria-hidden="true"></span><span class="intro-reel-title"></span><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg>';
 
         let index = 0;
+        // No src until Home is first shown, so other pages never download the clip.
+        let started = false;
+        const load = () => {
+            const src = clips[index].src;
+            if (reel.getAttribute("src") !== src) reel.src = src;
+        };
         const show = (next) => {
             index = (next + clips.length) % clips.length;
             const clip = clips[index];
-            reel.src = clip.src;
+            if (started) load();
             label.href = clip.href;
             label.querySelector(".intro-reel-title").textContent = clip.title;
             label.setAttribute("aria-label", `Open ${clip.title}`);
@@ -39,11 +47,17 @@ export function createHeroReel({ clips, reducedMotion, saveData, motionQuery }) 
         intro.classList.add("has-reel");
         intro.prepend(reel);
         intro.append(label);
+        // Draw the clip through the water shader where WebGL works.
+        createHeroShader(reel, intro);
 
         let onScreen = true;
         const sync = () => {
             const shown = onScreen && !intro.closest("main[hidden]") && !document.hidden && !reducedMotion();
-            if (shown) reel.play().catch(() => {});
+            if (shown) {
+                started = true;
+                load();
+                reel.play().catch(() => {});
+            }
             else reel.pause();
         };
         if ("IntersectionObserver" in window) {

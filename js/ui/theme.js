@@ -22,22 +22,43 @@ export function createThemeToggle(bar) {
         themeToggle.setAttribute("aria-label", label);
         themeToggle.title = label;
     };
-    const applyTheme = (theme) => {
+    // origin: the point the new theme grows from (the button), or none for a
+    // plain cross-fade when the system theme changes.
+    const applyTheme = (theme, origin) => {
+        const root = document.documentElement;
         const apply = () => {
-            document.documentElement.dataset.theme = theme;
+            root.dataset.theme = theme;
             syncThemeToggle();
         };
-        // A soft cross-fade where the browser supports it.
-        if (document.startViewTransition && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-            document.startViewTransition(apply);
-        } else {
+        if (!document.startViewTransition || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
             apply();
+            return;
         }
+        if (!origin) {
+            document.startViewTransition(apply);
+            return;
+        }
+        // The new theme grows as a circle from the button over the whole window.
+        root.classList.add("theme-reveal");
+        const transition = document.startViewTransition(apply);
+        const { x, y } = origin;
+        const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        transition.ready.then(() => {
+            root.animate({
+                clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`]
+            }, {
+                duration: 480,
+                easing: "cubic-bezier(.4, 0, .2, 1)",
+                pseudoElement: "::view-transition-new(root)"
+            });
+        }).catch(() => {});
+        transition.finished.finally(() => root.classList.remove("theme-reveal"));
     };
     themeToggle.addEventListener("click", () => {
         const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
         try { localStorage.setItem(THEME_KEY, next); } catch { /* private mode */ }
-        applyTheme(next);
+        const box = themeToggle.getBoundingClientRect();
+        applyTheme(next, { x: box.left + box.width / 2, y: box.top + box.height / 2 });
     });
     window.matchMedia?.("(prefers-color-scheme: dark)").addEventListener?.("change", (event) => {
         let saved = null;

@@ -17,6 +17,10 @@ import { createClipboard } from "./ui/clipboard.js";
 import { initContact } from "./ui/contact.js";
 import { createHeroReel } from "./ui/hero-reel.js";
 import { createCategoryBars } from "./ui/category-bar.js";
+import { createCardGlow } from "./ui/card-glow.js";
+import { createStats } from "./ui/stats.js";
+import { createPlayStage } from "./ui/play-stage.js";
+import { createNavMenu } from "./ui/nav-menu.js";
 
 // Presentation-only factories have no injected dependencies. They are created
 // here so the rest of main.js only orchestrates state and events.
@@ -34,59 +38,8 @@ const root = document.documentElement.dataset.root || "";
 // when the router swaps the visible page without reloading the document.
 const siteBase = new URL(window.__siteBase || root || ".", location.href);
 
-// Compact header: a menu button replaces the inline nav on very small screens.
 const siteHeader = document.querySelector(".site-header");
-const siteNav = document.querySelector(".site-nav");
-if (siteHeader && siteNav) {
-    siteNav.id = "site-menu";
-    const navToggle = document.createElement("button");
-    navToggle.type = "button";
-    navToggle.className = "nav-toggle";
-    navToggle.setAttribute("aria-label", "Open menu");
-    navToggle.title = "Open menu";
-    navToggle.setAttribute("aria-expanded", "false");
-    navToggle.setAttribute("aria-controls", "site-menu");
-    navToggle.innerHTML = "<span></span><span></span><span></span>";
-    siteHeader.querySelector(".bar")?.append(navToggle);
-
-    // On phones the share icon leaves the crowded bar and joins the menu.
-    const shareItem = document.createElement("li");
-    shareItem.className = "nav-mobile-only";
-    const shareLink = document.createElement("a");
-    shareLink.dataset.siteHref = "share/index.html";
-    shareLink.href = new URL("share/index.html", window.__siteBase || location.href).href;
-    shareLink.textContent = "Share";
-    shareItem.append(shareLink);
-    siteNav.querySelector("ul")?.append(shareItem);
-
-    const setMenu = (open) => {
-        siteHeader.classList.toggle("nav-open", open);
-        navToggle.setAttribute("aria-expanded", String(open));
-        navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-        navToggle.title = open ? "Close menu" : "Open menu";
-    };
-    navToggle.addEventListener("click", () => {
-        const open = !siteHeader.classList.contains("nav-open");
-        setMenu(open);
-        if (open) siteNav.querySelector("a")?.focus({ preventScroll: true });
-    });
-    siteNav.addEventListener("click", (event) => {
-        if (event.target.closest("a")) setMenu(false);
-    });
-    document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && siteHeader.classList.contains("nav-open")) {
-            setMenu(false);
-            navToggle.focus({ preventScroll: true });
-        }
-    });
-    document.addEventListener("click", (event) => {
-        if (siteHeader.classList.contains("nav-open") && !siteHeader.contains(event.target)) setMenu(false);
-    });
-    const navMedia = window.matchMedia?.("(min-width: 36.51rem)");
-    const closeNavOnWide = (event) => { if (event.matches) setMenu(false); };
-    if (navMedia?.addEventListener) navMedia.addEventListener("change", closeNavOnWide);
-    else navMedia?.addListener?.(closeNavOnWide);
-}
+createNavMenu({ siteBase: window.__siteBase || location.href });
 
 // A quiet back-to-top control, shown only after the reader has moved down.
 const toTop = document.createElement("button");
@@ -1237,7 +1190,8 @@ function actions(p) {
     const items = orderedLinks(p).map((link) => {
         const icon = `<svg class="icon" aria-hidden="true"><use href="#${linkIcons[link.kind] || "arrow"}"></use></svg>`;
         const suffix = linkTargetSuffix(link.url);
-        return `<li><a class="button ghost" href="${esc(link.url)}"${linkTargetAttrs(link.url)} title="${esc(link.label + suffix)}" aria-label="${esc(link.label + " (" + p.title + ")" + suffix)}">${icon}<span class="dialog-link-label">${esc(link.label)}</span></a></li>`;
+        const inline = link.kind === "play" ? ` data-play-inline="${esc(p.title)}"` : "";
+        return `<li><a class="button ghost" href="${esc(link.url)}"${linkTargetAttrs(link.url)}${inline} title="${esc(link.label + suffix)}" aria-label="${esc(link.label + " (" + p.title + ")" + suffix)}">${icon}<span class="dialog-link-label">${esc(link.label)}</span></a></li>`;
     });
     return `<ul class="actions">${items.join("")}</ul>`;
 }
@@ -2818,11 +2772,7 @@ function setMedia(box, index, manual = false) {
         btn.setAttribute("aria-pressed", String(on));
         if (on) btn.scrollIntoView?.({ block: "nearest", inline: "nearest" });
     });
-    const cinemaBtn = shell?.querySelector("[data-media-cinema]");
-    if (cinemaBtn) {
-        const req = shell?.requestFullscreen || shell?.webkitRequestFullscreen;
-        cinemaBtn.hidden = !req;
-    }
+    if (shell) syncCinemaButtons();
     if (active.tagName === "IMG") {
         const src = active.currentSrc || active.src;
         if (src) {
@@ -3051,8 +3001,7 @@ function renderImage() {
         barTitle.textContent = name ? (name + " - " + kind) : kind;
         barTitle.title = barTitle.textContent;
     }
-    const fullBtn = imageDialog.querySelector("[data-image-fullscreen]");
-    if (fullBtn) fullBtn.hidden = !(imageDialog.requestFullscreen || imageDialog.webkitRequestFullscreen);
+    syncImageFullscreen();
     const noun = isVideo ? "video" : "image";
     imageDialog.querySelectorAll("[data-image-step]").forEach((button) => {
         const label = `${button.dataset.imageStep === "-1" ? "Previous" : "Next"} ${noun}`;
@@ -3143,11 +3092,19 @@ imageDialog.addEventListener("click", (event) => {
     if (document.fullscreenElement || document.webkitFullscreenElement) return;
     if (event.target.closest("[data-image-close]")) imageDialog.close();
 });
+// A YouTube trailer has its own full-screen button. Ours would sit under it:
+// leaving YouTube's full screen then lands in ours, which feels stuck. So on a
+// trailer only YouTube's button is offered (ours stays only to leave it).
+function isTrailerSlide(slide) {
+    return slide?.dataset?.mediaKind === "youtube";
+}
 function syncImageFullscreen() {
     const btn = imageDialog.querySelector("[data-image-fullscreen]");
     if (!btn) return;
     const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
     const on = !!fsEl && imageDialog.contains(fsEl);
+    const canFull = !!(imageDialog.requestFullscreen || imageDialog.webkitRequestFullscreen);
+    btn.hidden = !canFull || (isTrailerSlide(imageSlides[imageIndex]) && !on);
     btn.setAttribute("aria-pressed", String(on));
     btn.setAttribute("aria-label", on ? "Exit full screen" : "Full screen");
     btn.title = on ? "Exit full screen" : "Full screen";
@@ -3157,15 +3114,29 @@ function syncCinemaButtons() {
     document.querySelectorAll("[data-media-cinema]").forEach((btn) => {
         const shell = btn.closest(".dialog-media-shell");
         const on = !!fsEl && fsEl === shell;
+        const active = shell?.querySelector("[data-media-slide]:not([hidden])");
+        const canFull = !!(shell?.requestFullscreen || shell?.webkitRequestFullscreen);
+        btn.hidden = !canFull || (isTrailerSlide(active) && !on);
         btn.setAttribute("aria-pressed", String(on));
         btn.setAttribute("aria-label", on ? "Exit full screen" : "Full screen");
         btn.title = on ? "Exit full screen" : "Full screen";
     });
 }
+// The element that was full screen before the latest change.
+let lastFullscreen = null;
 function onFullscreenChange(){
     syncImageFullscreen();
     syncCinemaButtons();
     const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    // Leaving YouTube's full screen while ours was under it leaves both, so one
+    // click on YouTube's button always brings the page back.
+    const leftTrailer = lastFullscreen?.matches?.(".trailer-frame, .lightbox-youtube");
+    lastFullscreen = fsEl || null;
+    if (leftTrailer && fsEl?.matches?.(".dialog-media-shell, .lightbox-stage")) {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exit) Promise.resolve(exit.call(document)).catch(() => {});
+        return;
+    }
     if (fsEl) {
         // Automatic slide changes are distracting in fullscreen/cinema mode.
         if (auto.box && !auto.paused) pauseAuto();
@@ -3381,6 +3352,10 @@ const finePointer = window.matchMedia?.("(hover: hover) and (pointer: fine)");
 const dataQuery = window.matchMedia?.("(prefers-reduced-data: reduce)");
 const saveData = () => !!dataQuery?.matches || navigator.connection?.saveData === true;
 const canPreview = () => !REDUCED_MOTION && !saveData() && (finePointer?.matches ?? true);
+
+// Home figures and the pointer light on cards.
+createStats({ projects: window.PROJECTS || [], reducedMotion: () => REDUCED_MOTION });
+createCardGlow({ reducedMotion: () => REDUCED_MOTION });
 
 // Every project with a gameplay clip joins the hero reel, games first.
 createHeroReel({
@@ -3674,7 +3649,19 @@ let dialogIndex = 0;
 let urlOpenTrigger = null;
 let suppressCloseFocus = false;
 
+// Play in the browser inside the sheet (js/ui/play-stage.js).
+const playStage = createPlayStage({
+    dialog: projectDialog,
+    esc,
+    onOpen: () => {
+        stopAuto();
+        projectDialog.querySelectorAll("[data-media-carousel] video").forEach((video) => video.pause());
+        projectDialog.querySelectorAll("[data-media-carousel] .trailer-stage.has-started").forEach(resetTrailer);
+    }
+});
+
 const renderProject = (index, mediaIndex = 0) => {
+    playStage.close();
     stopAuto();
     const p = projectsById.get(dialogOrder[index]);
     if (!p) return;
@@ -3901,7 +3888,7 @@ projectDialog.addEventListener("click", async (event) => {
         }
         return;
     }
-    if (event.target === projectDialog) projectDialog.close();
+    if (event.target === projectDialog) closeSheet();
     const arrow = event.target.closest("[data-dialog-step]");
     if (arrow) stepProject(Number(arrow.dataset.dialogStep));
 });
@@ -3926,7 +3913,7 @@ projectDialog.addEventListener("play", (event) => {
     if (auto.paused || !auto.frame) resumeAuto();
 }, true);
 projectDialog.addEventListener("keydown", (event) => {
-    if (imageDialog.open) return; // image lightbox owns arrow keys
+    if (imageDialog.open || playStage.isOpen()) return; // image lightbox owns arrow keys
     if (event.target instanceof Element && event.target.closest("input, textarea, select, video, audio, [contenteditable]")) return;
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
         const step = event.key === "ArrowLeft" ? -1 : 1;
@@ -3978,8 +3965,63 @@ projectDialog.addEventListener("close", () => {
     }, 0);
 });
 
+// Card to sheet: the card's picture grows into the sheet's media, and on a
+// user close it shrinks back into its card (View Transitions). Programmatic
+// closes stay instant, because code after them expects the sheet shut at once.
+const MORPH_NAME = "project-cover";
+function morphCover(card) {
+    if (!document.startViewTransition || REDUCED_MOTION || document.hidden || !card) return null;
+    const cover = card.matches?.(".audio-art") ? card : card.querySelector(".media, .audio-art, .featured-media, figure");
+    if (!cover || cover.closest("main[hidden], dialog")) return null;
+    const box = cover.getBoundingClientRect();
+    const onScreen = box.width > 0 && box.bottom > 0 && box.top < innerHeight && box.right > 0 && box.left < innerWidth;
+    return onScreen ? cover : null;
+}
+function morphSheet(cover, update, opening) {
+    const shell = () => projectDialog.querySelector(".dialog-media-shell") || projectDialog.querySelector(".dialog-media");
+    const from = opening ? cover : shell();
+    if (!from) {
+        update();
+        return;
+    }
+    from.style.viewTransitionName = MORPH_NAME;
+    const transition = document.startViewTransition(() => {
+        from.style.viewTransitionName = "";
+        update();
+        const to = opening ? shell() : cover;
+        if (to) to.style.viewTransitionName = MORPH_NAME;
+    });
+    transition.ready.catch(() => {});
+    transition.finished.finally(() => {
+        cover.style.viewTransitionName = "";
+        const media = shell();
+        if (media) media.style.viewTransitionName = "";
+    });
+}
+function closeSheet() {
+    if (!projectDialog.open) return;
+    const id = dialogOrder[dialogIndex];
+    const card = [...document.querySelectorAll("main:not([hidden]) [data-project]:not(.featured-banner)")]
+        .find((el) => el.dataset.project === id && el.getClientRects().length);
+    const cover = imageDialog.open || document.fullscreenElement ? null : morphCover(card);
+    if (cover) morphSheet(cover, () => projectDialog.close(), false);
+    else projectDialog.close();
+}
+// The close button, Escape and a click outside go through closeSheet.
+projectDialog.addEventListener("submit", (event) => {
+    if (!event.target.matches?.(".dialog-close-form")) return;
+    event.preventDefault();
+    closeSheet();
+});
+projectDialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeSheet();
+});
+
 // A link from the player can land on the exact item page and open its sheet.
-const openItemById = (id) => {
+// morph: only a click on a card animates it into the sheet. Deep links and
+// search results arrive during the page change, which has its own transition.
+const openItemById = (id, { morph = false } = {}) => {
     if (!id || !projectsById.has(id)) return false;
     // The Games banner repeats a grid card: open from the card so arrows walk the page's shelf.
     const opener = [...document.querySelectorAll("[data-project]:not(.featured-banner), [data-open-audio]")]
@@ -3996,13 +4038,19 @@ const openItemById = (id) => {
     }
     dialogOpener = opener;
     const mediaBox = opener.closest("[data-project], .audio-art")?.querySelector("[data-media-carousel]");
-    renderProject(index, mediaBox ? Number(mediaBox.dataset.mediaIndex || 0) : 0);
+    const wasOpen = projectDialog.open;
     opener.scrollIntoView({ block: "center" });
-    if (!projectDialog.open) {
-        stopAllPreviews();
-    projectDialog.showModal();
-        dialogScroll.scrollTop = 0;
-    }
+    const show = () => {
+        renderProject(index, mediaBox ? Number(mediaBox.dataset.mediaIndex || 0) : 0);
+        if (!projectDialog.open) {
+            stopAllPreviews();
+            projectDialog.showModal();
+            dialogScroll.scrollTop = 0;
+        }
+    };
+    const cover = wasOpen || !morph ? null : morphCover(opener);
+    if (cover) morphSheet(cover, show, true);
+    else show();
     requestAnimationFrame(() => {
         dialogScroll.scrollTop = 0;
         updateDialogScrollbar();
@@ -4170,7 +4218,7 @@ projectDialog.addEventListener("click", (event) => {
         const box = projectDialog.getBoundingClientRect();
         const inside = event.clientX >= box.left && event.clientX <= box.right
             && event.clientY >= box.top && event.clientY <= box.bottom;
-        if (!inside) projectDialog.close();
+        if (!inside) closeSheet();
         return;
     }
     const p = projectsById.get(dialogOrder[dialogIndex]);
@@ -4339,7 +4387,7 @@ document.addEventListener("click", (event) => {
     const opener = event.target.closest("[data-open-project], [data-project], [data-open-audio]");
     if (!opener || projectDialog.contains(opener)) return;
     const id = opener.dataset.openProject || opener.dataset.project || opener.dataset.openAudio;
-    openItemById(id);
+    openItemById(id, { morph: true });
 });
 
 // Clipboard helper shared by the contact form and the share page.

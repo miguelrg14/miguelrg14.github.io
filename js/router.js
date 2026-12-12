@@ -274,7 +274,12 @@
       if (activate(page, targetScroll)) after?.();
     };
     if (!document.startViewTransition || reducedMotion?.matches || document.hidden) run();
-    else document.startViewTransition(run);
+    else {
+      // A newer transition (or a closed tab) may skip this one; that is fine.
+      const transition = document.startViewTransition(run);
+      transition.ready.catch(() => {});
+      transition.finished.catch(() => {});
+    }
     return true;
   };
 
