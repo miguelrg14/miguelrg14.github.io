@@ -2,13 +2,13 @@
 // Regenerate with: node tools/build-pages.js
 window.SITE_PAGES = {
   "home": {
-    "title": "Miguel Rodríguez Gallego",
+    "title": "Miguel Rodríguez Gallego · Game Developer (Unity, C#)",
     "meta": [
       "<meta name=\"description\" content=\"Game developer from Vigo, Spain: games in Unity and C#, code, art and music.\">",
       "<meta name=\"theme-color\" content=\"#d6ebff\">",
       "<link rel=\"canonical\" href=\"https://miguelrg14.github.io/\">",
       "<meta property=\"og:type\" content=\"website\">",
-      "<meta property=\"og:title\" content=\"Miguel Rodríguez Gallego\">",
+      "<meta property=\"og:title\" content=\"Miguel Rodríguez Gallego · Game Developer (Unity, C#)\">",
       "<meta property=\"og:description\" content=\"Game developer from Vigo, Spain: games in Unity and C#, code, art and music.\">",
       "<meta property=\"og:url\" content=\"https://miguelrg14.github.io/\">",
       "<meta property=\"og:image\" content=\"https://miguelrg14.github.io/assets/img/og.jpg\">",
@@ -28,7 +28,7 @@ window.SITE_PAGES = {
       "<meta property=\"og:title\" content=\"Games | Miguel Rodríguez Gallego\">",
       "<meta property=\"og:description\" content=\"Games by Miguel Rodríguez Gallego: Z Battle Yard, Iver's Tales, Last Grounds, Horror Project and Rope Monster.\">",
       "<meta property=\"og:url\" content=\"https://miguelrg14.github.io/games/\">",
-      "<meta property=\"og:image\" content=\"https://miguelrg14.github.io/assets/img/og.jpg\">",
+      "<meta property=\"og:image\" content=\"https://miguelrg14.github.io/assets/img/og-games.jpg\">",
       "<meta property=\"og:image:width\" content=\"1200\">",
       "<meta property=\"og:image:height\" content=\"630\">",
       "<meta property=\"og:image:alt\" content=\"Miguel Rodríguez Gallego, game developer: games, code, art and music\">"
@@ -45,7 +45,7 @@ window.SITE_PAGES = {
       "<meta property=\"og:title\" content=\"Code | Miguel Rodríguez Gallego\">",
       "<meta property=\"og:description\" content=\"Repositories by Miguel Rodríguez Gallego: graphics, game AI, Unity and Unreal labs, C# and web.\">",
       "<meta property=\"og:url\" content=\"https://miguelrg14.github.io/code/\">",
-      "<meta property=\"og:image\" content=\"https://miguelrg14.github.io/assets/img/og.jpg\">",
+      "<meta property=\"og:image\" content=\"https://miguelrg14.github.io/assets/img/og-code.jpg\">",
       "<meta property=\"og:image:width\" content=\"1200\">",
       "<meta property=\"og:image:height\" content=\"630\">",
       "<meta property=\"og:image:alt\" content=\"Miguel Rodríguez Gallego, game developer: games, code, art and music\">"
@@ -62,7 +62,7 @@ window.SITE_PAGES = {
       "<meta property=\"og:title\" content=\"Art | Miguel Rodríguez Gallego\">",
       "<meta property=\"og:description\" content=\"Illustration, pixel art, 3D models and drawings by Miguel Rodríguez Gallego.\">",
       "<meta property=\"og:url\" content=\"https://miguelrg14.github.io/art/\">",
-      "<meta property=\"og:image\" content=\"https://miguelrg14.github.io/assets/img/og.jpg\">",
+      "<meta property=\"og:image\" content=\"https://miguelrg14.github.io/assets/img/og-art.jpg\">",
       "<meta property=\"og:image:width\" content=\"1200\">",
       "<meta property=\"og:image:height\" content=\"630\">",
       "<meta property=\"og:image:alt\" content=\"Miguel Rodríguez Gallego, game developer: games, code, art and music\">"
@@ -79,7 +79,7 @@ window.SITE_PAGES = {
       "<meta property=\"og:title\" content=\"Audio | Miguel Rodríguez Gallego\">",
       "<meta property=\"og:description\" content=\"Music, game sound and DJing by Miguel Rodríguez Gallego.\">",
       "<meta property=\"og:url\" content=\"https://miguelrg14.github.io/music/\">",
-      "<meta property=\"og:image\" content=\"https://miguelrg14.github.io/assets/img/og.jpg\">",
+      "<meta property=\"og:image\" content=\"https://miguelrg14.github.io/assets/img/og-music.jpg\">",
       "<meta property=\"og:image:width\" content=\"1200\">",
       "<meta property=\"og:image:height\" content=\"630\">",
       "<meta property=\"og:image:alt\" content=\"Miguel Rodríguez Gallego, game developer: games, code, art and music\">"

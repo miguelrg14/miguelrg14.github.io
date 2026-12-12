@@ -162,8 +162,13 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
     order: 5;
     margin-left: 0.35rem;
     font-size: var(--step--2, 0.75rem);
+    font-weight: 700;
     color: var(--header);
     white-space: nowrap;
+}
+/* In dark mode --header is near black and the tray a mid tint: use light text. */
+:root[data-theme="dark"] .filter-bar .filter-result {
+    color: rgb(255 255 255 / 0.86);
 }
 
 .filter-bar .filter-result[hidden] {

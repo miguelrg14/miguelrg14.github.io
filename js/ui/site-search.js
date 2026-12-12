@@ -3,7 +3,9 @@
 // the router handles them like any other navigation and ?open= shows the sheet.
 
 const PAGES = [
-    { title: "Home", meta: "Page", path: "index.html", words: "start about me tools" },
+    { title: "Home", meta: "Page", path: "index.html", words: "start tools" },
+    // The About text on Home: name, places, studies and events.
+    { title: "About me", meta: "Home", path: "index.html#about", words: "about me miguel rodriguez gallego vigo spain galicia studies esne oviedo udit madrid thesis internship esdac cometcon gijon ps talents match in games producer languages spanish galician english" },
     { title: "Games", meta: "Page", path: "games/index.html", words: "play unity" },
     { title: "Code", meta: "Page", path: "code/index.html", words: "github source engine" },
     { title: "Art", meta: "Page", path: "art/index.html", words: "illustration drawing 3d models pixel" },

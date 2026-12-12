@@ -327,6 +327,10 @@ body.home main {
     font-weight: 600;
     text-decoration: none;
 }
+/* The dark footer takes the page tint: the fixed navy would vanish there. */
+:root[data-theme="dark"] .site-footer .footer-share {
+    color: inherit;
+}
 
 /* Back to top: appears quietly once the page has been scrolled. */
 .to-top {

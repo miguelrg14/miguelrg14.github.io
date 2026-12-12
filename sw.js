@@ -23,6 +23,7 @@ const CORE = [
     `css/style.min.css?v=${VERSION}`,
     `js/router.min.js?v=${VERSION}`,
     `js/main.min.js?v=${VERSION}`,
+    `js/case.min.js?v=${VERSION}`,
     `js/pages.min.js?v=${VERSION}`,
     `data/projects.min.js?v=${VERSION}`,
     `data/project-media.min.js?v=${VERSION}`,
@@ -51,6 +52,9 @@ self.addEventListener("activate", (event) => {
     );
 });
 
+// Written by tools/build-share-pages.js: project id -> its section folder.
+const PROJECT_SECTIONS = {"z-battle-yard":"games","ivers-tales":"games","horror-project":"games","rope-monster":"games","last-grounds":"games","sticky-fabric":"code","3d-renderer":"code","u-shaders-vfx":"code","ai-cookbook":"code","unity-lab":"code","ue-lab":"code","ecs-engine":"code","genesis-engine":"code","csharp-fundamentals":"code","winforms-games":"code","csharp-networking":"code","web-fundamentals":"code","moving-on":"music","synthwave":"music","rope-audio":"music","horror-audio":"music","ivers-audio":"music","mixing":"music","art-cowboy-digital":"art","art-explorer":"art","art-cowboy-drawing":"art","art-hospital-pixel-art":"art","art-zombie-game":"art","art-alcatraz-1":"art","art-alcatraz-2":"art"};
+
 const isPicture = (url) => /\.(webp|png|jpe?g|svg|gif|avif)$/i.test(url.pathname);
 const isStream = (request, url) => request.headers.has("range") || /\.(mp4|webm|mp3|ogg|wav)$/i.test(url.pathname);
 
@@ -69,6 +73,10 @@ async function networkFirst(request) {
     } catch (error) {
         const cached = await cache.match(request, { ignoreSearch: true });
         if (cached) return cached;
+        // A project page never opened: show the same project in its section.
+        const page = new URL(request.url).pathname.slice(scope.pathname.length).match(/^p\/([^/]+)\/?(?:index\.html)?$/);
+        const folder = page && PROJECT_SECTIONS[page[1]];
+        if (folder) return Response.redirect(new URL(`${folder}/?open=${encodeURIComponent(page[1])}`, scope).href, 302);
         // Offline on a page never seen: the home page can still route there.
         const home = await cache.match(new URL("", scope).href);
         if (home) return home;

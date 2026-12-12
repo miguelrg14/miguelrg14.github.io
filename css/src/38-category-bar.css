@@ -105,3 +105,36 @@ main:has(.filter-sheet[data-full-status-idle="true"][data-search-query=""]) .is-
 main:has(> [data-code], > [data-group-filter]) {
     min-height: 100vh;
 }
+
+/* Code on phones: 17 full-width cards made a very long page. Two compact
+   columns: picture, title, one meta line and the tool icons only. */
+@media (max-width: 40rem) {
+    main :is([data-code].flat, [data-code] .flat, [data-code] .group .cards) {
+        --shelf-card: 9rem;
+        --shelf-max: 1fr;
+        gap: 0.7rem;
+    }
+    main [data-code] .card h3 {
+        font-size: 0.92rem;
+    }
+    main [data-code] .card .card-meta-line {
+        font-size: 0.72rem;
+    }
+    main [data-code] .card .tag-strip :is(li:has(> .tag-text-button), .tag-overflow-item) {
+        display: none;
+    }
+    main [data-code] .card .tag-strip {
+        gap: 0.3rem;
+    }
+    main [data-code] .card .tag-icon-button {
+        width: 1.9rem;
+        height: 1.9rem;
+    }
+}
+@media (max-width: 40rem) {
+    /* The badge reads just "Play" in the small cards. */
+    main [data-code] [data-playable] > .card-media::after {
+        content: "Play";
+        font-size: 0.68rem;
+    }
+}

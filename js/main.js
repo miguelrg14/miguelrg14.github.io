@@ -334,6 +334,8 @@ const featuredSrcSet = (path) => {
 };
 // One column under 40rem, two up to 64rem, then three or four (about 300 px).
 const CARD_SIZES = "(max-width: 40rem) 92vw, (max-width: 64rem) 46vw, 320px";
+// Code shows two columns on phones (38-category-bar.css): half the width.
+const CODE_CARD_SIZES = "(max-width: 64rem) 46vw, 320px";
 
 // A track can open its own page and detail sheet from the player.
 const itemPage = (item) => {
@@ -1046,7 +1048,10 @@ function trailerItems(p, poster = "") {
         const video = youtubeInfo(link.url);
         if (!video || seen.has(video.id)) return null;
         seen.add(video.id);
-        return { kind: "youtube", ...video, poster: video.thumb, cover: poster, alt: link.label || `Trailer of ${p.title}` };
+        // link.frame picks another frame of the video (YouTube keeps 1-3) when
+        // two trailers share the same uploaded cover.
+        const thumb = link.frame ? `https://i.ytimg.com/vi/${encodeURIComponent(video.id)}/maxres${Number(link.frame)}.jpg` : video.thumb;
+        return { kind: "youtube", ...video, thumb, poster: thumb, cover: poster, alt: link.label || `Trailer of ${p.title}` };
     }).filter(Boolean);
 }
 
@@ -1065,6 +1070,13 @@ function mediaItems(p, dialog = false) {
         const src = asset(item.src);
         if (items.some((existing) => existing.src === src)) continue;
         items.push({ kind: "image", src, alt: item.alt || `Another view of ${p.title}` });
+    }
+    // Photos and clips from events go after the project's own pictures.
+    const moments = (p.moments || []).filter((m) => m.src && (dialog || m.kind !== "video"));
+    for (const m of moments) {
+        items.push(m.kind === "video"
+            ? { kind: "video", src: asset(m.src), poster: m.poster ? asset(m.poster) : poster, alt: m.alt || `Video of ${p.title}` }
+            : { kind: "image", src: asset(m.src), alt: m.alt || `Another view of ${p.title}` });
     }
     // Cards stay a single static cover; trailers and videos live only in the sheet.
     return dialog ? [...trailerItems(p, poster), ...items] : items;
@@ -1363,11 +1375,21 @@ document.querySelectorAll("[data-games]").forEach((box) => {
             ${metaText ? `<p class="featured-meta">${esc(metaText)}</p>` : ""}
             <p class="featured-summary">${esc(p.summary || "")}</p>
             <div class="featured-actions">
-                ${play ? `<a class="button" href="${esc(play.url)}" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#play"></use></svg>Play in the browser<span class="visually-hidden"> (opens in a new tab)</span></a>` : ""}
+                ${play ? `<a class="button" href="${esc(play.url)}" target="_blank" rel="noopener noreferrer" data-banner-play><svg class="icon" aria-hidden="true"><use href="#play"></use></svg>Play in the browser<span class="visually-hidden"> (opens in a new tab)</span></a>` : ""}
                 <button type="button" class="button ghost" data-open-project="${esc(p.id)}">See details</button>
             </div>
         </div>`;
     box.before(section);
+    // "Play in the browser" opens the sheet with the game running inside it,
+    // like the sheet's own play button (wide screens with a mouse only).
+    section.querySelector("[data-banner-play]")?.addEventListener("click", (event) => {
+        if (!playStage.canInline() || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const wasOpen = projectDialog.open;
+        if (!openItemById(p.id)) return;
+        if (!wasOpen) pushSheetEntry(p.id);
+        playStage.open(event.currentTarget.href, p.title, event.currentTarget);
+    });
     // Hovering (or focusing) the banner plays the muted gameplay clip over the picture.
     const clip = section.querySelector("video");
     if (clip) {
@@ -1858,6 +1880,8 @@ if (codeBox) {
             <ul class="cards">${items.map((p, i) => card(p, eagerIndex(codeBox, i))).join("")}</ul>
         </section>`;
     }).join("") + `<p class="empty" hidden>No results for that combination. <button type="button" class="button ghost small empty-reset">Show all</button></p>`;
+    // Same task as the insert, so the browser picks the copy with these sizes.
+    codeBox.querySelectorAll("img.card-cover[sizes]").forEach((img) => { img.sizes = CODE_CARD_SIZES; });
 
     const tabs = scope.querySelector("[data-group-tabs]");
     const categoryMenu = scope.querySelector(".filter-bar .group-filters");
@@ -3648,6 +3672,58 @@ let dialogOrder = [];
 let dialogIndex = 0;
 let urlOpenTrigger = null;
 let suppressCloseFocus = false;
+// How the visitor last interacted: "key" or "pointer" (see openItemById).
+let lastInput = "pointer";
+document.addEventListener("keydown", (event) => {
+    if (!event.altKey && !event.ctrlKey && !event.metaKey) lastInput = "key";
+}, true);
+document.addEventListener("pointerdown", () => { lastInput = "pointer"; }, true);
+// A card click adds a history entry with ?open=<id>, so the address names the
+// sheet and the browser or phone back button closes it. sheetEntry says the
+// current entry is one of those; sheetBackPending marks our own history.back().
+let sheetEntry = false;
+let sheetBackPending = false;
+const canPushSheet = () => location.protocol !== "file:";
+function pushSheetEntry(id) {
+    if (!canPushSheet() || openIdFromUrl()) return;
+    flushFilterState();
+    const url = new URL(location.href);
+    url.searchParams.set("open", id);
+    history.pushState({ ...history.state, sheet: id }, "", url.pathname + url.search + url.hash);
+    sheetEntry = true;
+    urlOpenTrigger = id;
+}
+// Arrows and Related change the sheet: keep the address on what is shown.
+function syncSheetEntry(id) {
+    if (!sheetEntry || history.state?.sheet === id) return;
+    const url = new URL(location.href);
+    url.searchParams.set("open", id);
+    history.replaceState({ ...history.state, sheet: id }, "", url.pathname + url.search + url.hash);
+    urlOpenTrigger = id;
+}
+// The router asks first on back/forward within the same page (router.js).
+window.__routeSheetPop = (event, pageKey, currentKey) => {
+    if (pageKey !== currentKey) return false;
+    if (sheetBackPending) {
+        sheetBackPending = false;
+        return true;
+    }
+    const id = event?.state?.sheet;
+    if (id) {
+        if (!projectDialog.open && openItemById(id)) {
+            sheetEntry = true;
+            urlOpenTrigger = id;
+        }
+        return true;
+    }
+    if (projectDialog.open && sheetEntry) {
+        sheetEntry = false;
+        urlOpenTrigger = null;
+        projectDialog.close();
+        return true;
+    }
+    return false;
+};
 
 // Play in the browser inside the sheet (js/ui/play-stage.js).
 const playStage = createPlayStage({
@@ -3666,6 +3742,7 @@ const renderProject = (index, mediaIndex = 0) => {
     const p = projectsById.get(dialogOrder[index]);
     if (!p) return;
     dialogIndex = index;
+    syncSheetEntry(p.id);
     projectDialog.dataset.zone = p.isAudio ? "audio" : p.id === "home-art" ? "art" : p.kind || "code";
     const dialogBarTitle = projectDialog.querySelector(".dialog-bar-title");
     if (dialogBarTitle) {
@@ -3938,6 +4015,14 @@ projectDialog.addEventListener("keydown", (event) => {
 });
 projectDialog.addEventListener("close", () => {
     const closedId = dialogOrder[dialogIndex];
+    // Closed with the X, Esc or a click outside: step back over our entry.
+    if (sheetEntry && history.state?.sheet) {
+        sheetEntry = false;
+        urlOpenTrigger = null;
+        sheetBackPending = true;
+        history.back();
+    }
+    sheetEntry = false;
     dialogScroll.scrollTop = 0;
     stopAuto();
     soundOnTrack = null;
@@ -4046,6 +4131,13 @@ const openItemById = (id, { morph = false } = {}) => {
             stopAllPreviews();
             projectDialog.showModal();
             dialogScroll.scrollTop = 0;
+            // Opened with a tap or click: focus the sheet itself, so the close
+            // button does not show a focus ring nobody asked for. From the
+            // keyboard the close button keeps the focus (autofocus).
+            if (lastInput !== "key") {
+                projectDialog.tabIndex = -1;
+                projectDialog.focus({ preventScroll: true });
+            }
         }
     };
     const cover = wasOpen || !morph ? null : morphCover(opener);
@@ -4387,7 +4479,8 @@ document.addEventListener("click", (event) => {
     const opener = event.target.closest("[data-open-project], [data-project], [data-open-audio]");
     if (!opener || projectDialog.contains(opener)) return;
     const id = opener.dataset.openProject || opener.dataset.project || opener.dataset.openAudio;
-    openItemById(id, { morph: true });
+    const wasOpen = projectDialog.open;
+    if (openItemById(id, { morph: true }) && !wasOpen) pushSheetEntry(id);
 });
 
 // Clipboard helper shared by the contact form and the share page.

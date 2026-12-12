@@ -271,3 +271,26 @@
         text-align: left;
     }
 }
+
+/* Clips from events (a stand at a fair): a modest player under the gallery. */
+.case-clips {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 28rem));
+    gap: 0.8rem;
+    margin: 1.5rem 0 0;
+}
+.case-clips figure {
+    margin: 0;
+}
+.case-clips video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: calc(var(--radius) - 4px);
+    background: #000;
+}
+.case-clips figcaption {
+    margin-top: 0.4rem;
+    color: var(--muted);
+    font-size: var(--step--1);
+}

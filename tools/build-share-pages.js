@@ -116,7 +116,12 @@ function page(item, image) {
   const description = item.summary || 'Game developer from Vigo, Spain: games in Unity and C#, code, art and music.';
   const meta = [item.year, item.team, item.role].filter(Boolean).join(' · ') || item.meta || '';
   const pictures = [item.image, ...(media[item.id] || []).map((m) => m.src)]
-    .filter((src, i, all) => src && all.indexOf(src) === i).slice(1, 7);
+    .filter((src, i, all) => src && all.indexOf(src) === i).slice(1, 7)
+    .map((src, i) => ({ src, alt: `${item.title}, picture ${i + 2}` }));
+  // Photos from events join the gallery; their clips get a player below it.
+  const moments = (item.moments || []).filter((m) => m.src);
+  for (const m of moments) if (m.kind !== 'video') pictures.push({ src: m.src, alt: m.alt || item.title });
+  const clips = moments.filter((m) => m.kind === 'video');
   const links = (item.links || []).filter((link) => link.url);
   const study = item.caseStudy || {};
   const section = (heading, body) => (body ? `<section><h2>${esc(heading)}</h2>${body}</section>` : '');
@@ -216,7 +221,8 @@ ${sprite}
                     ${(item.tags || []).length ? `<ul class="case-tags">${item.tags.map((tag) => `<li>${esc(tagText(tag))}</li>`).join('')}</ul>` : ''}
                 </aside>
             </div>
-            ${pictures.length ? `<section class="case-gallery" aria-label="More pictures of ${esc(item.title)}"><ul>${pictures.map((src, i) => `<li><a href="${esc(local(src))}"><img src="${esc(local(src))}" alt="${esc(`${item.title}, picture ${i + 2}`)}" loading="lazy" decoding="async"></a></li>`).join('')}</ul></section>` : ''}
+            ${pictures.length ? `<section class="case-gallery" aria-label="More pictures of ${esc(item.title)}"><ul>${pictures.map((pic) => `<li><a href="${esc(local(pic.src))}"><img src="${esc(local(pic.src))}" alt="${esc(pic.alt)}" loading="lazy" decoding="async"></a></li>`).join('')}</ul></section>` : ''}
+            ${clips.length ? `<section class="case-clips" aria-label="Videos of ${esc(item.title)}">${clips.map((clip) => `<figure><video src="${esc(local(clip.src))}"${clip.poster ? ` poster="${esc(local(clip.poster))}"` : ''} controls playsinline preload="none" aria-label="${esc(clip.alt || item.title)}"></video>${clip.alt ? `<figcaption>${esc(clip.alt)}</figcaption>` : ''}</figure>`).join('')}</section>` : ''}
             ${pager(item)}
         </article>
     </main>
@@ -298,7 +304,55 @@ for (const [file, list] of Object.entries(lists)) {
   if (next !== html) fs.writeFileSync(full, next);
 }
 
+// ---------- Section previews ----------
+// Games, Code, Art and Audio each get their own link preview: three of their
+// pictures side by side on a blurred copy of the first, with the section name.
+// Written to assets/img/og-<folder>.jpg and linked from that page's og:image.
+const sectionPreviews = [
+  { folder: 'games', file: 'games/index.html', label: 'Games', pick: (item) => item.folder === 'games' },
+  { folder: 'code', file: 'code/index.html', label: 'Code', pick: (item) => item.folder === 'code' },
+  { folder: 'art', file: 'art/index.html', label: 'Art', pick: (item) => item.folder === 'art' },
+  { folder: 'music', file: 'music/index.html', label: 'Audio', pick: (item) => item.folder === 'music' }
+];
+const svgText = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+async function sectionPreview({ folder, file, label, pick }) {
+  const sources = [...byId.values()].filter(pick)
+    .map((item) => item.image && !isRemote(item.image) ? path.join(root, item.image) : null)
+    .filter((src, i, all) => src && fs.existsSync(src) && all.indexOf(src) === i)
+    .slice(0, 3);
+  if (!sources.length || !sharp) return;
+  const name = `og-${folder}.jpg`;
+  const target = path.join(root, 'assets/img', name);
+  const hash = crypto.createHash('sha256').update(sources.map((s) => fs.readFileSync(s)).join('|') + label).digest('hex').slice(0, 16);
+  nextState[`section-${folder}`] = hash;
+  if (!(fs.existsSync(target) && state[`section-${folder}`] === hash)) {
+    const back = await sharp(sources[0]).resize(1200, 630, { fit: 'cover' }).blur(30).modulate({ brightness: 0.45 }).toBuffer();
+    const tileW = 360;
+    const tileH = 270;
+    const gap = 24;
+    const left = Math.round((1200 - (sources.length * tileW + (sources.length - 1) * gap)) / 2);
+    const tiles = await Promise.all(sources.map(async (src, i) => ({
+      input: await sharp(src).resize(tileW, tileH, { fit: 'cover' })
+        .composite([{ input: Buffer.from(`<svg width="${tileW}" height="${tileH}"><rect width="${tileW}" height="${tileH}" rx="18" fill="#fff"/></svg>`), blend: 'dest-in' }])
+        .png().toBuffer(),
+      left: left + i * (tileW + gap),
+      top: 250
+    })));
+    const title = Buffer.from(`<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
+      <text x="600" y="120" text-anchor="middle" font-family="Nunito, Segoe UI, Arial, sans-serif" font-size="76" font-weight="900" fill="#ffffff">${svgText(label)}</text>
+      <text x="600" y="185" text-anchor="middle" font-family="Nunito, Segoe UI, Arial, sans-serif" font-size="34" font-weight="600" fill="#cfe4ff">Miguel Rodríguez Gallego · Game developer</text>
+    </svg>`);
+    await sharp(back).composite([...tiles, { input: title, left: 0, top: 0 }]).jpeg({ quality: 82, mozjpeg: true }).toFile(target);
+  }
+  // Point the page at it.
+  const full = path.join(root, file);
+  const html = fs.readFileSync(full, 'utf8');
+  const next = html.replace(/(<meta property="og:image" content=")[^"]*(">)/, `$1${site}assets/img/${name}$2`);
+  if (next !== html) fs.writeFileSync(full, next);
+}
+
 (async () => {
+  for (const section of sectionPreviews) await sectionPreview(section);
   fs.mkdirSync(outDir, { recursive: true });
   const keep = new Set();
   for (const item of byId.values()) {
@@ -314,6 +368,14 @@ for (const [file, list] of Object.entries(lists)) {
     if (entry.isDirectory() && !keep.has(entry.name)) fs.rmSync(path.join(outDir, entry.name), { recursive: true, force: true });
   }
   fs.writeFileSync(stateFile, `${JSON.stringify(nextState, null, 2)}\n`);
+  // The service worker sends an unseen project page, offline, to the same
+  // project's sheet in its section page (those are cached at install).
+  const swFile = path.join(root, 'sw.js');
+  const sw = fs.readFileSync(swFile, 'utf8');
+  const homes = Object.fromEntries([...byId.values()].map((item) => [item.id, item.folder]));
+  const nextSw = sw.replace(/const PROJECT_SECTIONS = \{[^\n]*\};/, `const PROJECT_SECTIONS = ${JSON.stringify(homes)};`);
+  if (nextSw === sw && !sw.includes('const PROJECT_SECTIONS = ')) throw new Error('sw.js has no PROJECT_SECTIONS line');
+  if (nextSw !== sw) fs.writeFileSync(swFile, nextSw);
   console.log(`Share pages: ${keep.size} in p/.`);
 })().catch((error) => {
   console.error(error);

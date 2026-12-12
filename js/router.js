@@ -208,6 +208,16 @@
     scrollSaveTimer = setTimeout(rememberScroll, 120);
   }, { passive: true });
 
+  // Every page has an h1#title; only the shown one keeps the id.
+  const hideIds = (el) => {
+    const title = el.querySelector('[id="title"]');
+    if (title) { title.removeAttribute("id"); title.dataset.routeTitle = ""; }
+  };
+  const showIds = (el) => {
+    const title = el.querySelector("[data-route-title]");
+    if (title) { title.id = "title"; delete title.dataset.routeTitle; }
+  };
+
   const activate = (page, targetScroll = 0) => {
     clearTimeout(scrollSaveTimer);
     const main = routePages[page.key];
@@ -217,10 +227,12 @@
       el.hidden = el !== main;
       el.classList.remove("route-pending");
       el.removeAttribute("id");
+      if (el !== main) hideIds(el);
       el.setAttribute("aria-hidden", String(el !== main));
     });
     main.hidden = false;
     main.id = "main";
+    showIds(main);
     // The skip link points at #main, so every incoming page needs the same
     // programmatic focus target the first page got in main.js.
     if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1");
@@ -319,9 +331,12 @@
   const bundlePages = () => pages.filter((page) => page.key !== currentKey).map((page) => {
     const saved = window.SITE_PAGES?.[page.key];
     if (!saved?.html) return { status: "rejected" };
-    const doc = new DOMParser().parseFromString(`<main id="main">${saved.html}</main>`, "text/html");
+    const doc = new DOMParser().parseFromString(`<main>${saved.html}</main>`, "text/html");
     const main = doc.querySelector("main");
     normaliseMain(main, page.root);
+    // Hidden pages keep no ids of their own: only the shown page owns #main
+    // and #title (see activate), so the document never repeats an id.
+    hideIds(main);
     return { status: "fulfilled", value: { page, main, meta: saved.meta || [], title: saved.title || "" } };
   });
 
@@ -384,6 +399,8 @@
       }
       await ready;
       const page = pageFromLocation();
+      // Opening or closing a project sheet on the same page (main.js).
+      if (page && window.__routeSheetPop?.(event, page.key, activeKey)) return;
       const id = event?.state?.id;
       const target = isFile
         ? scrollByRoute.get(location.hash) || 0

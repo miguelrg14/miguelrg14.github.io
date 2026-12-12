@@ -11,20 +11,6 @@
     }
 }
 
-/* The header gains a shadow and a frosted look once the page scrolls. */
-@keyframes headerCompact {
-    to {
-        background: color-mix(in srgb, var(--header) 84%, transparent);
-        box-shadow: 0 6px 22px rgb(10 22 40 / 0.28);
-        backdrop-filter: blur(12px) saturate(1.3);
-    }
-}
-@keyframes barCompact {
-    to {
-        min-height: calc(var(--bar) - 0.6rem);
-    }
-}
-
 /* Reading progress on the project pages. */
 @keyframes readProgress {
     to {
@@ -56,17 +42,6 @@
         /* Inside the sheet the cards sit in their own scroller: keep them still. */
         dialog :is(.card, .games .game, .audio-card, .gallery > li) {
             animation: none;
-        }
-
-        .site-header {
-            animation: headerCompact linear both;
-            animation-timeline: scroll(root);
-            animation-range: 0 8rem;
-        }
-        .site-header .bar {
-            animation: barCompact linear both;
-            animation-timeline: scroll(root);
-            animation-range: 0 8rem;
         }
 
         .case-progress {

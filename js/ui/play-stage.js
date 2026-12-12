@@ -71,5 +71,5 @@ export function createPlayStage({ dialog, esc, onOpen }) {
     }, true);
     dialog.addEventListener("close", close);
 
-    return { close, isOpen: () => !!stage };
+    return { close, open, isOpen: () => !!stage, canInline: () => !!wide?.matches };
 }

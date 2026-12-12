@@ -224,10 +224,19 @@ main:has(> .filter-bar) {
     stroke: currentColor;
     stroke-width: 2.4;
 }
-.project-dialog .dialog-bar .dialog-close:hover,
+/* Red only under a mouse; the keyboard focus gets a ring on the neutral square. */
+@media (hover: hover) {
+    .project-dialog .dialog-bar .dialog-close:hover {
+        background: #c62f2f;
+        color: #fff;
+    }
+}
 .project-dialog .dialog-bar .dialog-close:focus-visible {
-    background: #c62f2f;
-    color: #fff;
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+.project-dialog:focus {
+    outline: none;
 }
 
 /* The docked tray runs edge to edge under the header; its controls stay aligned with the content.

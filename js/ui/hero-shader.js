@@ -118,13 +118,19 @@ export function createHeroShader(video, host) {
 
     let frame = 0;
     let lost = false;
+    let last = 0;
     const start = performance.now();
+    // 30 frames a second is as smooth as the clip itself and halves the GPU
+    // and battery cost on laptops.
+    const FRAME_MS = 1000 / 30;
     const draw = (now) => {
         frame = requestAnimationFrame(draw);
         if (lost || video.readyState < 2 || !video.videoWidth) return;
-        mouse.x += (mouse.tx - mouse.x) * 0.12;
-        mouse.y += (mouse.ty - mouse.y) * 0.12;
-        hover += (hoverTarget - hover) * 0.06;
+        if (now - last < FRAME_MS - 2) return;
+        last = now;
+        mouse.x += (mouse.tx - mouse.x) * 0.22;
+        mouse.y += (mouse.ty - mouse.y) * 0.22;
+        hover += (hoverTarget - hover) * 0.11;
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video);
         gl.uniform2f(uRes, canvas.width, canvas.height);
         gl.uniform2f(uVid, video.videoWidth, video.videoHeight);

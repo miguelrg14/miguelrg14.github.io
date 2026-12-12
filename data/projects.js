@@ -11,8 +11,13 @@
  *   featured  the first featured game is shown as the banner on the Games page
  *   highlights optional list of short points shown in the project details
  *   video     optional short muted clip that plays when the card is hovered or focused
+ *   moments   optional photos and clips from events (a stand at a fair, a talk),
+ *             shown after the project's own pictures in the sheet and on its page:
+ *             { kind: "image" | "video", src, alt, poster (video only) }
  *   links     kind is one of: play, itch, video, download, source;
- *             "video" links become the first slides in the card media player
+ *             "video" links become the first slides in the card media player;
+ *             frame: 1-3 uses that frame of the video as its picture, for two
+ *             trailers that share the same uploaded cover
  */
 window.PROJECT_GROUPS = [
     { id: "games", title: "Games", intro: "Source code of the games on the Games page." },
@@ -61,7 +66,7 @@ window.PROJECTS = [
         year: "2023–2024",
         team: "Team of 7 at UDIT",
         role: "Production, sound direction and UI",
-        summary: "3D dungeon crawler where Iver, a small robot cat, uses a hammer, a dash and three elemental spells to solve puzzles and beat the bosses of a gothic kingdom. I ran production (17 sprints, about 1,600 logged hours, publisher outreach) and programmed the menus, UI flow and audio. Shown at PS Talents and Match In Games 2024.",
+        summary: "3D dungeon crawler where Iver, a small robot cat, uses a hammer, a dash and three elemental spells to solve puzzles and beat the bosses of a gothic kingdom. I ran production (17 sprints, about 1,600 logged hours, publisher outreach) and programmed the menus, UI flow and audio. Shown at PS Talents and Match in Games 2024.",
         highlights: [
             "Ran production for a team of 7: 17 sprints and about 1,600 logged hours, with estimated vs. actual time per task.",
             "Researched 61 publishers and contacted 10 with personalised pitches; wrote the business plan and elevator pitch.",
@@ -72,9 +77,12 @@ window.PROJECTS = [
         tags: ["browser", "dungeon crawler", "top-down", "puzzle", "boss fights", "3d", "unity", "c#"],
         image: "assets/projects/ivers-tales.webp",
         alt: "Iver fights a boss on a glowing red tiled floor",
+        moments: [
+            { kind: "image", src: "assets/projects/ivers-tales-match-in-games.webp", alt: "Match in Games 2024 at UDIT, Madrid: the fair where we presented Iver's Tales to the industry" }
+        ],
         links: [
-            { kind: "video", label: "Watch trailer 1", url: "https://youtu.be/tyXA4DVSutY" },
-            { kind: "video", label: "Watch trailer 2", url: "https://youtu.be/MaFjHQh38OQ" },
+            { kind: "video", label: "Match in Games trailer", url: "https://youtu.be/tyXA4DVSutY" },
+            { kind: "video", label: "Gameplay trailer", url: "https://youtu.be/MaFjHQh38OQ", frame: 2 },
             { kind: "play", label: "Play in the browser", url: "https://miguelrg14.github.io/Ivers-Tales/" },
             { kind: "itch", label: "Play on itch.io", url: "https://iguanago.itch.io/ivers-tales" },
             { kind: "download", label: "Download", url: "https://github.com/miguelrg14/Ivers-Tales/releases/latest" },
@@ -101,6 +109,10 @@ window.PROJECTS = [
         tags: ["horror", "first-person", "puzzle", "browser", "3d", "unity", "c#"],
         image: "assets/projects/horror-project.webp",
         alt: "Red-lit main menu of Horror Project",
+        moments: [
+            { kind: "image", src: "assets/projects/horror-project-cometcon.webp", alt: "Visitors playing Horror Project at the ESNE stand, CometCon Gijón 2022" },
+            { kind: "video", src: "assets/projects/horror-project-cometcon.mp4", poster: "assets/projects/horror-project-cometcon-clip.webp", alt: "A visitor playing Horror Project at CometCon Gijón 2022" }
+        ],
         links: [
             { kind: "video", label: "Watch trailer", url: "https://www.youtube.com/watch?v=vVJ0DhUESY4" },
             { kind: "play", label: "Play in the browser", url: "https://miguelrg14.github.io/Horror-Project/" },
