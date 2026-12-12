@@ -337,6 +337,11 @@
     // Hidden pages keep no ids of their own: only the shown page owns #main
     // and #title (see activate), so the document never repeats an id.
     hideIds(main);
+    // A hidden page fetches no pictures: lazy images wait until it is shown.
+    main.querySelectorAll("img:not([loading=lazy])").forEach((img) => {
+      img.loading = "lazy";
+      img.removeAttribute("fetchpriority");
+    });
     return { status: "fulfilled", value: { page, main, meta: saved.meta || [], title: saved.title || "" } };
   });
 

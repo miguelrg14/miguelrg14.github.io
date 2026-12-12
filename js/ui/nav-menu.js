@@ -1,4 +1,4 @@
-// Compact header: a menu button replaces the inline nav on very small screens.
+// Compact header: a menu button replaces the inline nav on phones and narrow tablets (up to 52rem).
 // Shared by the site (main.js) and the project pages (case.js).
 export function createNavMenu({ siteBase }) {
     const siteHeader = document.querySelector(".site-header");
@@ -48,7 +48,7 @@ export function createNavMenu({ siteBase }) {
     document.addEventListener("click", (event) => {
         if (siteHeader.classList.contains("nav-open") && !siteHeader.contains(event.target)) setMenu(false);
     });
-    const navMedia = window.matchMedia?.("(min-width: 36.51rem)");
+    const navMedia = window.matchMedia?.("(min-width: 52.01rem)");
     const closeNavOnWide = (event) => { if (event.matches) setMenu(false); };
     if (navMedia?.addEventListener) navMedia.addEventListener("change", closeNavOnWide);
     else navMedia?.addListener?.(closeNavOnWide);

@@ -51,6 +51,65 @@ searchButton.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx
 searchButton.addEventListener("click", () => search.open());
 bar?.prepend(searchButton);
 
+// Same "?" header button as the rest of the site, listing only the shortcuts
+// that work on a project page.
+const helpButton = document.createElement("button");
+helpButton.type = "button";
+helpButton.className = "header-help";
+helpButton.textContent = "?";
+helpButton.title = "Keyboard shortcuts (?)";
+helpButton.setAttribute("aria-label", "Keyboard shortcuts");
+helpButton.setAttribute("aria-haspopup", "dialog");
+helpButton.setAttribute("aria-keyshortcuts", "?");
+(bar?.querySelector(".theme-toggle") || searchButton).after(helpButton);
+const helpDialog = document.createElement("dialog");
+helpDialog.className = "help-dialog";
+helpDialog.setAttribute("aria-labelledby", "help-title");
+helpDialog.innerHTML = `
+    <div class="help-content">
+        <div class="help-head">
+            <h2 id="help-title">Keyboard shortcuts</h2>
+            <button type="button" class="help-close" aria-label="Close help" title="Close help">×</button>
+        </div>
+        <dl class="help-list">
+            <div><dt>Ctrl / ⌘ + K</dt><dd>Search the whole site</dd></div>
+            <div><dt>↑ / ↓, Enter</dt><dd>Move through the search results and open one</dd></div>
+            <div><dt>← / →</dt><dd>Previous or next picture in the picture viewer</dd></div>
+            <div><dt>Esc</dt><dd>Close the search, the picture viewer or this help</dd></div>
+            <div><dt>?</dt><dd>Open this help</dd></div>
+        </dl>
+    </div>`;
+document.body.append(helpDialog);
+const showHelp = () => { if (!helpDialog.open) helpDialog.showModal(); };
+helpButton.addEventListener("click", showHelp);
+helpDialog.addEventListener("click", (event) => {
+    if (event.target === helpDialog || event.target.closest(".help-close")) helpDialog.close();
+});
+document.addEventListener("keydown", (event) => {
+    if (event.key !== "?" || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.target instanceof Element && event.target.closest("input, textarea, [contenteditable], dialog[open]")) return;
+    event.preventDefault();
+    showHelp();
+});
+
+// Trailers: the YouTube picture turns into the player in place (no cookies
+// until it is clicked). A modified click still opens YouTube in a new tab.
+document.querySelectorAll(".case-trailer[data-youtube]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        const frame = document.createElement("iframe");
+        frame.className = "case-trailer";
+        frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(link.dataset.youtube)}?rel=0&autoplay=1`;
+        frame.title = link.closest("figure")?.querySelector("figcaption")?.textContent || "Trailer";
+        frame.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = "strict-origin-when-cross-origin";
+        link.replaceWith(frame);
+        frame.focus();
+    });
+});
+
 // Gallery: a picture opens large over the page, with arrows, Esc and swipes.
 const links = [...document.querySelectorAll(".case-gallery a")];
 if (links.length) {

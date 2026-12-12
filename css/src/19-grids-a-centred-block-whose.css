@@ -26,7 +26,8 @@ body[data-zone="audio"] :is(.flat, .group .audio-grid) {
 }
 @media (max-width: 700px) {
     .flat,
-    .group :is(.cards, .games, .gallery, .audio-grid) {
+    .group :is(.cards, .games, .gallery, .audio-grid),
+    body[data-zone="audio"] :is(.flat, .group .audio-grid) {
         --shelf-max: 1fr;
     }
 }

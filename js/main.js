@@ -16,6 +16,7 @@ import { createThemeToggle } from "./ui/theme.js";
 import { createClipboard } from "./ui/clipboard.js";
 import { initContact } from "./ui/contact.js";
 import { createHeroReel } from "./ui/hero-reel.js";
+import { tagLabel } from "./ui/tag-labels.js";
 import { createCategoryBars } from "./ui/category-bar.js";
 import { createCardGlow } from "./ui/card-glow.js";
 import { createStats } from "./ui/stats.js";
@@ -346,21 +347,6 @@ const itemPage = (item) => {
     if (item.id) url.searchParams.set("open", item.id);
     return url.href;
 };
-
-const tagLabels = {
-    "c#": "C#", "c++": "C++", "blueprints": "Blueprints", "net": ".NET", "ai": "AI", "ui": "UI",
-    "2d": "2D", "3d": "3D", "vfx": "VFX", "rpg": "RPG", "sql": "SQL",
-    "html": "HTML", "css": "CSS", "php": "PHP", "javascript": "JavaScript",
-    "mysql": "MySQL", "sqlite": "SQLite", "python": "Python", "node": "Node.js",
-    "git": "Git", "github": "GitHub",
-    "djing": "DJing", "fl studio": "FL Studio", "webgl": "WebGL",
-    "first-person": "First-person", "top-down": "Top-down",
-    "wave shooter": "Wave shooter", "arcade shooter": "Arcade shooter",
-    "dungeon crawler": "Dungeon crawler", "boss fights": "Boss fights",
-    "pixel art": "Pixel art", "procedural mesh": "Procedural mesh",
-    "board games": "Board games", "low poly": "Low poly", "opengl": "OpenGL"
-};
-const tagLabel = (tag) => tagLabels[tag] || tag.replace(/\b\w/g, (c) => c.toUpperCase());
 
 // Brand marks are reserved for official tech: languages, engines and programs.
 // Everything else reads as a text label, so these glyphs are only a fallback
@@ -1245,12 +1231,14 @@ document.querySelectorAll("[data-featured]").forEach((list) => {
     const games = projects.find((p) => p.kind === "game");
     const engine = projects.find((p) => p.kind === "code" && /engine/i.test(p.title) && (p.groups || [p.group]).includes("engines"));
     const audio = (window.AUDIO_ITEMS || [])[0];
+    // On another page Home is hidden: its first picture waits until Home is shown.
+    const hiddenHome = !!list.closest("main[hidden]");
     // Counts come from the cached shelves, so Home stays in step with each page.
     const countIn = (page, selector) => window.__routePages?.[page]?.querySelectorAll(selector).length || 0;
     const counts = {
         games: projects.filter((p) => p.kind === "game").length,
-        // The Code page also lists the source of every game, so it counts them too.
-        code: projects.length,
+        // The Code page lists games only under its Games category, so they are not counted.
+        code: projects.filter((p) => p.kind !== "game").length,
         art: countIn("art", "[data-group-filter] [data-item]"),
         audio: (window.AUDIO_ITEMS || []).length
     };
@@ -1262,7 +1250,7 @@ document.querySelectorAll("[data-featured]").forEach((list) => {
             href: new URL("games/index.html", siteBase).href,
             cta: "View all games",
             count: counts.games
-        }, cards.length === 0));
+        }, cards.length === 0 && !hiddenHome));
     }
     if (engine) {
         cards.push(zoneCard(engine, {
@@ -1272,7 +1260,7 @@ document.querySelectorAll("[data-featured]").forEach((list) => {
             href: new URL("code/index.html", siteBase).href,
             cta: "View all code",
             count: counts.code
-        }, cards.length === 0));
+        }, cards.length === 0 && !hiddenHome));
     }
     cards.push(zoneCard(homeArtProject, {
         label: "Art",
@@ -1877,7 +1865,7 @@ if (codeBox) {
                 <h2 id="group-${g.id}">${esc(g.title)}</h2>
                 <p class="group-intro">${esc(g.intro)}</p>
             </div>
-            <ul class="cards">${items.map((p, i) => card(p, eagerIndex(codeBox, i))).join("")}</ul>
+            <ul class="cards">${items.map((p, i) => card(p, g.id === "games" ? Infinity : eagerIndex(codeBox, i))).join("")}</ul>
         </section>`;
     }).join("") + `<p class="empty" hidden>No results for that combination. <button type="button" class="button ghost small empty-reset">Show all</button></p>`;
     // Same task as the insert, so the browser picks the copy with these sizes.
@@ -1888,7 +1876,8 @@ if (codeBox) {
     const sheet = scope.querySelector(".filter-bar .filter-sheet");
     const categoryStatus = scope.querySelector("[data-category-status]");
     setFilterStatus(categoryStatus, categoryStatus.textContent);
-    const total = orderedGroups.reduce((sum, g) => sum + projectsIn(g).length, 0);
+    // Games have their own page: here they only show under the Games category.
+    const inScope = (item, selected) => item.dataset.zone !== "game" || selected.includes("games");
     if (tabs) {
         const options = orderedGroups.map((g) => ({ id: g.id, title: g.title, count: projectsIn(g).length }));
         tabs.innerHTML = `<legend>Category</legend>` +
@@ -2022,7 +2011,8 @@ if (codeBox) {
         codeBox.querySelectorAll(".group").forEach((group) => {
             let inGroup = 0;
             group.querySelectorAll(".card").forEach((c) => {
-                const match = matchesAll(groupsOf(c), groups, GROUP_MATCH)
+                const match = inScope(c, groups)
+                    && matchesAll(groupsOf(c), groups, GROUP_MATCH)
                     && matchesAll(JSON.parse(c.dataset.tags), tags, TAG_MATCH)
                     && matchesSearch(c, query);
                 c.hidden = !match;
@@ -2041,8 +2031,14 @@ if (codeBox) {
         markSearchHits(scope, query);
         markSearchIcons(scope, query);
         sheet.dataset.projectMatches = String(shown);
+        // Tags only the games carry leave the panel while Games is not picked.
+        tagPanel?.querySelectorAll("button[data-tag]").forEach((button) => {
+            const used = countItems.some((item) => inScope(item, groups) && tagsOf(item).includes(button.dataset.tag));
+            if (used) delete button.dataset.outOfScope;
+            else button.dataset.outOfScope = "";
+        });
         syncTagExpansion(sheet, tags);
-        refreshFilterCounts(scope, countItems, { view, groups, groupsOf, tags, query });
+        refreshFilterCounts(scope, countItems, { view, groups, groupsOf, tags, query, inScope });
         syncFilterChipOrder(sheet, sort, query);
         updateEmptyActions(codeBox, {
             shown, onUndo: undo, onClearSearch: clearJustSearch, query,
@@ -2050,7 +2046,8 @@ if (codeBox) {
             onSuggest: applySuggestion
         });
         const countWith = (nextGroups, nextTags, nextQuery) => countItems.filter((item) =>
-            matchesAll(groupsOf(item), nextGroups, GROUP_MATCH)
+            inScope(item, nextGroups)
+            && matchesAll(groupsOf(item), nextGroups, GROUP_MATCH)
             && matchesAll(tagsOf(item), nextTags, TAG_MATCH)
             && matchesSearch(item, nextQuery)).length;
         updateFilterSummary(summary, {
@@ -2062,6 +2059,10 @@ if (codeBox) {
                 return null;
             }
         });
+        // The category bar's "All" chip: what the shelf holds with no category picked.
+        if (tabs) tabs.dataset.allCount = String(countWith([], tags, query));
+        // Code holds 12 projects; picking Games swaps in what the picked categories hold ("5 of 5").
+        const total = countWith(groups.includes("games") ? groups : [], [], "");
         syncUndoButton(undoButton, history.length);
         const filtered = groups.length > 0 || tags.length > 0 || view !== "all" || !!query;
         const changed = filtered || sort !== "alpha";
@@ -3747,10 +3748,10 @@ const renderProject = (index, mediaIndex = 0) => {
     const dialogBarTitle = projectDialog.querySelector(".dialog-bar-title");
     if (dialogBarTitle) {
         const media = mediaItems(p, true);
-        const hasVid = media.some((m) => m.kind === "video");
+        const hasVid = media.some((m) => m.kind === "video" || m.kind === "youtube");
         const hasImg = media.some((m) => m.kind === "image");
-        const mediaLabel = p.isAudio ? "Audio" : (hasVid && hasImg ? "Trailers & screenshots" : hasVid ? "Trailer" : "Screenshots");
-        dialogBarTitle.textContent = `${p.title} - ${mediaLabel}`;
+        const mediaLabel = p.isAudio ? "Audio" : p.kind === "art" ? "Artwork" : (hasVid && hasImg ? "Trailers & screenshots" : hasVid ? "Trailer" : "Screenshots");
+        dialogBarTitle.textContent = `${p.title} · ${mediaLabel}`;
         dialogBarTitle.title = dialogBarTitle.textContent;
     }
     // Keep the sound bar above the modal dialog while the sheet is open.
@@ -3758,7 +3759,11 @@ const renderProject = (index, mediaIndex = 0) => {
     projectDialog.querySelectorAll("[data-media-carousel] video").forEach((video) => video.pause());
     projectDialog.querySelectorAll("[data-media-carousel] .trailer-stage.has-started").forEach(resetTrailer);
     const hasTracks = p.tracks?.length > 0;
-    const trackList = hasTracks
+    // One track needs no numbered list repeating the title: a single play button.
+    const singleTrack = p.tracks?.length === 1;
+    const trackList = singleTrack
+        ? `<div class="dialog-tracks dialog-tracks-single"><button type="button" class="button track-single" data-track-row data-track="0" aria-label="Play or pause ${esc(p.tracks[0].title)}"><svg class="icon" aria-hidden="true"><use href="#play"></use></svg>Play ${p.kind === "video" ? "the video" : "the track"}</button></div>`
+        : hasTracks
         ? `<div class="dialog-tracks" aria-label="Tracks">${p.tracks.map((t, i) => `
             <div class="track-row" data-track-row data-track="${i}">
                 <span class="track-num">${String(i + 1).padStart(2, "0")}</span>
@@ -3776,7 +3781,7 @@ const renderProject = (index, mediaIndex = 0) => {
         : "";
     // The player is the point of an audio sheet, so it spans the whole card.
     const playerBlock = hasTracks
-        ? `<section class="dialog-block dialog-player-block"><h3>Tracks</h3>${trackList}</section>`
+        ? `<section class="dialog-block dialog-player-block"><h3>${singleTrack ? (p.kind === "video" ? "Watch" : "Listen") : "Tracks"}</h3>${trackList}</section>`
         : preview
             ? `<section class="dialog-block dialog-player-block"><h3>Preview</h3>${preview}</section>`
             : p.soundcloud

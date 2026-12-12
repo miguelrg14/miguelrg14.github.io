@@ -1,0 +1,250 @@
+/* ---------- Filter sheet: one solid header, even tools, lighter boxes ---------- */
+
+/* "Grouped" is a real option, not a disabled one: normal ink until it is on. */
+.filter-menu .filters .category-view button:not([aria-pressed="true"]) {
+    border-color: var(--line);
+    color: var(--text);
+}
+
+/* Each tag group is as tall as its own chips: a one-chip group no longer
+   stretches to the height of its neighbour and sits mostly empty. */
+.filter-menu .filters.grouped-tags {
+    align-items: start;
+}
+
+@media (max-width: 48rem) {
+    /* Toolbar and search stick together as one header while the sheet
+       scrolls. The toolbar covers the sheet padding above it; the search
+       fills the gap above itself with a shadow that sits under the toolbar
+       (lower z-index), so the toolbar never paints over the search box. */
+    .filter-menu[open] .filter-sheet .filter-toolbar {
+        box-shadow: 0 -1rem 0 var(--surface);
+    }
+
+    /* A hairline under the header marks where the choices scroll beneath it. */
+    .filter-menu[open] .filter-sheet .filter-search-wrap {
+        box-shadow: 0 -0.6rem 0 var(--surface), 0 0.35rem 0 var(--surface), 0 calc(0.35rem + 1px) 0 var(--line);
+    }
+
+    /* The four tools share one size and one round shape. */
+    .filter-sheet .filter-toolbar :is(.filter-order, .filter-panel-copy, .filter-reset, .filter-close) {
+        box-sizing: border-box;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 2.4rem;
+        min-height: 2.4rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        box-shadow: none;
+    }
+
+    .filter-sheet .filter-toolbar :is(.filter-panel-copy, .filter-reset, .filter-close) {
+        width: 2.4rem;
+        min-width: 2.4rem;
+        padding: 0;
+    }
+
+    .filter-sheet .filter-toolbar .filter-order {
+        padding-inline: 0.85rem;
+    }
+
+    .filter-sheet .filter-toolbar .filter-reset:disabled {
+        background: var(--surface);
+    }
+
+    /* No card around each section: a heading and a rule are enough on a
+       phone, and the tag groups inside keep their own tint. */
+    .filter-sheet .filter-section {
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: none;
+    }
+
+    .filter-sheet > .tag-filters {
+        margin-top: 0.35rem;
+        padding-top: 0.7rem;
+        border-top: 1px solid var(--line);
+    }
+
+    .filter-sheet .filter-section .filters > legend {
+        margin-bottom: 0.45rem;
+        font-size: 0.72rem;
+    }
+
+    /* One tag group per row: chips flow across the width instead of piling
+       up in two narrow columns with tall, half-empty boxes. */
+    .filter-menu .filters.grouped-tags {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.5rem;
+    }
+
+    .filter-menu .filters .tag-group {
+        gap: 0.35rem;
+        padding: 0.45rem 0.55rem 0.55rem;
+    }
+}
+
+/* Filter bar: Clear and Results match the Filters button (round, filled),
+   instead of a hollow square next to a circle. In dark mode the arrow used
+   the page ink on a dark fill and almost vanished. */
+.filter-bar :is(.filter-clear, .filter-jump) {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+}
+
+/* Clear stays an action by its navy outline; only the shape now matches. */
+.filter-bar .filter-clear[data-reset] {
+    border: 1.5px solid var(--header);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--header);
+}
+
+:root[data-theme="dark"] .filter-bar .filter-clear[data-reset] {
+    border-color: var(--line);
+    color: var(--text);
+}
+
+/* ---------- Game in the sheet: the audio bar steps aside ---------- */
+/* The music already pauses when a game starts; its bar no longer covers the
+   bottom of the game. It comes back as soon as the game is closed. */
+.project-dialog.is-playing-game .soundbar {
+    display: none;
+}
+
+/* ---------- Audio sheet with one track: one play button, no list ---------- */
+.dialog-tracks-single {
+    display: flex;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+}
+
+.dialog-tracks-single .track-single {
+    gap: 0.45rem;
+    min-height: 2.6rem;
+    padding-inline: 1.2rem;
+}
+
+/* While its track is the one loaded, the button reads as "on". */
+.dialog-tracks-single .track-single.is-current {
+    outline: 2px solid color-mix(in srgb, var(--page-accent, var(--sky)) 55%, transparent);
+    outline-offset: 2px;
+}
+
+/* ---------- Home on tablets: "My work" and "Tools I use" fill the width ---------- */
+/* Between the phone carousel and the four-across desktop row, the zone cards
+   were four fixed 272px cards in a narrow 2x2 block with wide empty margins.
+   They now make an even 2x2 grid across the full width; the tools follow the
+   same 2x2 so "Workflow" no longer sits alone on its own row. */
+@media (min-width: 40.01rem) and (max-width: 64rem) {
+    [data-featured] {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+
+    [data-featured] > .zone-item {
+        flex: none;
+    }
+
+    [data-featured] .zone-item > .card {
+        max-width: none;
+        width: 100%;
+    }
+
+    .tools-used .tools-groups {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ---------- Desktop: tag groups get room to breathe ---------- */
+/* The group boxes had ~1px of padding, so each title sat jammed in the top
+   left corner against the coloured edge. */
+@media (min-width: 48.01rem) {
+    .filter-menu .filters .tag-group {
+        gap: 0.12rem;
+        padding: 0.3rem 0.5rem 0.4rem;
+    }
+
+    .filter-menu .filters .tag-group .tag-group-title {
+        margin-bottom: 0.08rem;
+    }
+
+    .filter-menu .filters.grouped-tags {
+        gap: 0.4rem;
+    }
+
+    /* Same for the outer Category and Tags boxes. */
+    .filter-sheet .filter-section {
+        padding: 0.4rem 0.55rem 0.5rem;
+    }
+
+    .filter-sheet .filter-section .filters > legend {
+        margin-bottom: 0.2rem;
+    }
+}
+
+/* ---------- Narrow tablets and 200% zoom: the menu button header (up to 52rem) ---------- */
+/* Between the phone breakpoint (36.5rem) and 48rem the inline nav no longer
+   fitted next to the header buttons, so the bar wrapped onto two rows (about
+   98px tall). The same one-line bar as on phones: menu button, brand, then
+   the header buttons, with the section links opening below on demand.
+   Search, theme, help and share stay in the bar: there is room for them. */
+@media (min-width: 36.51rem) and (max-width: 52rem) {
+    .bar {
+        flex-wrap: nowrap;
+        gap: 0.5rem;
+    }
+
+    .brand {
+        white-space: nowrap;
+    }
+
+    .bar-actions {
+        order: 1;
+        margin-left: auto;
+    }
+
+    .nav-toggle {
+        order: -1;
+        display: flex;
+        margin-right: 0.35rem;
+    }
+
+    .site-nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 60;
+        display: none;
+        width: auto;
+        min-width: 0;
+        margin: 0;
+        padding: 0.5rem var(--gutter) 0.75rem;
+        border-top: 1px solid rgb(255 255 255 / 0.16);
+        background: var(--header);
+        box-shadow: 0 4px 18px rgb(23 48 79 / 0.22);
+    }
+
+    .site-header.nav-open .site-nav {
+        display: block;
+    }
+
+    .site-nav ul {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 0.35rem 1.25rem;
+    }
+
+    .site-nav a {
+        display: block;
+        padding: 0.25rem 0;
+        font-size: 1rem;
+    }
+}

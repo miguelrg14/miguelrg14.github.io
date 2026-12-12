@@ -20,7 +20,8 @@ export function createCategoryBars() {
         const countOf = (button) => button.querySelector(".count")?.textContent.trim() || "";
         const nameOf = (button) => [...button.childNodes]
             .filter((node) => node.nodeType === Node.TEXT_NODE).map((node) => node.textContent).join("").trim();
-        const total = () => chips().reduce((sum, b) => sum + (Number(countOf(b)) || 0), 0);
+        // A page can say what "All" holds (Code leaves its games out of it).
+        const total = () => tabs.dataset.allCount ?? chips().reduce((sum, b) => sum + (Number(countOf(b)) || 0), 0);
 
         const render = () => {
             const pressed = chips().filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.dataset.group);
@@ -44,7 +45,7 @@ export function createCategoryBars() {
         });
 
         // Filters changed in the panel (or by a link): show the same state.
-        new MutationObserver(render).observe(tabs, { subtree: true, attributes: true, attributeFilter: ["aria-pressed", "disabled"], characterData: true, childList: true });
+        new MutationObserver(render).observe(tabs, { subtree: true, attributes: true, attributeFilter: ["aria-pressed", "disabled", "data-all-count"], characterData: true, childList: true });
         render();
         box.before(bar);
     });

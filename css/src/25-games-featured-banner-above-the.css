@@ -73,4 +73,9 @@ main:has(.filter-clear:not([hidden])) .featured-banner {
     .featured-summary {
         -webkit-line-clamp: 3;
     }
+    /* Both buttons grow to fill the row, so a wrapped pair keeps one width. */
+    .featured-actions > .button {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
 }

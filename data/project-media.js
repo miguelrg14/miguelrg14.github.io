@@ -25,15 +25,15 @@ window.PROJECT_MEDIA = {
     "ivers-tales": [
         {
             "src": "assets/projects/readme/ivers-tales/library-room.webp",
-            "alt": "Library room in Ivers Tales"
+            "alt": "Library room in Iver's Tales"
         },
         {
             "src": "assets/projects/readme/ivers-tales/main-menu.webp",
-            "alt": "Main menu of Ivers Tales"
+            "alt": "Main menu of Iver's Tales"
         },
         {
             "src": "assets/projects/readme/ivers-tales/hud.webp",
-            "alt": "HUD of Ivers Tales"
+            "alt": "HUD of Iver's Tales"
         }
     ],
     "horror-project": [

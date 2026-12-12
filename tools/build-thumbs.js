@@ -29,6 +29,16 @@ const add = (p) => {
 };
 [...(data.PROJECTS || []), ...(auto.projects || [])].forEach((p) => add(p.image));
 [...(data.AUDIO_ITEMS || []), ...(auto.audio || [])].forEach((a) => add(a.cover));
+// Gallery pictures of the project pages (p/<id>/): README shots and event photos.
+// Their tiles are small, so they only get the 640 px copy.
+const galleryOnly = new Set();
+const addGallery = (p) => {
+  const before = sources.size;
+  add(p);
+  if (sources.size > before) galleryOnly.add(p.replace(/^\.\.\//, ''));
+};
+Object.values(loadData('data/project-media.js').PROJECT_MEDIA || {}).flat().forEach((m) => addGallery(m.src));
+(data.PROJECTS || []).forEach((p) => (p.moments || []).forEach((m) => m.kind === 'image' && addGallery(m.src)));
 // Art covers are listed in the Art page as data-full.
 const artHtml = fs.readFileSync(path.join(root, 'art/index.html'), 'utf8');
 for (const [, full] of artHtml.matchAll(/data-full="([^"]+)"/g)) add(full);
@@ -50,6 +60,10 @@ const newer = (a, b) => !fs.existsSync(b) || fs.statSync(a).mtimeMs > fs.statSyn
     for (const [suffix, size, map] of [['thumb', 640, thumbs], ['w960', 960, wide]]) {
       const out = variant(src, suffix);
       const outFull = path.join(root, out);
+      if (suffix === 'w960' && galleryOnly.has(src)) {
+        if (fs.existsSync(outFull)) fs.unlinkSync(outFull);
+        continue;
+      }
       // A copy only helps when the original is clearly wider.
       if (sharp && width && width <= size * 1.15) {
         if (fs.existsSync(outFull) && suffix === 'w960') fs.unlinkSync(outFull);

@@ -42,6 +42,19 @@ for (const [, cover, full, caption] of artHtml.matchAll(/data-cover="([^"]+)"[^>
 }
 
 const esc = (text) => String(text ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// Whole sentences up to 160 characters; failing that, whole words and an ellipsis.
+function shortDescription(text, max = 160) {
+  const clean = String(text).replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  let out = '';
+  for (const sentence of clean.split(/(?<=[.!?])\s+/)) {
+    const next = out ? out + ' ' + sentence : sentence;
+    if (next.length > max) break;
+    out = next;
+  }
+  if (out.length >= 70) return out;
+  return clean.slice(0, max - 1).replace(/\s+\S*$/, '').replace(/[,;:·-]$/, '') + '…';
+}
 const isRemote = (url) => /^https?:/.test(url || '');
 
 let sharp = null;
@@ -88,12 +101,24 @@ const version = (fs.readFileSync(path.join(root, 'index.html'), 'utf8').match(/\
 const withV = (file) => `../../${file}${version ? `?v=${version}` : ''}`;
 const sprite = (fs.readFileSync(path.join(root, 'games/index.html'), 'utf8').match(/<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" data-icon-sprite[\s\S]*?\n<\/svg>/) || [''])[0];
 const media = loadData('data/project-media.js').PROJECT_MEDIA || {};
+// Gallery tiles show the 640 px copies (tools/build-thumbs.js); the link keeps the original.
+const thumbs = loadData('data/thumbs.js').THUMBS || {};
 const local = (url) => (isRemote(url) ? url : `../../${String(url).replace(/^\.?\.?\//, '')}`);
 const zoneOf = { games: 'game', code: 'code', art: 'art', music: 'audio' };
 const sectionName = { games: 'Games', code: 'Code', art: 'Art', music: 'Audio' };
 const linkIcon = { play: 'play', itch: 'itch', source: 'github', download: 'arrow', video: 'youtube', view: 'arrow' };
-const tagText = (tag) => ({ 'c#': 'C#', 'c++': 'C++', net: '.NET', ai: 'AI', '2d': '2D', '3d': '3D', vfx: 'VFX', opengl: 'OpenGL', ui: 'UI' }[tag]
-  || tag.replace(/\b\w/g, (c) => c.toUpperCase()));
+// Same tag names as the site (Node loads the ES module through require).
+const { tagLabel: tagText } = require('../js/ui/tag-labels.js');
+// The video id of a YouTube link, or "" for any other address.
+function youtubeId(url) {
+  try {
+    const target = new URL(url);
+    if (target.hostname === 'youtu.be') return target.pathname.slice(1).split('/')[0];
+    if (!/(^|\.)youtube\.com$/.test(target.hostname)) return '';
+    if (target.pathname === '/watch') return target.searchParams.get('v') || '';
+    return target.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)/)?.[1] || '';
+  } catch { return ''; }
+}
 const indexable = (item) => item.folder === 'games' || item.folder === 'code';
 // Previous and next project in the same section, in the order of the data.
 function neighbours(item) {
@@ -113,16 +138,22 @@ function page(item, image) {
   const open = `../../${item.folder}/index.html?open=${encodeURIComponent(item.id)}`;
   const self = `${site}p/${item.id}/`;
   const title = `${item.title} | Miguel Rodríguez Gallego`;
-  const description = item.summary || 'Game developer from Vigo, Spain: games in Unity and C#, code, art and music.';
+  const description = item.summary || 'Game developer and software engineer from Vigo, Spain: games in Unity and C#, code, art and music.';
+  // Search results show about 155 characters: the meta tags get a short form.
+  const short = shortDescription(description);
   const meta = [item.year, item.team, item.role].filter(Boolean).join(' · ') || item.meta || '';
-  const pictures = [item.image, ...(media[item.id] || []).map((m) => m.src)]
-    .filter((src, i, all) => src && all.indexOf(src) === i).slice(1, 7)
-    .map((src, i) => ({ src, alt: `${item.title}, picture ${i + 2}` }));
+  // README shots carry their own description in data/project-media.js.
+  const pictures = [{ src: item.image }, ...(media[item.id] || [])]
+    .filter((pic, i, all) => pic.src && all.findIndex((other) => other.src === pic.src) === i).slice(1, 7)
+    .map((pic, i) => ({ src: pic.src, alt: pic.alt || `${item.title}, picture ${i + 2}` }));
   // Photos from events join the gallery; their clips get a player below it.
   const moments = (item.moments || []).filter((m) => m.src);
   for (const m of moments) if (m.kind !== 'video') pictures.push({ src: m.src, alt: m.alt || item.title });
   const clips = moments.filter((m) => m.kind === 'video');
-  const links = (item.links || []).filter((link) => link.url);
+  const allLinks = (item.links || []).filter((link) => link.url);
+  // YouTube trailers play on the page; the side keeps the other links.
+  const trailers = allLinks.map((link) => ({ link, id: youtubeId(link.url) })).filter((t) => t.id);
+  const links = allLinks.filter((link) => !youtubeId(link.url));
   const study = item.caseStudy || {};
   const section = (heading, body) => (body ? `<section><h2>${esc(heading)}</h2>${body}</section>` : '');
   const paragraphs = (text) => (text ? [].concat(text).map((p) => `<p>${esc(p)}</p>`).join('') : '');
@@ -154,13 +185,13 @@ function page(item, image) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${esc(title)}</title>
-    ${indexable(item) ? '' : '<meta name="robots" content="noindex">\n    '}<meta name="description" content="${esc(description)}">
+    ${indexable(item) ? '' : '<meta name="robots" content="noindex">\n    '}<meta name="description" content="${esc(short)}">
     <meta name="theme-color" content="#d6ebff">
     <link rel="canonical" href="${esc(self)}">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Miguel Rodríguez Gallego">
     <meta property="og:title" content="${esc(item.title)}">
-    <meta property="og:description" content="${esc(description)}">
+    <meta property="og:description" content="${esc(short)}">
     <meta property="og:url" content="${esc(self)}">
     <meta property="og:image" content="${esc(image)}">
     <meta property="og:image:width" content="1200">
@@ -221,7 +252,8 @@ ${sprite}
                     ${(item.tags || []).length ? `<ul class="case-tags">${item.tags.map((tag) => `<li>${esc(tagText(tag))}</li>`).join('')}</ul>` : ''}
                 </aside>
             </div>
-            ${pictures.length ? `<section class="case-gallery" aria-label="More pictures of ${esc(item.title)}"><ul>${pictures.map((pic) => `<li><a href="${esc(local(pic.src))}"><img src="${esc(local(pic.src))}" alt="${esc(pic.alt)}" loading="lazy" decoding="async"></a></li>`).join('')}</ul></section>` : ''}
+            ${trailers.length ? `<section class="case-trailers" aria-label="Trailers of ${esc(item.title)}">${trailers.map(({ link, id }) => `<figure><a class="case-trailer" href="${esc(link.url)}" target="_blank" rel="noopener noreferrer" data-youtube="${esc(id)}" aria-label="Play ${esc(link.label)} (YouTube)"><img src="https://i.ytimg.com/vi/${esc(id)}/${link.frame ? `maxres${Number(link.frame)}` : 'hq720'}.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="case-trailer-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span></a><figcaption>${esc(link.label)}</figcaption></figure>`).join('')}</section>` : ''}
+            ${pictures.length ? `<section class="case-gallery" aria-label="More pictures of ${esc(item.title)}"><ul>${pictures.map((pic) => `<li><a href="${esc(local(pic.src))}"><img src="${esc(local(thumbs[pic.src] || pic.src))}" alt="${esc(pic.alt)}" loading="lazy" decoding="async"></a></li>`).join('')}</ul></section>` : ''}
             ${clips.length ? `<section class="case-clips" aria-label="Videos of ${esc(item.title)}">${clips.map((clip) => `<figure><video src="${esc(local(clip.src))}"${clip.poster ? ` poster="${esc(local(clip.poster))}"` : ''} controls playsinline preload="none" aria-label="${esc(clip.alt || item.title)}"></video>${clip.alt ? `<figcaption>${esc(clip.alt)}</figcaption>` : ''}</figure>`).join('')}</section>` : ''}
             ${pager(item)}
         </article>
@@ -314,6 +346,8 @@ const sectionPreviews = [
   { folder: 'art', file: 'art/index.html', label: 'Art', pick: (item) => item.folder === 'art' },
   { folder: 'music', file: 'music/index.html', label: 'Audio', pick: (item) => item.folder === 'music' }
 ];
+// Line under the section name; it is part of the hash, so a new wording redraws the images.
+const OG_SUBTITLE = 'Miguel Rodríguez Gallego · Game Developer & Software Engineer';
 const svgText = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 async function sectionPreview({ folder, file, label, pick }) {
   const sources = [...byId.values()].filter(pick)
@@ -323,7 +357,7 @@ async function sectionPreview({ folder, file, label, pick }) {
   if (!sources.length || !sharp) return;
   const name = `og-${folder}.jpg`;
   const target = path.join(root, 'assets/img', name);
-  const hash = crypto.createHash('sha256').update(sources.map((s) => fs.readFileSync(s)).join('|') + label).digest('hex').slice(0, 16);
+  const hash = crypto.createHash('sha256').update(sources.map((s) => fs.readFileSync(s)).join('|') + label + OG_SUBTITLE).digest('hex').slice(0, 16);
   nextState[`section-${folder}`] = hash;
   if (!(fs.existsSync(target) && state[`section-${folder}`] === hash)) {
     const back = await sharp(sources[0]).resize(1200, 630, { fit: 'cover' }).blur(30).modulate({ brightness: 0.45 }).toBuffer();
@@ -340,7 +374,7 @@ async function sectionPreview({ folder, file, label, pick }) {
     })));
     const title = Buffer.from(`<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
       <text x="600" y="120" text-anchor="middle" font-family="Nunito, Segoe UI, Arial, sans-serif" font-size="76" font-weight="900" fill="#ffffff">${svgText(label)}</text>
-      <text x="600" y="185" text-anchor="middle" font-family="Nunito, Segoe UI, Arial, sans-serif" font-size="34" font-weight="600" fill="#cfe4ff">Miguel Rodríguez Gallego · Game developer</text>
+      <text x="600" y="185" text-anchor="middle" font-family="Nunito, Segoe UI, Arial, sans-serif" font-size="30" font-weight="600" fill="#cfe4ff">${svgText(OG_SUBTITLE)}</text>
     </svg>`);
     await sharp(back).composite([...tiles, { input: title, left: 0, top: 0 }]).jpeg({ quality: 82, mozjpeg: true }).toFile(target);
   }

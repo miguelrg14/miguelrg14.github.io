@@ -46,7 +46,7 @@ window.PROJECTS = [
             "Profiled UI and spawning spikes: merged canvases and added LODs.",
             "CI runs tests, builds Windows, Linux and WebGL, smoke-tests the Linux build and publishes to GitHub Pages and itch.io."
         ],
-        tags: ["first-person", "wave shooter", "zombies", "browser", "3d", "unity", "c#"],
+        tags: ["browser", "first-person", "wave shooter", "zombies", "3d", "unity", "c#"],
         image: "assets/projects/z-battle-yard.webp",
         video: "assets/projects/z-battle-yard.mp4",
         alt: "First-person view of a rifle inside a bright blue train station",
@@ -106,7 +106,7 @@ window.PROJECTS = [
             "Core logic moved to an engine-free assembly, tested in Unity and with plain .NET.",
             "Upgraded from Unity 2020.3 to Unity 6 and cut the project from about 4 GB to 390 MB."
         ],
-        tags: ["horror", "first-person", "puzzle", "browser", "3d", "unity", "c#"],
+        tags: ["browser", "horror", "first-person", "puzzle", "3d", "unity", "c#"],
         image: "assets/projects/horror-project.webp",
         alt: "Red-lit main menu of Horror Project",
         moments: [

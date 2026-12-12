@@ -137,6 +137,7 @@ export function createFilterUI({
     // Category chips show their own size (under the active tags); tag chips keep the "what if added" count.
     function refreshFilterCounts(scope, items, state) {
         const { groups, groupsOf, tags, query } = state;
+        const inScope = state.inScope || (() => true);
         const tagsOf = (item) => {
             try { return JSON.parse(item.dataset.tags || "[]"); } catch { return []; }
         };
@@ -147,14 +148,14 @@ export function createFilterUI({
             if (VIEW_IDS.has(id)) return;
             // Categories widen the result, so a "what if" union would inflate the
             // other chips. Each chip must keep the real count of its own category.
-            const count = items.filter((item) => groupsOf(item).includes(id) && withTags(item, tags) && matchesSearch(item, query)).length;
+            const count = items.filter((item) => inScope(item, [id]) && groupsOf(item).includes(id) && withTags(item, tags) && matchesSearch(item, query)).length;
             setFilterCount(button, count, groups.includes(id));
         });
         scope.querySelectorAll(".filter-menu button[data-tag]").forEach((button) => {
             const tag = button.dataset.tag;
             const chosen = tags.includes(tag);
             const effective = chosen ? tags : [...tags, tag];
-            const count = items.filter((item) => matchesAll(groupsOf(item), groups, GROUP_MATCH) && withTags(item, effective) && matchesSearch(item, query)).length;
+            const count = items.filter((item) => inScope(item, groups) && matchesAll(groupsOf(item), groups, GROUP_MATCH) && withTags(item, effective) && matchesSearch(item, query)).length;
             setFilterCount(button, count, chosen);
         });
     }
@@ -459,23 +460,27 @@ export function createFilterUI({
             if (rememberExpansion && toggle) toggle.dataset.preSearchExpanded = String(toggle.getAttribute("aria-expanded") === "true");
             const expanded = toggle?.getAttribute("aria-expanded") === "true";
             const options = [...group.querySelectorAll("button[data-tag]")];
+            // A page can take tags out of its panel (data-out-of-scope): the
+            // "Show more" limit then counts only the tags still on offer.
+            const offered = options.filter((chip) => chip.dataset.outOfScope === undefined);
+            const rankOf = (chip) => offered.indexOf(chip);
             options.forEach((chip, i) => {
                 if (chip.dataset.tagIndex === undefined) chip.dataset.tagIndex = String(i);
                 const matches = !q || matchesSearchTerms(buttonLabel(chip), q);
-                const extra = Number(chip.dataset.tagIndex || 0) >= TAG_VISIBLE_LIMIT;
-                chip.hidden = !matches || (extra && !expanded && !q);
+                const extra = rankOf(chip) >= TAG_VISIBLE_LIMIT;
+                chip.hidden = rankOf(chip) < 0 || !matches || (extra && !expanded && !q);
                 if (q && matches) {
                     chip.style.order = "-1";
                     chip.classList.add("is-search-match");
                 }
             });
             const matching = options.filter((chip) => !chip.hidden);
-            group.hidden = !!q && !matching.length;
+            group.hidden = !offered.length || (!!q && !matching.length);
             if (q && matching.length) group.style.order = "-1";
             if (toggle) {
-                const extra = options.filter((chip) => Number(chip.dataset.tagIndex || 0) >= TAG_VISIBLE_LIMIT).length;
+                const extra = offered.filter((chip) => rankOf(chip) >= TAG_VISIBLE_LIMIT).length;
                 const name = group.querySelector(".tag-group-title")?.textContent.trim() || "this group";
-                toggle.hidden = !!q;
+                toggle.hidden = !!q || !extra;
                 toggle.textContent = expanded ? "Show less" : `Show ${extra} more`;
                 toggle.title = expanded ? `Hide the extra tags in ${name}` : `Show the remaining tags in ${name}`;
                 toggle.setAttribute("aria-expanded", String(expanded));

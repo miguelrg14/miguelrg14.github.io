@@ -49,33 +49,27 @@
     filter: blur(12px) brightness(0.75);
 }
 
-/* Blurred covers come from data attributes so the HTML has no inline styles. */
-.gallery button[data-cover="cowboy-digital"]::before {
-    background-image: url("../assets/art/cowboy-digital.thumb.webp");
+/* Blurred covers come from data attributes so the HTML has no inline styles.
+   They set --cover, which the ::before above paints. Pieces that already
+   fill the 16:9 frame (the Alcatraz renders) need no copy. */
+.gallery button[data-cover="cowboy-digital"] {
+    --cover: url("../assets/art/cowboy-digital.thumb.webp");
 }
 
-.gallery button[data-cover="explorer"]::before {
-    background-image: url("../assets/art/explorer.thumb.webp");
+.gallery button[data-cover="explorer"] {
+    --cover: url("../assets/art/explorer.thumb.webp");
 }
 
-.gallery button[data-cover="cowboy-drawing"]::before {
-    background-image: url("../assets/art/cowboy-drawing.thumb.webp");
+.gallery button[data-cover="cowboy-drawing"] {
+    --cover: url("../assets/art/cowboy-drawing.thumb.webp");
 }
 
-.gallery button[data-cover="hospital-pixel-art"]::before {
-    background-image: url("../assets/art/hospital-pixel-art.thumb.webp");
+.gallery button[data-cover="hospital-pixel-art"] {
+    --cover: url("../assets/art/hospital-pixel-art.thumb.webp");
 }
 
-.gallery button[data-cover="zombie-game"]::before {
-    background-image: url("../assets/art/zombie-game.thumb.webp");
-}
-
-.gallery button[data-cover="alcatraz-1"]::before {
-    background-image: url("../assets/art/alcatraz-1.thumb.webp");
-}
-
-.gallery button[data-cover="alcatraz-2"]::before {
-    background-image: url("../assets/art/alcatraz-2.thumb.webp");
+.gallery button[data-cover="zombie-game"] {
+    --cover: url("../assets/art/zombie-game.thumb.webp");
 }
 
 .gallery img {

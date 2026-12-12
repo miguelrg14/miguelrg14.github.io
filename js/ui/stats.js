@@ -10,7 +10,7 @@ export function createStats({ projects, reducedMotion }) {
         .filter(Number.isFinite));
     const live = {
         games: projects.filter((p) => p.kind === "game").length,
-        code: projects.length,
+        code: projects.filter((p) => p.kind !== "game").length,
         years: Number.isFinite(firstYear) ? new Date().getFullYear() - firstYear : null
     };
     const format = (n) => n.toLocaleString("en");
