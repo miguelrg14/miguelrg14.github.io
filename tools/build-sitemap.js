@@ -32,6 +32,17 @@ const lastChange = (files) => {
   return git(['log', '-1', '--format=%cs', '--', ...existing]) || today;
 };
 
+// Project case studies (p/<id>/) for games and code; art and audio ones are noindex.
+const vm = require('vm');
+const sandbox = { window: {} };
+for (const file of ['data/projects.js', 'data/auto.js']) {
+  const full = path.join(root, file);
+  if (fs.existsSync(full)) vm.runInNewContext(fs.readFileSync(full, 'utf8'), sandbox);
+}
+const projectIds = [...(sandbox.window.PROJECTS || []), ...((sandbox.window.AUTO_FEED || {}).projects || [])]
+  .map((p) => p.id).filter((id, i, all) => id && all.indexOf(id) === i && fs.existsSync(path.join(root, 'p', id, 'index.html')));
+for (const id of projectIds) pages.push([`p/${id}/`, ['data/projects.js', 'data/project-media.js', 'data/auto.js']]);
+
 const urls = pages.map(([loc, files]) =>
   `  <url><loc>${site}${loc}</loc><lastmod>${lastChange(files)}</lastmod></url>`);
 const xml = `<?xml version="1.0" encoding="UTF-8"?>

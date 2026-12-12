@@ -61,10 +61,10 @@ body[data-zone] { --page-accent-soft: color-mix(in srgb, var(--page-accent) 14%,
 /* Each zone keeps its own pale wash, with a small share of Home's sky.
    --zone-tray-tint stays stronger for the filter panel. */
 html:has(body[data-zone]) { --zone-bg-pastel: 85%; }
-html:has(body[data-zone="game"])  { --zone-tray-tint: 34%; --scroll-thumb: var(--zone-game); --page-bg: color-mix(in srgb, #dcfaf3 var(--zone-bg-pastel), var(--bg)); }
-html:has(body[data-zone="code"])  { --zone-tray-tint: 34%; --scroll-thumb: var(--zone-code); --page-bg: color-mix(in srgb, #d7d9ff var(--zone-bg-pastel), var(--bg)); }
-html:has(body[data-zone="art"])   { --zone-tray-tint: 34%; --scroll-thumb: var(--zone-art); --page-bg: color-mix(in srgb, #fff0d7 var(--zone-bg-pastel), var(--bg)); }
-html:has(body[data-zone="audio"]) { --zone-tray-tint: 34%; --scroll-thumb: var(--zone-audio); --page-bg: color-mix(in srgb, #d6ebff var(--zone-bg-pastel), var(--bg)); }
+html:has(body[data-zone="game"])  { --zone-tray-tint: 34%; --scroll-thumb: var(--zone-game); }
+html:has(body[data-zone="code"])  { --zone-tray-tint: 34%; --scroll-thumb: var(--zone-code); }
+html:has(body[data-zone="art"])   { --zone-tray-tint: 34%; --scroll-thumb: var(--zone-art); }
+html:has(body[data-zone="audio"]) { --zone-tray-tint: 34%; --scroll-thumb: var(--zone-audio); }
 
 :root {
     --font: "Nunito", system-ui, sans-serif;

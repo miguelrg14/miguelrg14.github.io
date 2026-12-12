@@ -13,19 +13,11 @@
 }
 .contact-head p {
     margin: 0 auto;
-    max-width: 32rem;
     color: var(--muted);
     line-height: 1.5;
 }
 .contact-page .contact-form,
 .contact-page .contact-form:is(*) {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-        "name"
-        "message"
-        "button"
-        "note"
-        "card";
     gap: 0.9rem;
     padding: 1.4rem;
     border: 1px solid var(--line);

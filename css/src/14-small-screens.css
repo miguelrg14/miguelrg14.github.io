@@ -418,11 +418,6 @@
 
     .group .card .actions .card-details,
     .group .games .game .actions .card-details {
-        width: 2.4rem;
-        min-width: 2.4rem;
-        height: 2.4rem;
-        padding: 0;
-        justify-content: center;
     }
 
     .card-details-label {
@@ -430,8 +425,6 @@
     }
 
     .card-details .icon {
-        width: 1rem;
-        height: 1rem;
     }
 
     /* Copy link and the pager share one tidy row under the title. */

@@ -2,7 +2,19 @@ import { CONTACT_FORM_KEY, GOATCOUNTER_CODE } from "../config.js";
 
 // Email links that copy the address, cookie-free visit counting and the
 // contact form. copyText comes from ui/clipboard.js.
+// The address is never written whole in the pages, so address-harvesting bots
+// that read the HTML do not find it: links carry data-email="name|host" and the
+// visible text has a CSS "@" (.email-at). This joins them for people.
+const emailAddress = (el = document.querySelector("[data-email]")) => (el?.dataset.email || "").split("|").join("@");
+function revealEmails() {
+    document.querySelectorAll("[data-email]").forEach((link) => {
+        link.href = `mailto:${emailAddress(link)}`;
+        link.querySelectorAll(".email-at").forEach((at) => at.replaceWith("@"));
+    });
+}
+
 export function initContact({ copyText }) {
+    revealEmails();
     // Contact and footer email links copy the address instead of opening a mail
     // app. The toast is announced politely and reused across SPA navigations.
     const emailCopySelector = ".contact-email a[href^='mailto:'], .site-footer a[href^='mailto:'], [data-copy-email]";
@@ -30,7 +42,7 @@ export function initContact({ copyText }) {
         const link = event.target.closest?.(emailCopySelector);
         if (!link) return;
         event.preventDefault();
-        const href = link.dataset.copyEmail ? `mailto:${link.dataset.copyEmail}` : link.getAttribute("href") || "";
+        const href = link.dataset.copyEmail ? `mailto:${link.dataset.copyEmail.split("|").join("@")}` : link.getAttribute("href") || "";
         let address = href.replace(/^mailto:/i, "").split("?")[0];
         try {
             address = decodeURIComponent(address);
@@ -144,7 +156,7 @@ export function initContact({ copyText }) {
             const text = `Message from ${name}${email ? ` <${email}>` : ""}\n\n${message}`;
             const subject = encodeURIComponent(`Message from ${name}`);
             const body = encodeURIComponent(text);
-            const to = "miguelrodriguezgallego1@gmail.com";
+            const to = emailAddress();
             const links = {
                 Gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}&body=${body}`,
                 Outlook: `https://outlook.live.com/owa/?path=/mail/action/compose&to=${to}&subject=${subject}&body=${body}`,

@@ -106,12 +106,17 @@ test('the 404 page offers search and recent projects', async ({ page }) => {
   await expect(page.locator('.site-search-input')).toBeFocused();
 });
 
-test('share pages carry their own preview and lead to the sheet', async ({ page, request }) => {
+test('project pages carry their own preview and lead to the sheet', async ({ page, request }) => {
   const share = await request.get('/p/ivers-tales/');
   const html = await share.text();
   expect(html).toContain('property="og:image" content="https://miguelrg14.github.io/p/ivers-tales/og.jpg"');
   expect((await request.get('/p/ivers-tales/og.jpg')).ok()).toBe(true);
+  const problems = watch(page);
   await page.goto('/p/ivers-tales/');
-  await expect(page).toHaveURL(/\/games\/\?open=ivers-tales/);
+  await expect(page.locator('.case-study h1')).toHaveText('Iver\'s Tales');
+  expect(await brokenImages(page)).toEqual([]);
+  expect(problems).toEqual([]);
+  await page.getByRole('link', { name: 'Open in the portfolio' }).click();
+  await expect(page).toHaveURL(/\/games\/(index\.html)?\?open=ivers-tales/);
   await expect(page.locator('.project-dialog h2').first()).toHaveText('Iver\'s Tales');
 });

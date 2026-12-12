@@ -1,7 +1,8 @@
-// Builds one small page per project under p/<id>/ so a shared link shows that
-// project's own picture, title and summary in LinkedIn, WhatsApp, X or Slack
-// previews (the site itself is one page app, so ?open= links cannot do that).
-// Each page sends the visitor straight on to the project sheet.
+// Builds one page per project under p/<id>/: a standalone case study that a
+// shared link opens, with that project's own picture, title and summary in
+// LinkedIn, WhatsApp, X or Slack previews (the site itself is one page app, so
+// ?open= links cannot do that). Games and code pages are indexed by search
+// engines and listed in sitemap.xml.
 // It also writes the JSON-LD lists of games, code and audio into those pages'
 // <head>, so search engines see the projects without running JavaScript.
 // Run by npm run build. Preview pictures (og.jpg) are only made when missing
@@ -79,36 +80,135 @@ async function previewImage(item, dir) {
   return `${site}p/${item.id}/og.jpg`;
 }
 
+// Each project gets a real page: picture or video, what it is, what I did,
+// the gallery and the links. It is the page a shared link opens (with its own
+// preview picture), and search engines can index it. Optional caseStudy data
+// in data/projects.js adds "The problem", "How I solved it" and "Result".
+const version = (fs.readFileSync(path.join(root, 'index.html'), 'utf8').match(/\?v=([\w]+)/) || [])[1] || '';
+const withV = (file) => `../../${file}${version ? `?v=${version}` : ''}`;
+const sprite = (fs.readFileSync(path.join(root, 'games/index.html'), 'utf8').match(/<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" data-icon-sprite[\s\S]*?\n<\/svg>/) || [''])[0];
+const media = loadData('data/project-media.js').PROJECT_MEDIA || {};
+const local = (url) => (isRemote(url) ? url : `../../${String(url).replace(/^\.?\.?\//, '')}`);
+const zoneOf = { games: 'game', code: 'code', art: 'art', music: 'audio' };
+const sectionName = { games: 'Games', code: 'Code', art: 'Art', music: 'Audio' };
+const linkIcon = { play: 'play', itch: 'itch', source: 'github', download: 'arrow', video: 'youtube', view: 'arrow' };
+const tagText = (tag) => ({ 'c#': 'C#', 'c++': 'C++', net: '.NET', ai: 'AI', '2d': '2D', '3d': '3D', vfx: 'VFX', opengl: 'OpenGL', ui: 'UI' }[tag]
+  || tag.replace(/\b\w/g, (c) => c.toUpperCase()));
+const indexable = (item) => item.folder === 'games' || item.folder === 'code';
+
 function page(item, image) {
-  const target = `${site}${item.folder}/?open=${encodeURIComponent(item.id)}`;
-  // Relative, so a local preview stays local; crawlers read the tags above it.
-  const go = `../../${item.folder}/?open=${encodeURIComponent(item.id)}`;
+  const open = `../../${item.folder}/index.html?open=${encodeURIComponent(item.id)}`;
+  const self = `${site}p/${item.id}/`;
   const title = `${item.title} | Miguel Rodríguez Gallego`;
   const description = item.summary || 'Game developer from Vigo, Spain: games in Unity and C#, code, art and music.';
+  const meta = [item.year, item.team, item.role].filter(Boolean).join(' · ') || item.meta || '';
+  const pictures = [item.image, ...(media[item.id] || []).map((m) => m.src)]
+    .filter((src, i, all) => src && all.indexOf(src) === i).slice(1, 7);
+  const links = (item.links || []).filter((link) => link.url);
+  const study = item.caseStudy || {};
+  const section = (heading, body) => (body ? `<section><h2>${esc(heading)}</h2>${body}</section>` : '');
+  const paragraphs = (text) => (text ? [].concat(text).map((p) => `<p>${esc(p)}</p>`).join('') : '');
+  const list = (items) => (items?.length ? `<ul class="case-list">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : '');
+  const hero = item.video && !isRemote(item.video)
+    ? `<video class="case-hero" src="${esc(local(item.video))}" poster="${esc(local(item.image))}" muted loop playsinline controls preload="none" aria-label="Gameplay clip of ${esc(item.title)}"></video>`
+    : item.image ? `<img class="case-hero" src="${esc(local(item.image))}" alt="${esc(item.alt || item.title)}" fetchpriority="high" decoding="async">` : '';
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': item.folder === 'games' ? 'VideoGame' : item.folder === 'code' ? 'SoftwareSourceCode' : 'CreativeWork',
+    name: item.title,
+    description,
+    url: self,
+    image,
+    author: { '@type': 'Person', name: 'Miguel Rodríguez Gallego', url: site },
+    keywords: (item.tags || []).join(', ') || undefined
+  };
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="case">
 <head>
+    <script>
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem("mrg14-theme"); } catch (e) { /* private mode */ }
+            var dark = saved ? saved === "dark" : !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+            document.documentElement.dataset.theme = dark ? "dark" : "light";
+        }());
+    </script>
     <meta charset="utf-8">
-    <title>${esc(title)}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noindex">
-    <meta name="description" content="${esc(description)}">
-    <link rel="canonical" href="${esc(target)}">
-    <meta property="og:type" content="website">
+    <title>${esc(title)}</title>
+    ${indexable(item) ? '' : '<meta name="robots" content="noindex">\n    '}<meta name="description" content="${esc(description)}">
+    <meta name="theme-color" content="#d6ebff">
+    <link rel="canonical" href="${esc(self)}">
+    <meta property="og:type" content="article">
     <meta property="og:site_name" content="Miguel Rodríguez Gallego">
     <meta property="og:title" content="${esc(item.title)}">
     <meta property="og:description" content="${esc(description)}">
-    <meta property="og:url" content="${site}p/${esc(item.id)}/">
+    <meta property="og:url" content="${esc(self)}">
     <meta property="og:image" content="${esc(image)}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="${esc(item.title)}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta http-equiv="refresh" content="0; url=${esc(go)}">
-    <script>location.replace(${JSON.stringify(go)} + location.hash);</script>
+    <link rel="icon" href="../../assets/img/favicon.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+    <link rel="preload" href="../../assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="${withV('css/style.min.css')}">
+    <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>
-<body>
-    <p><a href="${esc(go)}">${esc(item.title)}</a></p>
+<body data-zone="${zoneOf[item.folder] || 'code'}">
+${sprite}
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="bar">
+            <a class="brand" href="../../index.html">Miguel<span>rg14</span></a>
+            <nav class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../games/index.html"${item.folder === 'games' ? ' aria-current="true"' : ''}>Games</a></li>
+                    <li><a href="../../code/index.html"${item.folder === 'code' ? ' aria-current="true"' : ''}>Code</a></li>
+                    <li><a href="../../art/index.html"${item.folder === 'art' ? ' aria-current="true"' : ''}>Art</a></li>
+                    <li><a href="../../music/index.html"${item.folder === 'music' ? ' aria-current="true"' : ''}>Audio</a></li>
+                </ul>
+            </nav>
+            <div class="bar-actions">
+                <a class="button small" href="../../contact/index.html"><svg class="icon" aria-hidden="true"><use href="#mail"></use></svg>Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="case-study">
+        <p class="case-back"><a href="../../${item.folder}/index.html"><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg>All ${esc(sectionName[item.folder] || 'work')}</a></p>
+        <article>
+            <header class="case-head">
+                <p class="case-kicker">${esc(sectionName[item.folder] || '')}</p>
+                <h1>${esc(item.title)}</h1>
+                ${meta ? `<p class="case-meta">${esc(meta)}</p>` : ''}
+            </header>
+            <div class="case-media">${hero}</div>
+            <div class="case-body">
+                <div class="case-text">
+                    ${paragraphs(item.summary)}
+                    ${section('The problem', paragraphs(study.problem))}
+                    ${section('How I solved it', paragraphs(study.approach) + list(study.steps))}
+                    ${section(study.approach || study.problem ? 'Highlights' : 'What I did', list(item.highlights))}
+                    ${section('Result', paragraphs(study.result))}
+                </div>
+                <aside class="case-side">
+                    <a class="button" href="${esc(open)}"><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg>Open in the portfolio</a>
+                    ${links.length ? `<ul class="case-links">${links.map((link) => `<li><a class="button ghost" href="${esc(local(link.url))}"${isRemote(link.url) ? ' target="_blank" rel="noopener noreferrer"' : ''}><svg class="icon" aria-hidden="true"><use href="#${linkIcon[link.kind] || 'arrow'}"></use></svg>${esc(link.label)}</a></li>`).join('')}</ul>` : ''}
+                    ${(item.tags || []).length ? `<ul class="case-tags">${item.tags.map((tag) => `<li>${esc(tagText(tag))}</li>`).join('')}</ul>` : ''}
+                </aside>
+            </div>
+            ${pictures.length ? `<section class="case-gallery" aria-label="More pictures of ${esc(item.title)}"><ul>${pictures.map((src, i) => `<li><a href="${esc(local(src))}"><img src="${esc(local(src))}" alt="${esc(`${item.title}, picture ${i + 2}`)}" loading="lazy" decoding="async"></a></li>`).join('')}</ul></section>` : ''}
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <p class="footer-copy">© Miguel Rodríguez Gallego, Vigo, Spain</p>
+        <p class="footer-center"><a href="../../contact/index.html"><svg class="icon" aria-hidden="true"><use href="#mail"></use></svg>Contact</a></p>
+        <p class="footer-source"><a href="https://github.com/miguelrg14/miguelrg14.github.io"><svg class="icon" aria-hidden="true"><use href="#github"></use></svg>Source of this site</a></p>
+    </footer>
 </body>
 </html>
 `;
@@ -177,7 +277,8 @@ for (const [file, list] of Object.entries(lists)) {
     const dir = path.join(outDir, item.id);
     fs.mkdirSync(dir, { recursive: true });
     const image = await previewImage(item, dir);
-    fs.writeFileSync(path.join(dir, 'index.html'), page(item, image));
+    // Optional sections leave blank lines behind; drop them.
+    fs.writeFileSync(path.join(dir, 'index.html'), page(item, image).replace(/\n[ \t]+(?=\n)/g, ''));
     keep.add(item.id);
   }
   // Projects that were removed lose their share page too.

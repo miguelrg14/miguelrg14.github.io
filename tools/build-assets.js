@@ -55,6 +55,7 @@ const digest = (file) => crypto.createHash('sha256')
   .digest('hex');
 
 // pages.js is generated from the HTML, so build it before minifying anything.
+execFileSync(process.execPath, [path.join(__dirname, 'build-thumbs.js')], { stdio: 'inherit' });
 execFileSync(process.execPath, [path.join(__dirname, 'build-pages.js')], {
   cwd: root,
   stdio: 'inherit'

@@ -3,7 +3,6 @@
 /* The filters stay within reach while the cards scroll, just under the header. */
 .filter-bar {
     position: sticky;
-    top: var(--bar);
     z-index: 40;
     display: flex;
     flex-wrap: nowrap;
@@ -415,7 +414,6 @@ body[data-zone="audio"] .filter-bar .filter-external { color: #ff5500; }
     overflow: hidden;
     border: 2px solid var(--line);
     border-radius: 999px;
-    background: var(--surface);
     color: var(--text);
     font-size: 0.82rem;
     font-weight: 700;

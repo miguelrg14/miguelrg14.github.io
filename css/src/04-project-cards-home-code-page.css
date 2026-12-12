@@ -208,7 +208,6 @@
 /* Dialog stills keep the whole frame; only the card cover is cropped. */
 .dialog-media img,
 .dialog-media video {
-    object-fit: contain;
 }
 
 .media video {

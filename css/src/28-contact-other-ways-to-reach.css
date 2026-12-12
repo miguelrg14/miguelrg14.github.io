@@ -4,7 +4,6 @@
 }
 .contact-layout {
     display: grid;
-    grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
     gap: 1.25rem;
     align-items: start;
 }
@@ -129,7 +128,6 @@
         width: min(100%, 38rem);
     }
     .contact-layout {
-        grid-template-columns: minmax(0, 1fr);
     }
     .contact-aside {
         padding: 1rem;
@@ -167,7 +165,6 @@ body:has(main:not([hidden]) .filter-bar) .site-header.is-scrolled {
 }
 body:has(.site-header.is-scrolled) main:not([hidden]) .filter-bar .filter-tray::before {
     background: color-mix(in srgb, var(--zone-accent) calc(var(--zone-tray-tint, 26%) + 14%), var(--surface));
-    box-shadow: 0 6px 18px rgb(23 48 79 / 0.2);
 }
 @media (prefers-reduced-motion: reduce) {
     .filter-bar .filter-tray::before { transition: none; }

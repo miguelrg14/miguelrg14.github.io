@@ -16,6 +16,7 @@ import { createThemeToggle } from "./ui/theme.js";
 import { createClipboard } from "./ui/clipboard.js";
 import { initContact } from "./ui/contact.js";
 import { createHeroReel } from "./ui/hero-reel.js";
+import { createCategoryBars } from "./ui/category-bar.js";
 
 // Presentation-only factories have no injected dependencies. They are created
 // here so the rest of main.js only orchestrates state and events.
@@ -354,8 +355,9 @@ function enterCards(scope) {
 
 const asset = (path) => (/^https?:/.test(path) ? path : new URL(path, siteBase).href);
 const thumbOf = (path) => (window.THUMBS && window.THUMBS[path.replace(/^\.\.\//, "")]) || null;
-// Thumbnails are 640px wide; their originals are kept for dense screens.
-// srcset uses density descriptors so 1x devices still download the small file.
+// Card pictures come in 640 and 960 px copies (tools/build-thumbs.js). srcset
+// lists their widths and sizes says how wide a card is, so a phone or a 2x
+// screen gets the 960 px copy and never the full original.
 const fullImages = (() => {
     const reverse = new Map();
     Object.entries(window.THUMBS || {}).forEach(([full, thumb]) => {
@@ -365,9 +367,20 @@ const fullImages = (() => {
 })();
 const coverSrcSet = (path) => {
     if (!path || /^https?:/.test(path)) return "";
-    const full = fullImages.get(String(path).replace(/^\.\.\//, ""));
-    return full ? ` srcset="${esc(asset(path))} 1x, ${esc(asset(full))} 2x"` : "";
+    const key = String(path).replace(/^\.\.\//, "");
+    const full = fullImages.get(key) || key;
+    const wide = window.THUMB_WIDE?.[full];
+    if (!wide || full === key) return "";
+    return ` srcset="${esc(asset(key))} 640w, ${esc(asset(wide))} 960w" sizes="${CARD_SIZES}"`;
 };
+// The featured game banner is wider: the 960 px copy, or the original on big screens.
+const featuredSrcSet = (path) => {
+    const wide = window.THUMB_WIDE?.[path];
+    const width = window.IMAGE_WIDTH?.[path];
+    return wide && width ? ` srcset="${esc(asset(wide))} 960w, ${esc(asset(path))} ${width}w" sizes="(max-width: 64rem) 92vw, 60vw"` : "";
+};
+// One column under 40rem, two up to 64rem, then three or four (about 300 px).
+const CARD_SIZES = "(max-width: 40rem) 92vw, (max-width: 64rem) 46vw, 320px";
 
 // A track can open its own page and detail sheet from the player.
 const itemPage = (item) => {
@@ -1251,8 +1264,8 @@ const { tagStrip, trailerSlide, cardLinks, cardMetaLine, card, gameRow, audioCar
 const homeArtProject = {
     id: "home-art",
     kind: "art",
-    title: "Illustration",
-    meta: "Digital art",
+    title: "Sunset gunslinger",
+    meta: "Illustration · Illustrator",
     summary: "Character illustration drawn from scratch in Illustrator, exploring colour and shape.",
     tags: ["illustration", "character design", "2d", "illustrator"],
     image: "assets/art/cowboy-digital.webp",
@@ -1270,7 +1283,8 @@ document.querySelectorAll("[data-featured]").forEach((list) => {
     const countIn = (page, selector) => window.__routePages?.[page]?.querySelectorAll(selector).length || 0;
     const counts = {
         games: projects.filter((p) => p.kind === "game").length,
-        code: projects.filter((p) => p.kind === "code").length,
+        // The Code page also lists the source of every game, so it counts them too.
+        code: projects.length,
         art: countIn("art", "[data-group-filter] [data-item]"),
         audio: (window.AUDIO_ITEMS || []).length
     };
@@ -1386,7 +1400,7 @@ document.querySelectorAll("[data-games]").forEach((box) => {
     section.setAttribute("aria-labelledby", `featured-${p.id}`);
     section.innerHTML = `
         <div class="featured-media">
-            <img src="${esc(asset(p.image))}" alt="${esc(p.alt || "")}" width="1280" height="720" decoding="async" ${box.closest("main[hidden]") ? 'loading="lazy"' : 'fetchpriority="high"'}>
+            <img src="${esc(asset(p.image))}" alt="${esc(p.alt || "")}" width="1280" height="720" decoding="async" ${box.closest("main[hidden]") ? 'loading="lazy"' : 'fetchpriority="high"'}${featuredSrcSet(p.image)}>
             ${p.video ? `<video muted loop playsinline preload="none" aria-hidden="true" data-src="${esc(asset(p.video))}"></video>` : ""}
         </div>
         <div class="featured-body">
@@ -3543,7 +3557,11 @@ document.querySelectorAll(".gallery [data-cover]").forEach((button) => {
     const thumbPath = String(img.getAttribute("src") || "").replace(/^\.\.\//, "");
     const fullPath = String(img.dataset.full || "").replace(/^\.\.\//, "");
     if (thumbPath && fullPath) {
-        img.setAttribute("srcset", `${esc(asset(thumbPath))} 1x, ${esc(asset(fullPath))} 2x`);
+        const wide = window.THUMB_WIDE?.[fullPath];
+        img.setAttribute("srcset", wide
+            ? `${esc(asset(thumbPath))} 640w, ${esc(asset(wide))} 960w`
+            : `${esc(asset(thumbPath))} 1x, ${esc(asset(fullPath))} 2x`);
+        if (wide) img.setAttribute("sizes", CARD_SIZES);
     }
     const id = `art-${button.dataset.cover}`;
     const caption = li.querySelector("figcaption")?.cloneNode(true);
@@ -4379,6 +4397,14 @@ if (shareCopy) {
 syncCardCarousels(true);
 
 // One quiet entrance for every card already rendered on this page.
+// Category tabs over the cards, mirroring the Filters panel.
+createCategoryBars();
+// The Games banner already shows the featured game: its card in the list is
+// hidden until a filter or a search is in use (see css/src/38-category-bar.css).
+document.querySelectorAll(".featured-banner[data-project]").forEach((banner) => {
+    banner.closest("main")?.querySelector(`[data-games] [data-item][data-project="${CSS.escape(banner.dataset.project)}"]`)
+        ?.classList.add("is-featured-copy");
+});
 enterCards(document);
 
 // A direct link to a card on file:// cannot use the browser's native anchor:

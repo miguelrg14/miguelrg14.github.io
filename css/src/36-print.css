@@ -48,6 +48,10 @@
     a {
         color: var(--link);
     }
+    /* Cards skip rendering while off screen (content-visibility); paper shows them all. */
+    :is(.card, .games .game, .audio-card) {
+        content-visibility: visible;
+    }
     :is(.card, .games .game, .audio-card, .gallery > li, .latest-item) {
         break-inside: avoid;
         box-shadow: none;

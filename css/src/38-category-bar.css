@@ -1,0 +1,100 @@
+/* ---------- Category tabs over the cards ---------- */
+.category-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+    margin: 0 0 1.4rem;
+}
+.category-bar button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.25rem;
+    padding: 0.3rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: var(--step--1);
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.category-bar button:hover,
+.category-bar button:focus-visible {
+    border-color: var(--zone-accent, var(--link));
+}
+.category-bar button[aria-pressed="true"] {
+    border-color: var(--zone-accent, var(--link));
+    background: var(--zone-accent, var(--link));
+    color: #fff;
+}
+.category-bar button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+.category-bar .count {
+    min-width: 1.4em;
+    padding: 0 0.35em;
+    border-radius: 999px;
+    background: color-mix(in srgb, currentColor 14%, transparent);
+    font-size: 0.75em;
+    text-align: center;
+}
+/* The tabs already say "All 17"; the heading would repeat it. */
+main:has(.category-bar) .all-head:not([hidden]) {
+    display: none;
+}
+@media (max-width: 40rem) {
+    /* Phones: one scrollable row instead of several lines of tabs. */
+    .category-bar {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        margin-inline: calc(-1 * var(--gutter));
+        padding: 0 var(--gutter) 0.3rem;
+        scrollbar-width: none;
+    }
+    .category-bar button {
+        flex: none;
+    }
+}
+html[data-theme="dark"] .category-bar button[aria-pressed="true"] {
+    color: #0b1622;
+}
+
+/* Games: the featured game has its own banner, so its card is left out of the
+   full list. It comes back as soon as a category, tag or search is in use. */
+main:has(.filter-sheet[data-full-status-idle="true"][data-search-query=""]) .is-featured-copy {
+    display: none;
+}
+
+/* ---------- Home "My work" on phones ----------
+   Four full cards stacked made Home very long; on phones they become one
+   swipeable row, with the next card peeking in so it reads as a carousel. */
+@media (max-width: 40rem) {
+    [data-featured] {
+        display: grid;
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: 82%;
+        /* The desktop grid is centred; a centred row would overflow to the left, out of reach. */
+        justify-content: start;
+        gap: 0.85rem;
+        margin-inline: calc(-1 * var(--gutter));
+        padding: 0.25rem var(--gutter) 0.75rem;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: var(--gutter);
+        scrollbar-width: none;
+    }
+    [data-featured]::-webkit-scrollbar {
+        display: none;
+    }
+    [data-featured] > .zone-item {
+        scroll-snap-align: start;
+    }
+}

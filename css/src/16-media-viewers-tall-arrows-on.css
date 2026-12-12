@@ -133,7 +133,6 @@
     width: 1.9rem;
     height: 1.9rem;
     border-radius: 0.3rem;
-    background: var(--media-deep);
 }
 .project-dialog .dialog-bar .dialog-step[hidden],
 .project-dialog .dialog-bar .dialog-counter[hidden] {
@@ -195,7 +194,6 @@ main:has(> .filter-bar) {
 }
 @media (max-width: 700px) {
     .filter-bar .filter-tray {
-        border-radius: 0 0 0.8rem 0.8rem;
     }
 }
 
@@ -245,7 +243,6 @@ html.is-filter-scrolled main:not([hidden]) .filter-bar .filter-tray {
     position: absolute;
     inset: 0 calc(50% - 50vw) 0;
     z-index: -1;
-    background: color-mix(in srgb, var(--zone-accent) var(--zone-tray-tint, 24%), var(--surface));
     pointer-events: none;
 }
 html.is-filter-scrolled main:not([hidden]) .filter-bar .filter-tray::before {

@@ -24,3 +24,8 @@
 .not-found + .latest {
     margin-top: 2.5rem;
 }
+
+/* Email addresses are split in the HTML (see js/ui/contact.js); this shows the "@" until JS joins them. */
+.email-at::before {
+    content: "@";
+}
