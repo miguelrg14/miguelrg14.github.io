@@ -1,0 +1,99 @@
+/* ---------- Cards as capsules: the picture melts into a body in its section colour ---------- */
+/* Every card of a page shares the page colour (on Home, each card its own section), so a
+   row reads as one family; the picture alone brings the variety. The inline --tint from
+   js/ui/cards.js (the picture colour) is only used by the open project sheet.
+   Light theme: a pale wash of the section colour with the normal dark ink. Dark theme: a
+   deep body of it, with the theme colours redefined inside the card for light ink. */
+html body :is(.card, .games .game, .audio-card) {
+    --tint: var(--card-accent, var(--zone-accent));
+    --body: color-mix(in srgb, var(--tint) 9%, #fff);
+    --card-ring: color-mix(in srgb, var(--tint) 55%, transparent);
+    --card-shadow: color-mix(in srgb, var(--tint) 28%, transparent);
+    --chip: color-mix(in srgb, var(--tint) 6%, #fff);
+    --chip-line: color-mix(in srgb, var(--tint) 22%, var(--line));
+    border-color: color-mix(in srgb, var(--tint) 22%, var(--line));
+    background: var(--body);
+}
+html[data-theme="dark"] body :is(.card, .games .game, .audio-card) {
+    --body: color-mix(in srgb, var(--tint) 32%, #0a1018);
+    --text: #f4f8fc;
+    --muted: rgb(244 248 252 / 0.74);
+    --link: #a9d4ff;
+    --line: rgb(255 255 255 / 0.16);
+    --surface: rgb(255 255 255 / 0.07);
+    --sky-soft: rgb(255 255 255 / 0.14);
+    --chip: rgb(255 255 255 / 0.07);
+    --chip-line: rgb(255 255 255 / 0.16);
+    --card-ring: color-mix(in srgb, var(--tint) 70%, white 10%);
+    --card-shadow: color-mix(in srgb, var(--tint) 45%, transparent);
+    border-color: color-mix(in srgb, var(--tint) 35%, transparent);
+    color: var(--text);
+}
+/* Where relative colours work, every body gets the same lightness and a capped strength,
+   so grey, dull and vivid pictures all give an even row of cards. Grey pictures lean
+   towards the section colour so they still have a hue. */
+@supports (color: oklch(from red l c h)) {
+    html body :is(.card, .games .game, .audio-card) {
+        --tint-hue: color-mix(in oklch, var(--tint) 65%, var(--zone-accent));
+        --body: oklch(from var(--tint-hue) 0.972 clamp(0.012, c * 0.3, 0.03) h);
+        --chip: oklch(from var(--tint-hue) 0.99 clamp(0.005, c * 0.15, 0.015) h);
+        --chip-line: oklch(from var(--tint-hue) 0.86 clamp(0.02, c * 0.5, 0.06) h);
+        --card-ring: oklch(from var(--tint-hue) 0.7 clamp(0.08, c, 0.14) h / 0.7);
+        --card-shadow: oklch(from var(--tint-hue) 0.55 clamp(0.06, c, 0.12) h / 0.28);
+        border-color: oklch(from var(--tint-hue) 0.88 clamp(0.02, c * 0.5, 0.06) h);
+    }
+    html[data-theme="dark"] body :is(.card, .games .game, .audio-card) {
+        --body: oklch(from var(--tint-hue) 0.3 clamp(0.03, c * 0.4, 0.05) h);
+        --chip: rgb(255 255 255 / 0.07);
+        --chip-line: rgb(255 255 255 / 0.16);
+        --card-ring: oklch(from var(--tint-hue) 0.72 clamp(0.08, c, 0.16) h);
+        --card-shadow: oklch(from var(--tint-hue) 0.5 clamp(0.06, c, 0.14) h / 0.45);
+        border-color: oklch(from var(--tint-hue) 0.45 clamp(0.04, c * 0.7, 0.1) h);
+    }
+}
+/* A soft light from the picture down into the body gives it depth. */
+html body :is(.card, .games .game, .audio-card) {
+    background: radial-gradient(120% 55% at 50% 0%, rgb(255 255 255 / 0.5), transparent 70%) var(--body);
+}
+html[data-theme="dark"] body :is(.card, .games .game, .audio-card) {
+    background: radial-gradient(120% 55% at 50% 0%, rgb(255 255 255 / 0.07), transparent 70%) var(--body);
+}
+/* The picture fades into the body; the badges on it stay sharp. */
+html body :is(.card, .games .game) :is(.card-media, .media),
+html body .audio-card .audio-art {
+    background: var(--body);
+}
+html body :is(.card, .games .game) :is(.card-media, .media) :is(img, video, .media-backdrop),
+html body .audio-card .audio-art > img {
+    -webkit-mask-image: linear-gradient(#000 78%, transparent);
+    mask-image: linear-gradient(#000 78%, transparent);
+}
+html[data-theme="dark"] body :is(.card, .games .game, .audio-card) :is(h2, h3, .audio-title),
+html[data-theme="dark"] body :is(.card, .games .game) :is(.icon-link, .card-details) {
+    color: var(--text);
+}
+/* Tool logos sit on a light chip in their brand colour, in both themes. */
+html body :is(.card, .games .game, .audio-card) .tag-icon-button.is-tool {
+    border-color: var(--chip-line);
+    background: #fff;
+}
+html[data-theme="dark"] body :is(.card, .games .game, .audio-card) .tag-icon-button.is-tool {
+    border-color: rgb(255 255 255 / 0.5);
+    background: rgb(255 255 255 / 0.92);
+}
+html body :is(.card, .games .game, .audio-card) .tag-icon-button.is-tool .tool-icon {
+    color: var(--tool-color, #17304f);
+}
+html body :is(.card, .games .game, .audio-card) :is(.tag-text-button, .tag-icon-button:not(.is-tool), .tag-overflow-button, .link-overflow-button) {
+    border-color: var(--chip-line);
+    background: var(--chip);
+    color: var(--text);
+}
+html body :is(.card, .games .game, .audio-card) :is(.tag-text-button, .tag-icon-button):is(:hover, [aria-pressed="true"]) {
+    border-color: var(--card-ring);
+    background: color-mix(in srgb, var(--tint) 18%, var(--chip));
+}
+/* Hover: a glow of the card's own colour. */
+html body :is(.card, .games .game, .audio-card):hover {
+    box-shadow: 0 0 0 1px var(--card-ring), 0 14px 34px var(--card-shadow);
+}

@@ -1,0 +1,560 @@
+/* ---------- Project sheet, editorial layout ----------
+   The open project reads like a page of its own: a pale wash of the picture's colour
+   (the same one its card uses), a large title and lead on the left, the media floating
+   in a rounded frame on the right, a strip of facts, numbered "What I did" cards, then
+   tags and related projects. Markup: the sheet template in js/main.js. */
+
+/* Colour. js/main.js puts the picture colour in --tint. Every accent of the sheet
+   derives from --card-accent, so only that is replaced: one readable lightness per
+   theme, the hue of the picture, grey pictures leaning towards the section colour. */
+.project-dialog {
+    --sheet-bg: color-mix(in srgb, var(--card-accent) 6%, #fff);
+    --sheet-tile: #fff;
+    --sheet-line: color-mix(in srgb, var(--card-accent) 18%, var(--line));
+    --sheet-on-accent: #fff;
+}
+html[data-theme="dark"] .project-dialog {
+    --sheet-bg: color-mix(in srgb, var(--card-accent) 10%, #0e141b);
+    --sheet-tile: color-mix(in srgb, var(--card-accent) 8%, #151c25);
+    --sheet-line: rgb(255 255 255 / 0.1);
+    --sheet-on-accent: #0b121c;
+}
+@supports (color: oklch(from red l c h)) {
+    .project-dialog[style*="--tint"] {
+        --tint-hue: color-mix(in oklch, var(--tint) 65%, var(--zone-accent));
+        --card-accent: oklch(from var(--tint-hue) 0.5 clamp(0.08, c * 1.2, 0.15) h);
+        --sheet-bg: oklch(from var(--tint-hue) 0.972 clamp(0.012, c * 0.3, 0.032) h);
+        --sheet-line: oklch(from var(--tint-hue) 0.88 clamp(0.02, c * 0.5, 0.06) h);
+    }
+    html[data-theme="dark"] .project-dialog[style*="--tint"] {
+        --card-accent: oklch(from var(--tint-hue) 0.72 clamp(0.08, c * 1.2, 0.15) h);
+        --sheet-bg: oklch(from var(--tint-hue) 0.2 clamp(0.012, c * 0.3, 0.035) h);
+        --sheet-tile: oklch(from var(--tint-hue) 0.25 clamp(0.015, c * 0.3, 0.04) h);
+        --sheet-line: rgb(255 255 255 / 0.1);
+    }
+}
+.project-dialog {
+    border-color: var(--sheet-line);
+    background: var(--sheet-bg);
+}
+.project-dialog .dialog-scroll,
+.project-dialog .dialog-content {
+    background: var(--sheet-bg);
+}
+
+/* Top bar: part of the page, not a dark strip. */
+.project-dialog .dialog-bar {
+    border-bottom: 0;
+    background: var(--sheet-bg);
+    color: var(--text);
+}
+.project-dialog .dialog-bar .dialog-bar-title,
+.project-dialog .dialog-bar .dialog-counter {
+    color: var(--muted);
+}
+.project-dialog .dialog-bar :is(.dialog-copy, .dialog-close, .dialog-step) {
+    background: color-mix(in srgb, var(--text) 6%, transparent);
+    color: var(--text);
+}
+.project-dialog .dialog-bar :is(.dialog-copy, .dialog-close, .dialog-step):is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--card-accent) 18%, transparent);
+    color: var(--text);
+}
+.project-dialog .dialog-bar .dialog-pager {
+    background: transparent;
+}
+
+/* Page frame. */
+.sheet {
+    padding: 0.5rem clamp(1.1rem, 4cqi, 3.25rem) 2.5rem;
+}
+.sheet-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: clamp(1.5rem, 4cqi, 3.25rem);
+    align-items: center;
+    padding: 0.75rem 0 2.25rem;
+}
+.sheet.has-no-media .sheet-top {
+    grid-template-columns: minmax(0, 46rem);
+}
+.sheet-intro {
+    min-width: 0;
+}
+
+/* Kicker, title, lead and contribution. */
+.sheet-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin: 0 0 0.7rem;
+    color: var(--card-accent);
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+.sheet-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: var(--card-accent);
+    color: var(--sheet-on-accent);
+    letter-spacing: 0.06em;
+}
+.sheet-badge .icon {
+    width: 0.85rem;
+    height: 0.85rem;
+}
+.sheet .dialog-title h2 {
+    margin: 0 0 1rem;
+    color: var(--text);
+    font-size: clamp(2.1rem, 5.2cqi, 4.25rem);
+    font-weight: 900;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+}
+.sheet-lead {
+    margin: 0 0 1.1rem;
+    color: var(--muted);
+    font-size: clamp(1rem, 1.6cqi, 1.18rem);
+    line-height: 1.6;
+}
+/* Links: the first one (play when there is one) is the main action. */
+.sheet .dialog-links {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.sheet .dialog-links .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin: 0;
+}
+.sheet .dialog-links .actions > li,
+.sheet .dialog-links .actions > li.is-primary {
+    flex: 0 0 auto;
+    max-width: none;
+}
+.sheet .dialog-links .button {
+    width: auto;
+    min-height: 2.65rem;
+    padding: 0.6rem 1.15rem;
+    border: 1.5px solid var(--sheet-line);
+    border-radius: 999px;
+    background: var(--sheet-tile);
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 800;
+}
+.sheet .dialog-links .button:hover {
+    border-color: var(--card-accent);
+    background: color-mix(in srgb, var(--card-accent) 10%, var(--sheet-tile));
+}
+.sheet .dialog-links .button .icon {
+    width: 1.05rem;
+    height: 1.05rem;
+}
+.sheet .dialog-links .button.dialog-cta {
+    padding-inline: 1.35rem;
+    border-color: var(--card-accent);
+    background: var(--card-accent);
+    color: var(--sheet-on-accent);
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--card-accent) 35%, transparent);
+}
+.sheet .dialog-links .button.dialog-cta .icon {
+    color: currentColor;
+}
+.sheet .dialog-links .button.dialog-cta:hover {
+    background: color-mix(in srgb, var(--card-accent) 86%, var(--text));
+}
+
+/* The media floats in a rounded frame; controls and thumbnails sit on the page below it.
+   Full screen keeps the dark viewer. */
+.sheet-pic {
+    min-width: 0;
+    background: transparent;
+}
+.sheet-pic .dialog-media-shell:not(:fullscreen) {
+    overflow: visible;
+    background: transparent;
+}
+.sheet-pic .dialog-media-shell:not(:fullscreen) .dialog-media {
+    border-radius: 20px;
+    background: var(--media-bg);
+    box-shadow: 0 30px 60px -22px color-mix(in srgb, var(--card-accent) 50%, rgb(0 0 0 / 0.45)), 0 0 0 1px rgb(0 0 0 / 0.06);
+}
+.sheet-pic .dialog-media-shell:not(:fullscreen) .media-toolbar {
+    margin-top: 0.5rem;
+    border-top: 0;
+    background: transparent;
+}
+.sheet-pic .dialog-media-shell:not(:fullscreen) :is(.media-tool, .media-toolbar-count) {
+    color: var(--muted);
+}
+.sheet-pic .dialog-media-shell:not(:fullscreen) .media-tool:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--card-accent) 14%, transparent);
+    color: var(--text);
+}
+.sheet-pic .dialog-media-shell:not(:fullscreen) .media-strip {
+    padding: 0.35rem 0 0;
+    border-top: 0;
+    background: transparent;
+}
+.sheet-pic .dialog-media-shell:not(:fullscreen) .media-strip-arrow {
+    border-radius: 10px;
+    background: var(--sheet-tile);
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--sheet-line);
+}
+.sheet-pic .dialog-media-shell:not(:fullscreen) .media-strip-arrow:is(:hover, :focus-visible) {
+    background: var(--card-accent);
+    color: var(--sheet-on-accent);
+}
+.sheet-pic .dialog-media-shell:not(:fullscreen) .media-thumb {
+    border-radius: 10px;
+    background: var(--sheet-tile);
+}
+.sheet-pic .dialog-media-shell:not(:fullscreen) .media-thumb.is-active {
+    border-color: var(--card-accent);
+}
+.sheet-pic .dialog-media-shell:not(:fullscreen) .media-strip-track {
+    scrollbar-color: color-mix(in srgb, var(--card-accent) 40%, transparent) transparent;
+}
+.sheet-pic .dialog-media-shell:not(:fullscreen) .media-strip-track::-webkit-scrollbar-track {
+    background: transparent;
+}
+.sheet-pic .dialog-media-shell:not(:fullscreen) .media-strip-track::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--card-accent) 40%, transparent);
+}
+
+/* Section headings: an icon and a short accent line. */
+.sheet :is(.sheet-section, .sheet-tags, .sheet-related, .dialog-block) > h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.85rem;
+    color: var(--card-accent);
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+.sheet :is(.sheet-section, .sheet-tags, .sheet-related, .dialog-block) > h3 .icon {
+    flex: none;
+    width: 0.95rem;
+    height: 0.95rem;
+}
+.sheet :is(.sheet-section, .sheet-tags, .sheet-related, .dialog-block) > h3::after {
+    content: "";
+    width: 2.25rem;
+    height: 2px;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--card-accent) 45%, transparent);
+}
+
+/* Facts strip. */
+.sheet-strip {
+    display: grid;
+    grid-template-columns: repeat(var(--cells, 4), minmax(0, 1fr));
+    margin: 0;
+    border-block: 1px solid var(--sheet-line);
+}
+.sheet-strip > div {
+    min-width: 0;
+    padding: 1.1rem 1.25rem;
+    border-left: 1px solid var(--sheet-line);
+}
+.sheet-strip > div:first-child {
+    padding-left: 0;
+    border-left: 0;
+}
+.sheet-strip dt {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0 0 0.45rem;
+    color: var(--card-accent);
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+.sheet-strip dt .icon {
+    width: 0.9rem;
+    height: 0.9rem;
+}
+.sheet-strip dd {
+    margin: 0;
+    color: var(--text);
+    font-size: 1.02rem;
+    line-height: 1.35;
+}
+.sheet-strip dd strong {
+    font-weight: 800;
+}
+.sheet-strip .made-with {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+}
+
+/* Tool logos: a light chip in their brand colour, in both themes. */
+.sheet .made-with-tag {
+    gap: 0.4rem;
+    min-height: 2rem;
+    padding: 0.3rem 0.7rem 0.3rem 0.5rem;
+    border: 1px solid color-mix(in srgb, var(--tool-color, var(--card-accent)) 28%, var(--sheet-line));
+    border-radius: 11px;
+    background: #fff;
+    color: #17202b;
+    font-size: 0.84rem;
+    font-weight: 800;
+}
+.sheet .made-with-tag .icon {
+    width: 1.15rem;
+    height: 1.15rem;
+}
+html[data-theme="dark"] .sheet .made-with-tag {
+    border-color: rgb(255 255 255 / 0.5);
+    background: rgb(255 255 255 / 0.94);
+    color: #17202b;
+}
+html[data-theme="dark"] .sheet .made-with-tag .icon {
+    color: var(--tool-color, #17304f);
+}
+.sheet .made-with-tag[aria-pressed="true"] {
+    outline: 2px solid var(--card-accent);
+    outline-offset: 1px;
+}
+
+/* "What I did": numbered cards; the first, usually the headline, spans the row in colour. */
+.sheet-section {
+    padding-top: 2.25rem;
+}
+.sheet-did {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.sheet-did li {
+    padding: 1.2rem 1.3rem 1.3rem;
+    border: 1px solid var(--sheet-line);
+    border-radius: 18px;
+    background: var(--sheet-tile);
+    color: var(--text);
+    font-size: 0.97rem;
+    line-height: 1.55;
+}
+.sheet-did-num {
+    display: block;
+    margin-bottom: 0.55rem;
+    color: var(--card-accent);
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
+.sheet-did li:first-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 1.25rem;
+    border-color: transparent;
+    background: var(--card-accent);
+    color: var(--sheet-on-accent);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+.sheet-did li:first-child .sheet-did-num {
+    margin: 0;
+    color: inherit;
+    opacity: 0.7;
+    font-size: 2.6rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .sheet-did li:not(:first-child) {
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .sheet-did li:not(:first-child):hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 26px -14px color-mix(in srgb, var(--card-accent) 45%, transparent);
+    }
+}
+
+/* Audio: the player sits in the intro, where the links go on other sheets. */
+.project-dialog .sheet-intro .dialog-player-block {
+    margin: 0 0 1.2rem;
+    padding: 0;
+    border: 0;
+}
+.sheet-intro .dialog-player-block > h3 {
+    margin-bottom: 0.6rem;
+}
+.sheet-intro .track-single {
+    min-height: 2.75rem;
+    padding-inline: 1.4rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--card-accent);
+    color: var(--sheet-on-accent);
+    font-weight: 800;
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--card-accent) 35%, transparent);
+}
+.sheet-intro .track-single:hover {
+    background: color-mix(in srgb, var(--card-accent) 86%, var(--text));
+}
+
+/* Notes keep their block, on the page colour. */
+.sheet > .dialog-block {
+    margin: 2rem 0 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+/* Foot: tags and related projects. */
+.sheet-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    padding-top: 2.25rem;
+}
+.sheet-tags {
+    flex: 1 1 18rem;
+    min-width: 0;
+}
+.sheet .dialog-text-tag {
+    border-color: var(--sheet-line);
+    background: var(--sheet-tile);
+    color: var(--text);
+}
+.sheet-related {
+    flex: 0 1 auto;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.sheet-related ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.sheet-related .related-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.3rem 0.85rem 0.3rem 0.3rem;
+    border: 1px solid var(--sheet-line);
+    border-radius: 999px;
+    background: var(--sheet-tile);
+    color: var(--text);
+    font-size: 0.88rem;
+    font-weight: 800;
+}
+.sheet-related .related-link img {
+    width: 2.6rem;
+    height: 1.8rem;
+    border-radius: 999px;
+    object-fit: cover;
+}
+.sheet-related .related-link .icon {
+    width: 0.8rem;
+    height: 0.8rem;
+    color: var(--card-accent);
+}
+.sheet-related .related-link:hover {
+    border-color: var(--card-accent);
+}
+
+/* Narrow sheets: one column, media first. */
+@container project (max-width: 54rem) {
+    .sheet-top {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+    .sheet-pic {
+        order: -1;
+    }
+    .sheet-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sheet-strip > div {
+        padding: 0.9rem 1rem 0.9rem 0;
+        border-left: 0;
+        border-bottom: 1px solid var(--sheet-line);
+    }
+    .sheet-strip > div:nth-last-child(-n + 2):nth-child(odd),
+    .sheet-strip > div:last-child {
+        border-bottom: 0;
+    }
+    .sheet-did li:first-child {
+        grid-template-columns: 1fr;
+        gap: 0.4rem;
+        font-size: 1.05rem;
+    }
+}
+@container project (max-width: 30rem) {
+    .sheet-strip {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .sheet-strip > div {
+        border-bottom: 1px solid var(--sheet-line);
+    }
+    .sheet .dialog-links .actions > li.is-primary {
+        flex: 1 1 100%;
+    }
+    .sheet .dialog-links .actions > li.is-primary .button {
+        width: 100%;
+    }
+}
+
+/* Project pager in the top bar: one fixed width, the arrows at its two ends and the
+   title centred between them (cut with an ellipsis), so the arrows stay in the same
+   place from one project to the next whatever the title. ←/→ also step. */
+@media (min-width: 701px) {
+    .project-dialog .dialog-bar {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 30rem) minmax(0, 1fr);
+    }
+}
+.project-dialog .dialog-bar .dialog-pager {
+    width: 100%;
+    max-width: none;
+    justify-content: space-between;
+}
+.project-dialog .dialog-bar .dialog-pager .dialog-bar-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.project-dialog .dialog-bar .dialog-pager .dialog-chevron {
+    color: currentColor;
+}
+/* The sheet keeps one height on computers too: a short entry no longer makes the
+   dialog shrink and recentre, which moved the whole top bar between projects. */
+@media (min-width: 701px) {
+    .project-dialog[open] {
+        height: calc(100dvh - 2rem);
+    }
+}

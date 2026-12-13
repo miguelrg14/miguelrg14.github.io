@@ -1,0 +1,336 @@
+/* ---------- Home: timeline by year (projects filled in by js/ui/timeline.js) ---------- */
+@property --fade-start {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+@property --fade-end {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+.timeline-scroll {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 0.25rem;
+    padding: 0.25rem 0.25rem 0.9rem;
+    border-radius: var(--radius);
+    scrollbar-width: thin;
+    mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+}
+.timeline-scroll:focus-visible {
+    outline: 3px solid var(--zone-accent);
+    outline-offset: 2px;
+}
+/* The edges fade only on the side that still has more years to show. */
+@supports (animation-timeline: scroll()) {
+    .timeline-scroll {
+        animation: timelineFade linear both;
+        animation-timeline: scroll(self inline);
+    }
+}
+@keyframes timelineFade {
+    0% { --fade-start: 0px; --fade-end: 3rem; }
+    8% { --fade-start: 3rem; }
+    92% { --fade-end: 3rem; }
+    100% { --fade-start: 3rem; --fade-end: 0px; }
+}
+.timeline {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(15.5rem, 1fr);
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.timeline-year {
+    position: relative;
+    padding-top: 1.75rem;
+    scroll-snap-align: start;
+}
+/* The rail runs through every column; each year sits on a dot. */
+.timeline-year::before {
+    content: "";
+    position: absolute;
+    top: 0.5rem;
+    left: 0;
+    right: -1.25rem;
+    height: 2px;
+    background: linear-gradient(to right, var(--zone-accent), color-mix(in srgb, var(--zone-accent) 30%, var(--line)));
+}
+.timeline-year:last-child::before {
+    right: 0;
+    background: linear-gradient(to right, var(--zone-accent), transparent);
+}
+.timeline-year::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1.05rem;
+    height: 1.05rem;
+    box-sizing: border-box;
+    border: 2px solid var(--zone-accent);
+    border-radius: 50%;
+    background: var(--surface);
+}
+.timeline-year.is-milestone::after {
+    background: var(--zone-accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--zone-accent) 22%, transparent);
+}
+.timeline-year.is-now::after {
+    background: var(--zone-accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+    .timeline-year.is-now::after {
+        animation: timelinePulse 2.4s ease-out infinite;
+    }
+}
+@keyframes timelinePulse {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--zone-accent) 55%, transparent); }
+    70%, 100% { box-shadow: 0 0 0 0.7rem transparent; }
+}
+.timeline-year h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.3rem;
+    color: var(--text);
+    font-size: var(--step-1);
+    font-weight: 800;
+    line-height: 1.2;
+}
+.timeline-now {
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: var(--zone-accent-soft);
+    color: var(--zone-accent);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.timeline-event {
+    margin: 0 0 0.75rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+.timeline-projects {
+    display: grid;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.timeline-chip {
+    --chip: var(--zone-code);
+    display: flex;
+    width: 100%;
+    margin: 0;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.35rem 0.6rem 0.35rem 0.35rem;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--chip);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+.timeline-chip[data-kind="game"] {
+    --chip: var(--zone-game);
+}
+.timeline-chip:hover,
+.timeline-chip:focus-visible {
+    border-color: var(--chip);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--chip) 20%, transparent);
+    transform: translateY(-1px);
+}
+.timeline-chip img {
+    flex: none;
+    width: 4rem;
+    height: 2.25rem;
+    border-radius: 6px;
+    background: var(--sky-soft);
+    object-fit: cover;
+}
+.timeline-chip-text {
+    display: grid;
+    min-width: 0;
+    line-height: 1.25;
+}
+.timeline-chip-text strong {
+    overflow: hidden;
+    font-size: 0.88rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.timeline-chip-text small {
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* ---------- Home: achievements, in the style of a game library ---------- */
+.achievements-progress {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: -0.5rem 0 1.1rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+.achievements-bar {
+    width: 9rem;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--line);
+}
+.achievements-bar > span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(to right, var(--zone-game), var(--zone-code), var(--zone-audio));
+}
+.achievement-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.achievement {
+    --tile: var(--zone-game);
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.8rem 0.9rem 0.8rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    transition: border-color 0.15s, transform 0.15s;
+}
+.achievement:nth-child(4n + 2) { --tile: var(--zone-code); }
+.achievement:nth-child(4n + 3) { --tile: var(--zone-art); }
+.achievement:nth-child(4n + 4) { --tile: var(--zone-audio); }
+.achievement:hover {
+    border-color: color-mix(in srgb, var(--tile) 55%, var(--line));
+    transform: translateY(-2px);
+}
+.achievement-icon {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 3.1rem;
+    height: 3.1rem;
+    overflow: hidden;
+    border-radius: 10px;
+    background: linear-gradient(140deg, color-mix(in srgb, var(--tile) 70%, white), var(--tile) 55%, color-mix(in srgb, var(--tile) 65%, black));
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25), 0 4px 12px color-mix(in srgb, var(--tile) 35%, transparent);
+    color: #fff;
+}
+.achievement-icon svg {
+    width: 1.65rem;
+    height: 1.65rem;
+}
+/* A light sweep across the badge on hover, like an unlock. */
+.achievement-icon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.45) 50%, transparent 65%);
+    translate: -100% 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .achievement:hover .achievement-icon::after {
+        translate: 100% 0;
+        transition: translate 0.6s ease;
+    }
+}
+.achievement h3 {
+    margin: 0 0 0.15rem;
+    font-size: 0.95rem;
+    line-height: 1.25;
+}
+.achievement p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+/* Phones: two badges per row, the icon above the text. */
+@media (max-width: 40rem) {
+    .achievement-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.6rem;
+    }
+    .achievement {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.55rem;
+        padding: 0.75rem;
+    }
+    .achievement-icon {
+        width: 2.6rem;
+        height: 2.6rem;
+    }
+    .achievement-icon svg {
+        width: 1.4rem;
+        height: 1.4rem;
+    }
+    .achievement p {
+        font-size: 0.8rem;
+    }
+    .timeline {
+        grid-auto-columns: minmax(14rem, 82%);
+    }
+}
+
+/* ---------- Project pages: the cover, blurred, tints the top of the page ---------- */
+.case-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 0;
+    height: 40rem;
+    overflow: hidden;
+    pointer-events: none;
+    mask-image: linear-gradient(#000 30%, transparent);
+}
+.case-backdrop img {
+    position: absolute;
+    inset: -4rem;
+    width: calc(100% + 8rem);
+    max-width: none;
+    height: calc(100% + 8rem);
+    object-fit: cover;
+    filter: blur(48px) saturate(1.4);
+    opacity: 0.4;
+}
+html[data-theme="dark"] .case-backdrop img {
+    opacity: 0.5;
+}
+main.case-study {
+    position: relative;
+    z-index: 1;
+}
+@media print {
+    .case-backdrop {
+        display: none;
+    }
+}

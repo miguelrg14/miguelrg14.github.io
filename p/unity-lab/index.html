@@ -12,13 +12,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Unity Lab | Miguel Rodríguez Gallego</title>
-    <meta name="description" content="Physics racing against AI drivers and online over TCP against a dedicated .NET 8 server I wrote, plus an RTS with box selection, state-machine units, a vision…">
+    <meta name="description" content="Physics racing against AI drivers and online over TCP against a dedicated .NET 8 server, plus an RTS with box selection, state-machine units, a vision system…">
     <meta name="theme-color" content="#d6ebff">
     <link rel="canonical" href="https://miguelrg14.github.io/p/unity-lab/">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Miguel Rodríguez Gallego">
     <meta property="og:title" content="Unity Lab">
-    <meta property="og:description" content="Physics racing against AI drivers and online over TCP against a dedicated .NET 8 server I wrote, plus an RTS with box selection, state-machine units, a vision…">
+    <meta property="og:description" content="Physics racing against AI drivers and online over TCP against a dedicated .NET 8 server, plus an RTS with box selection, state-machine units, a vision system…">
     <meta property="og:url" content="https://miguelrg14.github.io/p/unity-lab/">
     <meta property="og:image" content="https://miguelrg14.github.io/p/unity-lab/og.jpg">
     <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
     <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
     <link rel="preload" href="../../assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../css/style.min.css?v=20261127b297">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Unity Lab","description":"Physics racing against AI drivers and online over TCP against a dedicated .NET 8 server I wrote, plus an RTS with box selection, state-machine units, a vision system and an AI opponent.","url":"https://miguelrg14.github.io/p/unity-lab/","image":"https://miguelrg14.github.io/p/unity-lab/og.jpg","author":{"@type":"Person","name":"Miguel Rodríguez Gallego","url":"https://miguelrg14.github.io/"},"keywords":"browser, multiplayer, ai, unity, c#, 3d"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Unity Lab","description":"Physics racing against AI drivers and online over TCP against a dedicated .NET 8 server, plus an RTS with box selection, state-machine units, a vision system and an AI opponent.","url":"https://miguelrg14.github.io/p/unity-lab/","image":"https://miguelrg14.github.io/p/unity-lab/og.jpg","author":{"@type":"Person","name":"Miguel Rodríguez Gallego","url":"https://miguelrg14.github.io/"},"keywords":"browser, multiplayer, ai, unity, c#, 3d"}</script>
     <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/p/*"},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*/index.html*"},"eagerness":"moderate"}]}</script>
 </head>
 <body data-zone="code">
@@ -125,6 +125,7 @@
 </svg>
     <a class="skip" href="#main">Skip to content</a>
     <div class="case-progress" aria-hidden="true"></div>
+    <div class="case-backdrop" aria-hidden="true"><img src="../../assets/projects/unity-lab.thumb.webp" alt="" decoding="async"></div>
     <header class="site-header">
         <div class="bar">
             <a class="brand" href="../../index.html">Miguel<span>rg14</span></a>
@@ -150,15 +151,16 @@
             <header class="case-head">
                 <p class="case-kicker">Code</p>
                 <h1>Unity Lab</h1>
-                <p class="case-meta">2022–2025 · Unity, C#, .NET 8 server</p>
+                <p class="case-meta">2022–2025</p>
             </header>
             <div class="case-media"><img class="case-hero" src="../../assets/projects/unity-lab.webp" alt="Four low-poly cars racing on a white track" fetchpriority="high" decoding="async"></div>
             <div class="case-body">
                 <div class="case-text">
-                    <p>Physics racing against AI drivers and online over TCP against a dedicated .NET 8 server I wrote, plus an RTS with box selection, state-machine units, a vision system and an AI opponent.</p>
+                    <p>Physics racing against AI drivers and online over TCP against a dedicated .NET 8 server, plus an RTS with box selection, state-machine units, a vision system and an AI opponent.</p>
                     <section><h2>What I did</h2><ul class="case-list"><li>WheelCollider cars with AI drivers that brake before corners and dodge obstacles with raycast whiskers.</li><li>Online races over TCP: a length-prefixed binary protocol shared by the Unity client and my .NET 8 server.</li><li>Server owns identities and slots; each client gets a bounded send queue, so a slow one never stalls the rest.</li><li>RTS units run state machines on a NavMesh; a vision matrix sends only enter/leave events instead of searching every frame.</li><li>Rules live in engine-free assemblies: the same NUnit tests run in Unity and with dotnet test.</li></ul></section>
                 </div>
                 <aside class="case-side">
+                    <dl class="case-facts"><div><dt>Team</dt><dd>Unity, C#, .NET 8 server</dd></div><div><dt>Made with</dt><dd>Unity, C#</dd></div><div><dt>Play it on</dt><dd>Browser, Desktop download</dd></div></dl>
                     <a class="button" href="../../code/index.html?open=unity-lab"><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg>Open in the portfolio</a>
                     <ul class="case-links"><li><a class="button ghost" href="https://miguelrg14.github.io/Unity-Lab/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#play"></use></svg>Play in the browser</a></li><li><a class="button ghost" href="https://github.com/miguelrg14/Unity-Lab/releases/latest" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg>Download</a></li><li><a class="button ghost" href="https://github.com/miguelrg14/Unity-Lab" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#github"></use></svg>Source code</a></li></ul>
                     <ul class="case-tags"><li>Browser</li><li>Multiplayer</li><li>AI</li><li>Unity</li><li>C#</li><li>3D</li></ul>

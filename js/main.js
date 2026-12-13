@@ -16,10 +16,13 @@ import { createThemeToggle } from "./ui/theme.js";
 import { createClipboard } from "./ui/clipboard.js";
 import { initContact } from "./ui/contact.js";
 import { createHeroReel } from "./ui/hero-reel.js";
-import { tagLabel } from "./ui/tag-labels.js";
+import { tagLabel, toolTags } from "./ui/tag-labels.js";
 import { createCategoryBars } from "./ui/category-bar.js";
 import { createCardGlow } from "./ui/card-glow.js";
 import { createStats } from "./ui/stats.js";
+import { createTimeline } from "./ui/timeline.js";
+import { createMasonry } from "./ui/masonry.js";
+import { createAmbient } from "./ui/ambient.js";
 import { createPlayStage } from "./ui/play-stage.js";
 import { createNavMenu } from "./ui/nav-menu.js";
 
@@ -379,11 +382,7 @@ const TAG_ICONS = {
     isometric: "tag-isometric", environment: "tag-environment",
     "low poly": "tag-lowpoly"
 };
-const OFFICIAL_TAGS = new Set([
-    "unity", "unreal", "blender", "photoshop", "illustrator", "opengl",
-    "fl studio", "c++", "c#", "blueprints", "net", "html", "css", "javascript", "php",
-    "mysql", "sqlite", "python", "node", "git", "github"
-]);
+const OFFICIAL_TAGS = toolTags;
 // Recognisable brand ink for the official marks. Kept as a custom property so
 // hover and pressed states can still take over without an inline !important.
 const TAG_ICON_COLORS = {
@@ -1158,7 +1157,7 @@ function tags(p, active = new Set()) {
 }
 
 // Official tech gets its own block so it is not buried among descriptive tags.
-function madeWith(p, active = new Set()) {
+function toolButtons(p, active = new Set()) {
     const tech = (p.tags || []).filter(isOfficialTag);
     if (!tech.length) return "";
     const items = tech.map((t) => {
@@ -1166,7 +1165,7 @@ function madeWith(p, active = new Set()) {
         const label = tagFilterLabel(t, active.has(t));
         return `<li><button type="button" class="dialog-tag made-with-tag" data-dialog-tag="${esc(t)}"${toolColorStyle(t)} aria-pressed="${active.has(t)}" title="${esc(label)}" aria-label="${esc(label)}">${tagIcon(t)}<span>${esc(name)}</span></button></li>`;
     }).join("");
-    return `<section class="dialog-block"><h3>Technologies</h3><ul class="tags dialog-tags made-with" aria-label="Technologies used">${items}</ul></section>`;
+    return `<ul class="tags dialog-tags made-with" aria-label="Technologies used">${items}</ul>`;
 }
 
 const linkIcons = { play: "play", itch: "itch", video: "youtube", source: "github", download: "download", soundcloud: "soundcloud", artstation: "artstation" };
@@ -1184,12 +1183,57 @@ const orderedLinks = (p) => [...(p.links || [])]
     .filter((link) => link.kind !== "video")
     .sort((a, b) => (linkOrder[a.kind] ?? 9) - (linkOrder[b.kind] ?? 9));
 
+// Small line icons for the sheet's section headings and quick facts.
+const sheetIcon = (body) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+const sheetIcons = {
+    overview: sheetIcon('<path d="M4 6h16M4 12h16M4 18h10"/>'),
+    tech: sheetIcon('<path d="m8 8-4 4 4 4M16 8l4 4-4 4"/>'),
+    tags: sheetIcon('<path d="M3 12V4h8l10 10-8 8L3 12Z"/><circle cx="7.5" cy="7.5" r="1.5"/>'),
+    links: sheetIcon('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
+    related: sheetIcon('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
+    did: sheetIcon('<path d="m4 12 5 5L20 6"/>'),
+    team: sheetIcon('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>'),
+    solo: sheetIcon('<circle cx="12" cy="8" r="3.5"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/>'),
+    year: sheetIcon('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+    rebuilt: sheetIcon('<path d="M20 11a8 8 0 0 0-14.6-4.5L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L21 15"/><path d="M21 20v-5h-5"/>')
+};
+const sheetHeading = (label, icon) => `<h3>${sheetIcons[icon] || ""}<span>${esc(label)}</span></h3>`;
+const useIcon = (id) => `<svg class="icon" aria-hidden="true"><use href="#${id}"></use></svg>`;
+
+// The line above the sheet title: what the entry is, when, and the rebuild badge.
+function sheetKicker(p) {
+    const kind = p.isAudio ? "Audio" : p.kind === "art" || p.id === "home-art" ? "Artwork" : p.kind === "game" ? "Game" : "Code project";
+    // Audio and art entries have no year field: their meta line ("Ambient · 2024") says it.
+    const when = p.year || (!p.team ? p.meta : "") || "";
+    const rebuilt = p.rebuilt ? `<span class="sheet-badge">${sheetIcons.rebuilt}Rebuilt ${esc(String(p.rebuilt))}</span>` : "";
+    return `<p class="sheet-kicker"><span>${[kind, when].filter(Boolean).map(esc).join(" · ")}</span>${rebuilt}</p>`;
+}
+
+// The facts strip under the header: team, years, where it runs and what it is made with.
+function sheetStrip(p, active) {
+    const kinds = new Set((p.links || []).map((link) => link.kind));
+    const plats = [kinds.has("play") && "Browser", kinds.has("download") && "Desktop", (p.tags || []).includes("mobile") && "Mobile", kinds.has("itch") && "itch.io"].filter(Boolean);
+    const solo = /^solo/i.test(p.team || "");
+    const cells = [
+        p.team && [solo ? sheetIcons.solo : sheetIcons.team, "Team", `<strong>${esc(p.team)}</strong>`],
+        // The role is a short fact ("Production, sound direction and UI"); what was
+        // done in detail is the "What I did" list below, so it is not repeated as prose.
+        p.role && [sheetIcons.did, "My role", `<strong>${esc(p.role)}</strong>`],
+        p.year && [sheetIcons.year, "Years", `<strong>${esc(p.year)}</strong>`],
+        plats.length && [useIcon("tag-browser"), "Plays on", `<strong>${plats.map(esc).join(" · ")}</strong>`],
+        (p.tags || []).some(isOfficialTag) && [sheetIcons.tech, "Made with", toolButtons(p, active)]
+    ].filter(Boolean);
+    if (!cells.length) return "";
+    return `<dl class="sheet-strip" style="--cells: ${cells.length}">${cells.map(([icon, label, value]) => `<div><dt>${icon}${label}</dt><dd>${value}</dd></div>`).join("")}</dl>`;
+}
+
+// The first link (play when there is one) is the main call to action of the sheet.
 function actions(p) {
-    const items = orderedLinks(p).map((link) => {
+    const items = orderedLinks(p).map((link, i) => {
         const icon = `<svg class="icon" aria-hidden="true"><use href="#${linkIcons[link.kind] || "arrow"}"></use></svg>`;
         const suffix = linkTargetSuffix(link.url);
         const inline = link.kind === "play" ? ` data-play-inline="${esc(p.title)}"` : "";
-        return `<li><a class="button ghost" href="${esc(link.url)}"${linkTargetAttrs(link.url)}${inline} title="${esc(link.label + suffix)}" aria-label="${esc(link.label + " (" + p.title + ")" + suffix)}">${icon}<span class="dialog-link-label">${esc(link.label)}</span></a></li>`;
+        return `<li${i === 0 ? ' class="is-primary"' : ""}><a class="button ${i === 0 ? "dialog-cta" : "ghost"}" href="${esc(link.url)}"${linkTargetAttrs(link.url)}${inline} title="${esc(link.label + suffix)}" aria-label="${esc(link.label + " (" + p.title + ")" + suffix)}">${icon}<span class="dialog-link-label">${esc(link.label)}</span></a></li>`;
     });
     return `<ul class="actions">${items.join("")}</ul>`;
 }
@@ -1228,8 +1272,10 @@ const homeArtProject = {
 
 document.querySelectorAll("[data-featured]").forEach((list) => {
     const projects = window.PROJECTS || [];
-    const games = projects.find((p) => p.kind === "game");
-    const engine = projects.find((p) => p.kind === "code" && /engine/i.test(p.title) && (p.groups || [p.group]).includes("engines"));
+    // "pin: true" in data/projects.js chooses the project; otherwise the first game and the first engine.
+    const games = projects.find((p) => p.pin && p.kind === "game") || projects.find((p) => p.kind === "game");
+    const engine = projects.find((p) => p.pin && p.kind !== "game")
+        || projects.find((p) => p.kind === "code" && /engine/i.test(p.title) && (p.groups || [p.group]).includes("engines"));
     const audio = (window.AUDIO_ITEMS || [])[0];
     // On another page Home is hidden: its first picture waits until Home is shown.
     const hiddenHome = !!list.closest("main[hidden]");
@@ -3380,7 +3426,14 @@ const canPreview = () => !REDUCED_MOTION && !saveData() && (finePointer?.matches
 
 // Home figures and the pointer light on cards.
 createStats({ projects: window.PROJECTS || [], reducedMotion: () => REDUCED_MOTION });
+createTimeline({
+    projects: window.PROJECTS || [],
+    picture: (path) => asset(thumbOf(path) || path)
+});
 createCardGlow({ reducedMotion: () => REDUCED_MOTION });
+createMasonry();
+// Section pages glow softly in their own colour family.
+createAmbient();
 
 // Every project with a gameplay clip joins the hero reel, games first.
 createHeroReel({
@@ -3745,6 +3798,10 @@ const renderProject = (index, mediaIndex = 0) => {
     dialogIndex = index;
     syncSheetEntry(p.id);
     projectDialog.dataset.zone = p.isAudio ? "audio" : p.id === "home-art" ? "art" : p.kind || "code";
+    // The sheet takes the colour of its picture, like its card (css/src/46-project-sheet.css).
+    const sheetTint = window.IMAGE_TINT?.[String(p.image || p.cover || "").replace(/^\.\.\//, "")];
+    if (sheetTint) projectDialog.style.setProperty("--tint", sheetTint);
+    else projectDialog.style.removeProperty("--tint");
     const dialogBarTitle = projectDialog.querySelector(".dialog-bar-title");
     if (dialogBarTitle) {
         const media = mediaItems(p, true);
@@ -3801,43 +3858,36 @@ const renderProject = (index, mediaIndex = 0) => {
         .map((button) => button.dataset.tag).filter((tag) => tag !== "all"));
     const related = relatedProjects(p);
     const relatedBlock = related.length
-        ? `<section class="dialog-block dialog-related"><h3>Related</h3><ul>${related.map((q) => `
-            <li><button type="button" class="related-link" data-related-project="${esc(q.id)}" title="Open ${esc(q.title)}" aria-label="Open ${esc(q.title)}">${esc(q.title)}<svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></button></li>`).join("")}</ul></section>`
+        ? `<section class="sheet-related dialog-related">${sheetHeading("Related", "related")}<ul>${related.map((q) => {
+            const pic = q.image || q.cover;
+            return `
+            <li><button type="button" class="related-link" data-related-project="${esc(q.id)}" title="Open ${esc(q.title)}" aria-label="Open ${esc(q.title)}">${pic ? `<img src="${esc(asset(thumbOf(pic) || pic))}" alt="" loading="lazy" decoding="async" width="56" height="36">` : ""}<span>${esc(q.title)}</span><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></button></li>`;
+        }).join("")}</ul></section>`
         : "";
     projectDialog.setAttribute("aria-label", `${p.title} details`);
     // The close button lives in the persistent top bar (.dialog-bar).
     const content = projectDialog.querySelector(".dialog-content");
+    const hasTags = p.tags?.some((tag) => !isOfficialTag(tag));
     content.innerHTML = `
-        <div class="dialog-layout">
-            <div class="dialog-layout-media">
-                ${hero ? `<div class="dialog-hero">${hero}</div>` : ""}
-                ${p.highlights?.length ? `<section class="dialog-about" aria-label="What I did"><h3>What I did</h3><ul class="dialog-highlights">${p.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul></section>` : ""}
-            </div>
-            <div class="dialog-layout-info">
-                <div class="dialog-heading">
-                    <div class="dialog-title">
-                        <h2>${esc(p.title)}</h2>
-                        <p class="meta">${meta(p)}</p>
-                    </div>
+        <article class="sheet${hero ? "" : " has-no-media"}">
+            <header class="sheet-top">
+                <div class="sheet-intro">
+                    ${sheetKicker(p)}
+                    <div class="dialog-title"><h2>${esc(p.title)}</h2><p class="meta visually-hidden">${meta(p)}</p></div>
+                    ${p.summary ? `<p class="sheet-lead summary">${esc(p.summary)}</p>` : ""}
+                    ${playerBlock}
+                    ${p.links?.length ? `<nav class="dialog-links" aria-label="Links for ${esc(p.title)}"><h3 class="visually-hidden">Links</h3>${actions(p)}</nav>` : ""}
                 </div>
-                <div class="dialog-body">
-                    <section class="dialog-block dialog-overview">
-                        <h3>Overview</h3>
-                        ${p.summary ? `<p class="summary" title="${esc(p.summary)}">${esc(p.summary)}</p>` : ""}
-                        ${p.role ? `<p class="role" title="${esc(p.role)}"><span class="role-label">My contribution:</span> ${esc(p.role)}</p>` : ""}
-                        ${p.highlights?.length ? `<ul class="dialog-highlights dialog-highlights-inline" aria-label="Highlights">${p.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
-                    </section>
-                    <div class="dialog-side">
-                        ${madeWith(p, activeTags)}
-                        ${p.tags?.some((tag) => !isOfficialTag(tag)) ? `<section class="dialog-block"><h3>Tags</h3>${tags(p, activeTags)}</section>` : ""}
-                        ${extras}
-                    </div>
-                </div>
-                ${p.links?.length ? `<nav class="dialog-links" aria-label="Links for ${esc(p.title)}"><h3>Links</h3>${actions(p)}</nav>` : ""}
+                ${hero ? `<div class="sheet-pic dialog-hero">${hero}</div>` : ""}
+            </header>
+            ${sheetStrip(p, activeTags)}
+            ${p.highlights?.length ? `<section class="sheet-section sheet-did-block" aria-label="What I did">${sheetHeading("What I did", "did")}<ol class="sheet-did">${p.highlights.map((h, i) => `<li><span class="sheet-did-num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><span>${esc(h)}</span></li>`).join("")}</ol></section>` : ""}
+            ${extras}
+            ${hasTags || relatedBlock ? `<footer class="sheet-foot">
+                ${hasTags ? `<section class="sheet-tags">${sheetHeading("Tags", "tags")}${tags(p, activeTags)}</section>` : ""}
                 ${relatedBlock}
-            </div>
-        </div>
-        ${playerBlock}`;
+            </footer>` : ""}
+        </article>`;
     // Close lives in the top bar for every card (including trailers).
     const searchTerm = document.querySelector("main:not([hidden]) .filter-search")?.value?.trim() || "";
     markSearchHits(projectDialog, searchTerm);
@@ -4091,8 +4141,10 @@ function morphSheet(cover, update, opening) {
 function closeSheet() {
     if (!projectDialog.open) return;
     const id = dialogOrder[dialogIndex];
-    const card = [...document.querySelectorAll("main:not([hidden]) [data-project]:not(.featured-banner)")]
-        .find((el) => el.dataset.project === id && el.getClientRects().length);
+    // Close back onto the card it was opened from, if that is still the project on screen.
+    const card = (dialogOpener?.isConnected && dialogOpener.dataset?.project === id && dialogOpener.getClientRects().length ? dialogOpener : null)
+        || [...document.querySelectorAll("main:not([hidden]) [data-project]:not(.featured-banner)")]
+            .find((el) => el.dataset.project === id && el.getClientRects().length);
     const cover = imageDialog.open || document.fullscreenElement ? null : morphCover(card);
     if (cover) morphSheet(cover, () => projectDialog.close(), false);
     else projectDialog.close();
@@ -4111,13 +4163,17 @@ projectDialog.addEventListener("cancel", (event) => {
 // A link from the player can land on the exact item page and open its sheet.
 // morph: only a click on a card animates it into the sheet. Deep links and
 // search results arrive during the page change, which has its own transition.
-const openItemById = (id, { morph = false } = {}) => {
+const openItemById = (id, { morph = false, from = null } = {}) => {
     if (!id || !projectsById.has(id)) return false;
-    // The Games banner repeats a grid card: open from the card so arrows walk the page's shelf.
-    const opener = [...document.querySelectorAll("[data-project]:not(.featured-banner), [data-open-audio]")]
-        .find((el) => (el.dataset.project || el.dataset.openAudio) === id && !el.closest("main[hidden]"));
+    // A click opens from the card that was clicked (the same project can sit in several
+    // rows on Home). The Games banner repeats a grid card: open from the card so arrows
+    // walk the page's shelf.
+    const clicked = from?.closest("[data-project]:not(.featured-banner), [data-open-audio]");
+    const opener = (clicked && (clicked.dataset.project || clicked.dataset.openAudio) === id && !clicked.closest("main[hidden]") ? clicked : null)
+        || [...document.querySelectorAll("[data-project]:not(.featured-banner), [data-open-audio]")]
+            .find((el) => (el.dataset.project || el.dataset.openAudio) === id && !el.closest("main[hidden]"));
     if (!opener) return false;
-    const scope = opener.closest("[data-featured], [data-latest], [data-code], [data-games], [data-audio], [data-group-filter]") || document;
+    const scope = opener.closest("[data-featured], [data-latest], [data-code], [data-games], [data-audio], [data-group-filter], .timeline") || document;
     dialogOrder = [...new Set([...scope.querySelectorAll("[data-project]")]
         .filter((el) => !el.hidden)
         .map((el) => el.dataset.project))];
@@ -4129,7 +4185,8 @@ const openItemById = (id, { morph = false } = {}) => {
     dialogOpener = opener;
     const mediaBox = opener.closest("[data-project], .audio-art")?.querySelector("[data-media-carousel]");
     const wasOpen = projectDialog.open;
-    opener.scrollIntoView({ block: "center" });
+    // Only scroll when the card is off screen, so a click never moves the page.
+    opener.scrollIntoView({ block: "nearest", inline: "nearest" });
     const show = () => {
         renderProject(index, mediaBox ? Number(mediaBox.dataset.mediaIndex || 0) : 0);
         if (!projectDialog.open) {
@@ -4485,7 +4542,7 @@ document.addEventListener("click", (event) => {
     if (!opener || projectDialog.contains(opener)) return;
     const id = opener.dataset.openProject || opener.dataset.project || opener.dataset.openAudio;
     const wasOpen = projectDialog.open;
-    if (openItemById(id, { morph: true }) && !wasOpen) pushSheetEntry(id);
+    if (openItemById(id, { morph: true, from: opener }) && !wasOpen) pushSheetEntry(id);
 });
 
 // Clipboard helper shared by the contact form and the share page.

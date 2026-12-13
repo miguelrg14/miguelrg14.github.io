@@ -108,7 +108,7 @@ const zoneOf = { games: 'game', code: 'code', art: 'art', music: 'audio' };
 const sectionName = { games: 'Games', code: 'Code', art: 'Art', music: 'Audio' };
 const linkIcon = { play: 'play', itch: 'itch', source: 'github', download: 'arrow', video: 'youtube', view: 'arrow' };
 // Same tag names as the site (Node loads the ES module through require).
-const { tagLabel: tagText } = require('../js/ui/tag-labels.js');
+const { tagLabel: tagText, toolTags } = require('../js/ui/tag-labels.js');
 // The video id of a YouTube link, or "" for any other address.
 function youtubeId(url) {
   try {
@@ -141,7 +141,16 @@ function page(item, image) {
   const description = item.summary || 'Game developer and software engineer from Vigo, Spain: games in Unity and C#, code, art and music.';
   // Search results show about 155 characters: the meta tags get a short form.
   const short = shortDescription(description);
-  const meta = [item.year, item.team, item.role].filter(Boolean).join(' · ') || item.meta || '';
+  // The header keeps the year; team, role, tools and platforms go in the facts box.
+  const meta = item.year || item.meta || '';
+  const rebuilt = item.rebuilt ? `<span class="case-badge">Rebuilt ${esc(item.rebuilt)}</span>` : '';
+  const tools = (item.tags || []).filter((tag) => toolTags.has(tag)).map(tagText);
+  const kinds = new Set((item.links || []).map((link) => link.kind));
+  const platforms = [kinds.has('play') && 'Browser', kinds.has('download') && 'Desktop download', kinds.has('itch') && 'itch.io'].filter(Boolean);
+  const facts = [['Team', item.team], ['Role', item.role], ['Made with', tools.join(', ')], ['Play it on', platforms.join(', ')], ['Remade', item.rebuilt]]
+    .filter(([, value]) => value);
+  // Optional before/after pair: { before: { src, label }, after: { src, label }, caption }.
+  const compare = item.compare?.before?.src && item.compare?.after?.src ? item.compare : null;
   // README shots carry their own description in data/project-media.js.
   const pictures = [{ src: item.image }, ...(media[item.id] || [])]
     .filter((pic, i, all) => pic.src && all.findIndex((other) => other.src === pic.src) === i).slice(1, 7)
@@ -210,6 +219,7 @@ function page(item, image) {
 ${sprite}
     <a class="skip" href="#main">Skip to content</a>
     <div class="case-progress" aria-hidden="true"></div>
+    ${item.image ? `<div class="case-backdrop" aria-hidden="true"><img src="${esc(local(thumbs[item.image] || item.image))}" alt="" decoding="async"></div>` : ''}
     <header class="site-header">
         <div class="bar">
             <a class="brand" href="../../index.html">Miguel<span>rg14</span></a>
@@ -235,7 +245,7 @@ ${sprite}
             <header class="case-head">
                 <p class="case-kicker">${esc(sectionName[item.folder] || '')}</p>
                 <h1>${esc(item.title)}</h1>
-                ${meta ? `<p class="case-meta">${esc(meta)}</p>` : ''}
+                ${meta || rebuilt ? `<p class="case-meta">${esc(meta)}${rebuilt}</p>` : ''}
             </header>
             <div class="case-media">${hero}</div>
             <div class="case-body">
@@ -247,11 +257,13 @@ ${sprite}
                     ${section('Result', paragraphs(study.result))}
                 </div>
                 <aside class="case-side">
+                    ${facts.length ? `<dl class="case-facts">${facts.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>` : ''}
                     <a class="button" href="${esc(open)}"><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg>Open in the portfolio</a>
                     ${links.length ? `<ul class="case-links">${links.map((link) => `<li><a class="button ghost" href="${esc(local(link.url))}"${isRemote(link.url) ? ' target="_blank" rel="noopener noreferrer"' : ''}><svg class="icon" aria-hidden="true"><use href="#${linkIcon[link.kind] || 'arrow'}"></use></svg>${esc(link.label)}</a></li>`).join('')}</ul>` : ''}
                     ${(item.tags || []).length ? `<ul class="case-tags">${item.tags.map((tag) => `<li>${esc(tagText(tag))}</li>`).join('')}</ul>` : ''}
                 </aside>
             </div>
+            ${compare ? `<section class="case-compare" aria-labelledby="compare-title"><h2 id="compare-title">${esc(compare.title || 'Before and after')}</h2><figure class="compare"><div class="compare-frame"><img class="compare-after" src="${esc(local(compare.after.src))}" alt="${esc(compare.after.alt || `${item.title}, ${compare.after.label || 'after'}`)}" loading="lazy" decoding="async"><div class="compare-before"><img src="${esc(local(compare.before.src))}" alt="${esc(compare.before.alt || `${item.title}, ${compare.before.label || 'before'}`)}" loading="lazy" decoding="async"></div><span class="compare-label compare-label-before" aria-hidden="true">${esc(compare.before.label || 'Before')}</span><span class="compare-label compare-label-after" aria-hidden="true">${esc(compare.after.label || 'After')}</span><span class="compare-handle" aria-hidden="true"></span><input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Slide between ${esc(compare.before.label || 'before')} and ${esc(compare.after.label || 'after')}"></div>${compare.caption ? `<figcaption>${esc(compare.caption)}</figcaption>` : ''}</figure></section>` : ''}
             ${trailers.length ? `<section class="case-trailers" aria-label="Trailers of ${esc(item.title)}">${trailers.map(({ link, id }) => `<figure><a class="case-trailer" href="${esc(link.url)}" target="_blank" rel="noopener noreferrer" data-youtube="${esc(id)}" aria-label="Play ${esc(link.label)} (YouTube)"><img src="https://i.ytimg.com/vi/${esc(id)}/${link.frame ? `maxres${Number(link.frame)}` : 'hq720'}.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="case-trailer-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span></a><figcaption>${esc(link.label)}</figcaption></figure>`).join('')}</section>` : ''}
             ${pictures.length ? `<section class="case-gallery" aria-label="More pictures of ${esc(item.title)}"><ul>${pictures.map((pic) => `<li><a href="${esc(local(pic.src))}"><img src="${esc(local(thumbs[pic.src] || pic.src))}" alt="${esc(pic.alt)}" loading="lazy" decoding="async"></a></li>`).join('')}</ul></section>` : ''}
             ${clips.length ? `<section class="case-clips" aria-label="Videos of ${esc(item.title)}">${clips.map((clip) => `<figure><video src="${esc(local(clip.src))}"${clip.poster ? ` poster="${esc(local(clip.poster))}"` : ''} controls playsinline preload="none" aria-label="${esc(clip.alt || item.title)}"></video>${clip.alt ? `<figcaption>${esc(clip.alt)}</figcaption>` : ''}</figure>`).join('')}</section>` : ''}

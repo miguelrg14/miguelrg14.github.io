@@ -1,0 +1,176 @@
+/* ---------- Page backgrounds: a soft halo of the page colour and a faint motif per section ---------- */
+/* Two fixed layers sit behind everything: body::before paints the halo, body::after
+   the motif (a mask filled with the page colour, fading out down the screen).
+   html keeps the plain page colour; body stays clear so both layers show. */
+body {
+    --halo-a: var(--zone-accent);
+    --halo-b: var(--sky);
+    --halo-c: transparent;
+    --halo-strength: 20%;
+    --motif-opacity: 0.07;
+    --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='2' cy='2' r='1.2'/%3E%3C/svg%3E");
+    --motif-size: 22px;
+    background: transparent;
+}
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+body::before {
+    background:
+        radial-gradient(60rem 38rem at 8% -6%, color-mix(in srgb, var(--halo-a) var(--halo-strength), transparent), transparent 70%),
+        radial-gradient(52rem 34rem at 96% 8%, color-mix(in srgb, var(--halo-b) var(--halo-strength), transparent), transparent 70%),
+        radial-gradient(48rem 30rem at 50% 108%, color-mix(in srgb, var(--halo-c) calc(var(--halo-strength) * 0.7), transparent), transparent 70%);
+}
+body::after {
+    background: var(--zone-accent);
+    opacity: var(--motif-opacity);
+    -webkit-mask: var(--motif) 0 0 / var(--motif-size) repeat, linear-gradient(#000, #000 30%, transparent 85%);
+    -webkit-mask-composite: source-in;
+    mask: var(--motif) 0 0 / var(--motif-size) repeat, linear-gradient(#000, #000 30%, transparent 85%);
+    mask-composite: intersect;
+}
+
+/* Home: one halo per section colour, over a fine dot grid. */
+body.home:not([data-zone]) {
+    --halo-a: var(--zone-game);
+    --halo-b: var(--zone-code);
+    --halo-c: var(--zone-art);
+    --halo-strength: 16%;
+}
+
+/* Games: a pixel grid with the odd lit pixel. */
+body[data-zone="game"] {
+    --halo-b: var(--zone-audio);
+    --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cpath d='M24 0V96M48 0V96M72 0V96M0 24H96M0 48H96M0 72H96M0 0.5H96M0.5 0V96' stroke='black' stroke-width='1' fill='none' opacity='.55'/%3E%3Crect x='25' y='49' width='22' height='22' opacity='.45'/%3E%3Crect x='73' y='1' width='22' height='22' opacity='.25'/%3E%3C/svg%3E");
+    --motif-size: 96px;
+    --motif-opacity: 0.06;
+}
+
+/* Code: a blueprint grid, fine lines every 24 px and stronger ones every 96 px. */
+body[data-zone="code"] {
+    --halo-b: var(--zone-audio);
+    --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cpath d='M24 0V96M48 0V96M72 0V96M0 24H96M0 48H96M0 72H96' stroke='black' stroke-width='1' fill='none' opacity='.35'/%3E%3Cpath d='M0.5 0V96M0 0.5H96' stroke='black' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    --motif-size: 96px;
+    --motif-opacity: 0.08;
+}
+
+/* Art: paper grain. */
+body[data-zone="art"] {
+    --halo-b: #d9467a;
+    --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 1.1'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+    --motif-size: 180px;
+    --motif-opacity: 0.16;
+}
+
+/* Audio: rows of sound waves. */
+body[data-zone="audio"] {
+    --halo-b: var(--zone-code);
+    --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='48'%3E%3Cpath d='M0 24C10 24 10 10 20 10S30 38 40 38 50 16 60 16 70 30 80 30 90 4 100 4 110 44 120 44 130 20 140 20 150 24 160 24' stroke='black' stroke-width='1.4' fill='none'/%3E%3C/svg%3E");
+    --motif-size: 160px 48px;
+    --motif-opacity: 0.08;
+}
+
+/* Dark mode: on a dark page the same amounts read weaker, so both layers go up a step. */
+html[data-theme="dark"] body {
+    --halo-strength: 26%;
+}
+html[data-theme="dark"] body::after {
+    opacity: calc(var(--motif-opacity) * 1.5);
+}
+html[data-theme="dark"] body.home:not([data-zone]) {
+    --halo-strength: 24%;
+    --motif-opacity: 0.1;
+}
+
+/* Section pages: three soft glows light the top, all in the page's own family of
+   colour: its section colour and two close neighbours on the colour wheel (teal, mint
+   and aqua on Games; indigo, violet and blue on Code...). They drift very slowly; the
+   layer scrolls away with the page (js/ui/ambient.js shows it on section pages only). */
+.page-ambient {
+    --amb-alpha: 30%;
+    --g1: var(--zone-accent);
+    --g2: color-mix(in srgb, var(--zone-accent) 70%, #fff);
+    --g3: color-mix(in srgb, var(--zone-accent) 80%, var(--sky));
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: -1;
+    height: 40rem;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(#000 30%, transparent);
+    mask-image: linear-gradient(#000 30%, transparent);
+}
+.page-ambient[hidden] {
+    display: none;
+}
+.page-ambient::before {
+    content: "";
+    position: absolute;
+    inset: -20% -10% 0;
+    background:
+        radial-gradient(38% 55% at 12% 30%, color-mix(in srgb, var(--g1) var(--amb-alpha), transparent), transparent 70%),
+        radial-gradient(34% 50% at 55% 12%, color-mix(in srgb, var(--g2) calc(var(--amb-alpha) * 0.8), transparent), transparent 70%),
+        radial-gradient(36% 55% at 92% 35%, color-mix(in srgb, var(--g3) var(--amb-alpha), transparent), transparent 70%);
+    filter: blur(24px);
+    animation: ambient-drift 38s ease-in-out infinite alternate;
+}
+html[data-theme="dark"] .page-ambient {
+    --amb-alpha: 30%;
+}
+@supports (color: oklch(from red l c h)) {
+    .page-ambient {
+        --amb-alpha: 34%;
+        --g1: oklch(from var(--zone-accent) 0.74 clamp(0.09, c, 0.15) h);
+        --g2: oklch(from var(--zone-accent) 0.82 clamp(0.07, c * 0.8, 0.12) calc(h + 28));
+        --g3: oklch(from var(--zone-accent) 0.7 clamp(0.09, c, 0.15) calc(h - 32));
+    }
+    html[data-theme="dark"] .page-ambient {
+        --amb-alpha: 28%;
+        --g1: oklch(from var(--zone-accent) 0.6 clamp(0.1, c, 0.17) h);
+        --g2: oklch(from var(--zone-accent) 0.62 clamp(0.08, c * 0.8, 0.14) calc(h + 28));
+        --g3: oklch(from var(--zone-accent) 0.55 clamp(0.1, c, 0.17) calc(h - 32));
+    }
+    /* The page halo follows the same family instead of borrowing another section's colour. */
+    body[data-zone] {
+        --halo-b: oklch(from var(--zone-accent) 0.78 clamp(0.07, c * 0.8, 0.13) calc(h - 32));
+    }
+}
+@keyframes ambient-drift {
+    from { transform: translate3d(-2%, 0, 0) scale(1); }
+    to { transform: translate3d(2%, 3%, 0) scale(1.06); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .page-ambient::before {
+        animation: none;
+    }
+}
+
+/* A fine film grain over the whole background, so no area reads as flat paint. */
+html::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.05;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html[data-theme="dark"]::after {
+    opacity: 0.07;
+}
+
+@media print {
+    body::before,
+    body::after,
+    html::after,
+    .page-ambient {
+        display: none;
+    }
+}

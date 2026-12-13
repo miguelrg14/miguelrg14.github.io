@@ -1,0 +1,240 @@
+/* ---------- Art: a masonry wall that shows every piece at its own proportions ---------- */
+/* "All" lays the groups flat into one wall; one category shows its own gallery. */
+.flat:has(> .group > .gallery),
+.group:not(.flat .group) > .gallery {
+    /* Up to three columns; js/ui/masonry.js sets how many 4px rows each piece spans. */
+    grid-template-columns: repeat(auto-fill, minmax(max(16rem, (100% - 2 * 1.1rem) / 3), 1fr));
+    grid-auto-rows: 4px;
+    grid-auto-flow: row dense;
+    gap: 0 1.1rem;
+    align-items: start;
+}
+/* The picture keeps its own shape, so no blurred letterbox is needed. */
+.gallery figure > button[data-cover] {
+    aspect-ratio: auto;
+}
+.gallery figure > button[data-cover]::before {
+    content: none;
+}
+.gallery figure > button[data-cover] img {
+    position: static;
+    width: 100%;
+    height: auto;
+    object-fit: initial;
+    transition: scale 0.4s ease;
+}
+.gallery figcaption {
+    padding: 0.65rem 0.85rem 0.8rem;
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+.gallery figcaption strong {
+    font-size: 1.05rem;
+}
+
+/* With a mouse the wall is all artwork: the caption rises over the piece on hover or focus. */
+@media (hover: hover) and (pointer: fine) {
+    .gallery > li {
+        background: #000;
+    }
+    .gallery figcaption {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 2;
+        padding: 2.5rem 0.9rem 0.8rem;
+        background: linear-gradient(to top, rgb(8 14 22 / 0.92), rgb(8 14 22 / 0.7) 55%, transparent);
+        color: #fff;
+        opacity: 0;
+        translate: 0 0.5rem;
+        pointer-events: none;
+        transition: opacity 0.2s ease, translate 0.2s ease;
+    }
+    .gallery figcaption .tag-strip {
+        pointer-events: auto;
+    }
+    .gallery > li:hover figcaption,
+    .gallery > li:focus-within figcaption {
+        opacity: 1;
+        translate: 0 0;
+    }
+    .gallery > li:hover figure > button[data-cover] img {
+        scale: 1.03;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .gallery figure > button[data-cover] img,
+    .gallery figcaption {
+        transition: none;
+    }
+    .gallery > li:hover figure > button[data-cover] img {
+        scale: none;
+    }
+}
+
+/* Phones: two narrow columns; the caption keeps the title and the text, the tags live in Filters. */
+@media (max-width: 40rem) {
+    .flat:has(> .group > .gallery),
+    .group:not(.flat .group) > .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 0.65rem;
+    }
+    .gallery figcaption {
+        padding: 0.5rem 0.6rem 0.6rem;
+        font-size: 0.78rem;
+    }
+    .gallery figcaption strong {
+        font-size: 0.92rem;
+    }
+    .gallery figcaption .tag-strip {
+        display: none;
+    }
+}
+
+/* ---------- Project pages: "Rebuilt" badge, facts box and before/after slider ---------- */
+.case-badge,
+[data-rebuilt] > .card-media::before {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    background: var(--zone-game);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    vertical-align: middle;
+}
+.case-badge {
+    margin-left: 0.6rem;
+}
+[data-rebuilt] > .card-media::before {
+    content: var(--rebuilt, "Rebuilt");
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 2;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+    font-size: 0.68rem;
+    pointer-events: none;
+}
+
+.case-facts {
+    display: grid;
+    gap: 0;
+    margin: 0 0 1rem;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--surface) 85%, transparent);
+    box-shadow: var(--shadow);
+    font-size: 0.88rem;
+}
+.case-facts > div {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 0.6rem;
+    padding: 0.5rem 0;
+}
+.case-facts > div + div {
+    border-top: 1px solid var(--line);
+}
+.case-facts dt {
+    color: var(--muted);
+    font-weight: 700;
+}
+.case-facts dd {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.case-compare {
+    margin-top: 2.5rem;
+}
+.case-compare h2 {
+    margin: 0 0 0.8rem;
+}
+.compare {
+    margin: 0;
+}
+.compare-frame {
+    --pos: 50%;
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: #000;
+    box-shadow: var(--shadow);
+    touch-action: pan-y;
+    user-select: none;
+}
+.compare-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.compare-before {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+.compare-before img {
+    height: 100%;
+    object-fit: cover;
+}
+/* The split line and its round grip follow --pos. */
+.compare-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 2px;
+    background: #fff;
+    box-shadow: 0 0 6px rgb(0 0 0 / 0.5);
+    translate: -50% 0;
+    pointer-events: none;
+}
+.compare-handle::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2.6rem;
+    height: 2.6rem;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: rgb(16 22 32 / 0.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 7-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") no-repeat center / 1.4rem;
+    translate: -50% -50%;
+}
+.compare-label {
+    position: absolute;
+    top: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: rgb(16 22 32 / 0.72);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    pointer-events: none;
+}
+.compare-label-before { left: 0.7rem; }
+.compare-label-after { right: 0.7rem; }
+/* The real control: an invisible range input over the whole picture. */
+.compare-range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+}
+.compare-frame:has(.compare-range:focus-visible) {
+    outline: 3px solid var(--zone-accent);
+    outline-offset: 3px;
+}
+.compare figcaption {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+}

@@ -158,3 +158,11 @@ if (links.length) {
     });
     viewer.addEventListener("close", () => links[index]?.focus({ preventScroll: true }));
 }
+
+// Before/after slider: the range input (keyboard and pointer) moves the split.
+document.querySelectorAll(".compare-frame").forEach((frame) => {
+    const range = frame.querySelector(".compare-range");
+    const update = () => frame.style.setProperty("--pos", `${range.value}%`);
+    range.addEventListener("input", update);
+    update();
+});

@@ -136,3 +136,32 @@ window.IMAGE_WIDTH = {
   "assets/projects/winforms-games.webp": 623,
   "assets/projects/z-battle-yard.webp": 1280
 };
+// Colour of each card picture, for the tinted project sheet.
+window.IMAGE_TINT = {
+  "assets/art/alcatraz-1.webp": "#616161",
+  "assets/art/alcatraz-2.webp": "#a9a9a9",
+  "assets/art/cowboy-digital.webp": "#dc9e2c",
+  "assets/art/cowboy-drawing.webp": "#8a8581",
+  "assets/art/explorer.webp": "#689c53",
+  "assets/art/hospital-pixel-art.webp": "#739186",
+  "assets/art/zombie-game.webp": "#655e48",
+  "assets/music/fl-studio.webp": "#4b5153",
+  "assets/music/plugins.webp": "#323e40",
+  "assets/music/spectrum.webp": "#23b385",
+  "assets/projects/3d-renderer.webp": "#8c6b4a",
+  "assets/projects/ai-cookbook.webp": "#32603f",
+  "assets/projects/csharp-fundamentals.webp": "#3d3e37",
+  "assets/projects/csharp-networking.webp": "#2d2e27",
+  "assets/projects/horror-project.webp": "#290807",
+  "assets/projects/ivers-tales.webp": "#794241",
+  "assets/projects/readme/ecs-engine/debug-tools.webp": "#625143",
+  "assets/projects/readme/last-grounds/preview.webp": "#414331",
+  "assets/projects/readme/u-shaders-vfx/menu.webp": "#44464b",
+  "assets/projects/rope-monster.webp": "#626141",
+  "assets/projects/sticky-fabric.webp": "#8690a5",
+  "assets/projects/ue-lab.webp": "#676c76",
+  "assets/projects/unity-lab.webp": "#bcb8bf",
+  "assets/projects/web-fundamentals.webp": "#708893",
+  "assets/projects/winforms-games.webp": "#e8ece9",
+  "assets/projects/z-battle-yard.webp": "#299eea"
+};

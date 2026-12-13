@@ -8,6 +8,13 @@
  *   tags      What the project is and the main tools used to make it; the
  *             longer context lives in the role, team and summary fields
  *   updated  last push to the source repo (drives the Recent sort)
+ *   rebuilt   optional year of a later remake: a badge on its card and page, and the
+ *             home timeline lists the project again under that year
+ *   pin       optional: true shows this project on the Home "My work" row of its kind
+ *             instead of the most recently updated one
+ *   compare   optional before/after slider on the project page:
+ *             { title, caption, before: { src, label, alt }, after: { src, label, alt } }
+ *             (two pictures of the same size, for example the original and the remake)
  *   featured  the first featured game is shown as the banner on the Games page
  *   highlights optional list of short points shown in the project details
  *   video     optional short muted clip that plays when the card is hovered or focused
@@ -38,7 +45,7 @@ window.PROJECTS = [
         year: "2022–2023",
         team: "Solo project",
         role: "Design, gameplay code, level art and audio",
-        summary: "Endless first-person zombie wave shooter inspired by Call of Duty: Zombies. Defend an abandoned train station, earn points, buy weapons and perks, roll the Mystery Box and open new parts of the map. Made during my internship at ESNE Asturias and shown at CometCon Gijón 2023.",
+        summary: "Endless first-person zombie wave shooter inspired by Call of Duty: Zombies. Defend an abandoned train station, earn points, buy weapons and perks, roll the Mystery Box and open new parts of the map. Developed during an internship at ESNE Asturias and shown at CometCon Gijón 2023.",
         highlights: [
             "Game rules (waves, ammo, scoring, loot) live in an engine-free C# assembly, unit tested in Unity and on plain .NET.",
             "Weapons, perks and power-ups are ScriptableObjects, so new items need no code changes.",
@@ -66,7 +73,7 @@ window.PROJECTS = [
         year: "2023–2024",
         team: "Team of 7 at UDIT",
         role: "Production, sound direction and UI",
-        summary: "3D dungeon crawler where Iver, a small robot cat, uses a hammer, a dash and three elemental spells to solve puzzles and beat the bosses of a gothic kingdom. I ran production (17 sprints, about 1,600 logged hours, publisher outreach) and programmed the menus, UI flow and audio. Shown at PS Talents and Match in Games 2024.",
+        summary: "3D dungeon crawler where Iver, a small robot cat, uses a hammer, a dash and three elemental spells to solve puzzles and beat the bosses of a gothic kingdom. Shown at PS Talents and Match in Games 2024.",
         highlights: [
             "Ran production for a team of 7: 17 sprints and about 1,600 logged hours, with estimated vs. actual time per task.",
             "Researched 61 publishers and contacted 10 with personalised pitches; wrote the business plan and elevator pitch.",
@@ -130,7 +137,7 @@ window.PROJECTS = [
         year: "2023",
         team: "Team of 3 at ESNE",
         role: "Game and level design, UI, music and sound",
-        summary: "Casual 2D mobile game: guide a little monster up a vertical level while it drags a friend hanging from a rope, dodging traps and enemies before the acid catches you. I designed the 9 levels and composed every track and sound effect from scratch.",
+        summary: "Casual 2D mobile game: guide a little monster up a vertical level while it drags a friend hanging from a rope, dodging traps and enemies before the acid catches you.",
         highlights: [
             "Designed the UI and coded the main menu, options, level select, shop and wardrobe screens.",
             "Level design of all 9 levels across three biomes: jungle, crypt and underworld.",
@@ -155,12 +162,13 @@ window.PROJECTS = [
         kind: "game",
         featured: false,
         title: "Last Grounds",
-        year: "2026",
+        year: "2020–2021",
+        rebuilt: "2026",
         team: "Solo project",
-        role: "Unity 6 rebuild of the original GameMaker game",
-        summary: "Top-down pixel-art zombie horde shooter. Hold the last barricade, switch between three weapons and survive five days until rescue arrives. My first game, rebuilt in Unity 6 with the original art, sounds and game feel, plus six modes, five zombie types, local leaderboards and touch and gamepad controls.",
+        role: "Design and programming",
+        summary: "Top-down pixel-art zombie horde shooter. Hold the last barricade, switch between three weapons and survive five days until rescue arrives. The Unity 6 version adds six modes, five zombie types, local leaderboards and touch and gamepad controls.",
         highlights: [
-            "Port of my first GameMaker game to Unity 6, keeping the original art, sound and feel.",
+            "My first game (GameMaker, 2020–2021), ported to Unity 6 in 2026 with the original art, sound and feel.",
             "Duplicated GameMaker objects and rooms turned into data: one spawner, one barricade and a GameModeData asset per mode.",
             "Swept box casts so fast bullets never tunnel, and a prefab pool for the 30-shots-per-second MP7.",
             "Finished what the original left half-done: weapon switching, Story mode, the police zombie and the scientist's teleport.",
@@ -206,6 +214,7 @@ window.PROJECTS = [
     },
     {
         id: "3d-renderer",
+        pin: true,
         updated: "2026-11-19",
         kind: "code",
         group: "graphics",
@@ -291,7 +300,7 @@ window.PROJECTS = [
         title: "Unity Lab",
         year: "2022–2025",
         team: "Unity, C#, .NET 8 server",
-        summary: "Physics racing against AI drivers and online over TCP against a dedicated .NET 8 server I wrote, plus an RTS with box selection, state-machine units, a vision system and an AI opponent.",
+        summary: "Physics racing against AI drivers and online over TCP against a dedicated .NET 8 server, plus an RTS with box selection, state-machine units, a vision system and an AI opponent.",
         highlights: [
             "WheelCollider cars with AI drivers that brake before corners and dodge obstacles with raycast whiskers.",
             "Online races over TCP: a length-prefixed binary protocol shared by the Unity client and my .NET 8 server.",

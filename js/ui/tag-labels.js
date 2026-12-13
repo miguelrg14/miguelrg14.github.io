@@ -13,4 +13,10 @@ export const tagLabels = {
     "pixel art": "Pixel art", "procedural mesh": "Procedural mesh",
     "board games": "Board games", "low poly": "Low poly", "opengl": "OpenGL"
 };
+// Tags that name an official tool or language (shown as its logo on cards).
+export const toolTags = new Set([
+    "unity", "unreal", "blender", "photoshop", "illustrator", "opengl",
+    "fl studio", "c++", "c#", "blueprints", "net", "html", "css", "javascript", "php",
+    "mysql", "sqlite", "python", "node", "git", "github"
+]);
 export const tagLabel = (tag) => tagLabels[tag] || tag.replace(/\b\w/g, (c) => c.toUpperCase());
