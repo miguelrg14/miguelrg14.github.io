@@ -106,7 +106,7 @@ const thumbs = loadData('data/thumbs.js').THUMBS || {};
 const local = (url) => (isRemote(url) ? url : `../../${String(url).replace(/^\.?\.?\//, '')}`);
 const zoneOf = { games: 'game', code: 'code', art: 'art', music: 'audio' };
 const sectionName = { games: 'Games', code: 'Code', art: 'Art', music: 'Audio' };
-const linkIcon = { play: 'play', itch: 'itch', source: 'github', download: 'arrow', video: 'youtube', view: 'arrow' };
+const linkIcon = { play: 'play', itch: 'itch', source: 'github', download: 'download', video: 'youtube', view: 'arrow' };
 // Same tag names as the site (Node loads the ES module through require).
 const { tagLabel: tagText, toolTags } = require('../js/ui/tag-labels.js');
 // The video id of a YouTube link, or "" for any other address.
@@ -141,13 +141,22 @@ function page(item, image) {
   const description = item.summary || 'Game developer and software engineer from Vigo, Spain: games in Unity and C#, code, art and music.';
   // Search results show about 155 characters: the meta tags get a short form.
   const short = shortDescription(description);
-  // The header keeps the year; team, role, tools and platforms go in the facts box.
-  const meta = item.year || item.meta || '';
-  const rebuilt = item.rebuilt ? `<span class="case-badge">Rebuilt ${esc(item.rebuilt)}</span>` : '';
+  // Same editorial layout as the project sheet in the site (css/src/46-project-sheet.css):
+  // a kicker (kind and years) over a large title, the lead and the links beside the
+  // media, a strip of facts, then the numbered "What I did".
+  const kind = { games: 'Game', code: 'Code project', art: 'Artwork', music: 'Audio' }[item.folder] || '';
+  const when = item.year || item.meta || '';
+  // Picture for the "Save picture" card: the cover, never a video.
+  const cardPic = item.image || item.cover || '';
+  const cardImage = cardPic && !/\.(mp4|webm)$/i.test(cardPic) ? local(cardPic) : '';
+  const rebuilt = item.rebuilt ? `<span class="sheet-badge">Rebuilt ${esc(item.rebuilt)}</span>` : '';
   const tools = (item.tags || []).filter((tag) => toolTags.has(tag)).map(tagText);
+  const otherTags = (item.tags || []).filter((tag) => !toolTags.has(tag));
   const kinds = new Set((item.links || []).map((link) => link.kind));
-  const platforms = [kinds.has('play') && 'Browser', kinds.has('download') && 'Desktop download', kinds.has('itch') && 'itch.io'].filter(Boolean);
-  const facts = [['Team', item.team], ['Role', item.role], ['Made with', tools.join(', ')], ['Play it on', platforms.join(', ')], ['Remade', item.rebuilt]]
+  // itch.io is a store, not a platform: it has its own link button.
+  const platforms = [kinds.has('play') && 'Browser', kinds.has('download') && 'Desktop', (item.tags || []).includes('mobile') && 'Mobile'].filter(Boolean);
+  const facts = [['Team', item.team && esc(item.team)], ['My role', item.role && esc(item.role)], ['Plays on', platforms.map(esc).join(' · ')],
+    ['Made with', tools.length && `<ul class="case-tools">${tools.map((tool) => `<li>${esc(tool)}</li>`).join('')}</ul>`]]
     .filter(([, value]) => value);
   // Optional before/after pair: { before: { src, label }, after: { src, label }, caption }.
   const compare = item.compare?.before?.src && item.compare?.after?.src ? item.compare : null;
@@ -162,9 +171,14 @@ function page(item, image) {
   const allLinks = (item.links || []).filter((link) => link.url);
   // YouTube trailers play on the page; the side keeps the other links.
   const trailers = allLinks.map((link) => ({ link, id: youtubeId(link.url) })).filter((t) => t.id);
-  const links = allLinks.filter((link) => !youtubeId(link.url));
+  // Same order as the sheet in the site (js/main.js, linkOrder): play first, download last.
+  const linkOrder = { play: 0, itch: 1, soundcloud: 1, artstation: 1, source: 2, download: 4 };
+  const links = allLinks.filter((link) => !youtubeId(link.url))
+    .sort((a, b) => (linkOrder[a.kind] ?? 9) - (linkOrder[b.kind] ?? 9));
   const study = item.caseStudy || {};
-  const section = (heading, body) => (body ? `<section><h2>${esc(heading)}</h2>${body}</section>` : '');
+  const section = (heading, body) => (body ? `<section class="sheet-section"><h2>${esc(heading)}</h2>${body}</section>` : '');
+  const numbered = (items) => (items?.length ? `<ol class="sheet-did">${items.map((text, i) => `<li><span class="sheet-did-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><span>${esc(text)}</span></li>`).join('')}</ol>` : '');
+  const linkButton = (link, primary) => `<li${primary ? ' class="is-primary"' : ''}><a class="button ${primary ? 'dialog-cta' : 'ghost'}" href="${esc(local(link.url))}"${isRemote(link.url) ? ' target="_blank" rel="noopener noreferrer"' : ''}><svg class="icon" aria-hidden="true"><use href="#${linkIcon[link.kind] || 'arrow'}"></use></svg>${esc(link.label)}</a></li>`;
   const paragraphs = (text) => (text ? [].concat(text).map((p) => `<p>${esc(p)}</p>`).join('') : '');
   const list = (items) => (items?.length ? `<ul class="case-list">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : '');
   const hero = item.video && !isRemote(item.video)
@@ -219,7 +233,6 @@ function page(item, image) {
 ${sprite}
     <a class="skip" href="#main">Skip to content</a>
     <div class="case-progress" aria-hidden="true"></div>
-    ${item.image ? `<div class="case-backdrop" aria-hidden="true"><img src="${esc(local(thumbs[item.image] || item.image))}" alt="" decoding="async"></div>` : ''}
     <header class="site-header">
         <div class="bar">
             <a class="brand" href="../../index.html">Miguel<span>rg14</span></a>
@@ -241,32 +254,28 @@ ${sprite}
 
     <main id="main" class="case-study">
         <p class="case-back"><a href="../../${item.folder}/index.html"><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg>All ${esc(sectionName[item.folder] || 'work')}</a></p>
-        <article>
-            <header class="case-head">
-                <p class="case-kicker">${esc(sectionName[item.folder] || '')}</p>
-                <h1>${esc(item.title)}</h1>
-                ${meta || rebuilt ? `<p class="case-meta">${esc(meta)}${rebuilt}</p>` : ''}
-            </header>
-            <div class="case-media">${hero}</div>
-            <div class="case-body">
-                <div class="case-text">
-                    ${paragraphs(item.summary)}
-                    ${section('The problem', paragraphs(study.problem))}
-                    ${section('How I solved it', paragraphs(study.approach) + list(study.steps))}
-                    ${section(study.approach || study.problem ? 'Highlights' : 'What I did', list(item.highlights))}
-                    ${section('Result', paragraphs(study.result))}
+        <article class="sheet case-sheet">
+            <header class="sheet-top">
+                <div class="sheet-intro">
+                    <p class="sheet-kicker"><span>${esc([kind, when].filter(Boolean).join(' · '))}</span>${rebuilt}</p>
+                    <h1>${esc(item.title)}</h1>
+                    ${item.summary ? `<p class="sheet-lead">${esc(item.summary)}</p>` : ''}
+                    <nav class="dialog-links" aria-label="Links for ${esc(item.title)}">
+                        <ul class="actions">${links.map((link, i) => linkButton(link, i === 0)).join('')}<li><a class="button ghost" href="${esc(open)}"><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg>Open in the portfolio</a></li><li><button type="button" class="button ghost" data-save-project-card data-card-id="${esc(item.id)}" data-card-title="${esc(item.title)}" data-card-kicker="${esc([kind, when].filter(Boolean).join(' · '))}" data-card-summary="${esc(item.summary || '')}" data-card-image="${esc(cardImage)}" data-card-url="${esc(`${site}p/${item.id}/`)}" data-card-zone="${esc({ games: 'game', code: 'code', art: 'art', music: 'audio' }[item.folder] || 'audio')}" title="A picture of this project with its QR, to send"><svg class="icon" aria-hidden="true"><use href="#download"></use></svg><span>Save picture</span></button></li></ul>
+                    </nav>
                 </div>
-                <aside class="case-side">
-                    ${facts.length ? `<dl class="case-facts">${facts.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>` : ''}
-                    <a class="button" href="${esc(open)}"><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg>Open in the portfolio</a>
-                    ${links.length ? `<ul class="case-links">${links.map((link) => `<li><a class="button ghost" href="${esc(local(link.url))}"${isRemote(link.url) ? ' target="_blank" rel="noopener noreferrer"' : ''}><svg class="icon" aria-hidden="true"><use href="#${linkIcon[link.kind] || 'arrow'}"></use></svg>${esc(link.label)}</a></li>`).join('')}</ul>` : ''}
-                    ${(item.tags || []).length ? `<ul class="case-tags">${item.tags.map((tag) => `<li>${esc(tagText(tag))}</li>`).join('')}</ul>` : ''}
-                </aside>
-            </div>
+                ${hero ? `<div class="sheet-pic case-media">${hero}</div>` : ''}
+            </header>
+            ${facts.length ? `<dl class="sheet-strip">${facts.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${label === 'Made with' ? value : `<strong>${value}</strong>`}</dd></div>`).join('')}</dl>` : ''}
+            ${section('The problem', paragraphs(study.problem))}
+            ${section('How I solved it', paragraphs(study.approach) + list(study.steps))}
+            ${section(study.approach || study.problem ? 'Highlights' : 'What I did', numbered(item.highlights))}
+            ${section('Result', paragraphs(study.result))}
             ${compare ? `<section class="case-compare" aria-labelledby="compare-title"><h2 id="compare-title">${esc(compare.title || 'Before and after')}</h2><figure class="compare"><div class="compare-frame"><img class="compare-after" src="${esc(local(compare.after.src))}" alt="${esc(compare.after.alt || `${item.title}, ${compare.after.label || 'after'}`)}" loading="lazy" decoding="async"><div class="compare-before"><img src="${esc(local(compare.before.src))}" alt="${esc(compare.before.alt || `${item.title}, ${compare.before.label || 'before'}`)}" loading="lazy" decoding="async"></div><span class="compare-label compare-label-before" aria-hidden="true">${esc(compare.before.label || 'Before')}</span><span class="compare-label compare-label-after" aria-hidden="true">${esc(compare.after.label || 'After')}</span><span class="compare-handle" aria-hidden="true"></span><input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Slide between ${esc(compare.before.label || 'before')} and ${esc(compare.after.label || 'after')}"></div>${compare.caption ? `<figcaption>${esc(compare.caption)}</figcaption>` : ''}</figure></section>` : ''}
             ${trailers.length ? `<section class="case-trailers" aria-label="Trailers of ${esc(item.title)}">${trailers.map(({ link, id }) => `<figure><a class="case-trailer" href="${esc(link.url)}" target="_blank" rel="noopener noreferrer" data-youtube="${esc(id)}" aria-label="Play ${esc(link.label)} (YouTube)"><img src="https://i.ytimg.com/vi/${esc(id)}/${link.frame ? `maxres${Number(link.frame)}` : 'hq720'}.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="case-trailer-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span></a><figcaption>${esc(link.label)}</figcaption></figure>`).join('')}</section>` : ''}
             ${pictures.length ? `<section class="case-gallery" aria-label="More pictures of ${esc(item.title)}"><ul>${pictures.map((pic) => `<li><a href="${esc(local(pic.src))}"><img src="${esc(local(thumbs[pic.src] || pic.src))}" alt="${esc(pic.alt)}" loading="lazy" decoding="async"></a></li>`).join('')}</ul></section>` : ''}
             ${clips.length ? `<section class="case-clips" aria-label="Videos of ${esc(item.title)}">${clips.map((clip) => `<figure><video src="${esc(local(clip.src))}"${clip.poster ? ` poster="${esc(local(clip.poster))}"` : ''} controls playsinline preload="none" aria-label="${esc(clip.alt || item.title)}"></video>${clip.alt ? `<figcaption>${esc(clip.alt)}</figcaption>` : ''}</figure>`).join('')}</section>` : ''}
+            ${otherTags.length ? `<footer class="sheet-foot"><section class="sheet-tags"><h2>Tags</h2><ul class="case-tags">${otherTags.map((tag) => `<li>${esc(tagText(tag))}</li>`).join('')}</ul></section></footer>` : ''}
             ${pager(item)}
         </article>
     </main>

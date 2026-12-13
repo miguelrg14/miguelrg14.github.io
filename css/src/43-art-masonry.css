@@ -94,7 +94,7 @@
 
 /* ---------- Project pages: "Rebuilt" badge, facts box and before/after slider ---------- */
 .case-badge,
-[data-rebuilt] > .card-media::before {
+.card-badge {
     display: inline-block;
     padding: 0.15rem 0.55rem;
     border-radius: 999px;
@@ -108,15 +108,15 @@
 .case-badge {
     margin-left: 0.6rem;
 }
-[data-rebuilt] > .card-media::before {
-    content: var(--rebuilt, "Rebuilt");
-    position: absolute;
-    top: 0.5rem;
-    left: 0.5rem;
-    z-index: 2;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
-    font-size: 0.68rem;
-    pointer-events: none;
+/* On cards the badge sits before the years, so it never covers the picture. */
+.card-badge {
+    margin-right: 0.45rem;
+    padding: 0.05rem 0.45rem;
+    background: var(--card-accent, var(--zone-game));
+    font-size: 0.62rem;
+}
+html[data-theme="dark"] .card-badge {
+    color: #06231f;
 }
 
 .case-facts {

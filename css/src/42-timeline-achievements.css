@@ -300,37 +300,7 @@
     }
 }
 
-/* ---------- Project pages: the cover, blurred, tints the top of the page ---------- */
-.case-backdrop {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 0;
-    height: 40rem;
-    overflow: hidden;
-    pointer-events: none;
-    mask-image: linear-gradient(#000 30%, transparent);
-}
-.case-backdrop img {
-    position: absolute;
-    inset: -4rem;
-    width: calc(100% + 8rem);
-    max-width: none;
-    height: calc(100% + 8rem);
-    object-fit: cover;
-    filter: blur(48px) saturate(1.4);
-    opacity: 0.4;
-}
-html[data-theme="dark"] .case-backdrop img {
-    opacity: 0.5;
-}
 main.case-study {
     position: relative;
     z-index: 1;
-}
-@media print {
-    .case-backdrop {
-        display: none;
-    }
 }

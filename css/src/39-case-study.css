@@ -18,21 +18,6 @@
 .case-back .icon {
     transform: rotate(-135deg);
 }
-.case-kicker {
-    margin: 0;
-    color: var(--zone-accent);
-    font-size: var(--step--1);
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
-.case-head h1 {
-    margin: 0.2rem 0 0.3rem;
-}
-.case-meta {
-    margin: 0 0 1.2rem;
-    color: var(--muted);
-}
 .case-media {
     overflow: hidden;
     border-radius: var(--radius);
@@ -46,20 +31,6 @@
     aspect-ratio: 16 / 9;
     object-fit: contain;
 }
-.case-body {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 18rem;
-    gap: 2rem;
-    margin-top: 1.8rem;
-}
-.case-text {
-    font-size: 1.05rem;
-    line-height: 1.65;
-}
-.case-text h2 {
-    margin: 1.6rem 0 0.5rem;
-    font-size: 1.25rem;
-}
 .case-list {
     display: grid;
     gap: 0.55rem;
@@ -68,17 +39,6 @@
 .case-list li::marker {
     color: var(--zone-accent);
 }
-.case-side {
-    display: grid;
-    align-content: start;
-    gap: 0.8rem;
-}
-.case-side > .button,
-.case-links .button {
-    justify-content: center;
-    width: 100%;
-}
-.case-links,
 .case-tags {
     display: grid;
     gap: 0.5rem;
@@ -125,11 +85,6 @@
 .case-gallery a:hover img,
 .case-gallery a:focus-visible img {
     transform: scale(1.03);
-}
-@media (max-width: 52rem) {
-    .case-body {
-        grid-template-columns: 1fr;
-    }
 }
 
 /* Gallery pictures open in a viewer (js/case.js). */

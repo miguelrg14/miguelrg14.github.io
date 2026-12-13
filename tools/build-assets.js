@@ -46,6 +46,8 @@ const watched = [
   'js/ui/stats.js',
   'js/ui/play-stage.js',
   'js/ui/nav-menu.js',
+  'js/ui/qr.js',
+  'js/ui/share-card.js',
   'js/data/auto-feed.js',
   'js/config.js'
 ];

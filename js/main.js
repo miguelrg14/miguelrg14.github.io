@@ -25,6 +25,8 @@ import { createMasonry } from "./ui/masonry.js";
 import { createAmbient } from "./ui/ambient.js";
 import { createPlayStage } from "./ui/play-stage.js";
 import { createNavMenu } from "./ui/nav-menu.js";
+import { qrSvg } from "./ui/qr.js";
+import { canWriteNfc, saveContact, shareOrSaveCard, shareOrSaveProjectCard, showQrFullScreen, writeNfcTag } from "./ui/share-card.js";
 
 // Presentation-only factories have no injected dependencies. They are created
 // here so the rest of main.js only orchestrates state and events.
@@ -1209,17 +1211,18 @@ function sheetKicker(p) {
     return `<p class="sheet-kicker"><span>${[kind, when].filter(Boolean).map(esc).join(" · ")}</span>${rebuilt}</p>`;
 }
 
-// The facts strip under the header: team, years, where it runs and what it is made with.
+// The facts strip under the header: team, role, where it runs and what it is made with.
+// The years are in the line above the title, so they are not repeated here.
 function sheetStrip(p, active) {
     const kinds = new Set((p.links || []).map((link) => link.kind));
-    const plats = [kinds.has("play") && "Browser", kinds.has("download") && "Desktop", (p.tags || []).includes("mobile") && "Mobile", kinds.has("itch") && "itch.io"].filter(Boolean);
+    const plats = [kinds.has("play") && "Browser", kinds.has("download") && "Desktop", (p.tags || []).includes("mobile") && "Mobile"].filter(Boolean);
+    // itch.io is a store, not a platform: it has its own link button.
     const solo = /^solo/i.test(p.team || "");
     const cells = [
         p.team && [solo ? sheetIcons.solo : sheetIcons.team, "Team", `<strong>${esc(p.team)}</strong>`],
         // The role is a short fact ("Production, sound direction and UI"); what was
         // done in detail is the "What I did" list below, so it is not repeated as prose.
         p.role && [sheetIcons.did, "My role", `<strong>${esc(p.role)}</strong>`],
-        p.year && [sheetIcons.year, "Years", `<strong>${esc(p.year)}</strong>`],
         plats.length && [useIcon("tag-browser"), "Plays on", `<strong>${plats.map(esc).join(" · ")}</strong>`],
         (p.tags || []).some(isOfficialTag) && [sheetIcons.tech, "Made with", toolButtons(p, active)]
     ].filter(Boolean);
@@ -1409,7 +1412,7 @@ document.querySelectorAll("[data-games]").forEach((box) => {
             ${metaText ? `<p class="featured-meta">${esc(metaText)}</p>` : ""}
             <p class="featured-summary">${esc(p.summary || "")}</p>
             <div class="featured-actions">
-                ${play ? `<a class="button" href="${esc(play.url)}" target="_blank" rel="noopener noreferrer" data-banner-play><svg class="icon" aria-hidden="true"><use href="#play"></use></svg>Play in the browser<span class="visually-hidden"> (opens in a new tab)</span></a>` : ""}
+                ${play ? `<a class="button featured-play" href="${esc(play.url)}" target="_blank" rel="noopener noreferrer" data-banner-play><svg class="icon" aria-hidden="true"><use href="#play"></use></svg>Play in the browser<span class="visually-hidden"> (opens in a new tab)</span></a>` : ""}
                 <button type="button" class="button ghost" data-open-project="${esc(p.id)}">See details</button>
             </div>
         </div>`;
@@ -3666,6 +3669,15 @@ const dialogThumb = dialogScrollbar.firstElementChild;
 const scrollRange = () => Math.max(0, dialogScroll.scrollHeight - dialogScroll.clientHeight);
 
 // A thin bar drawn over the edge: no reserved gutter, so the pager never shifts.
+// Thumbnail strips show their arrows only when the thumbnails do not all fit.
+function fitMediaStrips(root) {
+    root.querySelectorAll(".media-strip").forEach((strip) => {
+        const track = strip.querySelector(".media-strip-track");
+        strip.classList.toggle("is-fit", !!track && track.scrollWidth <= track.clientWidth + 1);
+    });
+}
+addEventListener("resize", () => { if (projectDialog.open) fitMediaStrips(projectDialog); });
+
 function updateDialogScrollbar() {
     const range = scrollRange();
     dialogScrollbar.hidden = range < 2;
@@ -3804,11 +3816,11 @@ const renderProject = (index, mediaIndex = 0) => {
     else projectDialog.style.removeProperty("--tint");
     const dialogBarTitle = projectDialog.querySelector(".dialog-bar-title");
     if (dialogBarTitle) {
-        const media = mediaItems(p, true);
-        const hasVid = media.some((m) => m.kind === "video" || m.kind === "youtube");
-        const hasImg = media.some((m) => m.kind === "image");
-        const mediaLabel = p.isAudio ? "Audio" : p.kind === "art" ? "Artwork" : (hasVid && hasImg ? "Trailers & screenshots" : hasVid ? "Trailer" : "Screenshots");
-        dialogBarTitle.textContent = `${p.title} · ${mediaLabel}`;
+        // The sheet shows the title in large type, so the bar only says where the reader
+        // is: the section and, in the counter beside it, the position ("Games  2 / 5").
+        // A short, steady label keeps the bar centred from one project to the next.
+        const section = { game: "Games", code: "Code", art: "Art", audio: "Audio" }[projectDialog.dataset.zone] || "Projects";
+        dialogBarTitle.textContent = section;
         dialogBarTitle.title = dialogBarTitle.textContent;
     }
     // Keep the sound bar above the modal dialog while the sheet is open.
@@ -3833,21 +3845,19 @@ const renderProject = (index, mediaIndex = 0) => {
             ? `<video class="dialog-preview" controls loop preload="none" src="${esc(asset(p.preview))}">Your browser can't play this video.</video>`
             : `<audio class="dialog-preview" controls preload="none" src="${esc(asset(p.preview))}">Your browser can't play this audio.</audio>`)
         : "";
-    const note = !hasTracks && !p.preview && p.isAudio && !p.soundcloud
-        ? `<p class="track-note">The audio files for this folder are not added yet.</p>`
-        : "";
     // The player is the point of an audio sheet, so it spans the whole card.
     const playerBlock = hasTracks
-        ? `<section class="dialog-block dialog-player-block"><h3>${singleTrack ? (p.kind === "video" ? "Watch" : "Listen") : "Tracks"}</h3>${trackList}</section>`
+        ? `<section class="dialog-block dialog-player-block">${singleTrack
+            // One track: its button already says "Play the track", so the heading is for screen readers only.
+            ? `<h3 class="visually-hidden">${p.kind === "video" ? "Watch" : "Listen"}</h3>`
+            : "<h3>Tracks</h3>"}${trackList}</section>`
         : preview
             ? `<section class="dialog-block dialog-player-block"><h3>Preview</h3>${preview}</section>`
             : p.soundcloud
                 // Tracks found on SoundCloud play in its own widget.
                 ? `<section class="dialog-block dialog-player-block"><h3>Listen</h3><iframe class="dialog-soundcloud" title="${esc(p.title)} on SoundCloud" loading="lazy" allow="autoplay" src="https://w.soundcloud.com/player/?url=${encodeURIComponent(p.soundcloud)}&amp;color=%23ff5500&amp;show_comments=false&amp;show_reposts=false&amp;visual=false"></iframe></section>`
                 : "";
-    const extras = !hasTracks && !preview && note
-        ? `<section class="dialog-block">${note}</section>`
-        : "";
+    // An audio entry with nothing to play yet (studio work) simply shows no player.
     const slideIndex = Math.min(Math.max(mediaIndex, 0), Math.max(mediaItems(p, true).length - 1, 0));
     const hero = media(p, true, slideIndex);
     const focusedBefore = document.activeElement;
@@ -3865,11 +3875,20 @@ const renderProject = (index, mediaIndex = 0) => {
         }).join("")}</ul></section>`
         : "";
     projectDialog.setAttribute("aria-label", `${p.title} details`);
+    hideDialogQr();
     // The close button lives in the persistent top bar (.dialog-bar).
     const content = projectDialog.querySelector(".dialog-content");
     const hasTags = p.tags?.some((tag) => !isOfficialTag(tag));
+    // Entries with no "What I did" list (most art and audio) are short: their facts, tags
+    // and related entries join the column beside the media instead of a mostly empty page.
+    const short = !p.highlights?.length;
+    const facts = sheetStrip(p, activeTags);
+    const foot = hasTags || relatedBlock ? `<footer class="sheet-foot">
+                ${hasTags ? `<section class="sheet-tags">${sheetHeading("Tags", "tags")}${tags(p, activeTags)}</section>` : ""}
+                ${relatedBlock}
+            </footer>` : "";
     content.innerHTML = `
-        <article class="sheet${hero ? "" : " has-no-media"}">
+        <article class="sheet${hero ? "" : " has-no-media"}${short ? " is-short" : ""}">
             <header class="sheet-top">
                 <div class="sheet-intro">
                     ${sheetKicker(p)}
@@ -3877,16 +3896,13 @@ const renderProject = (index, mediaIndex = 0) => {
                     ${p.summary ? `<p class="sheet-lead summary">${esc(p.summary)}</p>` : ""}
                     ${playerBlock}
                     ${p.links?.length ? `<nav class="dialog-links" aria-label="Links for ${esc(p.title)}"><h3 class="visually-hidden">Links</h3>${actions(p)}</nav>` : ""}
+                    ${short ? facts + foot : ""}
                 </div>
                 ${hero ? `<div class="sheet-pic dialog-hero">${hero}</div>` : ""}
             </header>
-            ${sheetStrip(p, activeTags)}
+            ${short ? "" : facts}
             ${p.highlights?.length ? `<section class="sheet-section sheet-did-block" aria-label="What I did">${sheetHeading("What I did", "did")}<ol class="sheet-did">${p.highlights.map((h, i) => `<li><span class="sheet-did-num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><span>${esc(h)}</span></li>`).join("")}</ol></section>` : ""}
-            ${extras}
-            ${hasTags || relatedBlock ? `<footer class="sheet-foot">
-                ${hasTags ? `<section class="sheet-tags">${sheetHeading("Tags", "tags")}${tags(p, activeTags)}</section>` : ""}
-                ${relatedBlock}
-            </footer>` : ""}
+            ${short ? "" : foot}
         </article>`;
     // Close lives in the top bar for every card (including trailers).
     const searchTerm = document.querySelector("main:not([hidden]) .filter-search")?.value?.trim() || "";
@@ -3896,6 +3912,7 @@ const renderProject = (index, mediaIndex = 0) => {
     requestAnimationFrame(() => {
         dialogScroll.scrollTop = 0;
         updateDialogScrollbar();
+        fitMediaStrips(projectDialog);
     });
     const dialogMedia = projectDialog.querySelector("[data-media-carousel]");
     if (dialogMedia) {
@@ -4069,6 +4086,7 @@ projectDialog.addEventListener("keydown", (event) => {
     }
 });
 projectDialog.addEventListener("close", () => {
+    hideDialogQr();
     const closedId = dialogOrder[dialogIndex];
     // Closed with the X, Esc or a click outside: step back over our entry.
     if (sheetEntry && history.state?.sheet) {
@@ -4342,6 +4360,53 @@ async function shareOrCopy(p) {
     return copied ? "Link copied." : "Copy failed — copy the URL from the address bar.";
 }
 
+function hideDialogQr() {
+    projectDialog.querySelector(".dialog-qr")?.remove();
+}
+// Shown inside the sheet, under the links, so it never covers the title or the media.
+function showDialogQr(p, copied) {
+    hideDialogQr();
+    const intro = projectDialog.querySelector(".sheet-intro");
+    if (!intro) return;
+    const box = document.createElement("div");
+    box.className = "dialog-qr";
+    box.setAttribute("role", "group");
+    box.setAttribute("aria-label", `Share ${p.title}`);
+    box.innerHTML = `${qrSvg(directProjectUrl(p), { label: `QR code linking to ${p.title}` })}
+        <div class="dialog-qr-text">
+            <p class="dialog-qr-title">${copied ? `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${checkIcon}</svg>Link copied` : "Share this project"}</p>
+            <p>Scan the code to open it on your phone, or save a picture to send.</p>
+            <button type="button" class="button ghost small" data-save-project-card><svg class="icon" aria-hidden="true"><use href="#download"></use></svg><span>Save picture</span></button>
+        </div>
+        <button type="button" class="dialog-qr-close" aria-label="Close the share panel" title="Close">×</button>`;
+    const after = intro.querySelector(".dialog-links") || intro.querySelector(".sheet-lead") || intro.querySelector(".dialog-title");
+    after ? after.after(box) : intro.append(box);
+}
+
+function saveProjectPicture(p, button) {
+    if (button.disabled) return;
+    const label = button.querySelector("span");
+    const src = p.image || p.cover;
+    button.disabled = true;
+    shareOrSaveProjectCard({
+        id: p.id,
+        title: p.title,
+        kicker: projectDialog.querySelector(".sheet-kicker span")?.textContent.trim() || "",
+        summary: p.summary || "",
+        image: src && !/\.(mp4|webm)$/i.test(src) ? asset(src) : "",
+        url: directProjectUrl(p),
+        zone: projectDialog.dataset.zone
+    }).then((message) => {
+        if (message) label.textContent = message === "Shared." ? "Shared!" : "Saved!";
+    }, (error) => {
+        console.error(error);
+        label.textContent = "Try again";
+    }).finally(() => {
+        button.disabled = false;
+        setTimeout(() => { label.textContent = "Save picture"; }, 2200);
+    });
+}
+
 const checkIcon = '<path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
 const shareUse = '<use href="#share"></use>';
 let dialogCopyTimer;
@@ -4387,8 +4452,23 @@ projectDialog.addEventListener("click", (event) => {
         openItemById(related.dataset.relatedProject);
         return;
     }
+    if (event.target.closest(".dialog-qr-close")) {
+        hideDialogQr();
+        projectDialog.querySelector("[data-dialog-copy]")?.focus();
+        return;
+    }
+    const savePicture = event.target.closest("[data-save-project-card]");
+    if (savePicture) {
+        saveProjectPicture(p, savePicture);
+        return;
+    }
     if (!event.target.closest("[data-dialog-copy]")) return;
-    shareOrCopy(p).then(reportCopyStatus);
+    shareOrCopy(p).then((message) => {
+        reportCopyStatus(message);
+        // On a computer the link is copied; the panel adds its QR, to open the project on a
+        // phone, and a picture to send.
+        if (!canNativeShare()) showDialogQr(p, message === "Link copied.");
+    });
 });
 
 const openIdFromUrl = () => {
@@ -4593,6 +4673,47 @@ if (shareCopy) {
             // Cancelling the sheet is not an error; a real failure falls back to copying.
             if (error?.name !== "AbortError") copyLink();
         });
+    });
+
+    // Picture card, contact card and the full-screen QR.
+    const card = shareCopy.closest(".share-card");
+    const details = () => ({
+        portrait: card.querySelector(".share-portrait")?.currentSrc || card.querySelector(".share-portrait")?.src,
+        name: card.querySelector("#share-name")?.textContent.trim() || "",
+        role: (card.querySelector(".share-role")?.textContent || "").split(" — ")[0].trim()
+    });
+    const busy = (button, task) => {
+        if (button.disabled) return;
+        button.disabled = true;
+        task().then(showStatus, (error) => {
+            console.error(error);
+            showStatus("Something went wrong — try again.");
+        }).finally(() => { button.disabled = false; });
+    };
+    card.querySelector("[data-save-card]")?.addEventListener("click", (event) => {
+        busy(event.currentTarget, () => shareOrSaveCard(details()));
+    });
+    card.querySelector("[data-save-contact]")?.addEventListener("click", (event) => {
+        const [title, place = ""] = (card.querySelector(".share-role")?.textContent || "").split(" — ");
+        const [city = "", country = ""] = place.split(",").map((part) => part.trim());
+        const email = (document.querySelector("[data-email]")?.dataset.email || "").split("|").join("@");
+        const links = [...card.querySelectorAll(".social a")]
+            .map((a) => [a.textContent.replace(/\(.*\)/, "").trim().toLowerCase().replace(/[^a-z]/g, ""), a.href]);
+        busy(event.currentTarget, () => saveContact({
+            given: "Miguel", family: "Rodríguez Gallego", title: title.trim(), city, country, email, links, portrait: details().portrait
+        }));
+    });
+    const nfc = card.querySelector("[data-nfc-write]");
+    if (nfc && canWriteNfc()) {
+        nfc.hidden = false;
+        nfc.addEventListener("click", () => busy(nfc, () => writeNfcTag((waiting) => {
+            status.textContent = waiting;
+            clearTimeout(resetTimer);
+        })));
+    }
+    card.querySelector("[data-qr-full]")?.addEventListener("click", (event) => {
+        const img = event.currentTarget.querySelector("img");
+        showQrFullScreen(img.currentSrc || img.src, img.alt);
     });
 }
 

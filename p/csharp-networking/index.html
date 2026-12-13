@@ -125,7 +125,6 @@
 </svg>
     <a class="skip" href="#main">Skip to content</a>
     <div class="case-progress" aria-hidden="true"></div>
-    <div class="case-backdrop" aria-hidden="true"><img src="../../assets/projects/csharp-networking.thumb.webp" alt="" decoding="async"></div>
     <header class="site-header">
         <div class="bar">
             <a class="brand" href="../../index.html">Miguel<span>rg14</span></a>
@@ -147,25 +146,22 @@
 
     <main id="main" class="case-study">
         <p class="case-back"><a href="../../code/index.html"><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg>All Code</a></p>
-        <article>
-            <header class="case-head">
-                <p class="case-kicker">Code</p>
-                <h1>C# Networking</h1>
-            </header>
-            <div class="case-media"><img class="case-hero" src="../../assets/projects/csharp-networking.webp" alt="Terminal windows with a chat server and two clients" fetchpriority="high" decoding="async"></div>
-            <div class="case-body">
-                <div class="case-text">
-                    <p>Multi-client TCP group chat with async server, unique nicknames, commands, and history, search and stats stored in SQLite, plus the threading and socket exercises that led to it.</p>
-                    <section><h2>What I did</h2><ul class="case-list"><li>Async TcpListener server: one task per client, so a slow connection never blocks the rest.</li><li>Line-based framing over the TCP stream; writes go through a semaphore so broadcasts never mix bytes.</li><li>History in SQLite with parameterized queries; /search and /stats run as SQL (GROUP BY + COUNT).</li><li>Storage behind IMessageStore: the in-memory and SQLite stores pass the same contract tests.</li><li>End-to-end tests start a real server on a free port and connect real clients.</li></ul></section>
+        <article class="sheet case-sheet">
+            <header class="sheet-top">
+                <div class="sheet-intro">
+                    <p class="sheet-kicker"><span>Code project · 2020–2021</span></p>
+                    <h1>C# Networking</h1>
+                    <p class="sheet-lead">Multi-client TCP group chat with async server, unique nicknames, commands, and history, search and stats stored in SQLite, plus the threading and socket exercises that led to it.</p>
+                    <nav class="dialog-links" aria-label="Links for C# Networking">
+                        <ul class="actions"><li class="is-primary"><a class="button dialog-cta" href="https://github.com/miguelrg14/VS_CSharp-Networking" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#github"></use></svg>Source code</a></li><li><a class="button ghost" href="https://github.com/miguelrg14/VS_CSharp-Networking/releases/latest" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#download"></use></svg>Download</a></li><li><a class="button ghost" href="../../code/index.html?open=csharp-networking"><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg>Open in the portfolio</a></li><li><button type="button" class="button ghost" data-save-project-card data-card-id="csharp-networking" data-card-title="C# Networking" data-card-kicker="Code project · 2020–2021" data-card-summary="Multi-client TCP group chat with async server, unique nicknames, commands, and history, search and stats stored in SQLite, plus the threading and socket exercises that led to it." data-card-image="../../assets/projects/csharp-networking.webp" data-card-url="https://miguelrg14.github.io/p/csharp-networking/" data-card-zone="code" title="A picture of this project with its QR, to send"><svg class="icon" aria-hidden="true"><use href="#download"></use></svg><span>Save picture</span></button></li></ul>
+                    </nav>
                 </div>
-                <aside class="case-side">
-                    <dl class="case-facts"><div><dt>Team</dt><dd>.NET, SQLite</dd></div><div><dt>Made with</dt><dd>.NET, C#, SQLite</dd></div><div><dt>Play it on</dt><dd>Desktop download</dd></div></dl>
-                    <a class="button" href="../../code/index.html?open=csharp-networking"><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg>Open in the portfolio</a>
-                    <ul class="case-links"><li><a class="button ghost" href="https://github.com/miguelrg14/VS_CSharp-Networking/releases/latest" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg>Download</a></li><li><a class="button ghost" href="https://github.com/miguelrg14/VS_CSharp-Networking" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#github"></use></svg>Source code</a></li></ul>
-                    <ul class="case-tags"><li>.NET</li><li>Networking</li><li>Chat</li><li>C#</li><li>SQLite</li></ul>
-                </aside>
-            </div>
+                <div class="sheet-pic case-media"><img class="case-hero" src="../../assets/projects/csharp-networking.webp" alt="Terminal windows with a chat server and two clients" fetchpriority="high" decoding="async"></div>
+            </header>
+            <dl class="sheet-strip"><div><dt>Team</dt><dd><strong>Solo project</strong></dd></div><div><dt>Plays on</dt><dd><strong>Desktop</strong></dd></div><div><dt>Made with</dt><dd><ul class="case-tools"><li>.NET</li><li>C#</li><li>SQLite</li></ul></dd></div></dl>
+            <section class="sheet-section"><h2>What I did</h2><ol class="sheet-did"><li><span class="sheet-did-num" aria-hidden="true">01</span><span>Async TcpListener server: one task per client, so a slow connection never blocks the rest.</span></li><li><span class="sheet-did-num" aria-hidden="true">02</span><span>Line-based framing over the TCP stream; writes go through a semaphore so broadcasts never mix bytes.</span></li><li><span class="sheet-did-num" aria-hidden="true">03</span><span>History in SQLite with parameterized queries; /search and /stats run as SQL (GROUP BY + COUNT).</span></li><li><span class="sheet-did-num" aria-hidden="true">04</span><span>Storage behind IMessageStore: the in-memory and SQLite stores pass the same contract tests.</span></li><li><span class="sheet-did-num" aria-hidden="true">05</span><span>End-to-end tests start a real server on a free port and connect real clients.</span></li></ol></section>
             <section class="case-gallery" aria-label="More pictures of C# Networking"><ul><li><a href="../../assets/projects/readme/csharp-networking/threads-demo.webp"><img src="../../assets/projects/readme/csharp-networking/threads-demo.thumb.webp" alt="Threads writing at different speeds" loading="lazy" decoding="async"></a></li></ul></section>
+            <footer class="sheet-foot"><section class="sheet-tags"><h2>Tags</h2><ul class="case-tags"><li>Networking</li><li>Chat</li></ul></section></footer>
             <nav class="case-pager" aria-label="More code"><a class="case-pager-link prev" href="../winforms-games/"><span class="case-pager-label">Previous</span><span class="case-pager-title">C# WinForms Games</span></a><a class="case-pager-link next" href="../web-fundamentals/"><span class="case-pager-label">Next</span><span class="case-pager-title">Web Fundamentals</span></a></nav>
         </article>
     </main>

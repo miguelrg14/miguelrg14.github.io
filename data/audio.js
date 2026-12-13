@@ -79,7 +79,7 @@ window.AUDIO_ITEMS = [
         title: "Mixing and DJing",
         meta: "FL Studio · Rekordbox",
         tags: ["mixing", "djing", "plugins"],
-        summary: "I shape sounds with reverb, delay, EQ and other plugins, and I check mixes on a spectrum analyser. DJing is a personal hobby that grew out of the same curiosity.",
+        summary: "Sound shaping with reverb, delay, EQ and other plugins, checked on a spectrum analyser, plus DJing as a personal hobby.",
         cover: "assets/music/plugins.webp",
         extra: "assets/music/rekordbox.webp",
         tracks: []

@@ -177,3 +177,75 @@ main:has(.share-card) {
         width: min(100%, 11rem);
     }
 }
+
+/* Copy link / Save picture / Add to contacts, one row that wraps on phones. */
+.share-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.copy-link:disabled {
+    cursor: progress;
+    opacity: 0.6;
+}
+
+button.share-qr {
+    font: inherit;
+    cursor: zoom-in;
+}
+
+button.share-qr:hover {
+    border-color: var(--sky);
+}
+
+/* The QR full screen on white, so another phone scans it from across a table. */
+.qr-full {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 1.5rem;
+    border: 0;
+    background: #fff;
+    color: #17304f;
+    cursor: zoom-out;
+}
+
+.qr-full[open] {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 1rem;
+}
+
+.qr-full::backdrop {
+    background: #fff;
+}
+
+.qr-full img {
+    width: min(86vw, 72dvh, 40rem);
+    height: auto;
+}
+
+.qr-full p {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+.qr-full-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid #c9d6e6;
+    border-radius: 50%;
+    background: #fff;
+    color: #17304f;
+    font: 700 1.6rem/1 var(--font);
+    cursor: pointer;
+}

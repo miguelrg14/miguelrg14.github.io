@@ -91,7 +91,7 @@ window.PROJECTS = [
             { kind: "video", label: "Match in Games trailer", url: "https://youtu.be/tyXA4DVSutY" },
             { kind: "video", label: "Gameplay trailer", url: "https://youtu.be/MaFjHQh38OQ", frame: 2 },
             { kind: "play", label: "Play in the browser", url: "https://miguelrg14.github.io/Ivers-Tales/" },
-            { kind: "itch", label: "Play on itch.io", url: "https://iguanago.itch.io/ivers-tales" },
+            { kind: "itch", label: "itch.io", url: "https://iguanago.itch.io/ivers-tales" },
             { kind: "download", label: "Download", url: "https://github.com/miguelrg14/Ivers-Tales/releases/latest" },
             { kind: "source", label: "Source code", url: "https://github.com/miguelrg14/Ivers-Tales" }
         ]
@@ -193,7 +193,7 @@ window.PROJECTS = [
         featured: false,
         title: "Sticky Fabric",
         year: "2024–2025",
-        team: "Bachelor's thesis, UDIT",
+        team: "Solo project",
         summary: "A procedural mesh that behaves like chewing gum: vertices stick to whatever touches them, stretch and snap back past their elastic limit, with no softbody springs, joints or shaders.",
         highlights: [
             "Per-vertex state machine (rest, glued, broken, returning) instead of softbody springs, joints or shaders.",
@@ -208,6 +208,7 @@ window.PROJECTS = [
         video: "assets/projects/sticky-fabric.mp4",
         alt: "A capsule pushing through a stretchy fabric mesh in Unity",
         links: [
+            { kind: "play", label: "Play in the browser", url: "https://miguelrg14.github.io/U_TFG_Sticky-Fabric/" },
             { kind: "download", label: "Download", url: "https://github.com/miguelrg14/U_TFG_Sticky-Fabric/releases/latest" },
             { kind: "source", label: "Source code", url: "https://github.com/miguelrg14/U_TFG_Sticky-Fabric" }
         ]
@@ -221,7 +222,7 @@ window.PROJECTS = [
         featured: false,
         title: "3D Renderer",
         year: "2024–2025",
-        team: "Graphics Programming, UDIT",
+        team: "Solo project",
         summary: "Real-time renderer written from scratch in C++17 and OpenGL 3.3: FPS camera, scene graph, Assimp models, Blinn-Phong lighting, fog, skybox, heightmap terrain and a post-processing pass.",
         highlights: [
             "Procedural plane, cone and cylinder built with VAOs, VBOs and EBOs for any number of slices.",
@@ -247,7 +248,7 @@ window.PROJECTS = [
         featured: false,
         title: "Shaders and VFX",
         year: "2026",
-        team: "Unity study library",
+        team: "Solo project",
         summary: "A personal library of 52 shader and image-effect demos in the Built-in Render Pipeline, plus real-time VFX Graph scenes in URP. Each demo has notes, materials and its own scene, with a playable browser build and Windows release.",
         highlights: [
             "52 shader and image-effect demos in the Built-in pipeline, each with its own scene and notes.",
@@ -272,7 +273,7 @@ window.PROJECTS = [
         featured: true,
         title: "AI Cookbook",
         year: "2022–2025",
-        team: "Unity, C#",
+        team: "Solo project",
         summary: "Seven game AI techniques in one Unity project, all launched from one menu: behaviour trees, decision trees, state machines, procedural terrain, minimax with alpha-beta, genetic algorithms, and Q-learning and SARSA.",
         highlights: [
             "Seven AI techniques in one Unity project, each in its own assembly, launched from one menu.",
@@ -299,7 +300,7 @@ window.PROJECTS = [
         featured: false,
         title: "Unity Lab",
         year: "2022–2025",
-        team: "Unity, C#, .NET 8 server",
+        team: "Solo project",
         summary: "Physics racing against AI drivers and online over TCP against a dedicated .NET 8 server, plus an RTS with box selection, state-machine units, a vision system and an AI opponent.",
         highlights: [
             "WheelCollider cars with AI drivers that brake before corners and dodge obstacles with raycast whiskers.",
@@ -325,7 +326,7 @@ window.PROJECTS = [
         featured: false,
         title: "UE Lab",
         year: "2022–2025",
-        team: "Unreal Engine 5.8",
+        team: "Solo project",
         summary: "Five Unreal Engine projects: materials, a listen-server multiplayer FPS, pawn swapping with replication, farming NPCs driven by Behavior Trees and EQS in Blueprints, and a factory simulation in C++.",
         highlights: [
             "Five Unreal Engine 5.8 projects, each focused on one engine system.",
@@ -398,7 +399,7 @@ window.PROJECTS = [
         featured: false,
         title: "C# Fundamentals",
         year: "2020–2021",
-        team: ".NET, xUnit",
+        team: "Solo project",
         summary: "Battle Tower, a turn-based RPG, three board games, a library of generic data structures written from scratch and 29 exercises, with about 150 unit tests.",
         highlights: [
             "Battle Tower keeps every rule in TowerRun, apart from the console, with JSON save/load and a high-score table.",
@@ -424,7 +425,7 @@ window.PROJECTS = [
         featured: false,
         title: "C# WinForms Games",
         year: "2020–2022",
-        team: ".NET, Windows Forms",
+        team: "Solo project",
         summary: "Object-oriented programming through five desktop games, from a duel to two-player Blackjack with trump cards, with every rule kept in a unit-tested library.",
         highlights: [
             "Five Windows Forms projects in one launcher, from inheritance basics to two-player Blackjack with trump cards.",
@@ -449,7 +450,8 @@ window.PROJECTS = [
         group: "dotnet",
         featured: false,
         title: "C# Networking",
-        team: ".NET, SQLite",
+        year: "2020–2021",
+        team: "Solo project",
         summary: "Multi-client TCP group chat with async server, unique nicknames, commands, and history, search and stats stored in SQLite, plus the threading and socket exercises that led to it.",
         highlights: [
             "Async TcpListener server: one task per client, so a slow connection never blocks the rest.",
@@ -473,7 +475,8 @@ window.PROJECTS = [
         group: "web",
         featured: false,
         title: "Web Fundamentals",
-        team: "HTML, CSS, JS, PHP, MySQL",
+        year: "2021–2022",
+        team: "Solo project",
         summary: "Three static sites and an online furniture shop in PHP and MySQL with accounts, a cart and orders. The first version of this site started there.",
         highlights: [
             "Three static sites live on GitHub Pages: semantic, accessible HTML validated in CI.",

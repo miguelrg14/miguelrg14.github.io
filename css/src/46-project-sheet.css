@@ -1,12 +1,14 @@
 /* ---------- Project sheet, editorial layout ----------
-   The open project reads like a page of its own: a pale wash of the picture's colour
+   The open project reads like a page of its own: a pale wash of its section colour
    (the same one its card uses), a large title and lead on the left, the media floating
    in a rounded frame on the right, a strip of facts, numbered "What I did" cards, then
    tags and related projects. Markup: the sheet template in js/main.js. */
 
-/* Colour. js/main.js puts the picture colour in --tint. Every accent of the sheet
-   derives from --card-accent, so only that is replaced: one readable lightness per
-   theme, the hue of the picture, grey pictures leaning towards the section colour. */
+/* Colour. The sheet keeps the section colour of its card (--card-accent, set from
+   data-zone), so opening a card feels like the card growing rather than changing colour.
+   The picture colour (--tint, set by js/main.js) only lights the halo behind the media.
+   Mixing the two hues gave a third one from neither (sepia + indigo = rose), so they
+   are never mixed. Every accent of the sheet derives from --card-accent. */
 .project-dialog {
     --sheet-bg: color-mix(in srgb, var(--card-accent) 6%, #fff);
     --sheet-tile: #fff;
@@ -20,16 +22,13 @@ html[data-theme="dark"] .project-dialog {
     --sheet-on-accent: #0b121c;
 }
 @supports (color: oklch(from red l c h)) {
-    .project-dialog[style*="--tint"] {
-        --tint-hue: color-mix(in oklch, var(--tint) 65%, var(--zone-accent));
-        --card-accent: oklch(from var(--tint-hue) 0.5 clamp(0.08, c * 1.2, 0.15) h);
-        --sheet-bg: oklch(from var(--tint-hue) 0.972 clamp(0.012, c * 0.3, 0.032) h);
-        --sheet-line: oklch(from var(--tint-hue) 0.88 clamp(0.02, c * 0.5, 0.06) h);
+    .project-dialog {
+        --sheet-bg: oklch(from var(--card-accent) 0.972 clamp(0.012, c * 0.3, 0.03) h);
+        --sheet-line: oklch(from var(--card-accent) 0.88 clamp(0.02, c * 0.5, 0.06) h);
     }
-    html[data-theme="dark"] .project-dialog[style*="--tint"] {
-        --card-accent: oklch(from var(--tint-hue) 0.72 clamp(0.08, c * 1.2, 0.15) h);
-        --sheet-bg: oklch(from var(--tint-hue) 0.2 clamp(0.012, c * 0.3, 0.035) h);
-        --sheet-tile: oklch(from var(--tint-hue) 0.25 clamp(0.015, c * 0.3, 0.04) h);
+    html[data-theme="dark"] .project-dialog {
+        --sheet-bg: oklch(from var(--card-accent) 0.2 clamp(0.012, c * 0.3, 0.035) h);
+        --sheet-tile: oklch(from var(--card-accent) 0.25 clamp(0.015, c * 0.3, 0.04) h);
         --sheet-line: rgb(255 255 255 / 0.1);
     }
 }
@@ -133,7 +132,8 @@ html[data-theme="dark"] .project-dialog {
 .sheet .dialog-links .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.55rem;
+    align-items: center;
+    gap: 0.4rem;
     margin: 0;
 }
 .sheet .dialog-links .actions > li,
@@ -141,15 +141,18 @@ html[data-theme="dark"] .project-dialog {
     flex: 0 0 auto;
     max-width: none;
 }
+/* Secondary links are compact, so the main action and its companions share one row. */
 .sheet .dialog-links .button {
     width: auto;
-    min-height: 2.65rem;
-    padding: 0.6rem 1.15rem;
+    min-height: 2.3rem;
+    padding: 0.4rem 0.85rem;
+    gap: 0.4rem;
+    white-space: nowrap;
     border: 1.5px solid var(--sheet-line);
     border-radius: 999px;
     background: var(--sheet-tile);
     color: var(--text);
-    font-size: 0.92rem;
+    font-size: 0.84rem;
     font-weight: 800;
 }
 .sheet .dialog-links .button:hover {
@@ -161,7 +164,9 @@ html[data-theme="dark"] .project-dialog {
     height: 1.05rem;
 }
 .sheet .dialog-links .button.dialog-cta {
-    padding-inline: 1.35rem;
+    min-height: 2.65rem;
+    padding: 0.6rem 1.15rem;
+    font-size: 0.9rem;
     border-color: var(--card-accent);
     background: var(--card-accent);
     color: var(--sheet-on-accent);
@@ -180,6 +185,24 @@ html[data-theme="dark"] .project-dialog {
     min-width: 0;
     background: transparent;
 }
+/* Halo: the picture's own colour glows behind its frame, the only place it shows. */
+.sheet-pic {
+    position: relative;
+    isolation: isolate;
+}
+.sheet-pic::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -8% -6% 18%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--tint, var(--card-accent)) 42%, transparent), transparent);
+    filter: blur(28px);
+    pointer-events: none;
+}
+html[data-theme="dark"] .sheet-pic::before {
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--tint, var(--card-accent)) 34%, transparent), transparent);
+}
 .sheet-pic .dialog-media-shell:not(:fullscreen) {
     overflow: visible;
     background: transparent;
@@ -187,7 +210,7 @@ html[data-theme="dark"] .project-dialog {
 .sheet-pic .dialog-media-shell:not(:fullscreen) .dialog-media {
     border-radius: 20px;
     background: var(--media-bg);
-    box-shadow: 0 30px 60px -22px color-mix(in srgb, var(--card-accent) 50%, rgb(0 0 0 / 0.45)), 0 0 0 1px rgb(0 0 0 / 0.06);
+    box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--tint, var(--card-accent)) 40%, rgb(0 0 0 / 0.4)), 0 0 0 1px rgb(0 0 0 / 0.06);
 }
 .sheet-pic .dialog-media-shell:not(:fullscreen) .media-toolbar {
     margin-top: 0.5rem;
@@ -491,8 +514,13 @@ html[data-theme="dark"] .sheet .made-with-tag .icon {
         grid-template-columns: minmax(0, 1fr);
         gap: 1.5rem;
     }
+    /* One column: the media keeps its 16:9 shape but no more than about 40% of the
+       screen height, so the title and the main button show on opening. */
     .sheet-pic {
         order: -1;
+        width: 100%;
+        max-width: min(100%, calc(38dvh * 16 / 9));
+        margin-inline: auto;
     }
     .sheet-strip {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -513,10 +541,11 @@ html[data-theme="dark"] .sheet .made-with-tag .icon {
     }
 }
 @container project (max-width: 30rem) {
-    .sheet-strip {
-        grid-template-columns: minmax(0, 1fr);
+    /* Two short facts per row; the tool chips take a row of their own. */
+    .sheet-strip > div:has(.made-with) {
+        grid-column: 1 / -1;
     }
-    .sheet-strip > div {
+    .sheet-strip > div:not(:last-child) {
         border-bottom: 1px solid var(--sheet-line);
     }
     .sheet .dialog-links .actions > li.is-primary {
@@ -532,7 +561,7 @@ html[data-theme="dark"] .sheet .made-with-tag .icon {
    place from one project to the next whatever the title. ←/→ also step. */
 @media (min-width: 701px) {
     .project-dialog .dialog-bar {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 30rem) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 13rem) minmax(0, 1fr);
     }
 }
 .project-dialog .dialog-bar .dialog-pager {
@@ -541,7 +570,8 @@ html[data-theme="dark"] .sheet .made-with-tag .icon {
     justify-content: space-between;
 }
 .project-dialog .dialog-bar .dialog-pager .dialog-bar-title {
-    flex: 1 1 auto;
+    flex: 0 1 auto;
+    margin-inline-start: auto;
     min-width: 0;
     overflow: hidden;
     text-align: center;
@@ -551,10 +581,284 @@ html[data-theme="dark"] .sheet .made-with-tag .icon {
 .project-dialog .dialog-bar .dialog-pager .dialog-chevron {
     color: currentColor;
 }
-/* The sheet keeps one height on computers too: a short entry no longer makes the
-   dialog shrink and recentre, which moved the whole top bar between projects. */
+/* On computers the sheet hangs from a fixed top edge instead of being centred: the top
+   bar (and its arrows) stays in place from one project to the next, while a short entry
+   ends where its content ends instead of leaving an empty page below. */
 @media (min-width: 701px) {
     .project-dialog[open] {
-        height: calc(100dvh - 2rem);
+        inset-block: 0 auto;
+        height: fit-content;
+        max-height: calc(100dvh - 2rem);
+        margin-block: 1rem auto;
     }
+}
+/* The counter sits right after the title ("Last Grounds · Screenshots  2 / 5"), the pair
+   centred between the fixed arrows. */
+.project-dialog .dialog-bar .dialog-pager .dialog-counter {
+    margin-inline-end: auto;
+    min-width: 3.4em;
+    color: var(--text);
+    font-weight: 800;
+    text-align: center;
+}
+
+/* Dark sheets: the section colour as a light accent, readable on the deep background. */
+@supports (color: oklch(from red l c h)) {
+    html[data-theme="dark"] .project-dialog[data-zone] {
+        --card-accent: oklch(from var(--zone-accent-raw, var(--zone-code)) 0.74 clamp(0.08, c, 0.15) h);
+    }
+    html[data-theme="dark"] .project-dialog[data-zone="game"]  { --zone-accent-raw: var(--zone-game); }
+    html[data-theme="dark"] .project-dialog[data-zone="art"]   { --zone-accent-raw: var(--zone-art); }
+    html[data-theme="dark"] .project-dialog[data-zone="audio"] { --zone-accent-raw: var(--zone-audio); }
+}
+
+/* Dark sheets: the headline of "What I did" is a tinted tile with a coloured edge, not a
+   light slab, so it stands out without glaring on the deep background. */
+html[data-theme="dark"] .sheet-did li:first-child {
+    border-color: color-mix(in srgb, var(--card-accent) 55%, transparent);
+    background: color-mix(in srgb, var(--card-accent) 16%, var(--sheet-tile));
+    color: var(--text);
+}
+html[data-theme="dark"] .sheet-did li:first-child .sheet-did-num {
+    color: var(--card-accent);
+    opacity: 1;
+}
+
+/* Thumbnail strips whose thumbnails all fit hide their arrows (js/main.js, fitMediaStrips). */
+.project-dialog .media-strip.is-fit .media-strip-arrow {
+    visibility: hidden;
+}
+
+/* Short sheets (no "What I did"): facts, tags and related entries stack in the column
+   beside the media, so the page is full at the top and nothing waits below. */
+.sheet.is-short .sheet-intro .sheet-strip {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 1.6rem;
+    border-block: 0;
+}
+.sheet.is-short .sheet-intro .sheet-strip > div {
+    padding: 0;
+    border: 0;
+}
+.sheet.is-short .sheet-intro .sheet-strip > div + div {
+    margin-top: 1rem;
+}
+.sheet.is-short .sheet-intro .sheet-foot {
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-top: 1.4rem;
+}
+.sheet.is-short .sheet-intro .dialog-block {
+    margin-top: 1.25rem;
+}
+.sheet.is-short .sheet-top {
+    align-items: start;
+}
+.sheet.is-short .sheet-intro .sheet-foot > * {
+    flex: none;
+}
+
+/* Small coloured labels (the line above the title, fact names, section headings) need
+   4.5:1 against the pale sheet; the plain section colour gives about 4.2:1 for Games and
+   Art, so in the light theme these labels use a slightly deeper shade of it. */
+.project-dialog {
+    --sheet-label: color-mix(in srgb, var(--card-accent) 78%, #000);
+}
+html[data-theme="dark"] .project-dialog {
+    --sheet-label: var(--card-accent);
+}
+.sheet-kicker,
+.sheet-strip dt,
+.sheet :is(.sheet-section, .sheet-tags, .sheet-related, .dialog-block) > h3 {
+    color: var(--sheet-label);
+}
+
+/* ---------- Project pages (p/<id>/, tools/build-share-pages.js) in the same layout ----------
+   The page a shared link opens reads like the sheet in the site: the same pale wash of
+   the section colour on a rounded panel, kicker, large title, links, facts strip and
+   numbered "What I did". */
+.case-sheet {
+    container: project / inline-size;
+    --card-accent: var(--zone-accent);
+    --sheet-bg: color-mix(in srgb, var(--card-accent) 6%, #fff);
+    --sheet-tile: #fff;
+    --sheet-line: color-mix(in srgb, var(--card-accent) 18%, var(--line));
+    --sheet-on-accent: #fff;
+    --sheet-label: color-mix(in srgb, var(--card-accent) 78%, #000);
+    padding-top: clamp(1.25rem, 3cqi, 2.5rem);
+    border: 1px solid var(--sheet-line);
+    border-radius: 24px;
+    background: var(--sheet-bg);
+    box-shadow: 0 24px 60px -30px color-mix(in srgb, var(--card-accent) 45%, transparent);
+}
+html[data-theme="dark"] .case-sheet {
+    --sheet-bg: color-mix(in srgb, var(--card-accent) 10%, #0e141b);
+    --sheet-tile: color-mix(in srgb, var(--card-accent) 8%, #151c25);
+    --sheet-line: rgb(255 255 255 / 0.1);
+    --sheet-on-accent: #0b121c;
+    --sheet-label: var(--card-accent);
+}
+@supports (color: oklch(from red l c h)) {
+    .case-sheet {
+        --sheet-bg: oklch(from var(--card-accent) 0.972 clamp(0.012, c * 0.3, 0.03) h);
+        --sheet-line: oklch(from var(--card-accent) 0.88 clamp(0.02, c * 0.5, 0.06) h);
+    }
+    html[data-theme="dark"] .case-sheet {
+        --sheet-bg: oklch(from var(--card-accent) 0.2 clamp(0.012, c * 0.3, 0.035) h);
+        --sheet-tile: oklch(from var(--card-accent) 0.25 clamp(0.015, c * 0.3, 0.04) h);
+    }
+}
+.case-sheet h1 {
+    margin: 0 0 1rem;
+    color: var(--text);
+    font-size: clamp(2.1rem, 5.2cqi, 4.25rem);
+    font-weight: 900;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+}
+.case-sheet :is(.sheet-section, .sheet-tags) > h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.85rem;
+    color: var(--sheet-label);
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+.case-sheet :is(.sheet-section, .sheet-tags) > h2::after {
+    content: "";
+    width: 2.25rem;
+    height: 2px;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--card-accent) 45%, transparent);
+}
+.case-sheet .sheet-section p {
+    max-width: 70ch;
+    font-size: 1.02rem;
+    line-height: 1.65;
+}
+.case-sheet .case-media {
+    overflow: hidden;
+    border-radius: 20px;
+    background: #000;
+    box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--card-accent) 40%, rgb(0 0 0 / 0.4)), 0 0 0 1px rgb(0 0 0 / 0.06);
+}
+.case-sheet .case-hero {
+    max-height: none;
+}
+.case-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.case-tools li {
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--sheet-line);
+    border-radius: 999px;
+    background: var(--sheet-tile);
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+.case-sheet .case-tags li {
+    border-color: transparent;
+    background: var(--sheet-tile);
+    color: var(--text);
+}
+.case-sheet :is(.case-trailers, .case-gallery, .case-clips, .case-compare, .case-pager) {
+    margin-top: 2.25rem;
+}
+/* One column per fact without an inline style (html-validate forbids them in p/ pages). */
+.case-sheet .sheet-strip {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+}
+@container project (max-width: 54rem) {
+    .case-sheet .sheet-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-flow: row;
+    }
+}
+
+/* Share panel on computers: after "Copy link" the sheet shows the project's QR (to open it
+   on a phone) and a "Save picture" button, under the links so nothing gets covered. */
+.dialog-qr {
+    position: relative;
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding: 0.85rem 2.6rem 0.85rem 0.85rem;
+    border: 1px solid color-mix(in srgb, var(--card-accent) 35%, var(--sheet-line, var(--line)));
+    border-radius: 18px;
+    background: var(--sheet-tile, var(--surface));
+    animation: dialog-qr-in 0.2s ease-out;
+}
+.dialog-qr > svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 0.3rem;
+    border-radius: 10px;
+    background: #fff;
+}
+.dialog-qr-text {
+    display: grid;
+    justify-items: start;
+    gap: 0.35rem;
+}
+.dialog-qr-text p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.4;
+}
+.dialog-qr-text .dialog-qr-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--sheet-label, var(--card-accent));
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+.dialog-qr-title .icon {
+    width: 1rem;
+    height: 1rem;
+}
+.dialog-qr-text .button {
+    margin-top: 0.25rem;
+}
+.dialog-qr-close {
+    position: absolute;
+    top: 0.45rem;
+    right: 0.45rem;
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--muted);
+    font: 700 1.25rem/1 var(--font);
+    cursor: pointer;
+}
+.dialog-qr-close:hover {
+    background: color-mix(in srgb, var(--card-accent) 14%, transparent);
+    color: var(--text);
+}
+@keyframes dialog-qr-in {
+    from { opacity: 0; transform: translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .dialog-qr { animation: none; }
 }

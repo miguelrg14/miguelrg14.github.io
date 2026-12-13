@@ -79,3 +79,19 @@ main:has(.filter-clear:not([hidden])) .featured-banner {
         justify-content: center;
     }
 }
+
+/* The play button of the featured game takes the Games colour, like the rest of the page. */
+.featured-actions > .featured-play {
+    border-color: var(--zone-game);
+    background: var(--zone-game);
+    color: #fff;
+}
+.featured-actions > .featured-play:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--zone-game) 85%, #000);
+}
+html[data-theme="dark"] .featured-actions > .featured-play {
+    color: #06231f;
+}
+html[data-theme="dark"] .featured-actions > .featured-play:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--zone-game) 85%, #fff);
+}

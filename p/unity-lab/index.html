@@ -125,7 +125,6 @@
 </svg>
     <a class="skip" href="#main">Skip to content</a>
     <div class="case-progress" aria-hidden="true"></div>
-    <div class="case-backdrop" aria-hidden="true"><img src="../../assets/projects/unity-lab.thumb.webp" alt="" decoding="async"></div>
     <header class="site-header">
         <div class="bar">
             <a class="brand" href="../../index.html">Miguel<span>rg14</span></a>
@@ -147,26 +146,22 @@
 
     <main id="main" class="case-study">
         <p class="case-back"><a href="../../code/index.html"><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg>All Code</a></p>
-        <article>
-            <header class="case-head">
-                <p class="case-kicker">Code</p>
-                <h1>Unity Lab</h1>
-                <p class="case-meta">2022–2025</p>
-            </header>
-            <div class="case-media"><img class="case-hero" src="../../assets/projects/unity-lab.webp" alt="Four low-poly cars racing on a white track" fetchpriority="high" decoding="async"></div>
-            <div class="case-body">
-                <div class="case-text">
-                    <p>Physics racing against AI drivers and online over TCP against a dedicated .NET 8 server, plus an RTS with box selection, state-machine units, a vision system and an AI opponent.</p>
-                    <section><h2>What I did</h2><ul class="case-list"><li>WheelCollider cars with AI drivers that brake before corners and dodge obstacles with raycast whiskers.</li><li>Online races over TCP: a length-prefixed binary protocol shared by the Unity client and my .NET 8 server.</li><li>Server owns identities and slots; each client gets a bounded send queue, so a slow one never stalls the rest.</li><li>RTS units run state machines on a NavMesh; a vision matrix sends only enter/leave events instead of searching every frame.</li><li>Rules live in engine-free assemblies: the same NUnit tests run in Unity and with dotnet test.</li></ul></section>
+        <article class="sheet case-sheet">
+            <header class="sheet-top">
+                <div class="sheet-intro">
+                    <p class="sheet-kicker"><span>Code project · 2022–2025</span></p>
+                    <h1>Unity Lab</h1>
+                    <p class="sheet-lead">Physics racing against AI drivers and online over TCP against a dedicated .NET 8 server, plus an RTS with box selection, state-machine units, a vision system and an AI opponent.</p>
+                    <nav class="dialog-links" aria-label="Links for Unity Lab">
+                        <ul class="actions"><li class="is-primary"><a class="button dialog-cta" href="https://miguelrg14.github.io/Unity-Lab/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#play"></use></svg>Play in the browser</a></li><li><a class="button ghost" href="https://github.com/miguelrg14/Unity-Lab" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#github"></use></svg>Source code</a></li><li><a class="button ghost" href="https://github.com/miguelrg14/Unity-Lab/releases/latest" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#download"></use></svg>Download</a></li><li><a class="button ghost" href="../../code/index.html?open=unity-lab"><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg>Open in the portfolio</a></li><li><button type="button" class="button ghost" data-save-project-card data-card-id="unity-lab" data-card-title="Unity Lab" data-card-kicker="Code project · 2022–2025" data-card-summary="Physics racing against AI drivers and online over TCP against a dedicated .NET 8 server, plus an RTS with box selection, state-machine units, a vision system and an AI opponent." data-card-image="../../assets/projects/unity-lab.webp" data-card-url="https://miguelrg14.github.io/p/unity-lab/" data-card-zone="code" title="A picture of this project with its QR, to send"><svg class="icon" aria-hidden="true"><use href="#download"></use></svg><span>Save picture</span></button></li></ul>
+                    </nav>
                 </div>
-                <aside class="case-side">
-                    <dl class="case-facts"><div><dt>Team</dt><dd>Unity, C#, .NET 8 server</dd></div><div><dt>Made with</dt><dd>Unity, C#</dd></div><div><dt>Play it on</dt><dd>Browser, Desktop download</dd></div></dl>
-                    <a class="button" href="../../code/index.html?open=unity-lab"><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg>Open in the portfolio</a>
-                    <ul class="case-links"><li><a class="button ghost" href="https://miguelrg14.github.io/Unity-Lab/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#play"></use></svg>Play in the browser</a></li><li><a class="button ghost" href="https://github.com/miguelrg14/Unity-Lab/releases/latest" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg>Download</a></li><li><a class="button ghost" href="https://github.com/miguelrg14/Unity-Lab" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#github"></use></svg>Source code</a></li></ul>
-                    <ul class="case-tags"><li>Browser</li><li>Multiplayer</li><li>AI</li><li>Unity</li><li>C#</li><li>3D</li></ul>
-                </aside>
-            </div>
+                <div class="sheet-pic case-media"><img class="case-hero" src="../../assets/projects/unity-lab.webp" alt="Four low-poly cars racing on a white track" fetchpriority="high" decoding="async"></div>
+            </header>
+            <dl class="sheet-strip"><div><dt>Team</dt><dd><strong>Solo project</strong></dd></div><div><dt>Plays on</dt><dd><strong>Browser · Desktop</strong></dd></div><div><dt>Made with</dt><dd><ul class="case-tools"><li>Unity</li><li>C#</li></ul></dd></div></dl>
+            <section class="sheet-section"><h2>What I did</h2><ol class="sheet-did"><li><span class="sheet-did-num" aria-hidden="true">01</span><span>WheelCollider cars with AI drivers that brake before corners and dodge obstacles with raycast whiskers.</span></li><li><span class="sheet-did-num" aria-hidden="true">02</span><span>Online races over TCP: a length-prefixed binary protocol shared by the Unity client and my .NET 8 server.</span></li><li><span class="sheet-did-num" aria-hidden="true">03</span><span>Server owns identities and slots; each client gets a bounded send queue, so a slow one never stalls the rest.</span></li><li><span class="sheet-did-num" aria-hidden="true">04</span><span>RTS units run state machines on a NavMesh; a vision matrix sends only enter/leave events instead of searching every frame.</span></li><li><span class="sheet-did-num" aria-hidden="true">05</span><span>Rules live in engine-free assemblies: the same NUnit tests run in Unity and with dotnet test.</span></li></ol></section>
             <section class="case-gallery" aria-label="More pictures of Unity Lab"><ul><li><a href="../../assets/projects/readme/unity-lab/racing-online.webp"><img src="../../assets/projects/readme/unity-lab/racing-online.thumb.webp" alt="Online race over TCP" loading="lazy" decoding="async"></a></li><li><a href="../../assets/projects/readme/unity-lab/rts-harvesting.webp"><img src="../../assets/projects/readme/unity-lab/rts-harvesting.thumb.webp" alt="RTS units harvesting resources" loading="lazy" decoding="async"></a></li><li><a href="../../assets/projects/readme/unity-lab/rts-battle.webp"><img src="../../assets/projects/readme/unity-lab/rts-battle.thumb.webp" alt="RTS battle against the AI" loading="lazy" decoding="async"></a></li></ul></section>
+            <footer class="sheet-foot"><section class="sheet-tags"><h2>Tags</h2><ul class="case-tags"><li>Browser</li><li>Multiplayer</li><li>AI</li><li>3D</li></ul></section></footer>
             <nav class="case-pager" aria-label="More code"><a class="case-pager-link prev" href="../ai-cookbook/"><span class="case-pager-label">Previous</span><span class="case-pager-title">AI Cookbook</span></a><a class="case-pager-link next" href="../ue-lab/"><span class="case-pager-label">Next</span><span class="case-pager-title">UE Lab</span></a></nav>
         </article>
     </main>
