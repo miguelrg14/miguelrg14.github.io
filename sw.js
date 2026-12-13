@@ -24,6 +24,8 @@ const CORE = [
     `js/router.min.js?v=${VERSION}`,
     `js/main.min.js?v=${VERSION}`,
     `js/case.min.js?v=${VERSION}`,
+    // Share tools (loaded on demand): cached so the QR and the picture also work offline.
+    `js/share.min.js?v=${VERSION}`,
     `js/pages.min.js?v=${VERSION}`,
     `data/projects.min.js?v=${VERSION}`,
     `data/project-media.min.js?v=${VERSION}`,

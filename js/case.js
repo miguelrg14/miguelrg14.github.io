@@ -6,7 +6,7 @@ import { createThemeToggle } from "./ui/theme.js";
 import { createSiteSearch } from "./ui/site-search.js";
 import { createNavMenu } from "./ui/nav-menu.js";
 import { createClipboard } from "./ui/clipboard.js";
-import { shareOrSaveProjectCard } from "./ui/share-card.js";
+import { loadShareTools } from "./ui/share-loader.js";
 
 const siteBase = new URL(document.documentElement.dataset.root || "../../", location.href);
 const esc = (text) =>
@@ -168,6 +168,12 @@ document.querySelectorAll(".compare-frame").forEach((frame) => {
     update();
 });
 
+// On phones the picture goes through the share sheet, which must open soon after the tap:
+// load the share tools once the page is idle so the first tap does not wait for them.
+if (document.querySelector("[data-save-project-card]") && matchMedia("(pointer: coarse)").matches) {
+    (window.requestIdleCallback || setTimeout)(() => loadShareTools(siteBase).catch(() => {}));
+}
+
 // "Save picture": the project card with its cover and QR, sent or downloaded.
 document.querySelector("[data-save-project-card]")?.addEventListener("click", (event) => {
     const button = event.currentTarget;
@@ -175,7 +181,7 @@ document.querySelector("[data-save-project-card]")?.addEventListener("click", (e
     const label = button.querySelector("span");
     const { cardId: id, cardTitle: title, cardKicker: kicker, cardSummary: summary, cardImage: image, cardUrl: url, cardZone: zone } = button.dataset;
     button.disabled = true;
-    shareOrSaveProjectCard({ id, title, kicker, summary, image, url, zone }).then((message) => {
+    loadShareTools(siteBase).then((tools) => tools.shareOrSaveProjectCard({ id, title, kicker, summary, image, url, zone })).then((message) => {
         if (message) label.textContent = message === "Shared." ? "Shared!" : "Saved!";
     }, (error) => {
         console.error(error);

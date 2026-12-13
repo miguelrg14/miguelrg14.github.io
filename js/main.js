@@ -25,8 +25,9 @@ import { createMasonry } from "./ui/masonry.js";
 import { createAmbient } from "./ui/ambient.js";
 import { createPlayStage } from "./ui/play-stage.js";
 import { createNavMenu } from "./ui/nav-menu.js";
-import { qrSvg } from "./ui/qr.js";
-import { canWriteNfc, saveContact, shareOrSaveCard, shareOrSaveProjectCard, showQrFullScreen, writeNfcTag } from "./ui/share-card.js";
+import { canWriteNfc, loadShareTools } from "./ui/share-loader.js";
+// The share tools (QR, pictures, vCard, NFC) load on first use: see js/share.js.
+const shareTools = () => loadShareTools(siteBase);
 
 // Presentation-only factories have no injected dependencies. They are created
 // here so the rest of main.js only orchestrates state and events.
@@ -80,7 +81,8 @@ document.getElementById("main")?.setAttribute("tabindex", "-1");
 // Static external links (footer, about, fallback note) follow the same rule as
 // cards and dialogs: a new tab, with the destination announced up front.
 document.querySelectorAll('a[href^="http"]').forEach((link) => {
-    if (link.target) return;
+    // Links to this site written as full addresses (the menu's Share link) stay in the tab.
+    if (link.target || link.origin === location.origin) return;
     const suffix = " (opens in a new tab)";
     const base = (link.title || link.textContent.trim() || "Link").replace(suffix, "");
     link.title = `${base}${suffix}`;
@@ -4364,7 +4366,16 @@ function hideDialogQr() {
     projectDialog.querySelector(".dialog-qr")?.remove();
 }
 // Shown inside the sheet, under the links, so it never covers the title or the media.
-function showDialogQr(p, copied) {
+async function showDialogQr(p, copied) {
+    let tools;
+    try {
+        tools = await shareTools();
+    } catch (error) {
+        console.error(error);
+        return;
+    }
+    // The sheet may have moved on while the tools loaded.
+    if (!projectDialog.open || projectsById.get(dialogOrder[dialogIndex]) !== p) return;
     hideDialogQr();
     const intro = projectDialog.querySelector(".sheet-intro");
     if (!intro) return;
@@ -4372,7 +4383,7 @@ function showDialogQr(p, copied) {
     box.className = "dialog-qr";
     box.setAttribute("role", "group");
     box.setAttribute("aria-label", `Share ${p.title}`);
-    box.innerHTML = `${qrSvg(directProjectUrl(p), { label: `QR code linking to ${p.title}` })}
+    box.innerHTML = `${tools.qrSvg(directProjectUrl(p), { label: `QR code linking to ${p.title}` })}
         <div class="dialog-qr-text">
             <p class="dialog-qr-title">${copied ? `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${checkIcon}</svg>Link copied` : "Share this project"}</p>
             <p>Scan the code to open it on your phone, or save a picture to send.</p>
@@ -4388,7 +4399,7 @@ function saveProjectPicture(p, button) {
     const label = button.querySelector("span");
     const src = p.image || p.cover;
     button.disabled = true;
-    shareOrSaveProjectCard({
+    shareTools().then((tools) => tools.shareOrSaveProjectCard({
         id: p.id,
         title: p.title,
         kicker: projectDialog.querySelector(".sheet-kicker span")?.textContent.trim() || "",
@@ -4396,7 +4407,7 @@ function saveProjectPicture(p, button) {
         image: src && !/\.(mp4|webm)$/i.test(src) ? asset(src) : "",
         url: directProjectUrl(p),
         zone: projectDialog.dataset.zone
-    }).then((message) => {
+    })).then((message) => {
         if (message) label.textContent = message === "Shared." ? "Shared!" : "Saved!";
     }, (error) => {
         console.error(error);
@@ -4636,6 +4647,10 @@ function syncNativeShareCapability() {
     const native = !!button && !!navigator.share && matchMedia("(pointer: coarse)").matches &&
         (!navigator.canShare || navigator.canShare({ url: button.dataset.copyLink }));
     document.documentElement.classList.toggle("has-native-share", native);
+    // Sharing a file and writing NFC must follow the tap closely (Safari and Chrome drop the
+    // permission after a short wait), so the share tools load once the Share page is shown.
+    // The other pages carry it hidden and never load them.
+    if (button) (window.requestIdleCallback || setTimeout)(() => shareTools().catch(() => {}));
 }
 syncNativeShareCapability();
 window.addEventListener("routechange", syncNativeShareCapability);
@@ -4691,7 +4706,7 @@ if (shareCopy) {
         }).finally(() => { button.disabled = false; });
     };
     card.querySelector("[data-save-card]")?.addEventListener("click", (event) => {
-        busy(event.currentTarget, () => shareOrSaveCard(details()));
+        busy(event.currentTarget, () => shareTools().then((tools) => tools.shareOrSaveCard(details())));
     });
     card.querySelector("[data-save-contact]")?.addEventListener("click", (event) => {
         const [title, place = ""] = (card.querySelector(".share-role")?.textContent || "").split(" — ");
@@ -4699,21 +4714,21 @@ if (shareCopy) {
         const email = (document.querySelector("[data-email]")?.dataset.email || "").split("|").join("@");
         const links = [...card.querySelectorAll(".social a")]
             .map((a) => [a.textContent.replace(/\(.*\)/, "").trim().toLowerCase().replace(/[^a-z]/g, ""), a.href]);
-        busy(event.currentTarget, () => saveContact({
+        busy(event.currentTarget, () => shareTools().then((tools) => tools.saveContact({
             given: "Miguel", family: "Rodríguez Gallego", title: title.trim(), city, country, email, links, portrait: details().portrait
-        }));
+        })));
     });
     const nfc = card.querySelector("[data-nfc-write]");
     if (nfc && canWriteNfc()) {
         nfc.hidden = false;
-        nfc.addEventListener("click", () => busy(nfc, () => writeNfcTag((waiting) => {
+        nfc.addEventListener("click", () => busy(nfc, () => shareTools().then((tools) => tools.writeNfcTag((waiting) => {
             status.textContent = waiting;
             clearTimeout(resetTimer);
-        })));
+        }))));
     }
     card.querySelector("[data-qr-full]")?.addEventListener("click", (event) => {
         const img = event.currentTarget.querySelector("img");
-        showQrFullScreen(img.currentSrc || img.src, img.alt);
+        shareTools().then((tools) => tools.showQrFullScreen(img.currentSrc || img.src, img.alt), console.error);
     });
 }
 

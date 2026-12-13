@@ -15,6 +15,7 @@ const assets = [
   'css/style.css',
   'js/main.js',
   'js/case.js',
+  'js/share.js',
   'js/router.js',
   'js/pages.js',
   'data/audio.js',
@@ -48,6 +49,7 @@ const watched = [
   'js/ui/nav-menu.js',
   'js/ui/qr.js',
   'js/ui/share-card.js',
+  'js/ui/share-loader.js',
   'js/data/auto-feed.js',
   'js/config.js'
 ];
@@ -94,7 +96,7 @@ for (const asset of assets) {
   }
   // main.js (and case.js for the project pages) import the shared UI modules.
   // Bundle them into one classic script so file:// keeps working without type="module".
-  const bundles = asset === 'js/main.js' || asset === 'js/case.js' ? ['--bundle', '--format=iife'] : [];
+  const bundles = ['js/main.js', 'js/case.js', 'js/share.js'].includes(asset) ? ['--bundle', '--format=iife'] : [];
   execFileSync('npx', ['--yes', 'esbuild', source, ...bundles, '--minify', '--target=es2020', `--outfile=${output}`], {
     cwd: root,
     stdio: 'inherit',
