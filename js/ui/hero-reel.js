@@ -47,8 +47,14 @@ export function createHeroReel({ clips, reducedMotion, saveData, motionQuery }) 
         intro.classList.add("has-reel");
         intro.prepend(reel);
         intro.append(label);
-        // Draw the clip through the water shader where WebGL works.
-        createHeroShader(reel, intro);
+        // Draw the clip through the water shader where WebGL works. Compiling it holds up the
+        // page, so it waits until Home is shown and the browser is free.
+        let shaderAsked = false;
+        const askShader = () => {
+            if (shaderAsked) return;
+            shaderAsked = true;
+            (window.requestIdleCallback || setTimeout)(() => createHeroShader(reel, intro));
+        };
 
         let onScreen = true;
         const sync = () => {
@@ -56,6 +62,7 @@ export function createHeroReel({ clips, reducedMotion, saveData, motionQuery }) 
             if (shown) {
                 started = true;
                 load();
+                askShader();
                 reel.play().catch(() => {});
             }
             else reel.pause();

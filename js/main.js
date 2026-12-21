@@ -453,9 +453,13 @@ const fittedRows = new WeakMap();
 let fontsSettled = document.fonts?.status === "loaded";
 const fitKey = ({ items }, width) =>
     [width, innerWidth, fontsSettled, ...items.map((li) => li.dataset.extraTag || li.textContent)].join("|");
-function fitRowBatch(elements, kind) {
-    let targets = elements.map((el) => ({
+// The "+..." control is as wide in every card of a kind, so it is measured once.
+const moreWidths = new Map();
+const moreKey = ({ el, kind }) => [kind, innerWidth, fontsSettled, rowHost(el).classList[0] || rowHost(el).tagName].join("|");
+function fitRowBatch(elements) {
+    let targets = elements.map((el) => [el, el.matches(".tag-strip") ? "tag" : "link"]).map(([el, kind]) => ({
         el,
+        kind,
         items: kind === "tag" ? orderedTagItems(el)
             : [...el.children].filter((li) => li.tagName === "LI" && !li.classList.contains("link-overflow-item")),
         moreItem: el.querySelector(kind === "tag" ? ".tag-overflow-item" : ".link-overflow-item"),
@@ -478,7 +482,7 @@ function fitRowBatch(elements, kind) {
     });
     const measured = targets.map((t) => rowMeasurements(t.el, t.items));
     const overflowing = measured.map((m) => new Set(m.tops).size > 1);
-    // A "−" is narrower than "+...", so measure the control with its final label.
+    // A "−" is narrower than "+...", so give the control its final label before measuring.
     targets.forEach((t, i) => {
         if (!overflowing[i]) return;
         t.moreItem.hidden = false;
@@ -486,9 +490,15 @@ function fitRowBatch(elements, kind) {
         t.button.textContent = "+...";
         t.button.setAttribute("aria-expanded", "false");
     });
-    const extras = targets.map((t, i) => overflowing[i] ? t.moreItem.getBoundingClientRect().width : 0);
+    const extras = targets.map((t, i) => {
+        if (!overflowing[i]) return 0;
+        const key = moreKey(t);
+        if (!moreWidths.get(key)) moreWidths.set(key, t.moreItem.getBoundingClientRect().width);
+        return moreWidths.get(key);
+    });
     targets.forEach((t, i) => {
         if (!overflowing[i]) return;
+        const { kind } = t;
         const keep = visiblePrefix(t.items, extras[i], measured[i]);
         t.items.forEach((li, index) => { li.hidden = index >= keep; });
         if (!keep) {
@@ -542,8 +552,7 @@ function fitNow(rows) {
     // plain rendering while they are measured lets the browser lay them all out in one go.
     const hosts = [...new Set(ready.map(rowHost))];
     hosts.forEach((host) => { host.style.contentVisibility = "visible"; });
-    fitRowBatch(strips, "tag");
-    fitRowBatch(ready.filter((row) => !row.matches(".tag-strip")), "link");
+    fitRowBatch(ready);
     hosts.forEach((host) => { host.style.contentVisibility = ""; });
     // A tag in use must stay in sight: open the strip when it did not fit.
     strips.forEach((strip) => {
@@ -583,7 +592,7 @@ function fitTagPreview(strip, force = false) {
     if (!strip) return;
     // A reader-expanded strip stays open until a filter pass resets it.
     if (strip.dataset.userExpanded === "true") { setTagStripExpanded(strip, true); return; }
-    fitRowBatch(fitRow([strip], force), "tag");
+    fitRowBatch(fitRow([strip], force));
 }
 function setTagStripExpanded(strip, expanded, remember = false) {
     if (!strip) return;
@@ -610,7 +619,7 @@ function setTagStripExpanded(strip, expanded, remember = false) {
 function fitLinkPreview(row, force = false) {
     if (!row) return;
     if (row.dataset.userExpanded === "true") { setLinkRowExpanded(row, true); return; }
-    fitRowBatch(fitRow([row], force), "link");
+    fitRowBatch(fitRow([row], force));
 }
 function fitPreviews(scope = document, force = false) {
     fitSoon([...scope.querySelectorAll(".tag-strip, .card-links")], force);
@@ -1320,6 +1329,36 @@ const audioHitFields = (a) => JSON.stringify({ Summary: a.summary });
 // generated HTML stays byte-for-byte identical to the old inline renderers.
 // Pages the router keeps hidden in the background never fetch their first pictures
 // eagerly: a high index makes every card lazy until that page is opened.
+// The router keeps every page in the DOM, so the start-up would also prepare the pages
+// nobody is looking at. Those wait: they are set up one by one when the browser is free,
+// or right away if the reader goes there first.
+const pageJobs = new Map();
+function whenShown(el, job) {
+    const main = el.closest("main");
+    if (!main?.hidden) { job(); return; }
+    if (!pageJobs.has(main)) pageJobs.set(main, []);
+    pageJobs.get(main).push(job);
+}
+function setUpPage(main) {
+    const jobs = pageJobs.get(main);
+    if (!jobs) return;
+    pageJobs.delete(main);
+    jobs.forEach((job) => job());
+    decorateGroupHeads();
+    createCategoryBars();
+}
+function setUpPagesWhenIdle() {
+    const later = window.requestIdleCallback || ((run) => setTimeout(run, 200));
+    const next = () => {
+        const [main] = pageJobs.keys();
+        if (!main) return;
+        setUpPage(main);
+        later(next);
+    };
+    later(next);
+}
+// First routechange listener of this file, so the page is ready for all the others.
+window.addEventListener("routechange", () => setUpPage(document.querySelector("main:not([hidden])")));
 const eagerIndex = (box, index) => (box.closest("main[hidden]") ? Infinity : index);
 const { tagStrip, trailerSlide, cardLinks, cardMetaLine, card, gameRow, audioCard, zoneCard } = createCardRenderers({
     esc, asset, coverSrcSet, thumbOf, searchableText,
@@ -1415,16 +1454,18 @@ document.querySelectorAll("[data-featured]").forEach((list) => {
 
 // Home: the most recently updated projects, from the "updated" field of the data,
 // so the row refreshes itself whenever a project is added or pushed again.
-document.querySelectorAll("[data-latest]").forEach((list) => {
+document.querySelectorAll("[data-latest]").forEach((list) => whenShown(list, () => {
     const latest = (window.PROJECTS || [])
         .filter((p) => p.updated && p.image)
         .sort((a, b) => b.updated.localeCompare(a.updated))
         .slice(0, 6);
     const section = list.closest(".latest");
     if (!latest.length) return;
+    // One formatter for every date: making one per card is slow.
+    const format = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });
     const when = (iso) => {
         const date = new Date(`${iso}T12:00:00`);
-        return Number.isNaN(date.getTime()) ? iso : date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+        return Number.isNaN(date.getTime()) ? iso : format.format(date);
     };
     list.innerHTML = latest.map((p) => {
         const cover = thumbOf(p.image) || p.image;
@@ -1438,7 +1479,7 @@ document.querySelectorAll("[data-latest]").forEach((list) => {
         </li>`;
     }).join("");
     if (section) section.hidden = false;
-});
+}));
 
 // Games page: grouped by solo/team work, using the Code page's section layout.
 document.querySelectorAll("[data-games]").forEach((box) => {
@@ -2356,7 +2397,7 @@ function fitCardCover(img) {
 document.querySelectorAll(".card-cover").forEach(fitCardCover);
 
 // Games, Art and Audio: both menus combine categories and tags.
-document.querySelectorAll("[data-group-filter]").forEach((box) => {
+document.querySelectorAll("[data-group-filter]").forEach((box) => whenShown(box, () => {
     const scope = box.closest("main") || document;
     const groups = [...box.querySelectorAll(".group[data-group]")];
     const tabs = scope.querySelector("[data-section-tabs]");
@@ -2700,7 +2741,7 @@ document.querySelectorAll("[data-group-filter]").forEach((box) => {
     sortFilterChips(sheet, sort === "recent" ? "count" : sort);
     applyFilterSearch(sheet, searchValue(sheet));
     if (hasCarriedFilters(saved)) revealFilterSheet(sheet);
-});
+}));
 
 decorateGroupHeads();
 
@@ -3498,11 +3539,13 @@ const saveData = () => !!dataQuery?.matches || navigator.connection?.saveData ==
 const canPreview = () => !REDUCED_MOTION && !saveData() && (finePointer?.matches ?? true);
 
 // Home figures and the pointer light on cards.
-createStats({ projects: window.PROJECTS || [], reducedMotion: () => REDUCED_MOTION });
-createTimeline({
-    projects: window.PROJECTS || [],
-    picture: (path) => asset(thumbOf(path) || path)
-});
+document.querySelectorAll(".intro").forEach((intro) => whenShown(intro, () => {
+    createStats({ projects: window.PROJECTS || [], reducedMotion: () => REDUCED_MOTION });
+    createTimeline({
+        projects: window.PROJECTS || [],
+        picture: (path) => asset(thumbOf(path) || path)
+    });
+}));
 createCardGlow({ reducedMotion: () => REDUCED_MOTION });
 createMasonry();
 // Section pages glow softly in their own colour family.
@@ -4611,10 +4654,19 @@ window.addEventListener("routechange", syncOpenParam);
 syncOpenParam();
 syncHeaderAudio();
 document.querySelectorAll(".gallery").forEach(decorateGalleryTags);
-// One measuring pass for the whole start-up. The font-ready pass below repeats it only
-// when Nunito was still loading (see fittedRows).
-starting = false;
-fitPreviews(document, true);
+setUpPagesWhenIdle();
+// One measuring pass for the whole start-up. Nunito is preloaded, so it is normally ready
+// right after this script and before the first paint: measure then, not once now and once
+// more with the real font. If it is late, the fallback font is measured in the meantime.
+let firstFitDone = false;
+const firstFit = () => {
+    if (firstFitDone) return;
+    firstFitDone = true;
+    starting = false;
+    fitPreviews(document, true);
+};
+requestAnimationFrame(firstFit);
+setTimeout(firstFit, 100);
 // The router keeps every page in the DOM but hidden. Their strips and action
 // rows have no measurable width on the first pass, so fit the incoming page.
 window.addEventListener("routechange", () => {
@@ -4630,7 +4682,8 @@ const refitPreviews = () => {
     if (refitted) return;
     refitted = true;
     fontsSettled = true;
-    fitPreviews();
+    if (firstFitDone) fitPreviews();
+    else firstFit();
 };
 if (document.fonts?.ready) document.fonts.ready.then(refitPreviews);
 else window.addEventListener("load", refitPreviews, { once: true });

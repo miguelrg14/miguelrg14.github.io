@@ -281,21 +281,16 @@
     return true;
   };
 
-  // Page swaps cross-fade where the browser supports view transitions. The
-  // browser runs the swap a frame later, so whatever must follow the new page
-  // (the anchor scroll) goes in "after".
+  // The new page fades in. A view transition would first take a picture of both whole
+  // pages, which made the change to a page full of cards visibly stick. Whatever must
+  // follow the new page (the anchor scroll) goes in "after".
   const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
   const swap = (page, targetScroll, after) => {
     if (!routePages[page.key]) return false;
-    const run = () => {
-      if (activate(page, targetScroll)) after?.();
-    };
-    if (!document.startViewTransition || reducedMotion?.matches || document.hidden) run();
-    else {
-      // A newer transition (or a closed tab) may skip this one; that is fine.
-      const transition = document.startViewTransition(run);
-      transition.ready.catch(() => {});
-      transition.finished.catch(() => {});
+    if (!activate(page, targetScroll)) return true;
+    after?.();
+    if (!reducedMotion?.matches && !document.hidden) {
+      routePages[page.key].animate?.({ opacity: [0, 1] }, { duration: 160, easing: "ease-out" });
     }
     return true;
   };

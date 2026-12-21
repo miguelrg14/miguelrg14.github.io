@@ -155,5 +155,7 @@ export function createHeroShader(video, host) {
     });
 
     video.after(canvas);
+    // The clip may already be running by the time the shader is ready.
+    if (!video.paused) play();
     return { canvas };
 }

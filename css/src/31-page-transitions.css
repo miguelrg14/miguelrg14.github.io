@@ -1,5 +1,6 @@
 /* ---------- Page transitions ----------
-   The header and the audio bar stay put; only the page underneath cross-fades. */
+   Page swaps fade in from js/router.js. View transitions are only used for the project
+   sheet and the theme switch; there the header and the audio bar stay put. */
 .site-header {
     view-transition-name: site-header;
 }
