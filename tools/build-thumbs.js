@@ -40,6 +40,8 @@ const addGallery = (p) => {
   if (sources.size > before) galleryOnly.add(p.replace(/^\.\.\//, ''));
 };
 Object.values(loadData('data/project-media.js').PROJECT_MEDIA || {}).flat().forEach((m) => addGallery(m.src));
+Object.values(auto.media || {}).flat().forEach((m) => addGallery(m.src));
+[...(data.PROJECTS || []), ...(auto.projects || [])].forEach((p) => (p.media || []).forEach((m) => addGallery(m.src)));
 (data.PROJECTS || []).forEach((p) => (p.moments || []).forEach((m) => m.kind === 'image' && addGallery(m.src)));
 // Art covers are listed in the Art page as data-full.
 const artHtml = fs.readFileSync(path.join(root, 'art/index.html'), 'utf8');

@@ -28,6 +28,9 @@ jobs:
         with:
           node-version: 22
       - run: npm install
+      # A fresh checkout gives every file the same age. The small copies are marked as newer
+      # than their originals, so the build only remakes those of pictures the sync changes.
+      - run: sleep 1 && find assets \( -name '*.thumb.webp' -o -name '*.w960.webp' \) -exec touch {} + && sleep 1
       - name: Fetch new work
         id: changes
         run: |
@@ -43,11 +46,7 @@ jobs:
           ITCH_API_KEY: ${{ secrets.ITCH_API_KEY }}
       - name: Bump the cache version and rebuild
         if: steps.changes.outputs.changed == 'true'
-        run: |
-          # A fresh checkout gives every file the same age, so the build would remake
-          # small copies of pictures that did not change.
-          find assets \( -name '*.thumb.webp' -o -name '*.w960.webp' \) -exec touch {} +
-          npm run bump
+        run: npm run bump
       - name: Check the result before publishing
         if: steps.changes.outputs.changed == 'true'
         run: |

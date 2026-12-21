@@ -1135,7 +1135,11 @@ function mediaItems(p, dialog = false) {
     for (const item of readme) {
         const src = asset(item.src);
         if (items.some((existing) => existing.src === src)) continue;
-        items.push({ kind: "image", src, alt: item.alt || `Another view of ${p.title}` });
+        const alt = item.alt || `Another view of ${p.title}`;
+        if (item.kind === "video") {
+            // Cards only ever show pictures.
+            if (dialog) items.push({ kind: "video", src, poster, alt });
+        } else items.push({ kind: "image", src, small: asset(thumbOf(item.src) || item.src), alt });
     }
     // Photos and clips from events go after the project's own pictures.
     const moments = (p.moments || []).filter((m) => m.src && (dialog || m.kind !== "video"));
@@ -1188,7 +1192,7 @@ function media(p, dialog = false, index = 0, withActions = false, eager = false)
         <button type="button" class="media-strip-arrow" data-strip-step="-1" aria-label="Previous media of ${esc(p.title)}" title="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
         <div class="media-strip-track">
         ${items.map((item, i) => {
-            const thumb = item.poster || item.src || "";
+            const thumb = item.small || item.poster || item.src || "";
             const selected = i === index;
             const kind = item.kind === "youtube" ? "video" : (item.kind === "video" ? "video" : "image");
             const label = item.kind === "youtube" ? `Trailer ${i + 1}` : (item.kind === "video" ? `Video ${i + 1}` : `Image ${i + 1}`);

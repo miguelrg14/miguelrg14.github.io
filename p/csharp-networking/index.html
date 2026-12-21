@@ -29,7 +29,7 @@
     <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
     <link rel="preload" href="../../assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../../css/style.min.css?v=20261127b301">
+    <link rel="stylesheet" href="../../css/style.min.css?v=20261127b302">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"C# Networking","description":"Multi-client TCP group chat with async server, unique nicknames, commands, and history, search and stats stored in SQLite, plus the threading and socket exercises that led to it.","url":"https://miguelrg14.github.io/p/csharp-networking/","image":"https://miguelrg14.github.io/p/csharp-networking/og.jpg","author":{"@type":"Person","name":"Miguel Rodríguez Gallego","url":"https://miguelrg14.github.io/"},"keywords":"net, networking, chat, c#, sqlite"}</script>
     <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/p/*"},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*/index.html*"},"eagerness":"moderate"}]}</script>
 </head>
@@ -160,7 +160,7 @@
             </header>
             <dl class="sheet-strip"><div><dt>Team</dt><dd><strong>Solo project</strong></dd></div><div><dt>Plays on</dt><dd><strong>Desktop</strong></dd></div><div><dt>Made with</dt><dd><ul class="case-tools"><li>.NET</li><li>C#</li><li>SQLite</li></ul></dd></div></dl>
             <section class="sheet-section"><h2>What I did</h2><ol class="sheet-did"><li><span class="sheet-did-num" aria-hidden="true">01</span><span>Async TcpListener server: one task per client, so a slow connection never blocks the rest.</span></li><li><span class="sheet-did-num" aria-hidden="true">02</span><span>Line-based framing over the TCP stream; writes go through a semaphore so broadcasts never mix bytes.</span></li><li><span class="sheet-did-num" aria-hidden="true">03</span><span>History in SQLite with parameterized queries; /search and /stats run as SQL (GROUP BY + COUNT).</span></li><li><span class="sheet-did-num" aria-hidden="true">04</span><span>Storage behind IMessageStore: the in-memory and SQLite stores pass the same contract tests.</span></li><li><span class="sheet-did-num" aria-hidden="true">05</span><span>End-to-end tests start a real server on a free port and connect real clients.</span></li></ol></section>
-            <section class="case-gallery" aria-label="More pictures of C# Networking"><ul><li><a href="../../assets/projects/readme/csharp-networking/threads-demo.webp"><img src="../../assets/projects/readme/csharp-networking/threads-demo.thumb.webp" alt="Threads writing at different speeds" loading="lazy" decoding="async"></a></li></ul></section>
+            <section class="case-gallery" aria-label="More pictures of C# Networking"><ul><li><a href="../../assets/projects/readme/csharp-networking/threads-demo.webp"><img src="../../assets/projects/readme/csharp-networking/threads-demo.thumb.webp" alt="Threads writing at different speeds" loading="lazy" decoding="async"></a></li><li><a href="../../assets/projects/auto/csharp-networking/chat-demo.webp"><img src="../../assets/projects/auto/csharp-networking/chat-demo.thumb.webp" alt="The server and two clients: ana and ben chat, ben's first nickname is taken, then /who, /search and /stats" loading="lazy" decoding="async"></a></li><li><a href="../../assets/projects/auto/csharp-networking/threads-demo.webp"><img src="../../assets/projects/auto/csharp-networking/threads-demo.thumb.webp" alt="Three threads writing at different speeds, their lines interleaved" loading="lazy" decoding="async"></a></li></ul></section>
             <footer class="sheet-foot"><section class="sheet-tags"><h2>Tags</h2><ul class="case-tags"><li>Networking</li><li>Chat</li></ul></section></footer>
             <nav class="case-pager" aria-label="More code"><a class="case-pager-link prev" href="../winforms-games/"><span class="case-pager-label">Previous</span><span class="case-pager-title">C# WinForms Games</span></a><a class="case-pager-link next" href="../web-fundamentals/"><span class="case-pager-label">Next</span><span class="case-pager-title">Web Fundamentals</span></a></nav>
         </article>
@@ -171,9 +171,9 @@
         <p class="footer-center"><a href="../../contact/index.html"><svg class="icon" aria-hidden="true"><use href="#mail"></use></svg>Contact</a></p>
         <p class="footer-source"><a href="https://github.com/miguelrg14/miguelrg14.github.io"><svg class="icon" aria-hidden="true"><use href="#github"></use></svg>Source of this site</a></p>
     </footer>
-    <script src="../../data/thumbs.min.js?v=20261127b301"></script>
-    <script src="../../data/projects.min.js?v=20261127b301"></script>
-    <script src="../../data/audio.min.js?v=20261127b301"></script>
-    <script src="../../js/case.min.js?v=20261127b301"></script>
+    <script src="../../data/thumbs.min.js?v=20261127b302"></script>
+    <script src="../../data/projects.min.js?v=20261127b302"></script>
+    <script src="../../data/audio.min.js?v=20261127b302"></script>
+    <script src="../../js/case.min.js?v=20261127b302"></script>
 </body>
 </html>

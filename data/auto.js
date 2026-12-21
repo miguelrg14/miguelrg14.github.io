@@ -5,6 +5,196 @@
  * and to hide one, add its URL to "ignore" in tools/feeds.json.
  */
 window.AUTO_FEED = {
+    "media": {
+        "ai-cookbook": [
+            {
+                "src": "assets/projects/auto/ai-cookbook/01-behaviour-trees.webp",
+                "alt": "Zombies chase the citizens while the panel shows the behaviour tree of one of each"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/02-decision-trees.webp",
+                "alt": "Hunters chase the prey while the panel highlights the path through each decision tree"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/03-state-machines.webp",
+                "alt": "The same hunt driven by state machines, with the live state diagrams in the panel"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/05-adversarial-search.webp",
+                "alt": "Minimax and Negamax play Connect Four, with the cost of each decision in the panel"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/06-genetic-algorithms.webp",
+                "alt": "A generation of shots arcs over the wall into the target, with the fitness map and chart in the panel"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/07-reinforcement-learning.webp",
+                "alt": "The agent learns the maze and the values spread from the goal"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/08-steering-behaviours.webp",
+                "alt": "Boids flock around the obstacles"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/09-pathfinding.webp",
+                "alt": "Five units follow their paths across the valley, over the bridges and through the gap in the wall"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/10-utility-ai.webp",
+                "alt": "Rabbits and foxes choose what to do from their needs, with the AI debug view on"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/11-neuroevolution.webp",
+                "alt": "Evolved cars race around the circuit, showing their sensors and the network of the leader"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/12-chess.webp",
+                "alt": "Two engines play the Caro-Kann, with the depth-by-depth search and the expected line in the panel"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/13-goap.webp",
+                "alt": "The camper walks between the camp, the forest and the river while the panel shows its needs, its plan and the search behind it"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/14-flow-fields.webp",
+                "alt": "Two crowds cross through the gaps of a wall on one flow field each, avoiding one another with ORCA"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/15-stealth.webp",
+                "alt": "Guards with their cones of sight patrol the level while the intruder sneaks between the bushes"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/16-influence-maps.webp",
+                "alt": "Blue and red influence spread over the field from two sides fighting over five points"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/17-htn.webp",
+                "alt": "The cook works through an order in the kitchen while the panel shows the plan and the task tree that produced it"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/18-ai-director.webp",
+                "alt": "The survivor walks the corridor as a wave arrives, with the intensity graph and the director's phase below"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/19-navigation-mesh.webp",
+                "alt": "The agent's path crosses the convex polygons of the mesh, pulled tight round the corners of the obstacles"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/20-squad-tactics.webp",
+                "alt": "Support soldiers pin the defenders down behind their sandbags while two flankers shoot them from the side"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/bt-zombieinfection.webp",
+                "alt": "AI Cookbook: BT ZombieInfection"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/chess-engine.webp",
+                "alt": "AI Cookbook: Chess Engine"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/dt-hunting.webp",
+                "alt": "AI Cookbook: DT Hunting"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/director-run.webp",
+                "alt": "AI Cookbook: Director Run"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/ff-crowds.webp",
+                "alt": "AI Cookbook: FF Crowds"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/fsm-hunting.webp",
+                "alt": "AI Cookbook: FSM Hunting"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/ga-launchtarget.webp",
+                "alt": "AI Cookbook: GA LaunchTarget"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/ga-optimizers3d.webp",
+                "alt": "AI Cookbook: GA Optimizers3D"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/goap-camp.webp",
+                "alt": "AI Cookbook: GOAP Camp"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/htn-kitchen.webp",
+                "alt": "AI Cookbook: HTN Kitchen"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/im-skirmish.webp",
+                "alt": "AI Cookbook: IM Skirmish"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/minimax-connectfour.webp",
+                "alt": "AI Cookbook: Minimax ConnectFour"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/ne-selfdrivingcars.webp",
+                "alt": "AI Cookbook: NE SelfDrivingCars"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/navmesh-agent.webp",
+                "alt": "AI Cookbook: NavMesh Agent"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/pf-grid2d.webp",
+                "alt": "AI Cookbook: PF Grid2D"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/pf-gridpathfinding.webp",
+                "alt": "AI Cookbook: PF GridPathfinding"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/rl-gridworld.webp",
+                "alt": "AI Cookbook: RL GridWorld"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/sb-flocking.webp",
+                "alt": "AI Cookbook: SB Flocking"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/squad-assault.webp",
+                "alt": "AI Cookbook: Squad Assault"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/stealth-guards.webp",
+                "alt": "AI Cookbook: Stealth Guards"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/uai-ecosystem.webp",
+                "alt": "AI Cookbook: UAI Ecosystem"
+            }
+        ],
+        "ecs-engine": [
+            {
+                "src": "assets/projects/auto/ecs-engine/demo.webp",
+                "alt": "Gameplay: a blocky character runs across a wooden arena, collects a glowing orb, gets caught by a patrolling drone and is sent back to the start; then the debug tools appear with stats, the scene hierarchy and the render settings"
+            }
+        ],
+        "3d-renderer": [
+            {
+                "src": "assets/projects/auto/3d-renderer/01-geometric-figures.webp",
+                "alt": "01 · Geometric figures: procedural wireframe plane, cone and cylinder"
+            },
+            {
+                "src": "assets/projects/auto/3d-renderer/02-scene-render.webp",
+                "alt": "02 · Scene render: skybox, heightmap terrain, imported models, fog and sepia post-process"
+            }
+        ],
+        "csharp-networking": [
+            {
+                "src": "assets/projects/auto/csharp-networking/chat-demo.webp",
+                "alt": "The server and two clients: ana and ben chat, ben's first nickname is taken, then /who, /search and /stats"
+            },
+            {
+                "src": "assets/projects/auto/csharp-networking/threads-demo.webp",
+                "alt": "Three threads writing at different speeds, their lines interleaved"
+            }
+        ]
+    },
     "projects": [
         {
             "id": "procedural-generation",
@@ -29,8 +219,54 @@ window.AUTO_FEED = {
                 "c#",
                 "unity"
             ],
-            "image": "https://raw.githubusercontent.com/miguelrg14/U_Procedural-Generation/main/docs/media/01_heightmaps.png",
+            "image": "assets/projects/auto/procedural-generation/01-heightmaps.webp",
             "alt": "A hillshaded island map from six octaves of simplex noise, with its height profile and histogram",
+            "media": [
+                {
+                    "src": "assets/projects/auto/procedural-generation/02-erosion.webp",
+                    "alt": "A noise terrain after 150,000 raindrops: rock channels cut down the slopes, sediment settled in the lowlands"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/03-isosurfaces-3d.webp",
+                    "alt": "A gyroid sheet meshed by marching cubes in its sampling box: closed, Euler characteristic −106"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/03-isosurfaces-2d.webp",
+                    "alt": "Marching squares contours of three metaballs over the sample grid, filled inside"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/04-terraforming.webp",
+                    "alt": "A noisy planet with a dug crater and a raised ridge, meshed on the GPU; the panel shows 1.9 ms on the GPU against 130 ms on the CPU"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/05-planets-earth.webp",
+                    "alt": "An Earth-like planet with oceans flattened at sea level, green lowlands and rocky ridges"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/05-planets-moon.webp",
+                    "alt": "A grey moon covered in craters of every size, a large one with a flat floor and raised rim"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/06-earth-mollweide.webp",
+                    "alt": "The real Earth on a Mollweide map: shaded NASA elevation, Natural Earth borders and Tissot ellipses squashed toward the poles"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/06-earth-mercator.webp",
+                    "alt": "The same data on Mercator: round Tissot circles that swell toward the poles, Greenland as large as Africa looks"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/06-earth-globe.webp",
+                    "alt": "An orthographic globe centred on Europe and Africa, with country outlines and the graticule"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/07-map-generators-noise.webp",
+                    "alt": "An island of fractal noise cut into water, sand, grass, forest and mountain, with the share of each biome in the panel"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/07-map-generators-wfc.webp",
+                    "alt": "A road network half built by wave function collapse: the glowing blue front is where the fewest tiles are left"
+                }
+            ],
             "links": [
                 {
                     "kind": "play",
@@ -69,8 +305,46 @@ window.AUTO_FEED = {
                 "simulation",
                 "unity"
             ],
-            "image": "https://raw.githubusercontent.com/miguelrg14/U_Physics-Simulations/main/docs/media/01_integrators.png",
+            "image": "assets/projects/auto/physics-simulations/01-integrators.webp",
             "alt": "Four springs stepped by four integrators; Explicit Euler has gained 135% energy while RK4 is still exact",
+            "media": [
+                {
+                    "src": "assets/projects/auto/physics-simulations/02-nbody.webp",
+                    "alt": "Planets with their predicted orbits; the moon of the third planet draws a wiggle around the sun"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/03-rigidbodies.webp",
+                    "alt": "The same pyramid of 78 boxes in this solver (left) and in Unity Physics 2D (right)"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/04-cloth.webp",
+                    "alt": "The same cloth under Verlet, PBD and XPBD, coloured by stretch"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/05-softbodies.webp",
+                    "alt": "Jelly blocks, balloons and blobs resting in a box after sliding down two ramps"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/06-fluid2d.webp",
+                    "alt": "A dam break of 2,484 SPH particles a few seconds in, coloured by speed"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/07-fluid3d.webp",
+                    "alt": "36,000 SPH particles on the GPU, one second into a dam break, the wave climbing the far wall"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/08-smoke.webp",
+                    "alt": "A hot smoke plume curling around a round obstacle on a 160 × 90 grid"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/09-fluidplanet.webp",
+                    "alt": "An ocean of 11,000 particles resting in the basins of a planet whose terrain is a signed distance function"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/menu.webp",
+                    "alt": "The main menu: demos grouped by category, with a preview of the one under the mouse"
+                }
+            ],
             "links": [
                 {
                     "kind": "play",
@@ -109,8 +383,130 @@ window.AUTO_FEED = {
                 "ai",
                 "unity"
             ],
-            "image": "https://raw.githubusercontent.com/miguelrg14/U_Game-Prototypes/main/docs/media/01_first_game.png",
+            "image": "assets/projects/auto/game-prototypes/01-first-game.webp",
             "alt": "The dodge game 21 seconds in, played by the bot: blocks fall, redder when faster, and the difficulty chart has climbed to 76 %",
+            "media": [
+                {
+                    "src": "assets/projects/auto/game-prototypes/01-first-game-title.webp",
+                    "alt": "The title screen with the best score and the settings panel"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/02-tiny-planet.webp",
+                    "alt": "A small green planet with trees and rocks; the player stands on a red mark where a comet is about to land"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/03-chore-rush.webp",
+                    "alt": "A floor plan of six rooms with six stations; chores show a time bar over the station, and the scheduler walks the player to the next one"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/04-blade-platformer.webp",
+                    "alt": "A blue figure with a sword jumping over a strip of red spikes on a green ledge, a charger waiting ahead, towers in the background"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/05-deep-dive.webp",
+                    "alt": "A diver gliding over a rolling seabed with pearls and pink jellyfish, a trail of bubbles behind and the air bar at the top"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/06-paperplanes.webp",
+                    "alt": "A white paper plane at the bottom of a desk page firing up at dark enemy planes in wave 3, two of them exploding in orange bursts"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/07-racing.webp",
+                    "alt": "Four cars through an S-bend on a red and white kerbed track, skid marks where they reached the grip limit, standings and sideways load in the panel"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/08-skirmish.webp",
+                    "alt": "Blue artillery shelling the red base from range while blue workers mine crystals at home; the enemy commander's plan reads defending the base"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/09-updraft.webp",
+                    "alt": "A red paper lantern rising through a gap between bamboo stalks at dusk, with an orange vent below another gap"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/10-hive-siege.webp",
+                    "alt": "Rows of pink, blue and green beetles marching over four wax walls already chipped by shots, a cannon firing from below"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/11-blockfall.webp",
+                    "alt": "A falling-block well with the next five shapes on the right, the bot's weights as sliders in the panel and two rows flashing as they clear"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/12-shatterwall.webp",
+                    "alt": "Six rows of glass bricks with a gap broken through, two balls in play and a power-up falling towards the bat"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/13-dune-dash.webp",
+                    "alt": "A fox running across desert dunes at dusk towards a group of rocks"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/14-board-games.webp",
+                    "alt": "A chess game between two searches late in the middlegame, the last move lit in yellow and the search's node count in the panel"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/15-solitaire.webp",
+                    "alt": "A patience game halfway through, with long alternating-colour runs in the columns and four home piles started"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/16-tile-match.webp",
+                    "alt": "Stepped layers of ivory tiles with coloured shapes, about half already taken, the blocked ones shaded"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/17-slide-puzzle.webp",
+                    "alt": "A solved 4×4 sliding tray whose tiles blend from orange at the top to blue at the bottom, the search's move count in the panel"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/18-story-engine.webp",
+                    "alt": "Two characters on a harbour at dusk, one speaking in the text box, with the story checker's report in the panel"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/19-auto-battler.webp",
+                    "alt": "Two small armies fighting on a hex board, with health and mana bars, the bench and the shop below and the active traits in the panel"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/20-grid-tactics.webp",
+                    "alt": "Blue and red armies of knights, archers, mages, clerics and riders on a map with forests, hills, a river and rocks, Red's reach shaded in red"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/21-brawler.webp",
+                    "alt": "Two fighters on a rooftop at dusk, one guarding low, with health bars, timer and the frame data table in the panel"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/22-beat-runner.webp",
+                    "alt": "A neon road in perspective with hurdles, bars and orbs, beat lines on the road and the song's spectrum as a skyline"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/23-galley-rush.webp",
+                    "alt": "A ship's galley from above, two cooks with the job each has claimed and the open orders"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/24-kart-racer.webp",
+                    "alt": "Karts seen from behind on a kerbed road, with a minimap and the place in the race"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/25-hoops.webp",
+                    "alt": "Two players in the air in a caged court at dusk, the ball above the shooter and the release meter beside"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/26-five-a-side.webp",
+                    "alt": "A football pitch from above, tinted by which team reaches each square first, with pass options drawn from the man on the ball"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/27-voxel-sandbox.webp",
+                    "alt": "A cottage of blocks on an island at night, its lamps lighting the trees around it"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/28-ruins-quest.webp",
+                    "alt": "A hero in a red scarf facing a horned warden among sunlit ruins"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/29-night-shift.webp",
+                    "alt": "A tall thin creature shielding itself in a red-lit corridor, with a map of what it believes below"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/30-arena-breach.webp",
+                    "alt": "A rail shot crossing a walled yard towards a robot, with a map of the ground the robots like below"
+                }
+            ],
             "links": [
                 {
                     "kind": "play",
@@ -147,8 +543,46 @@ window.AUTO_FEED = {
                 "c#",
                 "unity"
             ],
-            "image": "https://raw.githubusercontent.com/miguelrg14/U_Gameplay-Systems/main/docs/media/01_character_controller.png",
+            "image": "assets/projects/auto/gameplay-systems/01-character-controller.webp",
             "alt": "An orange capsule walking up a 40° ramp on an obstacle course of stairs, ramps, a roof and platforms; its trail and the settings panel are shown",
+            "media": [
+                {
+                    "src": "assets/projects/auto/gameplay-systems/01-character-controller-lift.webp",
+                    "alt": "The capsule standing on a yellow lift that carries it up to a 4 m ledge"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/02-bezier-paths.webp",
+                    "alt": "A closed 3D Bézier track with a flat road, carts spaced evenly, green ticks at equal arc length and red ticks at equal steps of t"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/02-bezier-frenet.webp",
+                    "alt": "The same track with the road laid on Frenet frames: it stands on edge and turns over at every change of bend; the curvature comb is shown"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/03-rover.webp",
+                    "alt": "A six-wheeled rover driving across rough red ground with all six springs loaded"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/03-rover-drop.webp",
+                    "alt": "The rover after a 60 cm drop: the chart shows one dip and a small rebound, 15 % measured against 16 % for an ideal spring"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/04-inverse-kinematics.webp",
+                    "alt": "Two six-bone arms, FABRIK in blue and CCD in orange, reaching the same target; below, a four-legged walker on rolling ground"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/04-inverse-kinematics-limits.webp",
+                    "alt": "The same arms with each joint limited to 40°: CCD reaches this target, FABRIK stops 36 cm short after 20 passes"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/05-programming-game.webp",
+                    "alt": "A robot following the right-hand wall through a maze, driven by the program shown in the editor on the right"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/05-programming-game-gems.webp",
+                    "alt": "The robot sweeping a room row by row and taking gems, five of seven taken"
+                }
+            ],
             "links": [
                 {
                     "kind": "play",
@@ -185,8 +619,30 @@ window.AUTO_FEED = {
                 "c#",
                 "unity"
             ],
-            "image": "https://raw.githubusercontent.com/miguelrg14/U_Digital-Logic-Sim/main/docs/media/01_gates_and_wires.png",
+            "image": "assets/projects/auto/digital-logic-sim/01-gates-and-wires.webp",
             "alt": "A switch feeding an AND gate directly and through three inverters; the timing diagram shows a three-tick pulse on the output that logic says cannot happen",
+            "media": [
+                {
+                    "src": "assets/projects/auto/digital-logic-sim/02-custom-chips.webp",
+                    "alt": "A full adder opened in the chip editor: two half adders and an OR, with its truth table in the panel"
+                },
+                {
+                    "src": "assets/projects/auto/digital-logic-sim/02-custom-chips-add4.webp",
+                    "alt": "ADD4 adding 15 and 0 with a carry in: the carry runs through all four full adders"
+                },
+                {
+                    "src": "assets/projects/auto/digital-logic-sim/03-arithmetic.webp",
+                    "alt": "Two 8-bit ALUs adding 30 and 160: the ripple-carry one glitches for 35 ticks, the lookahead one settles in 21"
+                },
+                {
+                    "src": "assets/projects/auto/digital-logic-sim/04-memory.webp",
+                    "alt": "Timing diagram of a D latch and a flip-flop on the same clock and data, two SR latches let go at once (one oscillates for ever), and eight bytes of RAM"
+                },
+                {
+                    "src": "assets/projects/auto/digital-logic-sim/05-tiny-cpu.webp",
+                    "alt": "The 8-bit computer halfway through a bubble sort: program listing, registers, instruction pins and the 64 bytes of RAM"
+                }
+            ],
             "links": [
                 {
                     "kind": "play",
@@ -224,8 +680,46 @@ window.AUTO_FEED = {
                 "c#",
                 "unity"
             ],
-            "image": "https://raw.githubusercontent.com/miguelrg14/U_Dev-Tools/main/docs/media/01_visual_debug.png",
+            "image": "assets/projects/auto/dev-tools/01-visual-debug.webp",
             "alt": "Agents in a box with velocity arrows, fading trails, and the selected one with its perception circle, lines to its neighbours and a label",
+            "media": [
+                {
+                    "src": "assets/projects/auto/dev-tools/01-visual-debug-replay.webp",
+                    "alt": "A convex hull half built: points, the finished lower chain faded green, the upper chain in blue and a popped turn in red"
+                },
+                {
+                    "src": "assets/projects/auto/dev-tools/02-vector-graphics.webp",
+                    "alt": "The outline of a large g with its on-curve and control points, next to a paragraph at three sizes and a big Aa"
+                },
+                {
+                    "src": "assets/projects/auto/dev-tools/02-vector-graphics-sdf-zoom.webp",
+                    "alt": "Small text zoomed many times: sharp edges from the distance field"
+                },
+                {
+                    "src": "assets/projects/auto/dev-tools/02-vector-graphics-coverage-zoom.webp",
+                    "alt": "The same text from plain coverage: soft, blocky edges"
+                },
+                {
+                    "src": "assets/projects/auto/dev-tools/03-runtime-csharp.webp",
+                    "alt": "A swirl of particles from a script typed in the panel, with the console and the live variables beside it"
+                },
+                {
+                    "src": "assets/projects/auto/dev-tools/04-audio-visualiser.webp",
+                    "alt": "A spectrogram of a drum loop, the spectrum as bars with the kick band in orange, and the kick-band flux with a dot on every detected beat"
+                },
+                {
+                    "src": "assets/projects/auto/dev-tools/05-capture-tools.webp",
+                    "alt": "The turntable scene with the record panel, and the GIF it wrote read back and playing inside the panel, its palette below"
+                },
+                {
+                    "src": "assets/projects/auto/dev-tools/05-turntable.webp",
+                    "alt": "A looping turntable GIF: blocks bobbing with six different eases while the camera circles a small sculpture"
+                },
+                {
+                    "src": "assets/projects/auto/dev-tools/06-calendar-widget.webp",
+                    "alt": "March 2027 with the Easter holidays marked, event dots from recurring rules, a selected range and the agenda below"
+                }
+            ],
             "links": [
                 {
                     "kind": "play",

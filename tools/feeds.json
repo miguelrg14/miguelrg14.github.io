@@ -9,6 +9,12 @@
       "U_Gameplay-Systems": "Solo project",
       "U_Digital-Logic-Sim": "Solo project",
       "U_Dev-Tools": "Solo project"
+    },
+    "gallery": {
+      "ai-cookbook": [],
+      "ecs-engine": ["08-debug-tools.png"],
+      "3d-renderer": [],
+      "csharp-networking": []
     }
   },
   "itch": {

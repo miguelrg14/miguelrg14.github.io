@@ -17,9 +17,13 @@
 //   { "title", "kind": "game"|"code", "group", "year", "team", "role", "summary",
 //     "highlights": [], "tags": [], "image": "docs/cover.png", "alt" }
 // image is a path inside that repository.
+// The gallery takes every picture and video of the repository (tools/repo-media.js). Projects
+// written by hand get theirs the same way when their id is listed in github.gallery, with the
+// files to leave out (the ones already on the card).
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const repoMedia = require('./repo-media.js');
 
 const root = path.resolve(__dirname, '..');
 const config = JSON.parse(fs.readFileSync(path.join(__dirname, 'feeds.json'), 'utf8'));
@@ -131,6 +135,13 @@ function readReadme(md) {
 // Known tags named in the text itself, for repositories without topics.
 const wordsIn = (text) => [...vocabulary].filter((tag) =>
   new RegExp(`(^|[^a-z0-9])${tag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}s?($|[^a-z0-9+#])`, 'i').test(text));
+// Every picture and video of a repository, saved as light copies.
+async function mediaOf(id, repo, readme, headers, { cover, title, release, skip }) {
+  const tree = await getJson(`https://api.github.com/repos/${repo.full_name}/git/trees/${repo.default_branch}?recursive=1`, headers);
+  if (!tree?.tree) throw new Error(`no file list for ${repo.name}`);
+  return repoMedia.collect({ id, repo, readme, tree: tree.tree, release, cover, title, skip });
+}
+const galleries = {};
 async function githubProjects(taken) {
   const { user, topic = 'portfolio' } = config.github || {};
   if (!user) return [];
@@ -154,9 +165,10 @@ async function githubProjects(taken) {
       if (response.ok) extra = await response.json();
     } catch { /* optional file */ }
     let readme = {};
+    let readmeText = '';
     // No README is fine; a failed download is not, or a half-empty card would be published.
     const page = await fetch(`${raw}/README.md`);
-    if (page.ok) readme = readReadme(await page.text());
+    if (page.ok) { readmeText = await page.text(); readme = readReadme(readmeText); }
     else if (page.status !== 404) throw new Error(`${page.status} for the README of ${repo.name}`);
     const title = extra.title || readme.title || prettyName(repo.name);
     const summary = extra.summary || readme.summary || repo.description || '';
@@ -173,8 +185,17 @@ async function githubProjects(taken) {
     if (repo.homepage && !/github\.com/.test(repo.homepage)) links.push({ kind: 'play', label: kind === 'game' || tags.includes('unity') ? 'Play in the browser' : 'Live demo', url: repo.homepage });
     if (release) links.push({ kind: 'download', label: 'Download', url: `${repo.html_url}/releases/latest` });
     links.push({ kind: 'source', label: 'Source code', url: repo.html_url });
+    const id = uniqueId(slug(extra.id || prettyName(repo.name)), taken);
+    const coverFile = String(extra.image || readme.image || '').replace(/^\.?\/+/, '');
+    const { media, youtube } = await mediaOf(id, repo, readmeText, headers, {
+      cover: coverFile && { src: coverFile, alt: extra.alt || (!extra.image && readme.alt) || '' }, title, release
+    });
+    youtube.forEach((video) => links.push({ kind: 'video', label: video.label || 'Watch the video', url: video.url }));
+    // The first picture is the cover; the others make the gallery.
+    const picture = media.find((item) => item.kind !== 'video');
+    const gallery = media.filter((item) => item !== picture);
     out.push(clean({
-      id: uniqueId(slug(extra.id || prettyName(repo.name)), taken),
+      id,
       updated: dayOf(repo.pushed_at),
       kind,
       group: kind === 'code' ? group : undefined,
@@ -187,11 +208,23 @@ async function githubProjects(taken) {
       highlights: [extra.highlights, readme.highlights].find((list) => Array.isArray(list) && list.length),
       tags,
       // Without a picture in portfolio.json or the README, GitHub's own preview card stands in.
-      image: extra.image || readme.image ? `${raw}/${String(extra.image || readme.image).replace(/^\/+/, '')}` : `https://opengraph.githubassets.com/1/${repo.full_name}`,
-      alt: extra.alt || (!extra.image && readme.alt) || `${title} preview`,
+      image: picture?.src || `https://opengraph.githubassets.com/1/${repo.full_name}`,
+      alt: picture?.alt || `${title} preview`,
+      media: gallery.length ? gallery : undefined,
       links,
       auto: 'github'
     }));
+  }
+  // Hand-written projects that asked for it: same gallery, without their cover.
+  for (const [id, skip] of Object.entries(config.github.gallery || {})) {
+    const project = manualProjects.find((p) => p.id === id);
+    const link = (project?.links || []).map((l) => normaliseUrl(l.url)).find((url) => url.startsWith(`github.com/${user.toLowerCase()}/`));
+    const repo = repos.find((r) => link && normaliseUrl(r.html_url) === link);
+    if (!repo) { console.warn(`github.gallery: no public repository for "${id}"`); continue; }
+    const page = await fetch(`https://raw.githubusercontent.com/${repo.full_name}/${repo.default_branch}/README.md`);
+    if (!page.ok && page.status !== 404) throw new Error(`${page.status} for the README of ${repo.name}`);
+    const { media } = await mediaOf(id, repo, page.ok ? await page.text() : '', headers, { title: project.title, skip });
+    if (media.length) galleries[id] = media;
   }
   return out;
 }
@@ -340,11 +373,19 @@ function previous() {
       console.log(`${name}: ${found.length} new`);
     } catch (error) {
       failed++;
+      if (name === 'github') results.githubFailed = true;
       results[name] = keep(name, list);
       console.warn(`${name}: failed (${error.message}); kept ${results[name].length} previous`);
     }
   }
+  const githubFailed = results.githubFailed;
+  repoMedia.finish({
+    cleanUp: !githubFailed,
+    handWritten: ['data/projects.js', 'data/project-media.js'].map((file) => fs.readFileSync(path.join(root, file), 'utf8')).join('')
+  });
   const feed = {
+    // Galleries of hand-written projects, by project id (github.gallery in tools/feeds.json).
+    media: githubFailed ? old.media || {} : galleries,
     projects: [...results.github, ...results.itch],
     audio: results.soundcloud,
     art: results.artstation

@@ -11,6 +11,11 @@ export function mergeAutoFeed() {
     };
     addNew(window.PROJECTS, feed.projects);
     addNew(window.AUDIO_ITEMS, feed.audio);
+    // Galleries: the pictures added by hand come first, then the ones found in the repository.
+    const galleries = (window.PROJECT_MEDIA ||= {});
+    const addGallery = (id, items) => { if (items?.length) galleries[id] = [...(galleries[id] || []), ...items]; };
+    Object.entries(feed.media || {}).forEach(([id, items]) => addGallery(id, items));
+    (window.PROJECTS || []).forEach((p) => addGallery(p.id, p.media));
     // Art pieces are static HTML, so ArtStation work gets its own section in
     // every Art gallery already in the document (the router caches all pages).
     const art = feed.art || [];

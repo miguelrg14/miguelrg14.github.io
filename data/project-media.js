@@ -60,24 +60,6 @@ window.PROJECT_MEDIA = {
             "alt": "Fabric profile and stretch over time"
         }
     ],
-    "ai-cookbook": [
-        {
-            "src": "https://raw.githubusercontent.com/miguelrg14/U_AI_Cookbook/main/docs/media/12_chess.png",
-            "alt": "Two chess engines playing, with the depth-by-depth search in the panel"
-        },
-        {
-            "src": "https://raw.githubusercontent.com/miguelrg14/U_AI_Cookbook/main/docs/media/20_squad_tactics.png",
-            "alt": "Support soldiers pin the defenders down while two flankers go round the side"
-        },
-        {
-            "src": "https://raw.githubusercontent.com/miguelrg14/U_AI_Cookbook/main/docs/media/14_flow_fields.png",
-            "alt": "Two crowds crossing through the gaps of a wall on flow fields"
-        },
-        {
-            "src": "https://raw.githubusercontent.com/miguelrg14/U_AI_Cookbook/main/docs/media/19_navigation_mesh.png",
-            "alt": "A path crossing the convex polygons of the navigation mesh"
-        }
-    ],
     "unity-lab": [
         {
             "src": "assets/projects/readme/unity-lab/racing-online.webp",

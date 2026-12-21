@@ -101,6 +101,7 @@ const version = (fs.readFileSync(path.join(root, 'index.html'), 'utf8').match(/\
 const withV = (file) => `../../${file}${version ? `?v=${version}` : ''}`;
 const sprite = (fs.readFileSync(path.join(root, 'games/index.html'), 'utf8').match(/<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" data-icon-sprite[\s\S]*?\n<\/svg>/) || [''])[0];
 const media = loadData('data/project-media.js').PROJECT_MEDIA || {};
+const autoMedia = loadData('data/auto.js').AUTO_FEED?.media || {};
 // Gallery tiles show the 640 px copies (tools/build-thumbs.js); the link keeps the original.
 const thumbs = loadData('data/thumbs.js').THUMBS || {};
 const local = (url) => (isRemote(url) ? url : `../../${String(url).replace(/^\.?\.?\//, '')}`);
@@ -161,13 +162,14 @@ function page(item, image) {
   // Optional before/after pair: { before: { src, label }, after: { src, label }, caption }.
   const compare = item.compare?.before?.src && item.compare?.after?.src ? item.compare : null;
   // README shots carry their own description in data/project-media.js.
-  const pictures = [{ src: item.image }, ...(media[item.id] || [])]
-    .filter((pic, i, all) => pic.src && all.findIndex((other) => other.src === pic.src) === i).slice(1, 7)
+  const gallery = [...(media[item.id] || []), ...(autoMedia[item.id] || []), ...(item.media || [])];
+  const pictures = [{ src: item.image }, ...gallery.filter((pic) => pic.kind !== 'video')]
+    .filter((pic, i, all) => pic.src && all.findIndex((other) => other.src === pic.src) === i).slice(1)
     .map((pic, i) => ({ src: pic.src, alt: pic.alt || `${item.title}, picture ${i + 2}` }));
   // Photos from events join the gallery; their clips get a player below it.
   const moments = (item.moments || []).filter((m) => m.src);
   for (const m of moments) if (m.kind !== 'video') pictures.push({ src: m.src, alt: m.alt || item.title });
-  const clips = moments.filter((m) => m.kind === 'video');
+  const clips = [...gallery, ...moments].filter((m) => m.kind === 'video');
   const allLinks = (item.links || []).filter((link) => link.url);
   // YouTube trailers play on the page; the side keeps the other links.
   const trailers = allLinks.map((link) => ({ link, id: youtubeId(link.url) })).filter((t) => t.id);
