@@ -5,7 +5,241 @@
  * and to hide one, add its URL to "ignore" in tools/feeds.json.
  */
 window.AUTO_FEED = {
-    "projects": [],
+    "projects": [
+        {
+            "id": "procedural-generation",
+            "updated": "2026-12-21",
+            "kind": "code",
+            "group": "graphics",
+            "featured": false,
+            "title": "Procedural Generation",
+            "year": "2026",
+            "team": "Solo project",
+            "summary": "Procedural generation written from scratch in Unity (C#, URP): noise terrain, erosion, isosurfaces, editable planets, the real Earth from data and three classic map generators.",
+            "highlights": [
+                "Noise heightmaps — Value, Perlin, simplex noise, fBm, domain warping",
+                "Erosion — Particle-based hydraulic erosion, mass accounting",
+                "Isosurfaces — Marching squares, marching cubes, generated table",
+                "Terraforming — Editable density, GPU marching cubes, indirect draw",
+                "Procedural planets — Cube sphere, power-law craters, quadtree LOD",
+                "And 2 more demos."
+            ],
+            "tags": [
+                "browser",
+                "c#",
+                "unity"
+            ],
+            "image": "https://raw.githubusercontent.com/miguelrg14/U_Procedural-Generation/main/docs/media/01_heightmaps.png",
+            "alt": "A hillshaded island map from six octaves of simplex noise, with its height profile and histogram",
+            "links": [
+                {
+                    "kind": "play",
+                    "label": "Play in the browser",
+                    "url": "https://miguelrg14.github.io/U_Procedural-Generation/"
+                },
+                {
+                    "kind": "source",
+                    "label": "Source code",
+                    "url": "https://github.com/miguelrg14/U_Procedural-Generation"
+                }
+            ],
+            "auto": "github"
+        },
+        {
+            "id": "physics-simulations",
+            "updated": "2026-12-21",
+            "kind": "code",
+            "group": "graphics",
+            "featured": false,
+            "title": "Physics Simulations",
+            "year": "2026",
+            "team": "Solo project",
+            "summary": "Interactive physics simulations written from scratch in Unity (C#, URP): numerical integration, gravity, rigid bodies, cloth, soft bodies and fluids.",
+            "highlights": [
+                "Integrators: spring, pendulum and orbit — Explicit Euler, Semi-implicit Euler, Velocity Verlet, RK4",
+                "Orbits: solar system, figure eight, binary star, galaxy — N-body gravity, Velocity Verlet, Barnes-Hut quadtree",
+                "Rigid bodies: own 2D solver next to Unity Physics 2D — SAT, contact clipping, sequential impulses, warm starting",
+                "Cloth and ropes, three solvers side by side — Verlet, PBD, XPBD, substeps",
+                "Soft bodies: jelly, balloons, blobs — Shape matching, XPBD area constraint, point-in-ring collisions",
+                "And 4 more demos."
+            ],
+            "tags": [
+                "browser",
+                "c#",
+                "unity",
+                "simulation"
+            ],
+            "image": "https://raw.githubusercontent.com/miguelrg14/U_Physics-Simulations/main/docs/media/01_integrators.png",
+            "alt": "Four springs stepped by four integrators; Explicit Euler has gained 135% energy while RK4 is still exact",
+            "links": [
+                {
+                    "kind": "play",
+                    "label": "Play in the browser",
+                    "url": "https://miguelrg14.github.io/U_Physics-Simulations/"
+                },
+                {
+                    "kind": "source",
+                    "label": "Source code",
+                    "url": "https://github.com/miguelrg14/U_Physics-Simulations"
+                }
+            ],
+            "auto": "github"
+        },
+        {
+            "id": "game-prototypes",
+            "updated": "2026-12-21",
+            "kind": "code",
+            "group": "engines",
+            "featured": false,
+            "title": "Game Prototypes",
+            "year": "2026",
+            "team": "Solo project",
+            "summary": "Small complete games made in Unity (C#, URP), each one built around a single mechanic and finished: menus, difficulty, score and game over.",
+            "highlights": [
+                "First game — Complete game loop, difficulty ramp, bot playtest",
+                "Tiny planet — Spherical gravity, great circles, 1/r² jumps",
+                "Chore rush — Time management, BFS paths, scheduling policies measured",
+                "Blade platformer — 2.5D combat, tile collisions, coyote time, attack frames",
+                "Deep dive — Momentum, quadratic drag, ballast, currents, air",
+                "And 22 more demos."
+            ],
+            "tags": [
+                "browser",
+                "unity",
+                "c#"
+            ],
+            "image": "https://raw.githubusercontent.com/miguelrg14/U_Game-Prototypes/main/docs/media/01_first_game.png",
+            "alt": "The dodge game 21 seconds in, played by the bot: blocks fall, redder when faster, and the difficulty chart has climbed to 76 %",
+            "links": [
+                {
+                    "kind": "play",
+                    "label": "Play in the browser",
+                    "url": "https://miguelrg14.github.io/U_Game-Prototypes/"
+                },
+                {
+                    "kind": "source",
+                    "label": "Source code",
+                    "url": "https://github.com/miguelrg14/U_Game-Prototypes"
+                }
+            ],
+            "auto": "github"
+        },
+        {
+            "id": "gameplay-systems",
+            "updated": "2026-12-21",
+            "kind": "code",
+            "group": "engines",
+            "featured": false,
+            "title": "Gameplay Systems",
+            "year": "2026",
+            "team": "Solo project",
+            "summary": "Reusable gameplay systems written from scratch in Unity (C#, URP): character controller, Bézier paths, vehicle suspension, inverse kinematics and an in-game programming language.",
+            "highlights": [
+                "Character controller — Capsule sweeps, slope limit, step-up, ground snapping, moving platforms",
+                "Bézier paths — Cubic Bézier, arc length, rotation-minimising frames",
+                "Rover — Ray-cast springs, damping ratio, friction-circle tyres",
+                "Inverse kinematics — FABRIK, CCD, two-bone legs, procedural steps",
+                "Programming game — Tokenizer, parser, bytecode compiler, stack machine"
+            ],
+            "tags": [
+                "browser",
+                "c#",
+                "unity"
+            ],
+            "image": "https://raw.githubusercontent.com/miguelrg14/U_Gameplay-Systems/main/docs/media/01_character_controller.png",
+            "alt": "An orange capsule walking up a 40° ramp on an obstacle course of stairs, ramps, a roof and platforms; its trail and the settings panel are shown",
+            "links": [
+                {
+                    "kind": "play",
+                    "label": "Play in the browser",
+                    "url": "https://miguelrg14.github.io/U_Gameplay-Systems/"
+                },
+                {
+                    "kind": "source",
+                    "label": "Source code",
+                    "url": "https://github.com/miguelrg14/U_Gameplay-Systems"
+                }
+            ],
+            "auto": "github"
+        },
+        {
+            "id": "digital-logic-sim",
+            "updated": "2026-12-21",
+            "kind": "code",
+            "group": "engines",
+            "featured": false,
+            "title": "Digital Logic Sim",
+            "year": "2026",
+            "team": "Solo project",
+            "summary": "A digital logic simulator written from scratch in Unity (C#, URP): from a single NAND gate to adders, memory and a small working CPU.",
+            "highlights": [
+                "Gates and wires — Event-driven simulation, gate delays, timing diagram",
+                "Custom chips — Hierarchical chips, flattening to NAND, JSON library",
+                "Arithmetic — Ripple vs lookahead adders, Hack ALU, settle traces",
+                "Memory — SR and D latches, flip-flop, register, RAM8 and RAM64",
+                "Tiny CPU — 8-bit Hack-style computer, own assembler, four programs"
+            ],
+            "tags": [
+                "browser",
+                "c#",
+                "unity"
+            ],
+            "image": "https://raw.githubusercontent.com/miguelrg14/U_Digital-Logic-Sim/main/docs/media/01_gates_and_wires.png",
+            "alt": "A switch feeding an AND gate directly and through three inverters; the timing diagram shows a three-tick pulse on the output that logic says cannot happen",
+            "links": [
+                {
+                    "kind": "play",
+                    "label": "Play in the browser",
+                    "url": "https://miguelrg14.github.io/U_Digital-Logic-Sim/"
+                },
+                {
+                    "kind": "source",
+                    "label": "Source code",
+                    "url": "https://github.com/miguelrg14/U_Digital-Logic-Sim"
+                }
+            ],
+            "auto": "github"
+        },
+        {
+            "id": "dev-tools",
+            "updated": "2026-12-21",
+            "kind": "code",
+            "group": "engines",
+            "featured": false,
+            "title": "Dev Tools",
+            "year": "2026",
+            "team": "Solo project",
+            "summary": "Tools for building, debugging and presenting Unity projects, written from scratch (C#, URP): immediate-mode debug drawing, vector graphics, runtime C#, an audio visualiser, capture tools and UI widgets.",
+            "highlights": [
+                "Visual debug — Immediate-mode drawing, recorded steps",
+                "Vector graphics — TrueType parsing, distance-field text",
+                "Runtime C# — C# subset compiled to expression trees, console",
+                "Audio visualiser — Own FFT, spectrum, onset and tempo detection",
+                "Capture tools — Frame-locked capture, own GIF encoder, easing and keyframed orbits",
+                "Calendar widget — UI Toolkit element, own date maths, recurring events"
+            ],
+            "tags": [
+                "browser",
+                "c#",
+                "unity"
+            ],
+            "image": "https://raw.githubusercontent.com/miguelrg14/U_Dev-Tools/main/docs/media/01_visual_debug.png",
+            "alt": "Agents in a box with velocity arrows, fading trails, and the selected one with its perception circle, lines to its neighbours and a label",
+            "links": [
+                {
+                    "kind": "play",
+                    "label": "Play in the browser",
+                    "url": "https://miguelrg14.github.io/U_Dev-Tools/"
+                },
+                {
+                    "kind": "source",
+                    "label": "Source code",
+                    "url": "https://github.com/miguelrg14/U_Dev-Tools"
+                }
+            ],
+            "auto": "github"
+        }
+    ],
     "audio": [],
     "art": []
 };

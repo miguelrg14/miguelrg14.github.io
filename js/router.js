@@ -245,8 +245,13 @@
     document.documentElement.dataset.root = page.root;
     document.documentElement.dataset.page = page.key;
     document.body.classList.toggle("home", page.key === "home");
-    if (page.zone) document.body.dataset.zone = page.zone;
-    else document.body.removeAttribute("data-zone");
+    if (page.zone) {
+        document.body.dataset.zone = page.zone;
+        document.documentElement.dataset.section = page.zone;
+    } else {
+        document.body.removeAttribute("data-zone");
+        document.documentElement.removeAttribute("data-section");
+    }
 
     document.title = page.title || document.title;
     document.querySelectorAll("meta[property^='og:'], meta[name='description'], meta[name='theme-color'], link[rel='canonical']")

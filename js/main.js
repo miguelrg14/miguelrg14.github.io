@@ -447,14 +447,27 @@ function visiblePrefix(items, extraWidth, { widths, gap, room }) {
     }
     return keep;
 }
+// What a row's last fit depended on. Startup, fonts, filters and page changes all ask for a
+// fit; a row where none of this changed keeps its result and is not measured again.
+const fittedRows = new WeakMap();
+let fontsSettled = document.fonts?.status === "loaded";
+const fitKey = ({ items }, width) =>
+    [width, innerWidth, fontsSettled, ...items.map((li) => li.dataset.extraTag || li.textContent)].join("|");
 function fitRowBatch(elements, kind) {
-    const targets = elements.map((el) => ({
+    let targets = elements.map((el) => ({
         el,
         items: kind === "tag" ? orderedTagItems(el)
             : [...el.children].filter((li) => li.tagName === "LI" && !li.classList.contains("link-overflow-item")),
         moreItem: el.querySelector(kind === "tag" ? ".tag-overflow-item" : ".link-overflow-item"),
         button: el.querySelector(kind === "tag" ? "[data-tag-overflow]" : "[data-link-overflow]")
     })).filter((t) => t.items.length && t.moreItem && t.button);
+    const roomNow = targets.map(({ el }) => el.clientWidth);
+    targets = targets.filter((t, i) => {
+        const key = fitKey(t, roomNow[i]);
+        if (fittedRows.get(t.el) === key && !t.el.classList.contains("is-expanded")) return false;
+        fittedRows.set(t.el, key);
+        return true;
+    });
     if (!targets.length) return;
     // All resets first: no rect is read until every row is ready to measure.
     targets.forEach(({ el, items, moreItem, button }) => {
@@ -504,14 +517,73 @@ function fitRow(elements, force) {
         && (force || !el.classList.contains("is-expanded"))
         && el.dataset.userExpanded !== "true");
 }
+// Cards off screen skip rendering (content-visibility), and measuring inside one makes the
+// browser lay it out on the spot, card by card. So only rows on or near the screen are fitted
+// now; the rest wait until their card comes close.
+const FIT_MARGIN = 500;
+const waitingRows = new Map();
+const rowHost = (row) => row.closest(".card, .games .game, .audio-card, .gallery > li") || row;
+const nearObserver = "IntersectionObserver" in window
+    ? new IntersectionObserver((entries) => {
+        const rows = entries.filter((entry) => entry.isIntersecting).flatMap(({ target }) => takeWaiting(target));
+        if (rows.length) fitNow(rows);
+    }, { rootMargin: `${FIT_MARGIN}px 0px` })
+    : null;
+function takeWaiting(host) {
+    const rows = [...(waitingRows.get(host) || [])].map(([row, force]) => ({ row, force }));
+    waitingRows.delete(host);
+    nearObserver?.unobserve(host);
+    return rows;
+}
+function fitNow(rows) {
+    const ready = rows.filter(({ row, force }) => fitRow([row], force).length).map(({ row }) => row);
+    const strips = ready.filter((row) => row.matches(".tag-strip"));
+    // Until its first frame even a card on screen counts as skipped. Switching these cards to
+    // plain rendering while they are measured lets the browser lay them all out in one go.
+    const hosts = [...new Set(ready.map(rowHost))];
+    hosts.forEach((host) => { host.style.contentVisibility = "visible"; });
+    fitRowBatch(strips, "tag");
+    fitRowBatch(ready.filter((row) => !row.matches(".tag-strip")), "link");
+    hosts.forEach((host) => { host.style.contentVisibility = ""; });
+    // A tag in use must stay in sight: open the strip when it did not fit.
+    strips.forEach((strip) => {
+        if ([...strip.querySelectorAll("li[data-extra-tag][hidden]")].some((li) => li.style.order === "-1")) setTagStripExpanded(strip, true);
+    });
+}
+// While the script starts nothing has been painted yet: each section would measure its rows on
+// its own, so they all wait for the single pass at the end of the start-up.
+let starting = true;
+function fitSoon(allRows, force) {
+    if (starting) return;
+    const rows = allRows.filter((row) => !row.closest("[hidden]"));
+    const now = [];
+    const boxes = rows.map((row) => rowHost(row).getBoundingClientRect());
+    rows.forEach((row, i) => {
+        const { top, bottom, width } = boxes[i];
+        if (!nearObserver || (width && bottom > -FIT_MARGIN && top < innerHeight + FIT_MARGIN)) {
+            now.push({ row, force });
+            return;
+        }
+        const host = rowHost(row);
+        if (!waitingRows.has(host)) waitingRows.set(host, new Map());
+        const waiting = waitingRows.get(host);
+        waiting.set(row, force || waiting.get(row) || false);
+        nearObserver.observe(host);
+    });
+    fitNow(now);
+}
+// Paper shows every card, so none can wait.
+window.addEventListener("beforeprint", () => fitNow([...waitingRows.keys()].flatMap(takeWaiting)));
+// Fits many strips together; the ones the reader opened stay open.
+function fitTagStrips(strips) {
+    strips.forEach((strip) => { if (strip.dataset.userExpanded === "true") setTagStripExpanded(strip, true); });
+    fitSoon(strips, true);
+}
 function fitTagPreview(strip, force = false) {
     if (!strip) return;
     // A reader-expanded strip stays open until a filter pass resets it.
     if (strip.dataset.userExpanded === "true") { setTagStripExpanded(strip, true); return; }
     fitRowBatch(fitRow([strip], force), "tag");
-}
-function fitTagPreviews(scope = document, force = false) {
-    fitRowBatch(fitRow([...scope.querySelectorAll(".tag-strip")], force), "tag");
 }
 function setTagStripExpanded(strip, expanded, remember = false) {
     if (!strip) return;
@@ -540,12 +612,8 @@ function fitLinkPreview(row, force = false) {
     if (row.dataset.userExpanded === "true") { setLinkRowExpanded(row, true); return; }
     fitRowBatch(fitRow([row], force), "link");
 }
-function fitLinkPreviews(scope = document, force = false) {
-    fitRowBatch(fitRow([...scope.querySelectorAll(".card-links")], force), "link");
-}
 function fitPreviews(scope = document, force = false) {
-    fitTagPreviews(scope, force);
-    fitLinkPreviews(scope, force);
+    fitSoon([...scope.querySelectorAll(".tag-strip, .card-links")], force);
 }
 function setLinkRowExpanded(row, expanded, remember = false) {
     if (!row) return;
@@ -738,7 +806,7 @@ const {
 } = createFilterGroups({
     esc, fold, tagLabel, toolColorStyle, panelTagIcon,
     buttonLabel, syncTagExpansion, applyFilterSearch,
-    tagFilterLabel, tagItemTag, fitTagPreview, setTagStripExpanded,
+    tagFilterLabel, tagItemTag, fitTagStrips, setTagStripExpanded,
     VIEW_IDS, TAG_VISIBLE_LIMIT
 });
 const { ensurePanelTools } = createFilterPanelTools({
@@ -4543,10 +4611,10 @@ window.addEventListener("routechange", syncOpenParam);
 syncOpenParam();
 syncHeaderAudio();
 document.querySelectorAll(".gallery").forEach(decorateGalleryTags);
-// If Nunito is already loaded there is no fallback layout to correct, so do
-// not pay for a measurement pass that the font-ready pass would repeat.
-const fontsAlreadyReady = document.fonts?.status === "loaded";
-if (!fontsAlreadyReady) fitPreviews();
+// One measuring pass for the whole start-up. The font-ready pass below repeats it only
+// when Nunito was still loading (see fittedRows).
+starting = false;
+fitPreviews(document, true);
 // The router keeps every page in the DOM but hidden. Their strips and action
 // rows have no measurable width on the first pass, so fit the incoming page.
 window.addEventListener("routechange", () => {
@@ -4561,6 +4629,7 @@ let refitted = false;
 const refitPreviews = () => {
     if (refitted) return;
     refitted = true;
+    fontsSettled = true;
     fitPreviews();
 };
 if (document.fonts?.ready) document.fonts.ready.then(refitPreviews);
@@ -4568,7 +4637,7 @@ else window.addEventListener("load", refitPreviews, { once: true });
 let tagFitTimer;
 window.addEventListener("resize", () => {
     clearTimeout(tagFitTimer);
-    tagFitTimer = setTimeout(fitPreviews, 120);
+    tagFitTimer = setTimeout(() => fitPreviews(), 120);
 });
 
 // A missing cover should still read as a card, not as an empty rectangle.

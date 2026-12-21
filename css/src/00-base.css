@@ -60,11 +60,14 @@ body[data-zone] { --page-accent-soft: color-mix(in srgb, var(--page-accent) 14%,
 
 /* Each zone keeps its own pale wash, with a small share of Home's sky.
    --zone-tray-tint stays stronger for the filter panel. */
-html:has(body[data-zone]) { --zone-bg-pastel: 85%; }
-html:has(body[data-zone="game"])  { --zone-tray-tint: 34%; --scroll-thumb: var(--zone-game); }
-html:has(body[data-zone="code"])  { --zone-tray-tint: 34%; --scroll-thumb: var(--zone-code); }
-html:has(body[data-zone="art"])   { --zone-tray-tint: 34%; --scroll-thumb: var(--zone-art); }
-html:has(body[data-zone="audio"]) { --zone-tray-tint: 34%; --scroll-thumb: var(--zone-audio); }
+/* data-section on <html> repeats the body's data-zone (set in the HTML and by js/router.js).
+   html:has(body[data-zone]) did the same, but the browser had to check it again on every
+   change to the page. ":not(x)" only keeps the priority those rules had. */
+html[data-section]:not(x) { --zone-bg-pastel: 85%; }
+html[data-section="game"]:not(x)  { --zone-tray-tint: 34%; --scroll-thumb: var(--zone-game); }
+html[data-section="code"]:not(x)  { --zone-tray-tint: 34%; --scroll-thumb: var(--zone-code); }
+html[data-section="art"]:not(x)   { --zone-tray-tint: 34%; --scroll-thumb: var(--zone-art); }
+html[data-section="audio"]:not(x) { --zone-tray-tint: 34%; --scroll-thumb: var(--zone-audio); }
 
 :root {
     --font: "Nunito", system-ui, sans-serif;

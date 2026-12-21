@@ -6,9 +6,13 @@
 //   GITHUB_TOKEN   optional, raises the GitHub API rate limit (set by Actions)
 //   ITCH_API_KEY   optional, itch.io API key (itch.io > Settings > API keys);
 //                  without it itch.io is skipped
-// Settings live in tools/feeds.json. "ignore" takes URLs that should never appear.
+// Settings live in tools/feeds.json. "ignore" takes URLs that should never appear;
+// github.team sets the Team line of a repository that has no portfolio.json.
 //
-// GitHub: only repositories with the topic from feeds.json (default "portfolio").
+// GitHub: public repositories of my own that have a website (the "Website" field, such as
+// their playable demo) or the topic from feeds.json (default "portfolio"). Forks, archived
+// repositories and anything in "ignore" stay out. The card is filled from the README: its
+// opening paragraph, first picture and the rows of its "Demos" table.
 // A repository can add a portfolio.json at its root to fill the card by hand:
 //   { "title", "kind": "game"|"code", "group", "year", "team", "role", "summary",
 //     "highlights": [], "tags": [], "image": "docs/cover.png", "alt" }
@@ -91,13 +95,54 @@ async function getJson(url, headers = {}) {
 }
 
 // ---------- GitHub ----------
+const plainText = (md) => md.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+  .replace(/<[^>]+>/g, '').replace(/[*`]/g, '').replace(/\s+/g, ' ').trim();
+function readReadme(md) {
+  const text = String(md || '').replace(/\r/g, '');
+  const title = plainText((text.match(/^#\s+(.+)$/m) || [])[1] || '');
+  // First paragraph of prose: not a heading, badge, picture, table, list or quote.
+  const summary = text.split(/\n\s*\n/).map((block) => block.trim())
+    .filter((block) => block && !/^(#|\||>|[-*+] |\d+\. |```|<)/.test(block))
+    .map(plainText).find((block) => block.length > 40) || '';
+  const pictures = [...text.matchAll(/!\[([^\]]*)\]\(([^)\s]+)[^)]*\)/g)]
+    .map(([, alt, src]) => ({ alt, src: src.replace(/^\.?\//, '') }))
+    .filter((pic) => !/^https?:/.test(pic.src) && /\.(png|jpe?g|webp|gif)$/i.test(pic.src));
+  const picture = pictures.find((pic) => !/menu/i.test(pic.src)) || pictures[0];
+  // Rows of a table with a "Demo" column, joined with its "Technique" column.
+  const rows = text.split('\n').filter((line) => /^\s*\|/.test(line)).map((line) => line.trim().replace(/^\||\|$/g, '').split('|').map(plainText));
+  const head = rows.findIndex((row) => row.some((cell) => /^demo$/i.test(cell)));
+  const demos = [];
+  if (head >= 0) {
+    const name = rows[head].findIndex((cell) => /^demo$/i.test(cell));
+    const how = rows[head].findIndex((cell) => /^techniques?$/i.test(cell));
+    for (const row of rows.slice(head + 2)) {
+      if (!/^\d+$/.test(row[0] || '') || !row[name]) break;
+      demos.push(how >= 0 && row[how] ? `${row[name]} — ${row[how].replace(/\s*·\s*/g, ', ')}` : row[name]);
+    }
+  }
+  const shown = demos.length > 6 ? [...demos.slice(0, 5), `And ${demos.length - 5} more demos.`] : demos;
+  return {
+    title,
+    // Every multi-demo project says this; it adds nothing to a card.
+    summary: summary.replace(/\s*(They are )?all in one project,? (and )?all start(ed)? from one menu\./i, '').trim(),
+    image: picture?.src, alt: picture?.alt, highlights: shown
+  };
+}
+// Known tags named in the text itself, for repositories without topics.
+const wordsIn = (text) => [...vocabulary].filter((tag) =>
+  new RegExp(`(^|[^a-z0-9])${tag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}s?($|[^a-z0-9+#])`, 'i').test(text));
 async function githubProjects(taken) {
   const { user, topic = 'portfolio' } = config.github || {};
   if (!user) return [];
   const headers = { Accept: 'application/vnd.github+json' };
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   const repos = await getJson(`https://api.github.com/users/${user}/repos?per_page=100&type=owner&sort=pushed`, headers) || [];
-  const picked = repos.filter((r) => !r.fork && !r.archived && !r.private && (r.topics || []).includes(topic) && !isKnown(r.html_url, r.homepage));
+  const picked = repos.filter((r) => !r.fork && !r.archived && !r.private
+    // This site and the profile README are not projects.
+    && ![user, `${user}.github.io`].includes(r.name)
+    && (r.homepage || (r.topics || []).includes(topic)) && !isKnown(r.html_url, r.homepage));
+  // Newest first and always in the same order, so a push to one repository does not reshuffle the file.
+  picked.sort((a, b) => b.created_at.localeCompare(a.created_at) || a.name.localeCompare(b.name));
   const out = [];
   for (const repo of picked) {
     const raw = `https://raw.githubusercontent.com/${repo.full_name}/${repo.default_branch}`;
@@ -106,43 +151,53 @@ async function githubProjects(taken) {
       const response = await fetch(`${raw}/portfolio.json`);
       if (response.ok) extra = await response.json();
     } catch { /* optional file */ }
+    let readme = {};
+    try {
+      const response = await fetch(`${raw}/README.md`);
+      if (response.ok) readme = readReadme(await response.text());
+    } catch { /* optional file */ }
+    const title = extra.title || readme.title || prettyName(repo.name);
+    const summary = extra.summary || readme.summary || repo.description || '';
     const release = await getJson(`https://api.github.com/repos/${repo.full_name}/releases/latest`, headers).catch(() => null);
     const topics = (repo.topics || []).filter((t) => t !== topic);
-    const tags = extra.tags || toTags([...topics, LANGUAGE_TAGS[repo.language] || '']);
+    const tags = extra.tags || toTags([
+      ...(/\.github\.io\//.test(repo.homepage || '') ? ['browser'] : []),
+      ...topics, LANGUAGE_TAGS[repo.language] || '', ...wordsIn(`${title}. ${summary}`)
+    ]);
     const kind = extra.kind === 'game' ? 'game' : 'code';
-    const group = groupIds.has(extra.group) ? extra.group : guessGroup(tags, repo.language);
+    const group = groupIds.has(extra.group) ? extra.group : guessGroup(tags, repo.language, `${title}. ${summary}`);
     const start = yearOf(repo.created_at), end = yearOf(repo.pushed_at);
     const links = [];
-    if (repo.homepage && !/github\.com/.test(repo.homepage)) links.push({ kind: 'play', label: kind === 'game' ? 'Play in the browser' : 'Live demo', url: repo.homepage });
+    if (repo.homepage && !/github\.com/.test(repo.homepage)) links.push({ kind: 'play', label: kind === 'game' || tags.includes('unity') ? 'Play in the browser' : 'Live demo', url: repo.homepage });
     if (release) links.push({ kind: 'download', label: 'Download', url: `${repo.html_url}/releases/latest` });
     links.push({ kind: 'source', label: 'Source code', url: repo.html_url });
     out.push(clean({
-      id: uniqueId(slug(extra.id || repo.name), taken),
+      id: uniqueId(slug(extra.id || prettyName(repo.name)), taken),
       updated: dayOf(repo.pushed_at),
       kind,
       group: kind === 'code' ? group : undefined,
       featured: false,
-      title: extra.title || prettyName(repo.name),
+      title,
       year: extra.year || (start === end ? start : `${start}–${end}`),
-      team: extra.team || repo.language || undefined,
+      team: extra.team || config.github.team?.[repo.name],
       role: extra.role,
-      summary: extra.summary || repo.description || '',
-      highlights: Array.isArray(extra.highlights) && extra.highlights.length ? extra.highlights : undefined,
+      summary,
+      highlights: [extra.highlights, readme.highlights].find((list) => Array.isArray(list) && list.length),
       tags,
-      // Without a cover in portfolio.json, GitHub's own preview card stands in.
-      image: extra.image ? `${raw}/${String(extra.image).replace(/^\/+/, '')}` : `https://opengraph.githubassets.com/1/${repo.full_name}`,
-      alt: extra.alt || `${extra.title || prettyName(repo.name)} preview`,
+      // Without a picture in portfolio.json or the README, GitHub's own preview card stands in.
+      image: extra.image || readme.image ? `${raw}/${String(extra.image || readme.image).replace(/^\/+/, '')}` : `https://opengraph.githubassets.com/1/${repo.full_name}`,
+      alt: extra.alt || (!extra.image && readme.alt) || `${title} preview`,
       links,
       auto: 'github'
     }));
   }
   return out;
 }
-function guessGroup(tags, language) {
+function guessGroup(tags, language, text = '') {
   const has = (...t) => t.some((x) => tags.includes(x));
   const pick = (id, fallback) => (groupIds.has(id) ? id : fallback);
   if (has('ai')) return pick('ai', 'engines');
-  if (has('renderer', 'shaders', 'vfx', 'opengl', 'simulation')) return pick('graphics', 'engines');
+  if (has('renderer', 'shaders', 'vfx', 'opengl', 'simulation') || /\b(procedural|terrain|physics|fluids?|rendering)\b/i.test(text)) return pick('graphics', 'engines');
   if (has('web', 'html', 'css', 'javascript', 'php') || ['HTML', 'CSS', 'JavaScript', 'PHP', 'TypeScript'].includes(language)) return pick('web', 'engines');
   if (has('net') || (language === 'C#' && !has('unity'))) return pick('dotnet', 'engines');
   return pick('engines', [...groupIds][0]);

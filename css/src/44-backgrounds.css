@@ -118,8 +118,9 @@ html[data-theme="dark"] body.home:not([data-zone]) {
         radial-gradient(38% 55% at 12% 30%, color-mix(in srgb, var(--g1) var(--amb-alpha), transparent), transparent 70%),
         radial-gradient(34% 50% at 55% 12%, color-mix(in srgb, var(--g2) calc(var(--amb-alpha) * 0.8), transparent), transparent 70%),
         radial-gradient(36% 55% at 92% 35%, color-mix(in srgb, var(--g3) var(--amb-alpha), transparent), transparent 70%);
+    /* No animation here: moving a blurred, masked layer this large repaints it on every frame
+       and slowed the whole page down (15 fps instead of 60 on a slow computer). */
     filter: blur(24px);
-    animation: ambient-drift 38s ease-in-out infinite alternate;
 }
 html[data-theme="dark"] .page-ambient {
     --amb-alpha: 30%;
@@ -140,15 +141,6 @@ html[data-theme="dark"] .page-ambient {
     /* The page halo follows the same family instead of borrowing another section's colour. */
     body[data-zone] {
         --halo-b: oklch(from var(--zone-accent) 0.78 clamp(0.07, c * 0.8, 0.13) calc(h - 32));
-    }
-}
-@keyframes ambient-drift {
-    from { transform: translate3d(-2%, 0, 0) scale(1); }
-    to { transform: translate3d(2%, 3%, 0) scale(1.06); }
-}
-@media (prefers-reduced-motion: reduce) {
-    .page-ambient::before {
-        animation: none;
     }
 }
 

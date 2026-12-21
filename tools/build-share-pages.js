@@ -195,7 +195,7 @@ function page(item, image) {
     keywords: (item.tags || []).join(', ') || undefined
   };
   return `<!DOCTYPE html>
-<html lang="en" data-page="case" data-root="../../">
+<html lang="en" data-page="case" data-section="${zoneOf[item.folder] || 'code'}" data-root="../../">
 <head>
     <script>
         (function () {

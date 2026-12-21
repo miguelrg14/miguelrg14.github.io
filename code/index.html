@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-page="code" data-root="../">
+<html lang="en" data-page="code" data-section="code" data-root="../">
 <head>
     <script>
         (function () {
@@ -38,19 +38,19 @@
     <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
     <link rel="manifest" href="../manifest.webmanifest">
     <link rel="preload" href="../assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../css/style.min.css?v=20261127b297">
-    <script src="../data/project-media.min.js?v=20261127b297" defer></script>
-    <script src="../data/projects.min.js?v=20261127b297" defer></script>
-    <script src="../data/thumbs.min.js?v=20261127b297" defer></script>
+    <link rel="stylesheet" href="../css/style.min.css?v=20261127b298">
+    <script src="../data/project-media.min.js?v=20261127b298" defer></script>
+    <script src="../data/projects.min.js?v=20261127b298" defer></script>
+    <script src="../data/thumbs.min.js?v=20261127b298" defer></script>
     <script>
         (function () {
             if (location.protocol === "file:") {
                 var pagesRoot = document.documentElement.dataset.root === "../" ? "../" : "";
-                document.write('<script src="' + pagesRoot + 'js/pages.min.js?v=20261127b297"><\/script>');
+                document.write('<script src="' + pagesRoot + 'js/pages.min.js?v=20261127b298"><\/script>');
             }
         }());
     </script>
-    <script src="../js/router.min.js?v=20261127b297" defer></script>
+    <script src="../js/router.min.js?v=20261127b298" defer></script>
     <!-- projects-ld -->
     <script type="application/ld+json">
     {
@@ -118,7 +118,7 @@
           "item": {
             "@type": "SoftwareSourceCode",
             "name": "AI Cookbook",
-            "description": "Seven game AI techniques in one Unity project, all launched from one menu: behaviour trees, decision trees, state machines, procedural terrain, minimax with alpha-beta, genetic algorithms, and Q-learning and SARSA.",
+            "description": "Twenty game AI demos in one Unity project, from behaviour trees, GOAP and utility AI to pathfinding, crowds, stealth, squad tactics, a chess engine, reinforcement learning and neuroevolution.",
             "url": "https://miguelrg14.github.io/code/?open=ai-cookbook",
             "image": "https://miguelrg14.github.io/assets/projects/ai-cookbook.webp",
             "author": {
@@ -126,7 +126,7 @@
               "name": "Miguel Rodríguez Gallego",
               "url": "https://miguelrg14.github.io/"
             },
-            "keywords": "browser, ai, simulation, unity, c#, procedural mesh, 3d, board games",
+            "keywords": "browser, ai, simulation, unity, c#, 3d, board games, tests",
             "codeRepository": "https://github.com/miguelrg14/U_AI_Cookbook"
           }
         },
@@ -272,6 +272,114 @@
             },
             "keywords": "browser, web, tests, html, css, javascript, php, mysql",
             "codeRepository": "https://github.com/miguelrg14/Web-Fundamentals_HTML-CSS-JS-PHP"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "Procedural Generation",
+            "description": "Procedural generation written from scratch in Unity (C#, URP): noise terrain, erosion, isosurfaces, editable planets, the real Earth from data and three classic map generators.",
+            "url": "https://miguelrg14.github.io/code/?open=procedural-generation",
+            "image": "https://raw.githubusercontent.com/miguelrg14/U_Procedural-Generation/main/docs/media/01_heightmaps.png",
+            "author": {
+              "@type": "Person",
+              "name": "Miguel Rodríguez Gallego",
+              "url": "https://miguelrg14.github.io/"
+            },
+            "keywords": "browser, c#, unity",
+            "codeRepository": "https://github.com/miguelrg14/U_Procedural-Generation"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "Physics Simulations",
+            "description": "Interactive physics simulations written from scratch in Unity (C#, URP): numerical integration, gravity, rigid bodies, cloth, soft bodies and fluids.",
+            "url": "https://miguelrg14.github.io/code/?open=physics-simulations",
+            "image": "https://raw.githubusercontent.com/miguelrg14/U_Physics-Simulations/main/docs/media/01_integrators.png",
+            "author": {
+              "@type": "Person",
+              "name": "Miguel Rodríguez Gallego",
+              "url": "https://miguelrg14.github.io/"
+            },
+            "keywords": "browser, c#, unity, simulation",
+            "codeRepository": "https://github.com/miguelrg14/U_Physics-Simulations"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "Game Prototypes",
+            "description": "Small complete games made in Unity (C#, URP), each one built around a single mechanic and finished: menus, difficulty, score and game over.",
+            "url": "https://miguelrg14.github.io/code/?open=game-prototypes",
+            "image": "https://raw.githubusercontent.com/miguelrg14/U_Game-Prototypes/main/docs/media/01_first_game.png",
+            "author": {
+              "@type": "Person",
+              "name": "Miguel Rodríguez Gallego",
+              "url": "https://miguelrg14.github.io/"
+            },
+            "keywords": "browser, unity, c#",
+            "codeRepository": "https://github.com/miguelrg14/U_Game-Prototypes"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "Gameplay Systems",
+            "description": "Reusable gameplay systems written from scratch in Unity (C#, URP): character controller, Bézier paths, vehicle suspension, inverse kinematics and an in-game programming language.",
+            "url": "https://miguelrg14.github.io/code/?open=gameplay-systems",
+            "image": "https://raw.githubusercontent.com/miguelrg14/U_Gameplay-Systems/main/docs/media/01_character_controller.png",
+            "author": {
+              "@type": "Person",
+              "name": "Miguel Rodríguez Gallego",
+              "url": "https://miguelrg14.github.io/"
+            },
+            "keywords": "browser, c#, unity",
+            "codeRepository": "https://github.com/miguelrg14/U_Gameplay-Systems"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "Digital Logic Sim",
+            "description": "A digital logic simulator written from scratch in Unity (C#, URP): from a single NAND gate to adders, memory and a small working CPU.",
+            "url": "https://miguelrg14.github.io/code/?open=digital-logic-sim",
+            "image": "https://raw.githubusercontent.com/miguelrg14/U_Digital-Logic-Sim/main/docs/media/01_gates_and_wires.png",
+            "author": {
+              "@type": "Person",
+              "name": "Miguel Rodríguez Gallego",
+              "url": "https://miguelrg14.github.io/"
+            },
+            "keywords": "browser, c#, unity",
+            "codeRepository": "https://github.com/miguelrg14/U_Digital-Logic-Sim"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "Dev Tools",
+            "description": "Tools for building, debugging and presenting Unity projects, written from scratch (C#, URP): immediate-mode debug drawing, vector graphics, runtime C#, an audio visualiser, capture tools and UI widgets.",
+            "url": "https://miguelrg14.github.io/code/?open=dev-tools",
+            "image": "https://raw.githubusercontent.com/miguelrg14/U_Dev-Tools/main/docs/media/01_visual_debug.png",
+            "author": {
+              "@type": "Person",
+              "name": "Miguel Rodríguez Gallego",
+              "url": "https://miguelrg14.github.io/"
+            },
+            "keywords": "browser, c#, unity",
+            "codeRepository": "https://github.com/miguelrg14/U_Dev-Tools"
           }
         }
       ]

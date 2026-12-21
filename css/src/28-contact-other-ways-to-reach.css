@@ -155,7 +155,7 @@
     top: calc(var(--bar) + 1px);
 }
 /* Where the filter bar docks under the header, the header casts no shadow over it while scrolling. */
-body:has(main:not([hidden]) .filter-bar) .site-header.is-scrolled {
+html[data-section]:not([data-page="case"]) body .site-header.is-scrolled {
     box-shadow: none;
 }
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-page="case" data-root="../../">
+<html lang="en" data-page="case" data-section="code" data-root="../../">
 <head>
     <script>
         (function () {
@@ -12,13 +12,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>AI Cookbook | Miguel Rodríguez Gallego</title>
-    <meta name="description" content="Seven game AI techniques in one Unity project, all launched from one menu: behaviour trees, decision trees, state machines, procedural terrain, minimax with…">
+    <meta name="description" content="Twenty game AI demos in one Unity project, from behaviour trees, GOAP and utility AI to pathfinding, crowds, stealth, squad tactics, a chess engine…">
     <meta name="theme-color" content="#d6ebff">
     <link rel="canonical" href="https://miguelrg14.github.io/p/ai-cookbook/">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Miguel Rodríguez Gallego">
     <meta property="og:title" content="AI Cookbook">
-    <meta property="og:description" content="Seven game AI techniques in one Unity project, all launched from one menu: behaviour trees, decision trees, state machines, procedural terrain, minimax with…">
+    <meta property="og:description" content="Twenty game AI demos in one Unity project, from behaviour trees, GOAP and utility AI to pathfinding, crowds, stealth, squad tactics, a chess engine…">
     <meta property="og:url" content="https://miguelrg14.github.io/p/ai-cookbook/">
     <meta property="og:image" content="https://miguelrg14.github.io/p/ai-cookbook/og.jpg">
     <meta property="og:image:width" content="1200">
@@ -29,8 +29,8 @@
     <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
     <link rel="preload" href="../../assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../../css/style.min.css?v=20261127b297">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"AI Cookbook","description":"Seven game AI techniques in one Unity project, all launched from one menu: behaviour trees, decision trees, state machines, procedural terrain, minimax with alpha-beta, genetic algorithms, and Q-learning and SARSA.","url":"https://miguelrg14.github.io/p/ai-cookbook/","image":"https://miguelrg14.github.io/p/ai-cookbook/og.jpg","author":{"@type":"Person","name":"Miguel Rodríguez Gallego","url":"https://miguelrg14.github.io/"},"keywords":"browser, ai, simulation, unity, c#, procedural mesh, 3d, board games"}</script>
+    <link rel="stylesheet" href="../../css/style.min.css?v=20261127b298">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"AI Cookbook","description":"Twenty game AI demos in one Unity project, from behaviour trees, GOAP and utility AI to pathfinding, crowds, stealth, squad tactics, a chess engine, reinforcement learning and neuroevolution.","url":"https://miguelrg14.github.io/p/ai-cookbook/","image":"https://miguelrg14.github.io/p/ai-cookbook/og.jpg","author":{"@type":"Person","name":"Miguel Rodríguez Gallego","url":"https://miguelrg14.github.io/"},"keywords":"browser, ai, simulation, unity, c#, 3d, board games, tests"}</script>
     <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/p/*"},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*/index.html*"},"eagerness":"moderate"}]}</script>
 </head>
 <body data-zone="code">
@@ -149,19 +149,19 @@
         <article class="sheet case-sheet">
             <header class="sheet-top">
                 <div class="sheet-intro">
-                    <p class="sheet-kicker"><span>Code project · 2022–2025</span></p>
+                    <p class="sheet-kicker"><span>Code project · 2022–2026</span></p>
                     <h1>AI Cookbook</h1>
-                    <p class="sheet-lead">Seven game AI techniques in one Unity project, all launched from one menu: behaviour trees, decision trees, state machines, procedural terrain, minimax with alpha-beta, genetic algorithms, and Q-learning and SARSA.</p>
+                    <p class="sheet-lead">Twenty game AI demos in one Unity project, from behaviour trees, GOAP and utility AI to pathfinding, crowds, stealth, squad tactics, a chess engine, reinforcement learning and neuroevolution.</p>
                     <nav class="dialog-links" aria-label="Links for AI Cookbook">
-                        <ul class="actions"><li class="is-primary"><a class="button dialog-cta" href="https://miguelrg14.github.io/U_AI_Cookbook/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#play"></use></svg>Play in the browser</a></li><li><a class="button ghost" href="https://github.com/miguelrg14/U_AI_Cookbook" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#github"></use></svg>Source code</a></li><li><a class="button ghost" href="https://github.com/miguelrg14/U_AI_Cookbook/releases/latest" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#download"></use></svg>Download</a></li><li><a class="button ghost" href="../../code/index.html?open=ai-cookbook"><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg>Open in the portfolio</a></li><li><button type="button" class="button ghost" data-save-project-card data-card-id="ai-cookbook" data-card-title="AI Cookbook" data-card-kicker="Code project · 2022–2025" data-card-summary="Seven game AI techniques in one Unity project, all launched from one menu: behaviour trees, decision trees, state machines, procedural terrain, minimax with alpha-beta, genetic algorithms, and Q-learning and SARSA." data-card-image="../../assets/projects/ai-cookbook.webp" data-card-url="https://miguelrg14.github.io/p/ai-cookbook/" data-card-zone="code" title="A picture of this project with its QR, to send"><svg class="icon" aria-hidden="true"><use href="#download"></use></svg><span>Save picture</span></button></li></ul>
+                        <ul class="actions"><li class="is-primary"><a class="button dialog-cta" href="https://miguelrg14.github.io/U_AI_Cookbook/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#play"></use></svg>Play in the browser</a></li><li><a class="button ghost" href="https://github.com/miguelrg14/U_AI_Cookbook" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#github"></use></svg>Source code</a></li><li><a class="button ghost" href="https://github.com/miguelrg14/U_AI_Cookbook/releases/latest" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#download"></use></svg>Download</a></li><li><a class="button ghost" href="../../code/index.html?open=ai-cookbook"><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg>Open in the portfolio</a></li><li><button type="button" class="button ghost" data-save-project-card data-card-id="ai-cookbook" data-card-title="AI Cookbook" data-card-kicker="Code project · 2022–2026" data-card-summary="Twenty game AI demos in one Unity project, from behaviour trees, GOAP and utility AI to pathfinding, crowds, stealth, squad tactics, a chess engine, reinforcement learning and neuroevolution." data-card-image="../../assets/projects/ai-cookbook.webp" data-card-url="https://miguelrg14.github.io/p/ai-cookbook/" data-card-zone="code" title="A picture of this project with its QR, to send"><svg class="icon" aria-hidden="true"><use href="#download"></use></svg><span>Save picture</span></button></li></ul>
                     </nav>
                 </div>
                 <div class="sheet-pic case-media"><video class="case-hero" src="../../assets/projects/ai-cookbook.mp4" poster="../../assets/projects/ai-cookbook.webp" muted loop playsinline controls preload="none" aria-label="Gameplay clip of AI Cookbook"></video></div>
             </header>
             <dl class="sheet-strip"><div><dt>Team</dt><dd><strong>Solo project</strong></dd></div><div><dt>Plays on</dt><dd><strong>Browser · Desktop</strong></dd></div><div><dt>Made with</dt><dd><ul class="case-tools"><li>Unity</li><li>C#</li></ul></dd></div></dl>
-            <section class="sheet-section"><h2>What I did</h2><ol class="sheet-did"><li><span class="sheet-did-num" aria-hidden="true">01</span><span>Seven AI techniques in one Unity project, each in its own assembly, launched from one menu.</span></li><li><span class="sheet-did-num" aria-hidden="true">02</span><span>Minimax, Negamax with alpha-beta and aspiration windows share one board model; tests check they agree.</span></li><li><span class="sheet-did-num" aria-hidden="true">03</span><span>Q-Learning and SARSA reproduce the cliff-walking result from Sutton &amp; Barto.</span></li><li><span class="sheet-did-num" aria-hidden="true">04</span><span>Behaviour tree, decision tree and state machine demos share the same agent pieces; only the decision layer changes.</span></li><li><span class="sheet-did-num" aria-hidden="true">05</span><span>Fixed bugs from the original coursework and added tests, CI and a WebGL build.</span></li></ol></section>
-            <section class="case-gallery" aria-label="More pictures of AI Cookbook"><ul><li><a href="../../assets/projects/readme/ai-cookbook/procedural-generation.webp"><img src="../../assets/projects/readme/ai-cookbook/procedural-generation.thumb.webp" alt="Terrain generated with Perlin noise" loading="lazy" decoding="async"></a></li></ul></section>
-            <footer class="sheet-foot"><section class="sheet-tags"><h2>Tags</h2><ul class="case-tags"><li>Browser</li><li>AI</li><li>Simulation</li><li>Procedural mesh</li><li>3D</li><li>Board games</li></ul></section></footer>
+            <section class="sheet-section"><h2>What I did</h2><ol class="sheet-did"><li><span class="sheet-did-num" aria-hidden="true">01</span><span>Every technique written from scratch, measured and covered by tests, with a debug view of what each agent is deciding.</span></li><li><span class="sheet-did-num" aria-hidden="true">02</span><span>Chess engine with full rules, a transposition table, quiescence search and an opening book, checked with perft.</span></li><li><span class="sheet-did-num" aria-hidden="true">03</span><span>Q-Learning and SARSA reproduce the cliff-walking result from Sutton &amp; Barto, next to Expected SARSA and Double Q-Learning.</span></li><li><span class="sheet-did-num" aria-hidden="true">04</span><span>A*, Dijkstra and greedy search over a 3D valley, a navigation mesh rebuilt live, and crowds on flow fields with ORCA.</span></li><li><span class="sheet-did-num" aria-hidden="true">05</span><span>Planning and teamwork: GOAP, hierarchical task networks, influence maps, an AI director and coordinated squads.</span></li></ol></section>
+            <section class="case-gallery" aria-label="More pictures of AI Cookbook"><ul><li><a href="https://raw.githubusercontent.com/miguelrg14/U_AI_Cookbook/main/docs/media/12_chess.png"><img src="https://raw.githubusercontent.com/miguelrg14/U_AI_Cookbook/main/docs/media/12_chess.png" alt="Two chess engines playing, with the depth-by-depth search in the panel" loading="lazy" decoding="async"></a></li><li><a href="https://raw.githubusercontent.com/miguelrg14/U_AI_Cookbook/main/docs/media/20_squad_tactics.png"><img src="https://raw.githubusercontent.com/miguelrg14/U_AI_Cookbook/main/docs/media/20_squad_tactics.png" alt="Support soldiers pin the defenders down while two flankers go round the side" loading="lazy" decoding="async"></a></li><li><a href="https://raw.githubusercontent.com/miguelrg14/U_AI_Cookbook/main/docs/media/14_flow_fields.png"><img src="https://raw.githubusercontent.com/miguelrg14/U_AI_Cookbook/main/docs/media/14_flow_fields.png" alt="Two crowds crossing through the gaps of a wall on flow fields" loading="lazy" decoding="async"></a></li><li><a href="https://raw.githubusercontent.com/miguelrg14/U_AI_Cookbook/main/docs/media/19_navigation_mesh.png"><img src="https://raw.githubusercontent.com/miguelrg14/U_AI_Cookbook/main/docs/media/19_navigation_mesh.png" alt="A path crossing the convex polygons of the navigation mesh" loading="lazy" decoding="async"></a></li></ul></section>
+            <footer class="sheet-foot"><section class="sheet-tags"><h2>Tags</h2><ul class="case-tags"><li>Browser</li><li>AI</li><li>Simulation</li><li>3D</li><li>Board games</li><li>Tests</li></ul></section></footer>
             <nav class="case-pager" aria-label="More code"><a class="case-pager-link prev" href="../u-shaders-vfx/"><span class="case-pager-label">Previous</span><span class="case-pager-title">Shaders and VFX</span></a><a class="case-pager-link next" href="../unity-lab/"><span class="case-pager-label">Next</span><span class="case-pager-title">Unity Lab</span></a></nav>
         </article>
     </main>
@@ -171,9 +171,9 @@
         <p class="footer-center"><a href="../../contact/index.html"><svg class="icon" aria-hidden="true"><use href="#mail"></use></svg>Contact</a></p>
         <p class="footer-source"><a href="https://github.com/miguelrg14/miguelrg14.github.io"><svg class="icon" aria-hidden="true"><use href="#github"></use></svg>Source of this site</a></p>
     </footer>
-    <script src="../../data/thumbs.min.js?v=20261127b297"></script>
-    <script src="../../data/projects.min.js?v=20261127b297"></script>
-    <script src="../../data/audio.min.js?v=20261127b297"></script>
-    <script src="../../js/case.min.js?v=20261127b297"></script>
+    <script src="../../data/thumbs.min.js?v=20261127b298"></script>
+    <script src="../../data/projects.min.js?v=20261127b298"></script>
+    <script src="../../data/audio.min.js?v=20261127b298"></script>
+    <script src="../../js/case.min.js?v=20261127b298"></script>
 </body>
 </html>

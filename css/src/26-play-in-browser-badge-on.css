@@ -16,11 +16,11 @@
 }
 
 /* Section pages: a clearer tint of their colour (the near-white version read as washed out). */
-html:has(body[data-zone]) { --zone-tray-tint: 26%; }
-html:has(body[data-zone="game"])  { --page-bg: color-mix(in srgb, var(--zone-game) 12%, #f7fafc); }
-html:has(body[data-zone="code"])  { --page-bg: color-mix(in srgb, var(--zone-code) 12%, #f7fafc); }
-html:has(body[data-zone="art"])   { --page-bg: color-mix(in srgb, var(--zone-art) 12%, #f7fafc); }
-html:has(body[data-zone="audio"]) { --page-bg: color-mix(in srgb, var(--zone-audio) 12%, #f7fafc); }
+html[data-section]:not(x) { --zone-tray-tint: 26%; }
+html[data-section="game"]:not(x)  { --page-bg: color-mix(in srgb, var(--zone-game) 12%, #f7fafc); }
+html[data-section="code"]:not(x)  { --page-bg: color-mix(in srgb, var(--zone-code) 12%, #f7fafc); }
+html[data-section="art"]:not(x)   { --page-bg: color-mix(in srgb, var(--zone-art) 12%, #f7fafc); }
+html[data-section="audio"]:not(x) { --page-bg: color-mix(in srgb, var(--zone-audio) 12%, #f7fafc); }
 
 /* Bigger media tools under the picture and in the cinema view. */
 .media-toolbar {

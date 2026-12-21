@@ -11,7 +11,7 @@
     margin: 0 0 1.5rem;
 }
 
-html:has(main:not([hidden]) .filter-bar) {
+html[data-section]:not([data-page="case"]):not(x) {
     scroll-padding-top: calc(var(--bar) + 4.75rem);
 }
 

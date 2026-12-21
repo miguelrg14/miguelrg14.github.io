@@ -1,7 +1,15 @@
 {
   "github": {
     "user": "miguelrg14",
-    "topic": "portfolio"
+    "topic": "portfolio",
+    "team": {
+      "U_Physics-Simulations": "Solo project",
+      "U_Game-Prototypes": "Solo project",
+      "U_Procedural-Generation": "Solo project",
+      "U_Gameplay-Systems": "Solo project",
+      "U_Digital-Logic-Sim": "Solo project",
+      "U_Dev-Tools": "Solo project"
+    }
   },
   "itch": {
     "user": "miguel-rg14"

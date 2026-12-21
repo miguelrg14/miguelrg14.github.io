@@ -3,7 +3,7 @@
 export function createFilterGroups({
     esc, fold, tagLabel, toolColorStyle, panelTagIcon,
     buttonLabel, syncTagExpansion, applyFilterSearch,
-    tagFilterLabel, tagItemTag, fitTagPreview, setTagStripExpanded,
+    tagFilterLabel, tagItemTag, fitTagStrips, setTagStripExpanded,
     VIEW_IDS, TAG_VISIBLE_LIMIT
 }) {
     // Tags describe the work; Art also files the tools used to make it.
@@ -205,15 +205,14 @@ export function createFilterGroups({
     // A tag already narrowing the shelf becomes a remove control on every card.
     function syncCardTagLabels(scope, tags = []) {
         const active = new Set(tags);
-        scope.querySelectorAll(".tag-strip").forEach((strip) => {
-            strip.querySelectorAll("li[data-extra-tag]").forEach((item) => {
-                item.style.order = active.has(tagItemTag(item)) ? "-1" : "";
-            });
-            fitTagPreview(strip, true);
-            const activeHidden = [...strip.querySelectorAll("li[data-extra-tag][hidden] [data-tag-button]")]
-                .some((button) => active.has(button.dataset.tagButton));
-            if (activeHidden) setTagStripExpanded(strip, true);
-        });
+        // Order every strip, then measure them all together: one at a time each card would
+        // force its own layout of the whole page.
+        const strips = [...scope.querySelectorAll(".tag-strip")];
+        strips.forEach((strip) => strip.querySelectorAll("li[data-extra-tag]").forEach((item) => {
+            const order = active.has(tagItemTag(item)) ? "-1" : "";
+            if (item.style.order !== order) item.style.order = order;
+        }));
+        fitTagStrips(strips);
         scope.querySelectorAll("[data-tag-button]").forEach((button) => {
             const tag = button.dataset.tagButton;
             const label = tagFilterLabel(tag, active.has(tag));
