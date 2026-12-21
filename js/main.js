@@ -2880,12 +2880,17 @@ function autoTick(now) {
 
 // Only the active slide and its two neighbours are fetched; the rest stay as
 // data-src until the tour reaches them. Videos are already lazy via data-src.
+function loadSlide(slide) {
+    if (slide?.tagName !== "IMG" || slide.src || !slide.dataset.src) return;
+    // A lazy picture that is hidden never starts to load.
+    slide.loading = "eager";
+    slide.src = slide.dataset.src;
+}
 function preloadMedia(box, index) {
     const slides = [...box.querySelectorAll("[data-media-slide]")];
     if (!slides.length) return;
     [index - 1, index, index + 1].forEach((position) => {
-        const slide = slides[(position + slides.length) % slides.length];
-        if (slide.tagName === "IMG" && !slide.src && slide.dataset.src) slide.src = slide.dataset.src;
+        loadSlide(slides[(position + slides.length) % slides.length]);
     });
 }
 
@@ -3073,7 +3078,7 @@ imageDialog.innerHTML = `<span class="lightbox-backdrop" aria-hidden="true"></sp
     </div>
     <div class="lightbox-stage">
         <button type="button" class="dialog-arrow lightbox-arrow lightbox-prev" data-image-step="-1" aria-label="Previous image" title="Previous image"><svg class="media-chevron tall-chevron" viewBox="0 0 32 48" aria-hidden="true"><path d="M25 6 8 24l17 18"/></svg></button>
-        <img class="lightbox-image" alt="" role="button" tabindex="0" aria-label="Close enlarged image" title="Click to close" data-image-close>
+        <img class="lightbox-image" alt="" decoding="sync" role="button" tabindex="0" aria-label="Close enlarged image" title="Click to close" data-image-close>
         <video class="lightbox-video" controls muted loop playsinline hidden aria-label="Enlarged video"></video>
         <iframe class="lightbox-youtube" title="Enlarged trailer" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
         <button type="button" class="dialog-arrow lightbox-arrow lightbox-next" data-image-step="1" aria-label="Next image" title="Next image"><svg class="media-chevron tall-chevron" viewBox="0 0 32 48" aria-hidden="true"><path d="M7 6 24 24 7 42"/></svg></button>
@@ -3110,9 +3115,22 @@ function fadeIn(element) {
     element.classList.add("media-fade");
 }
 
+// Counts the changes, so a picture that loads late never replaces a newer one.
+let imageRequest = 0;
+const slideSource = (slide) => slide.currentSrc || slide.src || slide.dataset.src;
+const setMediaRatio = (width, height) => {
+    const ratio = width && height ? width / height : 16 / 9;
+    imageDialog.style.setProperty("--media-ratio", Math.min(3.2, Math.max(0.45, ratio)).toFixed(4));
+};
+// The next and previous pictures load ahead, so stepping through them is immediate.
+function preloadNeighbours() {
+    [1, -1].forEach((step) => loadSlide(imageSlides[(imageIndex + step + imageSlides.length) % imageSlides.length]));
+}
+
 function renderImage() {
     const slide = imageSlides[imageIndex];
     if (!slide) return;
+    const request = ++imageRequest;
     const isYoutube = slide.dataset.mediaKind === "youtube";
     const isVideo = slide.tagName === "VIDEO" || isYoutube;
     const img = imageDialog.querySelector(".lightbox-image");
@@ -3124,11 +3142,8 @@ function renderImage() {
     youtube.hidden = !isYoutube;
     const backdrop = imageDialog.querySelector(".lightbox-backdrop");
     const count = imageDialog.querySelector(".lightbox-count");
-    const src = slide.currentSrc || slide.src || slide.dataset.src;
-    const naturalW = slide.naturalWidth || slide.videoWidth;
-    const naturalH = slide.naturalHeight || slide.videoHeight;
-    const ratio = naturalW && naturalH ? naturalW / naturalH : 16 / 9;
-    imageDialog.style.setProperty("--media-ratio", Math.min(3.2, Math.max(0.45, ratio)).toFixed(4));
+    const src = slideSource(slide);
+    if (isVideo) setMediaRatio(slide.videoWidth, slide.videoHeight);
 
     if (isYoutube) {
         img.hidden = true;
@@ -3157,22 +3172,39 @@ function renderImage() {
         backdrop.style.backgroundImage = "none";
         fadeIn(video);
     } else {
+        // An <img> keeps painting its old picture until the new one has loaded. So the new one
+        // is loaded apart, and only then swapped in and faded; until then the old one stays.
+        const loaded = new Image();
+        const show = () => {
+            if (request !== imageRequest) return;
+            video.pause();
+            video.hidden = true;
+            video.removeAttribute("src");
+            video.load();
+            const width = loaded.naturalWidth;
+            const height = loaded.naturalHeight;
+            setMediaRatio(width, height);
+            if (width && height) {
+                img.setAttribute("width", width);
+                img.setAttribute("height", height);
+            } else {
+                img.removeAttribute("width");
+                img.removeAttribute("height");
+            }
+            img.hidden = false;
+            img.src = src;
+            img.alt = slide.alt || "";
+            fadeIn(img);
+            backdrop.style.backgroundImage = `url("${src.replace(/"/g, "%22")}")`;
+            preloadNeighbours();
+        };
         video.pause();
-        video.hidden = true;
-        video.removeAttribute("src");
-        video.load();
-        img.hidden = false;
-        if (slide.naturalWidth && slide.naturalHeight) {
-            img.setAttribute("width", slide.naturalWidth);
-            img.setAttribute("height", slide.naturalHeight);
-        } else {
-            img.removeAttribute("width");
-            img.removeAttribute("height");
-        }
-        img.src = src;
-        fadeIn(img);
-        img.alt = slide.alt || "";
-        backdrop.style.backgroundImage = `url("${src.replace(/"/g, "%22")}")`;
+        loaded.src = src;
+        // Opening the viewer: nothing to keep on screen, and no picture left from last time.
+        if (!imageDialog.open) {
+            img.removeAttribute("src");
+            show();
+        } else loaded.decode().then(show, show);
     }
 
     const imageTitle = (slide.alt?.trim()
@@ -3502,6 +3534,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 imageDialog.addEventListener("close", () => {
+    imageRequest++;
     const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
     if (fsEl && imageDialog.contains(fsEl)) {
         const exit = document.exitFullscreen || document.webkitExitFullscreen;
