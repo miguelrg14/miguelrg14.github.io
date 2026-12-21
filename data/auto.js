@@ -66,8 +66,8 @@ window.AUTO_FEED = {
             "tags": [
                 "browser",
                 "c#",
-                "unity",
-                "simulation"
+                "simulation",
+                "unity"
             ],
             "image": "https://raw.githubusercontent.com/miguelrg14/U_Physics-Simulations/main/docs/media/01_integrators.png",
             "alt": "Four springs stepped by four integrators; Explicit Euler has gained 135% energy while RK4 is still exact",
@@ -89,7 +89,7 @@ window.AUTO_FEED = {
             "id": "game-prototypes",
             "updated": "2026-12-21",
             "kind": "code",
-            "group": "engines",
+            "group": "ai",
             "featured": false,
             "title": "Game Prototypes",
             "year": "2026",
@@ -101,12 +101,13 @@ window.AUTO_FEED = {
                 "Chore rush — Time management, BFS paths, scheduling policies measured",
                 "Blade platformer — 2.5D combat, tile collisions, coyote time, attack frames",
                 "Deep dive — Momentum, quadratic drag, ballast, currents, air",
-                "And 23 more demos."
+                "And 25 more demos."
             ],
             "tags": [
                 "browser",
-                "unity",
-                "c#"
+                "c#",
+                "ai",
+                "unity"
             ],
             "image": "https://raw.githubusercontent.com/miguelrg14/U_Game-Prototypes/main/docs/media/01_first_game.png",
             "alt": "The dodge game 21 seconds in, played by the bot: blocks fall, redder when faster, and the difficulty chart has climbed to 76 %",
