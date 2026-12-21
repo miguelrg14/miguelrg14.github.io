@@ -136,7 +136,9 @@ async function githubProjects(taken) {
   if (!user) return [];
   const headers = { Accept: 'application/vnd.github+json' };
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-  const repos = await getJson(`https://api.github.com/users/${user}/repos?per_page=100&type=owner&sort=pushed`, headers) || [];
+  const repos = await getJson(`https://api.github.com/users/${user}/repos?per_page=100&type=owner&sort=pushed`, headers);
+  // The result is published without review: an empty answer must not wipe the cards.
+  if (!repos?.length) throw new Error('GitHub returned no repositories');
   const picked = repos.filter((r) => !r.fork && !r.archived && !r.private
     // This site and the profile README are not projects.
     && ![user, `${user}.github.io`].includes(r.name)
@@ -152,10 +154,10 @@ async function githubProjects(taken) {
       if (response.ok) extra = await response.json();
     } catch { /* optional file */ }
     let readme = {};
-    try {
-      const response = await fetch(`${raw}/README.md`);
-      if (response.ok) readme = readReadme(await response.text());
-    } catch { /* optional file */ }
+    // No README is fine; a failed download is not, or a half-empty card would be published.
+    const page = await fetch(`${raw}/README.md`);
+    if (page.ok) readme = readReadme(await page.text());
+    else if (page.status !== 404) throw new Error(`${page.status} for the README of ${repo.name}`);
     const title = extra.title || readme.title || prettyName(repo.name);
     const summary = extra.summary || readme.summary || repo.description || '';
     const release = await getJson(`https://api.github.com/repos/${repo.full_name}/releases/latest`, headers).catch(() => null);

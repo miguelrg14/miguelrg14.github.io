@@ -1,8 +1,10 @@
 name: Sync feeds
 
 # Looks for new work on GitHub, itch.io, SoundCloud and ArtStation once a day and
-# opens a pull request with the updated data/auto.js. Nothing is published until
-# that pull request is merged.
+# publishes it: when data/auto.js changes, it rebuilds the site, runs the same checks
+# as CI and commits to main. If a check fails, nothing is published.
+# To change a card, copy it into data/projects.js, data/audio.js or art/index.html (that
+# copy wins). To hide one, add its URL to "ignore" in tools/feeds.json.
 on:
   schedule:
     - cron: "17 6 * * *"
@@ -10,46 +12,59 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
+  pages: write
 
 concurrency:
   group: sync-feeds
-  cancel-in-progress: true
 
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm install
       - name: Fetch new work
-        run: npm run sync
+        id: changes
+        run: |
+          npm run sync
+          if git diff --quiet -- data/auto.js; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Optional: add it under Settings > Secrets and variables > Actions.
           ITCH_API_KEY: ${{ secrets.ITCH_API_KEY }}
-      - name: Bump the cache version and rebuild when something changed
-        id: changes
-        run: |
-          if git diff --quiet -- data/auto.js; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          else
-            npm run bump
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Open or update the pull request
+      - name: Bump the cache version and rebuild
         if: steps.changes.outputs.changed == 'true'
-        uses: peter-evans/create-pull-request@v7
-        with:
-          branch: auto/sync-feeds
-          delete-branch: true
-          commit-message: Add new work from GitHub, itch.io, SoundCloud and ArtStation
-          title: New work found by the feed sync
-          body: |
-            `npm run sync` found new public work and updated `data/auto.js`.
-            Review the new cards, then merge to publish them.
-            To change a card, copy it into `data/projects.js`, `data/audio.js` or `art/index.html` (that copy wins).
-            To hide one, add its URL to `ignore` in `tools/feeds.json`.
+        run: |
+          # A fresh checkout gives every file the same age, so the build would remake
+          # small copies of pictures that did not change.
+          find assets \( -name '*.thumb.webp' -o -name '*.w960.webp' \) -exec touch {} +
+          npm run bump
+      - name: Check the result before publishing
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          npm run check
+          npm run validate
+          npx playwright install --with-deps chromium
+          npm test
+      - name: Publish
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git checkout -- package-lock.json
+          git config user.name "Miguel Rodríguez Gallego"
+          git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
+          git add -A
+          git commit -m "Update cards with new work from the feeds"
+          git push origin HEAD:main
+          # A push made by a workflow may not rebuild GitHub Pages, so ask for it.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
