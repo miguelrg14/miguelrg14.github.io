@@ -101,7 +101,7 @@ window.AUTO_FEED = {
                 "Chore rush — Time management, BFS paths, scheduling policies measured",
                 "Blade platformer — 2.5D combat, tile collisions, coyote time, attack frames",
                 "Deep dive — Momentum, quadratic drag, ballast, currents, air",
-                "And 22 more demos."
+                "And 23 more demos."
             ],
             "tags": [
                 "browser",
