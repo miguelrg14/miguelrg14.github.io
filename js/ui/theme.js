@@ -41,9 +41,18 @@ export function createThemeToggle(bar) {
         // The new theme grows as a circle from the button over the whole window.
         root.classList.add("theme-reveal");
         const transition = document.startViewTransition(apply);
-        const { x, y } = origin;
-        const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
         transition.ready.then(() => {
+            // On a phone the animated picture also covers the space behind the address bar, so
+            // it is taller than innerHeight. Measured with innerHeight the circle stopped short
+            // of the far edge and the rest of the page changed at once.
+            const picture = getComputedStyle(root, "::view-transition-new(root)");
+            const width = Math.max(parseFloat(picture.width) || 0, innerWidth);
+            const height = Math.max(parseFloat(picture.height) || 0, innerHeight);
+            const { x } = origin;
+            // Android keeps that bar at the top, above the page: the button sits lower in the picture.
+            const y = origin.y + (/Android/i.test(navigator.userAgent) ? height - innerHeight : 0);
+            // A little beyond the farthest corner, for bars that change size meanwhile.
+            const radius = Math.hypot(Math.max(x, width - x), Math.max(y, height - y)) * 1.08;
             root.animate({
                 clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`]
             }, {
