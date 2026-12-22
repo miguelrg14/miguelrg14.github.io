@@ -257,7 +257,7 @@ window.PROJECTS = [
             "Procedurally generated textures, a shared demo menu and a playable WebGL build."
         ],
         tags: ["browser", "shaders", "vfx", "unity", "c#", "3d"],
-        image: "assets/projects/readme/u-shaders-vfx/menu.webp",
+        image: "assets/projects/readme/u-shaders-vfx/demo-menu.webp",
         alt: "Main menu of the shaders and VFX demo library",
         links: [
             { kind: "play", label: "Play demos", url: "https://miguelrg14.github.io/U_Shaders-and-VFX/" },
