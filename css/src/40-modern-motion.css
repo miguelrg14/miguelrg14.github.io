@@ -52,19 +52,6 @@
     }
 }
 
-/* Cards under the pointer: the card lifts a little and its picture comes slightly
-   closer. The text keeps its size, so it stays sharp. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    :is(.card, .games .game) .card-media .card-cover,
-    .audio-card .audio-art > img {
-        transition: scale 0.35s ease-out;
-    }
-    :is(.card, .games .game):hover .card-media .card-cover,
-    .audio-card:hover .audio-art > img {
-        scale: 1.035;
-    }
-}
-
 /* Dialogs, pop-ups and the filter panel fade and rise in, and fade out. */
 @media (prefers-reduced-motion: no-preference) {
     dialog {
