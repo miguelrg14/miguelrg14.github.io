@@ -120,3 +120,19 @@ test('project pages carry their own preview and lead to the sheet', async ({ pag
   await expect(page).toHaveURL(/\/games\/(index\.html)?\?open=ivers-tales/);
   await expect(page.locator('.project-dialog h2').first()).toHaveText('Iver\'s Tales');
 });
+
+test('the timeline shows one year at a time and folds a busy one', async ({ page }) => {
+  await page.goto('/');
+  const year = page.locator('.timeline-year:not([hidden])');
+  await expect(year).toHaveAttribute('id', 'year-2026');
+  const more = year.locator('.timeline-more');
+  await more.scrollIntoViewIfNeeded();
+  await expect(year.locator('.timeline-chip:visible')).toHaveCount(3);
+  await more.click();
+  expect(await year.locator('.timeline-chip:visible').count()).toBeGreaterThan(3);
+  await page.getByRole('tab', { name: '2023' }).click();
+  await expect(year).toHaveCount(1);
+  await expect(year).toContainText('Z Battle Yard playtested');
+  await page.keyboard.press('ArrowRight');
+  await expect(year).toHaveAttribute('id', 'year-2024');
+});

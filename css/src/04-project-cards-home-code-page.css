@@ -515,12 +515,12 @@
 
 /* Keyboard focus still lifts the card; a touch tap must not leave it lifted. */
 :is(.card, .games .game, .audio-card, .gallery > li):has(:focus-visible:not(.focus-quiet)) {
-    transform: translateY(-3px) scale(1.02);
+    transform: translateY(-4px);
 }
 
 @media (hover: hover) {
     :is(.card, .games .game, .audio-card, .gallery > li):hover {
-        transform: translateY(-3px) scale(1.02);
+        transform: translateY(-4px);
     }
 }
 

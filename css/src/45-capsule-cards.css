@@ -97,3 +97,10 @@ html body :is(.card, .games .game, .audio-card) :is(.tag-text-button, .tag-icon-
 html body :is(.card, .games .game, .audio-card):hover {
     box-shadow: 0 0 0 1px var(--card-ring), 0 14px 34px var(--card-shadow);
 }
+/* Dark theme: the floating links get a dark plate, or their light icons vanish on white. */
+@media (hover: hover) {
+    html[data-theme="dark"] body :is(.card, .games .game) .card-links {
+        background: rgb(12 20 31 / 0.88);
+        box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16), 0 2px 10px rgb(0 0 0 / 0.4);
+    }
+}

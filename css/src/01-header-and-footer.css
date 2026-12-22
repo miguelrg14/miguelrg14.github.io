@@ -350,9 +350,12 @@ body.home main {
     box-shadow: 0 6px 18px rgb(23 48 79 / 0.16);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.18s ease-out;
+    transition: opacity 0.18s ease-out, translate 0.18s ease-out;
 }
 
+.to-top {
+    translate: 0 var(--footer-lift, 0);
+}
 .to-top.is-visible {
     opacity: 1;
     pointer-events: auto;

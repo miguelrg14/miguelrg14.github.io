@@ -6,14 +6,15 @@ const PAGES = [
     { title: "Home", meta: "Page", path: "index.html", words: "start tools" },
     // The About text on Home: name, places, studies and events.
     { title: "About me", meta: "Home", path: "index.html#about", words: "about me miguel rodriguez gallego vigo spain galicia studies esne oviedo udit madrid thesis internship esdac cometcon gijon ps talents match in games producer languages spanish galician english" },
-    { title: "Games", meta: "Page", path: "games/index.html", words: "play unity" },
-    { title: "Code", meta: "Page", path: "code/index.html", words: "github source engine" },
-    { title: "Art", meta: "Page", path: "art/index.html", words: "illustration drawing 3d models pixel" },
-    { title: "Audio", meta: "Page", path: "music/index.html", words: "music tracks sound soundcloud" },
-    { title: "Contact", meta: "Page", path: "contact/index.html", words: "email message hire" },
-    { title: "Share", meta: "Page", path: "share/index.html", words: "qr link" }
+    { title: "Games", meta: "Page", icon: "play", path: "games/index.html", words: "play unity" },
+    { title: "Code", meta: "Page", icon: "code", path: "code/index.html", words: "github source engine" },
+    { title: "Art", meta: "Page", icon: "palette", path: "art/index.html", words: "illustration drawing 3d models pixel" },
+    { title: "Audio", meta: "Page", icon: "music", path: "music/index.html", words: "music tracks sound soundcloud" },
+    { title: "Contact", meta: "Page", icon: "mail", path: "contact/index.html", words: "email message hire" },
+    { title: "Share", meta: "Page", icon: "share", path: "share/index.html", words: "qr link" }
 ];
 
+const HOUSE = '<path d="M4 11.5 12 5l8 6.5V20h-5.5v-5h-5v5H4z" fill="currentColor"/>';
 const KIND_LABEL = { game: "Game", code: "Code", art: "Art", audio: "Audio" };
 
 export function createSiteSearch({ items, fold, esc, asset, thumbOf, itemPage, siteBase, beforeOpen, shareUrlFor, copyText }) {
@@ -33,6 +34,7 @@ export function createSiteSearch({ items, fold, esc, asset, thumbOf, itemPage, s
             title: page.title,
             meta: page.meta,
             href: new URL(page.path, siteBase).href,
+            icon: page.icon,
             image: "",
             haystack: fold(`${page.title} ${page.words}`)
         }))
@@ -86,7 +88,7 @@ export function createSiteSearch({ items, fold, esc, asset, thumbOf, itemPage, s
             <a class="site-search-hit" href="${esc(entry.href)}">
                 ${entry.image
                     ? `<img src="${esc(entry.image)}" alt="" width="64" height="36" loading="lazy" decoding="async">`
-                    : `<span class="site-search-glyph" aria-hidden="true">${esc(entry.title.slice(0, 1))}</span>`}
+                    : `<span class="site-search-glyph" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24">${entry.icon ? `<use href="#${entry.icon}"></use>` : HOUSE}</svg></span>`}
                 <span class="site-search-text"><strong>${esc(entry.title)}</strong><span>${esc(entry.meta)}</span></span>
             </a>
             ${entry.share && copyText ? `<button type="button" class="site-search-copy" data-copy-share="${esc(entry.share)}" aria-label="Copy a link to ${esc(entry.title)}" title="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#link"></use></svg></button>` : ""}

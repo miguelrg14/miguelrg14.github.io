@@ -8,13 +8,22 @@
     grid-auto-columns: calc((100% - 2 * var(--latest-gap)) / 3);
     gap: var(--latest-gap);
     min-height: 5.6rem;
-    margin: 0;
-    padding: 0.2rem 0.15rem 0.7rem;
+    /* Room for the card shadows inside the scroller, taken back from the page. */
+    margin: 0 -0.75rem -1rem;
+    padding: 0.2rem 0.9rem 1.7rem;
+    scroll-padding-inline: 0.9rem;
     list-style: none;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scrollbar-width: thin;
+}
+@media (min-width: 60rem) {
+    .latest-list {
+        margin-inline: -1.5rem;
+        padding-inline: 1.65rem;
+        scroll-padding-inline: 1.65rem;
+    }
 }
 .latest-list > li {
     scroll-snap-align: start;

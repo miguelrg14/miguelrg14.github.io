@@ -1,128 +1,138 @@
-/* ---------- Home: timeline by year (projects filled in by js/ui/timeline.js) ---------- */
-@property --fade-start {
-    syntax: "<length>";
-    inherits: false;
-    initial-value: 0px;
-}
-@property --fade-end {
-    syntax: "<length>";
-    inherits: false;
-    initial-value: 0px;
-}
-.timeline-scroll {
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x proximity;
-    scroll-padding-inline: 0.25rem;
-    padding: 0.25rem 0.25rem 0.9rem;
-    border-radius: var(--radius);
-    scrollbar-width: thin;
-    mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
-}
-.timeline-scroll:focus-visible {
-    outline: 3px solid var(--zone-accent);
-    outline-offset: 2px;
-}
-/* The edges fade only on the side that still has more years to show. */
-@supports (animation-timeline: scroll()) {
-    .timeline-scroll {
-        animation: timelineFade linear both;
-        animation-timeline: scroll(self inline);
-    }
-}
-@keyframes timelineFade {
-    0% { --fade-start: 0px; --fade-end: 3rem; }
-    8% { --fade-start: 3rem; }
-    92% { --fade-end: 3rem; }
-    100% { --fade-start: 3rem; --fade-end: 0px; }
-}
-.timeline {
+/* ---------- Home: timeline by year (tabs and projects set up by js/ui/timeline.js) ---------- */
+/* Every year fits on one rail at any width; only the chosen year is open under it. */
+.timeline-rail {
+    position: relative;
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: minmax(15.5rem, 1fr);
-    gap: 1.25rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    grid-auto-columns: minmax(0, 1fr);
 }
-.timeline-year {
-    position: relative;
-    padding-top: 1.75rem;
-    scroll-snap-align: start;
-}
-/* The rail runs through every column; each year sits on a dot. */
-.timeline-year::before {
+/* The rail runs behind the dots, from the first one to the last. */
+.timeline-rail::before {
     content: "";
     position: absolute;
-    top: 0.5rem;
-    left: 0;
-    right: -1.25rem;
+    top: 1.05rem;
+    right: calc(50% / 7);
+    left: calc(50% / 7);
     height: 2px;
-    background: linear-gradient(to right, var(--zone-accent), color-mix(in srgb, var(--zone-accent) 30%, var(--line)));
+    background: color-mix(in srgb, var(--zone-accent) 40%, var(--line));
 }
-.timeline-year:last-child::before {
-    right: 0;
-    background: linear-gradient(to right, var(--zone-accent), transparent);
+.timeline-tab {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0.6rem 0 0.5rem;
+    border: 0;
+    border-radius: var(--radius);
+    background: none;
+    color: var(--muted);
+    font: 700 var(--step-0) / 1.2 var(--font);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: color 0.15s;
 }
-.timeline-year::after {
+.timeline-tab::before {
     content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 1.05rem;
-    height: 1.05rem;
+    width: 1rem;
+    height: 1rem;
     box-sizing: border-box;
     border: 2px solid var(--zone-accent);
     border-radius: 50%;
     background: var(--surface);
+    transition: background-color 0.15s, box-shadow 0.15s;
 }
-.timeline-year.is-milestone::after {
-    background: var(--zone-accent);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--zone-accent) 22%, transparent);
+.timeline-tab:hover {
+    color: var(--text);
 }
-.timeline-year.is-now::after {
+.timeline-tab:hover::before {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--zone-accent) 20%, transparent);
+}
+.timeline-tab[aria-selected="true"] {
+    color: var(--text);
+    font-weight: 900;
+}
+.timeline-tab[aria-selected="true"]::before {
     background: var(--zone-accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--zone-accent) 25%, transparent);
+}
+.timeline-tab:focus-visible {
+    outline: 3px solid var(--zone-accent);
+    outline-offset: -2px;
+}
+.timeline-year {
+    margin-top: 0.75rem;
+}
+.timeline-year[hidden],
+.timeline-projects > [hidden] {
+    display: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-    .timeline-year.is-now::after {
-        animation: timelinePulse 2.4s ease-out infinite;
+    .timeline-year {
+        transition: opacity 0.18s ease-out;
+    }
+    @starting-style {
+        .timeline-year {
+            opacity: 0;
+        }
     }
 }
-@keyframes timelinePulse {
-    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--zone-accent) 55%, transparent); }
-    70%, 100% { box-shadow: 0 0 0 0.7rem transparent; }
-}
-.timeline-year h3 {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin: 0 0 0.3rem;
-    color: var(--text);
-    font-size: var(--step-1);
-    font-weight: 800;
-    line-height: 1.2;
-}
-.timeline-now {
-    padding: 0.1rem 0.5rem;
-    border-radius: 999px;
-    background: var(--zone-accent-soft);
-    color: var(--zone-accent);
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+/* Without scripts there are no tabs: every year shows its milestone. */
+@media (scripting: none) {
+    .timeline-year[hidden] {
+        display: block;
+    }
 }
 .timeline-event {
-    margin: 0 0 0.75rem;
+    max-width: none;
+    margin: 0 0 0.9rem;
     color: var(--muted);
-    font-size: 0.9rem;
     line-height: 1.45;
+    text-align: center;
+    text-wrap: balance;
 }
 .timeline-projects {
-    display: grid;
-    gap: 0.45rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
     margin: 0;
     padding: 0;
     list-style: none;
+}
+.timeline-projects > li {
+    flex: 0 0 calc((100% - 3 * 0.6rem) / 4);
+    min-width: 0;
+}
+.timeline-more {
+    width: 100%;
+    height: 100%;
+    min-height: 3.1rem;
+    margin: 0;
+    border: 1px dashed color-mix(in srgb, var(--zone-accent) 55%, var(--line));
+    border-radius: 10px;
+    background: none;
+    color: var(--zone-accent);
+    font: 700 0.9rem / 1.2 var(--font);
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+.timeline-more:hover,
+.timeline-more:focus-visible {
+    background: var(--zone-accent-soft);
+}
+@media (max-width: 62rem) {
+    .timeline-projects > li {
+        flex-basis: calc((100% - 0.6rem) / 2);
+    }
+}
+@media (max-width: 40rem) {
+    .timeline-tab {
+        font-size: 0.9rem;
+    }
+    .timeline-projects > li {
+        flex-basis: 100%;
+    }
 }
 .timeline-chip {
     --chip: var(--zone-code);
@@ -294,9 +304,6 @@
     }
     .achievement p {
         font-size: 0.8rem;
-    }
-    .timeline {
-        grid-auto-columns: minmax(14rem, 82%);
     }
 }
 

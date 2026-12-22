@@ -43,7 +43,6 @@ const watched = [
   'js/ui/contact.js',
   'js/ui/hero-reel.js',
   'js/ui/category-bar.js',
-  'js/ui/card-glow.js',
   'js/ui/stats.js',
   'js/ui/play-stage.js',
   'js/ui/nav-menu.js',

@@ -13,6 +13,9 @@
     }
 }
 @media (pointer: coarse) {
+    .site-footer a {
+        min-height: 2rem;
+    }
     .bar-actions .header-help {
         display: none;
     }

@@ -248,3 +248,10 @@
         font-size: 1rem;
     }
 }
+/* Phones: the count keeps clear of the label. */
+@media (max-width: 40rem) {
+    .filter-menu .filters button[data-group]:not([data-group="grouped"]),
+    .filter-menu .filters button[data-tag] {
+        padding-inline: 0.75em 2.1em;
+    }
+}

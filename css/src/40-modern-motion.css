@@ -52,28 +52,16 @@
     }
 }
 
-/* Cards: a soft light follows the pointer and the card tilts a little toward
-   it, like a game store shelf. main.js writes --mx/--my and --tilt-x/--tilt-y. */
+/* Cards under the pointer: the card lifts a little and its picture comes slightly
+   closer. The text keeps its size, so it stays sharp. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    :is(.card, .games .game, .audio-card, .gallery > li)::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: 4;
-        border-radius: inherit;
-        background: radial-gradient(20rem circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.18), transparent 45%);
-        opacity: 0;
-        transition: opacity 0.25s;
-        pointer-events: none;
+    :is(.card, .games .game) .card-media .card-cover,
+    .audio-card .audio-art > img {
+        transition: scale 0.35s ease-out;
     }
-    :is(.card, .games .game, .audio-card, .gallery > li):hover::after {
-        opacity: 1;
-    }
-    :is(.card, .games .game, .audio-card, .gallery > li):hover {
-        transform: perspective(900px) rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg)) translateY(-3px) scale(1.02);
-    }
-    :root[data-theme="dark"] :is(.card, .games .game, .audio-card, .gallery > li)::after {
-        background: radial-gradient(20rem circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.1), transparent 45%);
+    :is(.card, .games .game):hover .card-media .card-cover,
+    .audio-card:hover .audio-art > img {
+        scale: 1.035;
     }
 }
 

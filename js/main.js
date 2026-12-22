@@ -18,7 +18,6 @@ import { initContact } from "./ui/contact.js";
 import { createHeroReel } from "./ui/hero-reel.js";
 import { tagLabel, toolTags } from "./ui/tag-labels.js";
 import { createCategoryBars } from "./ui/category-bar.js";
-import { createCardGlow } from "./ui/card-glow.js";
 import { createStats } from "./ui/stats.js";
 import { createTimeline } from "./ui/timeline.js";
 import { createMasonry } from "./ui/masonry.js";
@@ -55,6 +54,13 @@ toTop.className = "to-top";
 toTop.setAttribute("aria-label", "Back to top");
 toTop.innerHTML = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 4 12h5v8h6v-8h5z"/></svg>`;
 document.body.appendChild(toTop);
+// At the end of the page it moves up, so it never covers the footer links.
+const footerBand = document.querySelector(".footer-band");
+if (footerBand && "IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+        toTop.style.setProperty("--footer-lift", entry.isIntersecting ? `${-Math.round(entry.boundingClientRect.height)}px` : "0px");
+    }).observe(footerBand);
+}
 toTop.addEventListener("click", () => window.scrollTo({
     top: 0,
     behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
@@ -1505,6 +1511,17 @@ document.querySelectorAll("[data-games]").forEach((box) => {
     }).join("") + `<p class="empty" hidden>No results for that combination. <button type="button" class="button ghost small empty-reset">Show all</button></p>`;
 });
 
+// The first sentences that fit in about four lines, so the text never stops halfway.
+const shortSummary = (text = "", limit = 210) => {
+    const sentences = text.match(/[^.!?]+[.!?]+(?=\s|$)/g) || [text];
+    let out = sentences[0];
+    for (const next of sentences.slice(1)) {
+        if ((out + next).length > limit) break;
+        out += next;
+    }
+    return out.trim();
+};
+
 // Games page: one featured game as a wide banner above the shelf, like a store front.
 // It hides while a filter or search is active (see CSS), so results stay first.
 document.querySelectorAll("[data-games]").forEach((box) => {
@@ -1525,7 +1542,7 @@ document.querySelectorAll("[data-games]").forEach((box) => {
             <p class="featured-kicker">Featured game</p>
             <h2 id="featured-${esc(p.id)}">${esc(p.title)}</h2>
             ${metaText ? `<p class="featured-meta">${esc(metaText)}</p>` : ""}
-            <p class="featured-summary">${esc(p.summary || "")}</p>
+            <p class="featured-summary">${esc(shortSummary(p.summary))}</p>
             <div class="featured-actions">
                 ${play ? `<a class="button featured-play" href="${esc(play.url)}" target="_blank" rel="noopener noreferrer" data-banner-play><svg class="icon" aria-hidden="true"><use href="#play"></use></svg>Play in the browser<span class="visually-hidden"> (opens in a new tab)</span></a>` : ""}
                 <button type="button" class="button ghost" data-open-project="${esc(p.id)}">See details</button>
@@ -3575,7 +3592,7 @@ const dataQuery = window.matchMedia?.("(prefers-reduced-data: reduce)");
 const saveData = () => !!dataQuery?.matches || navigator.connection?.saveData === true;
 const canPreview = () => !REDUCED_MOTION && !saveData() && (finePointer?.matches ?? true);
 
-// Home figures and the pointer light on cards.
+// Home figures and timeline.
 document.querySelectorAll(".intro").forEach((intro) => whenShown(intro, () => {
     createStats({ projects: window.PROJECTS || [], reducedMotion: () => REDUCED_MOTION });
     createTimeline({
@@ -3583,7 +3600,6 @@ document.querySelectorAll(".intro").forEach((intro) => whenShown(intro, () => {
         picture: (path) => asset(thumbOf(path) || path)
     });
 }));
-createCardGlow({ reducedMotion: () => REDUCED_MOTION });
 createMasonry();
 // Section pages glow softly in their own colour family.
 createAmbient();
@@ -4341,7 +4357,7 @@ const openItemById = (id, { morph = false, from = null } = {}) => {
         || [...document.querySelectorAll("[data-project]:not(.featured-banner), [data-open-audio]")]
             .find((el) => (el.dataset.project || el.dataset.openAudio) === id && !el.closest("main[hidden]"));
     if (!opener) return false;
-    const scope = opener.closest("[data-featured], [data-latest], [data-code], [data-games], [data-audio], [data-group-filter], .timeline") || document;
+    const scope = opener.closest("[data-featured], [data-latest], [data-code], [data-games], [data-audio], [data-group-filter], .timeline-year") || document;
     dialogOrder = [...new Set([...scope.querySelectorAll("[data-project]")]
         .filter((el) => !el.hidden)
         .map((el) => el.dataset.project))];
