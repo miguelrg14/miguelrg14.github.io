@@ -83,6 +83,14 @@
   "rev": "d1c5664507af32a9f765560014e90d9b646f29ef",
   "src": "assets/projects/auto/ai-cookbook/20-squad-tactics.webp"
  },
+ "ai-cookbook/21-neural-networks": {
+  "rev": "8346ff87ed6ce1b8f77012af3a76c665a92fdba6",
+  "src": "assets/projects/auto/ai-cookbook/21-neural-networks.webp"
+ },
+ "ai-cookbook/22-deep-reinforcement-learning": {
+  "rev": "304fed05eef2e5ba3b32f87866c2701d1caef732",
+  "src": "assets/projects/auto/ai-cookbook/22-deep-reinforcement-learning.webp"
+ },
  "ai-cookbook/bt-zombieinfection": {
   "rev": "199ee7b7e09d820e479943512280709d372a2f57",
   "src": "assets/projects/auto/ai-cookbook/bt-zombieinfection.webp"
@@ -94,6 +102,10 @@
  "ai-cookbook/director-run": {
   "rev": "129754a2c53bc77ed4e2b896798a92760fd19161",
   "src": "assets/projects/auto/ai-cookbook/director-run.webp"
+ },
+ "ai-cookbook/drl-rocketlanding": {
+  "rev": "4ade064bd0a4e3d5720e6322f0dcccfc9ba025f2",
+  "src": "assets/projects/auto/ai-cookbook/drl-rocketlanding.webp"
  },
  "ai-cookbook/dt-hunting": {
   "rev": "26a50228979dd9f90018b30a2ffad34ab047e678",
@@ -146,6 +158,10 @@
  "ai-cookbook/ne-selfdrivingcars": {
   "rev": "823c50629ae271135e5ed4fb6e3edd0a3e001447",
   "src": "assets/projects/auto/ai-cookbook/ne-selfdrivingcars.webp"
+ },
+ "ai-cookbook/nn-backpropagation": {
+  "rev": "fcca30ef162efad5672de3780a7bc1fafbce10b9",
+  "src": "assets/projects/auto/ai-cookbook/nn-backpropagation.webp"
  },
  "ai-cookbook/pf-grid2d": {
   "rev": "8a1376cf5838981e52885ecdc4d0e91390cd1b47",
@@ -223,6 +239,22 @@
   "rev": "8dfc4d60082df649b7bc9660ade7d79d44fea980",
   "src": "assets/projects/auto/dev-tools/06-calendar-widget.webp"
  },
+ "dev-tools/07-frame-profiler": {
+  "rev": "0c23843dc7de610f7e6e94a24f24a2564c926a34",
+  "src": "assets/projects/auto/dev-tools/07-frame-profiler.webp"
+ },
+ "dev-tools/08-asset-validator": {
+  "rev": "c48b9a941c00f3ff5461d5c24594b0e49d2fbf60",
+  "src": "assets/projects/auto/dev-tools/08-asset-validator.webp"
+ },
+ "dev-tools/09-graph-editor": {
+  "rev": "553e738795ccb421901fc48f0a2cd9697ce9b342",
+  "src": "assets/projects/auto/dev-tools/09-graph-editor.webp"
+ },
+ "dev-tools/10-level-brush": {
+  "rev": "b225f45be4c0fb626df890a2a59ae7a59d493c30",
+  "src": "assets/projects/auto/dev-tools/10-level-brush.webp"
+ },
  "digital-logic-sim/01-gates-and-wires": {
   "rev": "dce2c02539888f9252af7a1d2cd9e144fb329e8d",
   "src": "assets/projects/auto/digital-logic-sim/01-gates-and-wires.webp"
@@ -246,6 +278,14 @@
  "digital-logic-sim/05-tiny-cpu": {
   "rev": "fe1e4cfa30f08b98f7c3c191f5047a8f6c425de3",
   "src": "assets/projects/auto/digital-logic-sim/05-tiny-cpu.webp"
+ },
+ "digital-logic-sim/06-minimiser-digit": {
+  "rev": "a0e33db1ede3cd4c1bc782c01ec044f0bac28d8c",
+  "src": "assets/projects/auto/digital-logic-sim/06-minimiser-digit.webp"
+ },
+ "digital-logic-sim/06-minimiser-glitch": {
+  "rev": "64e52ee7dd2ebe4d5db769609572f0548139aae6",
+  "src": "assets/projects/auto/digital-logic-sim/06-minimiser-glitch.webp"
  },
  "ecs-engine/demo": {
   "rev": "a55f02eca624da92f5f4b02bff5be71ca2d502ce",
@@ -375,6 +415,10 @@
   "rev": "4dddf2f56bceaa91a5995c364c30a31f881c5cd2",
   "src": "assets/projects/auto/game-prototypes/30-arena-breach.webp"
  },
+ "game-prototypes/31-polar-watch": {
+  "rev": "e0162bbde6da7cc5d0c9b24325ee06b6d35b9eae",
+  "src": "assets/projects/auto/game-prototypes/31-polar-watch.webp"
+ },
  "gameplay-systems/01-character-controller": {
   "rev": "61652383936415c924f8320c9db5b5e6f876aa84",
   "src": "assets/projects/auto/gameplay-systems/01-character-controller.webp"
@@ -415,6 +459,14 @@
   "rev": "bf1e72d7fa281d9601a232a22149dd2150b177b6",
   "src": "assets/projects/auto/gameplay-systems/05-programming-game-gems.webp"
  },
+ "gameplay-systems/06-rollback": {
+  "rev": "1edf41c8f0818d1e453155c9843f87d5bc0120f3",
+  "src": "assets/projects/auto/gameplay-systems/06-rollback.webp"
+ },
+ "gameplay-systems/06-rollback-desync": {
+  "rev": "1cda15f4b548ab482cfef85cee687307437be0a5",
+  "src": "assets/projects/auto/gameplay-systems/06-rollback-desync.webp"
+ },
  "physics-simulations/01-integrators": {
   "rev": "02997fbb2b1445b629157b0419d7402a6ec6adf8",
   "src": "assets/projects/auto/physics-simulations/01-integrators.webp"
@@ -450,6 +502,18 @@
  "physics-simulations/09-fluidplanet": {
   "rev": "4c10ab9ce95dbfd0a1f15e3a164f96ee3ee98d4f",
   "src": "assets/projects/auto/physics-simulations/09-fluidplanet.webp"
+ },
+ "physics-simulations/10-stickymembrane": {
+  "rev": "497914db9831d443a11893eae466fa066fa05e39",
+  "src": "assets/projects/auto/physics-simulations/10-stickymembrane.webp"
+ },
+ "physics-simulations/11-fracture-bridge": {
+  "rev": "1b9426d43a1c75a94f9a4da21bd2a50aae3f282e",
+  "src": "assets/projects/auto/physics-simulations/11-fracture-bridge.webp"
+ },
+ "physics-simulations/11-fracture-plate": {
+  "rev": "cc632a88b67f46f2eb1aa30814adf9f51e3ba59a",
+  "src": "assets/projects/auto/physics-simulations/11-fracture-plate.webp"
  },
  "physics-simulations/menu": {
   "rev": "d96f2a52bd9121223c69feb32b6d2bc3b30fab12",
@@ -502,6 +566,22 @@
  "procedural-generation/07-map-generators-wfc": {
   "rev": "7ef671ecd233e1c339a53a0af3a6f44d0cb182b5",
   "src": "assets/projects/auto/procedural-generation/07-map-generators-wfc.webp"
+ },
+ "procedural-generation/08-city-day": {
+  "rev": "70d4528949e84fa01f68625694f73426be640f4c",
+  "src": "assets/projects/auto/procedural-generation/08-city-day.webp"
+ },
+ "procedural-generation/08-city-field": {
+  "rev": "c18cfb05f567e31396e65d25c32d06d6d90caa87",
+  "src": "assets/projects/auto/procedural-generation/08-city-field.webp"
+ },
+ "procedural-generation/08-city-night": {
+  "rev": "d420defc17bc61142aa5d6bc6578c31d2cd13872",
+  "src": "assets/projects/auto/procedural-generation/08-city-night.webp"
+ },
+ "procedural-generation/08-city-streets": {
+  "rev": "e7946dbe7eb9600b4fac94507931a37e7717a08b",
+  "src": "assets/projects/auto/procedural-generation/08-city-streets.webp"
  },
  "u-shaders-vfx/01-introduction-to-image-effects": {
   "rev": "9a1287a933cd7bf8c598fa842f6a39e5febf159c",
@@ -746,5 +826,17 @@
  "u-shaders-vfx/61-gpu-instancing-indirect": {
   "rev": "66fd07bc74b67c6247ae82417c215a2913885f0f",
   "src": "assets/projects/auto/u-shaders-vfx/61-gpu-instancing-indirect.webp"
+ },
+ "u-shaders-vfx/62-ambient-occlusion": {
+  "rev": "4540bdd852b2efd77b392249ce237dd28f1ece80",
+  "src": "assets/projects/auto/u-shaders-vfx/62-ambient-occlusion.webp"
+ },
+ "u-shaders-vfx/63-volumetric-light": {
+  "rev": "3cfe8c5e0d338936d5872fcb8864bfc01a3a858f",
+  "src": "assets/projects/auto/u-shaders-vfx/63-volumetric-light.webp"
+ },
+ "u-shaders-vfx/64-painterly-filter": {
+  "rev": "1a21b21564b2b266234ef586da613eb3c5e83639",
+  "src": "assets/projects/auto/u-shaders-vfx/64-painterly-filter.webp"
  }
 }

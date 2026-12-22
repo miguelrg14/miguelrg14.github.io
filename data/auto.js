@@ -84,12 +84,24 @@ window.AUTO_FEED = {
                 "alt": "Support soldiers pin the defenders down behind their sandbags while two flankers shoot them from the side"
             },
             {
+                "src": "assets/projects/auto/ai-cookbook/21-neural-networks.webp",
+                "alt": "A network reads a digit: what each neuron of the first layer looks for, the links that are active and how sure it is of each answer"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/22-deep-reinforcement-learning.webp",
+                "alt": "Rockets come down to the pad under a sky coloured by what the critic expects from each place"
+            },
+            {
                 "src": "assets/projects/auto/ai-cookbook/bt-zombieinfection.webp",
                 "alt": "AI Cookbook: BT ZombieInfection"
             },
             {
                 "src": "assets/projects/auto/ai-cookbook/chess-engine.webp",
                 "alt": "AI Cookbook: Chess Engine"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/drl-rocketlanding.webp",
+                "alt": "AI Cookbook: DRL RocketLanding"
             },
             {
                 "src": "assets/projects/auto/ai-cookbook/dt-hunting.webp",
@@ -134,6 +146,10 @@ window.AUTO_FEED = {
             {
                 "src": "assets/projects/auto/ai-cookbook/ne-selfdrivingcars.webp",
                 "alt": "AI Cookbook: NE SelfDrivingCars"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/nn-backpropagation.webp",
+                "alt": "AI Cookbook: NN Backpropagation"
             },
             {
                 "src": "assets/projects/auto/ai-cookbook/navmesh-agent.webp",
@@ -446,6 +462,18 @@ window.AUTO_FEED = {
             {
                 "src": "assets/projects/auto/u-shaders-vfx/61-gpu-instancing-indirect.webp",
                 "alt": "Indirect GPU instancing"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/62-ambient-occlusion.webp",
+                "alt": "Screen-space ambient occlusion"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/63-volumetric-light.webp",
+                "alt": "Volumetric light (sun shafts)"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/64-painterly-filter.webp",
+                "alt": "Painterly filter (Kuwahara)"
             }
         ]
     },
@@ -459,14 +487,14 @@ window.AUTO_FEED = {
             "title": "Procedural Generation",
             "year": "2026",
             "team": "Solo project",
-            "summary": "Procedural generation written from scratch in Unity (C#, URP): noise terrain, erosion, isosurfaces, editable planets, the real Earth from data and three classic map generators.",
+            "summary": "Procedural generation written from scratch in Unity (C#, URP): noise terrain, erosion, isosurfaces, editable planets, the real Earth from data, three classic map generators and a whole city.",
             "highlights": [
                 "Noise heightmaps — Value, Perlin, simplex noise, fBm, domain warping",
                 "Erosion — Particle-based hydraulic erosion, mass accounting",
                 "Isosurfaces — Marching squares, marching cubes, generated table",
                 "Terraforming — Editable density, GPU marching cubes, indirect draw",
                 "Procedural planets — Cube sphere, power-law craters, quadtree LOD",
-                "And 2 more demos."
+                "And 3 more demos."
             ],
             "tags": [
                 "browser",
@@ -519,6 +547,22 @@ window.AUTO_FEED = {
                 {
                     "src": "assets/projects/auto/procedural-generation/07-map-generators-wfc.webp",
                     "alt": "A road network half built by wave function collapse: the glowing blue front is where the fewest tiles are left"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/08-city-day.webp",
+                    "alt": "A city by day: towers by the river, blocks around them and houses with tiled roofs out to the edge"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/08-city-night.webp",
+                    "alt": "A radial city by night, with lit windows, shop fronts and streets in rings"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/08-city-field.webp",
+                    "alt": "The field of directions as small crosses, with the streets that follow it"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/08-city-streets.webp",
+                    "alt": "The plan: avenues in orange, streets in grey, quays in blue, and the buildings coloured by height"
                 }
             ],
             "links": [
@@ -551,7 +595,7 @@ window.AUTO_FEED = {
                 "Rigid bodies: own 2D solver next to Unity Physics 2D — SAT, contact clipping, sequential impulses, warm starting",
                 "Cloth and ropes, three solvers side by side — Verlet, PBD, XPBD, substeps",
                 "Soft bodies: jelly, balloons, blobs — Shape matching, XPBD area constraint, point-in-ring collisions",
-                "And 4 more demos."
+                "And 6 more demos."
             ],
             "tags": [
                 "browser",
@@ -595,6 +639,18 @@ window.AUTO_FEED = {
                     "alt": "An ocean of 11,000 particles resting in the basins of a planet whose terrain is a signed distance function"
                 },
                 {
+                    "src": "assets/projects/auto/physics-simulations/10-stickymembrane.webp",
+                    "alt": "A ball pulled away from a stretchy sheet, which follows it as a cone until the glue lets go"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/11-fracture-bridge.webp",
+                    "alt": "Physics Simulations: fracture bridge"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/11-fracture-plate.webp",
+                    "alt": "Physics Simulations: fracture plate"
+                },
+                {
                     "src": "assets/projects/auto/physics-simulations/menu.webp",
                     "alt": "The main menu: demos grouped by category, with a preview of the one under the mouse"
                 }
@@ -629,7 +685,7 @@ window.AUTO_FEED = {
                 "Chore rush — Time management, BFS paths, scheduling policies measured",
                 "Blade platformer — 2.5D combat, tile collisions, coyote time, attack frames",
                 "Deep dive — Momentum, quadratic drag, ballast, currents, air",
-                "And 25 more demos."
+                "And 26 more demos."
             ],
             "tags": [
                 "browser",
@@ -759,6 +815,10 @@ window.AUTO_FEED = {
                 {
                     "src": "assets/projects/auto/game-prototypes/30-arena-breach.webp",
                     "alt": "A rail shot crossing a walled yard towards a robot, with a map of the ground the robots like below"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/31-polar-watch.webp",
+                    "alt": "A tall winged thing with a pale square face on a security camera, with the map of the station below"
                 }
             ],
             "links": [
@@ -784,13 +844,14 @@ window.AUTO_FEED = {
             "title": "Gameplay Systems",
             "year": "2026",
             "team": "Solo project",
-            "summary": "Reusable gameplay systems written from scratch in Unity (C#, URP): character controller, Bézier paths, vehicle suspension, inverse kinematics and an in-game programming language.",
+            "summary": "Reusable gameplay systems written from scratch in Unity (C#, URP): character controller, Bézier paths, vehicle suspension, inverse kinematics, an in-game programming language and rollback netcode.",
             "highlights": [
                 "Character controller — Capsule sweeps, slope limit, step-up, ground snapping, moving platforms",
                 "Bézier paths — Cubic Bézier, arc length, rotation-minimising frames",
                 "Rover — Ray-cast springs, damping ratio, friction-circle tyres",
                 "Inverse kinematics — FABRIK, CCD, two-bone legs, procedural steps",
-                "Programming game — Tokenizer, parser, bytecode compiler, stack machine"
+                "Programming game — Tokenizer, parser, bytecode compiler, stack machine",
+                "Rollback netcode — Deterministic fixed-point simulation, input prediction, rollback, lockstep"
             ],
             "tags": [
                 "browser",
@@ -835,6 +896,14 @@ window.AUTO_FEED = {
                 {
                     "src": "assets/projects/auto/gameplay-systems/05-programming-game-gems.webp",
                     "alt": "The robot sweeping a room row by row and taking gems, five of seven taken"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/06-rollback.webp",
+                    "alt": "The same match on two computers, one above the other, with packets flying between them and red bars where ticks were played again"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/06-rollback-desync.webp",
+                    "alt": "The two computers have ended up in different games, with different scores, and the checksums say since which tick"
                 }
             ],
             "links": [
@@ -866,7 +935,8 @@ window.AUTO_FEED = {
                 "Custom chips — Hierarchical chips, flattening to NAND, JSON library",
                 "Arithmetic — Ripple vs lookahead adders, Hack ALU, settle traces",
                 "Memory — SR and D latches, flip-flop, register, RAM8 and RAM64",
-                "Tiny CPU — 8-bit Hack-style computer, own assembler, four programs"
+                "Tiny CPU — 8-bit Hack-style computer, own assembler, four programs",
+                "Minimiser — Karnaugh map, Quine–McCluskey, hazard-free covers"
             ],
             "tags": [
                 "browser",
@@ -895,6 +965,14 @@ window.AUTO_FEED = {
                 {
                     "src": "assets/projects/auto/digital-logic-sim/05-tiny-cpu.webp",
                     "alt": "The 8-bit computer halfway through a bubble sort: program listing, registers, instruction pins and the 64 bytes of RAM"
+                },
+                {
+                    "src": "assets/projects/auto/digital-logic-sim/06-minimiser-glitch.webp",
+                    "alt": "A multiplexer on the map and as three NANDs; the timing diagram shows the output drop for one tick as A falls"
+                },
+                {
+                    "src": "assets/projects/auto/digital-logic-sim/06-minimiser-digit.webp",
+                    "alt": "Segment a of a digit display: four coloured groups on the map, one of them made of its four corners, and the circuit they give"
                 }
             ],
             "links": [
@@ -920,14 +998,14 @@ window.AUTO_FEED = {
             "title": "Dev Tools",
             "year": "2026",
             "team": "Solo project",
-            "summary": "Tools for building, debugging and presenting Unity projects, written from scratch (C#, URP): immediate-mode debug drawing, vector graphics, runtime C#, an audio visualiser, capture tools and UI widgets.",
+            "summary": "Tools for building, debugging and presenting Unity projects, written from scratch (C#, URP): immediate-mode debug drawing, vector graphics, runtime C#, an audio visualiser, capture tools, UI widgets, an in-game profiler, an asset validator, a node graph editor and a level placement brush.",
             "highlights": [
                 "Visual debug — Immediate-mode drawing, recorded steps",
                 "Vector graphics — TrueType parsing, distance-field text",
                 "Runtime C# — C# subset compiled to expression trees, console",
                 "Audio visualiser — Own FFT, spectrum, onset and tempo detection",
                 "Capture tools — Frame-locked capture, own GIF encoder, easing and keyframed orbits",
-                "Calendar widget — UI Toolkit element, own date maths, recurring events"
+                "And 5 more demos."
             ],
             "tags": [
                 "browser",
@@ -972,6 +1050,22 @@ window.AUTO_FEED = {
                 {
                     "src": "assets/projects/auto/dev-tools/06-calendar-widget.webp",
                     "alt": "March 2027 with the Easter holidays marked, event dots from recurring rules, a selected range and the agenda below"
+                },
+                {
+                    "src": "assets/projects/auto/dev-tools/07-frame-profiler.webp",
+                    "alt": "A town of walkers next to a graph of 300 frames split by system, with the 60 and 30 fps lines, spikes marked, and the tree of the last frame in the panel"
+                },
+                {
+                    "src": "assets/projects/auto/dev-tools/08-asset-validator.webp",
+                    "alt": "A made-up project laid out by folder with its references, assets marked by the rules they break, and the list of issues in the panel"
+                },
+                {
+                    "src": "assets/projects/auto/dev-tools/09-graph-editor.webp",
+                    "alt": "A node graph making a marble texture: coordinates, noise, mix, sine, two colours and a gradient, each node with its preview, and the output in the panel"
+                },
+                {
+                    "src": "assets/projects/auto/dev-tools/10-level-brush.webp",
+                    "alt": "A terrain dressed with trees, rocks and bushes, the slopes and heights where trees may not go tinted red, and the brush rules in the panel"
                 }
             ],
             "links": [
