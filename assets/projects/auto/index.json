@@ -127,6 +127,14 @@
   "rev": "e8d47f22c7bdc24be269d1badadcdd671b027f37",
   "src": "assets/projects/auto/ai-cookbook/im-skirmish.webp"
  },
+ "ai-cookbook/mainmenu": {
+  "rev": "1a81d2cd563b07a6b34cde87bd74ca5f98265fff",
+  "src": "assets/projects/auto/ai-cookbook/mainmenu.webp"
+ },
+ "ai-cookbook/menu": {
+  "rev": "e2e7e8dfca8f6a5a2d78dddf9de8fcc0c05ebcff",
+  "src": "assets/projects/auto/ai-cookbook/menu.webp"
+ },
  "ai-cookbook/minimax-connectfour": {
   "rev": "246d1c93c476002c071f4cca93d47c32d8df6e5c",
   "src": "assets/projects/auto/ai-cookbook/minimax-connectfour.webp"
@@ -494,5 +502,249 @@
  "procedural-generation/07-map-generators-wfc": {
   "rev": "7ef671ecd233e1c339a53a0af3a6f44d0cb182b5",
   "src": "assets/projects/auto/procedural-generation/07-map-generators-wfc.webp"
+ },
+ "u-shaders-vfx/01-introduction-to-image-effects": {
+  "rev": "9a1287a933cd7bf8c598fa842f6a39e5febf159c",
+  "src": "assets/projects/auto/u-shaders-vfx/01-introduction-to-image-effects.webp"
+ },
+ "u-shaders-vfx/02-simple-masks": {
+  "rev": "42815e633c338a202c280aecd077a709287e02d9",
+  "src": "assets/projects/auto/u-shaders-vfx/02-simple-masks.webp"
+ },
+ "u-shaders-vfx/03-custom-masks-disc": {
+  "rev": "cdc6e5d5e51da3cbe0df26b9804f91e20548f562",
+  "src": "assets/projects/auto/u-shaders-vfx/03-custom-masks-disc.webp"
+ },
+ "u-shaders-vfx/04-custom-masks-ring": {
+  "rev": "10638897850f6f5c3b74f8b0243369e36690bffc",
+  "src": "assets/projects/auto/u-shaders-vfx/04-custom-masks-ring.webp"
+ },
+ "u-shaders-vfx/05-random-stripes-mask": {
+  "rev": "488875a531b45d5e40733ff27e71fade77d5b112",
+  "src": "assets/projects/auto/u-shaders-vfx/05-random-stripes-mask.webp"
+ },
+ "u-shaders-vfx/06-simple-displacement": {
+  "rev": "57e8010b68035c1f9b82836cccb3763d01f9dbc8",
+  "src": "assets/projects/auto/u-shaders-vfx/06-simple-displacement.webp"
+ },
+ "u-shaders-vfx/07-custom-wavy-displacement": {
+  "rev": "e5b36a34d9224a1288e461e16551b68777011bb8",
+  "src": "assets/projects/auto/u-shaders-vfx/07-custom-wavy-displacement.webp"
+ },
+ "u-shaders-vfx/08-waving-displacement": {
+  "rev": "f32d42fa2fa7394420ab0bc632fb48be7812d731",
+  "src": "assets/projects/auto/u-shaders-vfx/08-waving-displacement.webp"
+ },
+ "u-shaders-vfx/09-chromatic-aberration": {
+  "rev": "e440b84b3e327e6d264cd1afe744a928d01c232f",
+  "src": "assets/projects/auto/u-shaders-vfx/09-chromatic-aberration.webp"
+ },
+ "u-shaders-vfx/10-night-time": {
+  "rev": "cc963e366f010b9ebf46df5f3a1a9c0db61506a7",
+  "src": "assets/projects/auto/u-shaders-vfx/10-night-time.webp"
+ },
+ "u-shaders-vfx/11-glitch-image-effect": {
+  "rev": "9b6f549323b0b4131686cc83f6540eddd56509a6",
+  "src": "assets/projects/auto/u-shaders-vfx/11-glitch-image-effect.webp"
+ },
+ "u-shaders-vfx/12-shockwave": {
+  "rev": "9b6f549323b0b4131686cc83f6540eddd56509a6",
+  "src": "assets/projects/auto/u-shaders-vfx/12-shockwave.webp"
+ },
+ "u-shaders-vfx/13-grabpass": {
+  "rev": "0b97bce69e892600cf6321f794c98eb0c13c8d86",
+  "src": "assets/projects/auto/u-shaders-vfx/13-grabpass.webp"
+ },
+ "u-shaders-vfx/14-dissolve": {
+  "rev": "7189380daeaab35e9b5ffe9af4271faca595e106",
+  "src": "assets/projects/auto/u-shaders-vfx/14-dissolve.webp"
+ },
+ "u-shaders-vfx/15-stencil-antichamber": {
+  "rev": "9f341ccebc7b5eac69b551a18cda59907a7a9b41",
+  "src": "assets/projects/auto/u-shaders-vfx/15-stencil-antichamber.webp"
+ },
+ "u-shaders-vfx/16-shaderbits-world-screen-space": {
+  "rev": "24235c15fe6a134990a56615e92e9cf9adebbb04",
+  "src": "assets/projects/auto/u-shaders-vfx/16-shaderbits-world-screen-space.webp"
+ },
+ "u-shaders-vfx/17-shaderbits-distance-viewdir-normals": {
+  "rev": "02bcd52dc4829b50087b3be3a5b4a07f8951c7a4",
+  "src": "assets/projects/auto/u-shaders-vfx/17-shaderbits-distance-viewdir-normals.webp"
+ },
+ "u-shaders-vfx/18-firewatch-fog": {
+  "rev": "473afe37104c343eee27dc0043f5f2430edbbb0c",
+  "src": "assets/projects/auto/u-shaders-vfx/18-firewatch-fog.webp"
+ },
+ "u-shaders-vfx/19-abzu-portal-cards": {
+  "rev": "39265021906cfa29377b3bf117043a59949172ec",
+  "src": "assets/projects/auto/u-shaders-vfx/19-abzu-portal-cards.webp"
+ },
+ "u-shaders-vfx/20-bluk-visuals": {
+  "rev": "e35f3d9971798015aca066bd08012c74e628f598",
+  "src": "assets/projects/auto/u-shaders-vfx/20-bluk-visuals.webp"
+ },
+ "u-shaders-vfx/21-directional-coloring": {
+  "rev": "69cce7e4e53c56578a7e768b4e2e918e5901e11c",
+  "src": "assets/projects/auto/u-shaders-vfx/21-directional-coloring.webp"
+ },
+ "u-shaders-vfx/22-snow": {
+  "rev": "d5089934729d9a7e62f4f47d0640c6c08ac1cbbb",
+  "src": "assets/projects/auto/u-shaders-vfx/22-snow.webp"
+ },
+ "u-shaders-vfx/23-shaderbits-depth-textures": {
+  "rev": "20d66a36ad58062eeb092dd6a2234007d4b107f1",
+  "src": "assets/projects/auto/u-shaders-vfx/23-shaderbits-depth-textures.webp"
+ },
+ "u-shaders-vfx/24-edge-detection": {
+  "rev": "63f4a19e233ad754703bd7e8975eecb3953950fc",
+  "src": "assets/projects/auto/u-shaders-vfx/24-edge-detection.webp"
+ },
+ "u-shaders-vfx/25-gradient-mapper": {
+  "rev": "38e822dfe45223e787c60df0cbcfd048a4e89231",
+  "src": "assets/projects/auto/u-shaders-vfx/25-gradient-mapper.webp"
+ },
+ "u-shaders-vfx/26-directional-dissolve": {
+  "rev": "4dff93bde0ab2bc0bb2f23bedb3d6e70192ee3ff",
+  "src": "assets/projects/auto/u-shaders-vfx/26-directional-dissolve.webp"
+ },
+ "u-shaders-vfx/27-spherical-mask-dissolve": {
+  "rev": "37fa085a80de038513e1e2fa2c60bf850ee5f655",
+  "src": "assets/projects/auto/u-shaders-vfx/27-spherical-mask-dissolve.webp"
+ },
+ "u-shaders-vfx/28-unlit-waterfall": {
+  "rev": "113e28667e5cf62780614f3ca5613185e8220a8a",
+  "src": "assets/projects/auto/u-shaders-vfx/28-unlit-waterfall.webp"
+ },
+ "u-shaders-vfx/29-vertical-fog": {
+  "rev": "2a4b1c88c910f32757b9343e8e47dbbf12430cfb",
+  "src": "assets/projects/auto/u-shaders-vfx/29-vertical-fog.webp"
+ },
+ "u-shaders-vfx/30-teleportation-dissolve": {
+  "rev": "500464d97a13cc9a928a5dc836c66a354af4a9b4",
+  "src": "assets/projects/auto/u-shaders-vfx/30-teleportation-dissolve.webp"
+ },
+ "u-shaders-vfx/31-radial-blur": {
+  "rev": "1f7043caa11dad7d3536f6fefdbc33425b724e9d",
+  "src": "assets/projects/auto/u-shaders-vfx/31-radial-blur.webp"
+ },
+ "u-shaders-vfx/32-spherical-mask-postprocess": {
+  "rev": "948d0d9f06177e2b40830d975213201fc9418d75",
+  "src": "assets/projects/auto/u-shaders-vfx/32-spherical-mask-postprocess.webp"
+ },
+ "u-shaders-vfx/33-butterflies-and-fish": {
+  "rev": "a161f00f076086b12975425204bf013d0bc0b78e",
+  "src": "assets/projects/auto/u-shaders-vfx/33-butterflies-and-fish.webp"
+ },
+ "u-shaders-vfx/34-surface-shader-lighting": {
+  "rev": "b5cf26205bb425a66a45f8ffc591e5fe5bf72976",
+  "src": "assets/projects/auto/u-shaders-vfx/34-surface-shader-lighting.webp"
+ },
+ "u-shaders-vfx/35-lut-color-grading": {
+  "rev": "0424c93afe39cfa06ed62814a9c0b17ebe409f72",
+  "src": "assets/projects/auto/u-shaders-vfx/35-lut-color-grading.webp"
+ },
+ "u-shaders-vfx/36-sdf-icons": {
+  "rev": "be5df588841bd449ced7afffa3773a30cea083d5",
+  "src": "assets/projects/auto/u-shaders-vfx/36-sdf-icons.webp"
+ },
+ "u-shaders-vfx/37-parallax-part1": {
+  "rev": "143de298ebfefac78259aaff75250639b2627a25",
+  "src": "assets/projects/auto/u-shaders-vfx/37-parallax-part1.webp"
+ },
+ "u-shaders-vfx/38-parallax-part2-layered": {
+  "rev": "88ef2bba3b0315f4f23594bbc228abdaa5080121",
+  "src": "assets/projects/auto/u-shaders-vfx/38-parallax-part2-layered.webp"
+ },
+ "u-shaders-vfx/39-interior-mapping": {
+  "rev": "0c2e2ea87740e0102c39450077fa37c3a2efc264",
+  "src": "assets/projects/auto/u-shaders-vfx/39-interior-mapping.webp"
+ },
+ "u-shaders-vfx/40-vfx-master-shader-part1": {
+  "rev": "628a9096ff25c57ee15122232c4f5daf8fc47a9f",
+  "src": "assets/projects/auto/u-shaders-vfx/40-vfx-master-shader-part1.webp"
+ },
+ "u-shaders-vfx/41-vfx-master-shader-part2": {
+  "rev": "bc6d01e058d2f32970ad5ab1b6a1a0620530f626",
+  "src": "assets/projects/auto/u-shaders-vfx/41-vfx-master-shader-part2.webp"
+ },
+ "u-shaders-vfx/42-vfx-master-shader-part3": {
+  "rev": "809a8af894b1bba3ee46c34462174288c48c0807",
+  "src": "assets/projects/auto/u-shaders-vfx/42-vfx-master-shader-part3.webp"
+ },
+ "u-shaders-vfx/43-grabpass-distortion": {
+  "rev": "46e31d772f37b49fd1cd47cff279f2ab17bb36c4",
+  "src": "assets/projects/auto/u-shaders-vfx/43-grabpass-distortion.webp"
+ },
+ "u-shaders-vfx/44-subsurface-scattering": {
+  "rev": "190f2e3a8f1b0c41292220c9da67e867afafe3f5",
+  "src": "assets/projects/auto/u-shaders-vfx/44-subsurface-scattering.webp"
+ },
+ "u-shaders-vfx/45-water-shader": {
+  "rev": "9bd76306c357853519f4d533cba2e56631015e08",
+  "src": "assets/projects/auto/u-shaders-vfx/45-water-shader.webp"
+ },
+ "u-shaders-vfx/46-geometry-shaders": {
+  "rev": "5dfee1c9276a6c650b67bcec44a1d1cd4e0575e7",
+  "src": "assets/projects/auto/u-shaders-vfx/46-geometry-shaders.webp"
+ },
+ "u-shaders-vfx/47-grass-shader-part1": {
+  "rev": "846da03125adebccea39f0b3b72f7f4f46401bb3",
+  "src": "assets/projects/auto/u-shaders-vfx/47-grass-shader-part1.webp"
+ },
+ "u-shaders-vfx/48-grass-shader-part2": {
+  "rev": "808157c5e579a600a1efed813e7d83daeba92b19",
+  "src": "assets/projects/auto/u-shaders-vfx/48-grass-shader-part2.webp"
+ },
+ "u-shaders-vfx/49-cel-shading": {
+  "rev": "0c2d7536249429fc8abe6da98c5f5526fd0ba72a",
+  "src": "assets/projects/auto/u-shaders-vfx/49-cel-shading.webp"
+ },
+ "u-shaders-vfx/50-cliff-terrain": {
+  "rev": "35a44139614ff66e6146029e794c4f8a3af80587",
+  "src": "assets/projects/auto/u-shaders-vfx/50-cliff-terrain.webp"
+ },
+ "u-shaders-vfx/51-stylized-water": {
+  "rev": "4fdb03205dd40abf977e1499847a11030030445d",
+  "src": "assets/projects/auto/u-shaders-vfx/51-stylized-water.webp"
+ },
+ "u-shaders-vfx/52-sky-shader": {
+  "rev": "9e6898591e5f434707c838e1379c0bea486a522c",
+  "src": "assets/projects/auto/u-shaders-vfx/52-sky-shader.webp"
+ },
+ "u-shaders-vfx/53-volumetric-clouds": {
+  "rev": "9ac09481dce95b87b333214ff2a7755354312f2f",
+  "src": "assets/projects/auto/u-shaders-vfx/53-volumetric-clouds.webp"
+ },
+ "u-shaders-vfx/54-raymarching-sdf": {
+  "rev": "d36d5eab249469dab44d4a01c438fc608032a1b2",
+  "src": "assets/projects/auto/u-shaders-vfx/54-raymarching-sdf.webp"
+ },
+ "u-shaders-vfx/55-raymarching-fractal": {
+  "rev": "ba2ffb18b4da0be6245251320915bc918f06297a",
+  "src": "assets/projects/auto/u-shaders-vfx/55-raymarching-fractal.webp"
+ },
+ "u-shaders-vfx/56-ray-tracing": {
+  "rev": "f4d68a3258299ab13279fb14083ee73c05ee3caf",
+  "src": "assets/projects/auto/u-shaders-vfx/56-ray-tracing.webp"
+ },
+ "u-shaders-vfx/57-gpu-text-rendering": {
+  "rev": "6e24f9a74ae4bb9cf8334847690c98c9ba0f9ee3",
+  "src": "assets/projects/auto/u-shaders-vfx/57-gpu-text-rendering.webp"
+ },
+ "u-shaders-vfx/58-planet-atmosphere-ocean": {
+  "rev": "f5e547bff9bcc8ed55eeedea45e04d9c6e135f32",
+  "src": "assets/projects/auto/u-shaders-vfx/58-planet-atmosphere-ocean.webp"
+ },
+ "u-shaders-vfx/59-billboard-shader": {
+  "rev": "1580b8f77cca897f341bb13fe4b93ce6c6a8cb76",
+  "src": "assets/projects/auto/u-shaders-vfx/59-billboard-shader.webp"
+ },
+ "u-shaders-vfx/60-draw-procedural": {
+  "rev": "a36498246a27f60ba69da79b0d2d6a3c78ce88c5",
+  "src": "assets/projects/auto/u-shaders-vfx/60-draw-procedural.webp"
+ },
+ "u-shaders-vfx/61-gpu-instancing-indirect": {
+  "rev": "66fd07bc74b67c6247ae82417c215a2913885f0f",
+  "src": "assets/projects/auto/u-shaders-vfx/61-gpu-instancing-indirect.webp"
  }
 }

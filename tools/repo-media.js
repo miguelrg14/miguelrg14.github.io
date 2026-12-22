@@ -13,7 +13,7 @@ const indexFile = path.join(root, BASE, 'index.json');
 let sharp = null;
 try { sharp = require('sharp'); } catch { /* without sharp the originals are linked instead */ }
 
-const MAX_ITEMS = 40;
+const MAX_ITEMS = 64;
 const MAX_WIDTH = 1600;
 const MIN_WIDTH = 320;
 const MAX_VIDEO_BYTES = 20 * 1024 * 1024;
@@ -23,6 +23,8 @@ const VIDEO = /\.(mp4|webm)$/i;
 const MEDIA_FOLDER = /^(docs?|documentation|media|screenshots?|screens|captures?|capturas|images?|imagenes|img|gallery|videos?|previews?|demos?|\.github)$/i;
 const SOURCE_FOLDER = /^(assets|library|packages|content|source|src|textures?|texturas|materials?|sprites?|icons?|fonts?|vendor|third[-_ ]?party|node_modules|build|dist|bin|obj|plugins|tests?)$/i;
 const DECORATION = /(^|[-_/])(logo|icon|favicon|badge|banner|avatar|social[-_]?preview)s?([-_.]|$)/i;
+// Numbered pictures are a series of screenshots, even one called "12_SDF-Icons".
+const decorative = (name) => DECORATION.test(name) && !/^\d+[-_ ]/.test(name);
 
 const index = fs.existsSync(indexFile) ? JSON.parse(fs.readFileSync(indexFile, 'utf8')) : {};
 const used = new Set();
@@ -67,7 +69,7 @@ async function collect({ id, repo, readme, tree, release, cover, title, skip = [
       let file = (own ? own[1] : src).replace(/[?#].*$/, '');
       try { file = decodeURIComponent(file); } catch { /* keep it as written */ }
       file = path.posix.normalize(file.replace(/^\/+/, ''));
-      if (files.has(file) && (IMAGE.test(file) || VIDEO.test(file)) && !DECORATION.test(path.posix.basename(file))) inRepo(file, alt);
+      if (files.has(file) && (IMAGE.test(file) || VIDEO.test(file)) && !decorative(path.posix.basename(file))) inRepo(file, alt);
     } else if (/^https:\/\/(github\.com\/user-attachments\/assets\/|user-images\.githubusercontent\.com\/)/.test(src)) {
       push(src, { url: src, name: src, rev: src, alt });
     }
@@ -75,11 +77,11 @@ async function collect({ id, repo, readme, tree, release, cover, title, skip = [
   // Not in the README, but kept in a folder made for this. The menu goes last.
   for (const file of [...files.keys()].sort()) {
     const folders = file.split('/').slice(0, -1);
-    if (!(IMAGE.test(file) || VIDEO.test(file)) || DECORATION.test(path.posix.basename(file))) continue;
+    if (!(IMAGE.test(file) || VIDEO.test(file)) || decorative(path.posix.basename(file))) continue;
     if (folders.some((f) => MEDIA_FOLDER.test(f)) && !folders.some((f) => SOURCE_FOLDER.test(f))) inRepo(file, '');
   }
   for (const asset of release?.assets || []) {
-    if ((IMAGE.test(asset.name) || VIDEO.test(asset.name)) && !DECORATION.test(asset.name)) {
+    if ((IMAGE.test(asset.name) || VIDEO.test(asset.name)) && !decorative(asset.name)) {
       push(asset.browser_download_url, { url: asset.browser_download_url, name: asset.name, rev: `${asset.id}-${asset.updated_at}`, size: asset.size, alt: '' });
     }
   }

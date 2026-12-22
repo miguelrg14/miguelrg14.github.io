@@ -14,7 +14,8 @@
       "ai-cookbook": [],
       "ecs-engine": ["08-debug-tools.png"],
       "3d-renderer": [],
-      "csharp-networking": []
+      "csharp-networking": [],
+      "u-shaders-vfx": []
     }
   },
   "itch": {

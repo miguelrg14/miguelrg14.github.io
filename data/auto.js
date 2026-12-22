@@ -166,6 +166,14 @@ window.AUTO_FEED = {
             {
                 "src": "assets/projects/auto/ai-cookbook/uai-ecosystem.webp",
                 "alt": "AI Cookbook: UAI Ecosystem"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/menu.webp",
+                "alt": "The main menu: demos grouped by what their technique is for, with a preview of the one under the mouse"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/mainmenu.webp",
+                "alt": "AI Cookbook: MainMenu"
             }
         ],
         "ecs-engine": [
@@ -193,12 +201,258 @@ window.AUTO_FEED = {
                 "src": "assets/projects/auto/csharp-networking/threads-demo.webp",
                 "alt": "Three threads writing at different speeds, their lines interleaved"
             }
+        ],
+        "u-shaders-vfx": [
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/01-introduction-to-image-effects.webp",
+                "alt": "Introduction to image effects"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/02-simple-masks.webp",
+                "alt": "Simple masks"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/03-custom-masks-disc.webp",
+                "alt": "Custom masks: disc mask"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/04-custom-masks-ring.webp",
+                "alt": "Custom masks: ring mask"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/05-random-stripes-mask.webp",
+                "alt": "Random stripes mask"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/06-simple-displacement.webp",
+                "alt": "Simple displacement"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/07-custom-wavy-displacement.webp",
+                "alt": "Custom wavy displacement"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/08-waving-displacement.webp",
+                "alt": "Waving displacement"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/09-chromatic-aberration.webp",
+                "alt": "Chromatic aberration"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/10-night-time.webp",
+                "alt": "Night-time shader"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/11-glitch-image-effect.webp",
+                "alt": "Glitch image effect"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/12-shockwave.webp",
+                "alt": "Shockwave effect"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/13-grabpass.webp",
+                "alt": "GrabPass"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/14-dissolve.webp",
+                "alt": "Dissolve shader"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/15-stencil-antichamber.webp",
+                "alt": "Stencil shader (Antichamber effect)"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/16-shaderbits-world-screen-space.webp",
+                "alt": "Shader bits: world space & screen space"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/17-shaderbits-distance-viewdir-normals.webp",
+                "alt": "Shader bits: camera distance, view direction & normals"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/18-firewatch-fog.webp",
+                "alt": "Firewatch multi-coloured fog"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/19-abzu-portal-cards.webp",
+                "alt": "ABZÛ portal cards"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/20-bluk-visuals.webp",
+                "alt": "BLUK visuals (2D fog & parallax)"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/21-directional-coloring.webp",
+                "alt": "Directional colouring"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/22-snow.webp",
+                "alt": "Snow shader"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/23-shaderbits-depth-textures.webp",
+                "alt": "Shader bits: camera depth textures"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/24-edge-detection.webp",
+                "alt": "Edge detection image effect"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/25-gradient-mapper.webp",
+                "alt": "Gradient mapper"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/26-directional-dissolve.webp",
+                "alt": "Directional dissolve"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/27-spherical-mask-dissolve.webp",
+                "alt": "Spherical mask dissolve"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/28-unlit-waterfall.webp",
+                "alt": "Unlit waterfall"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/29-vertical-fog.webp",
+                "alt": "Vertical fog (intersection)"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/30-teleportation-dissolve.webp",
+                "alt": "Teleportation dissolve"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/31-radial-blur.webp",
+                "alt": "Radial blur"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/32-spherical-mask-postprocess.webp",
+                "alt": "Spherical mask post-processing effect"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/33-butterflies-and-fish.webp",
+                "alt": "Butterflies & fish (vertex animation)"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/34-surface-shader-lighting.webp",
+                "alt": "Surface shader: custom lighting override"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/35-lut-color-grading.webp",
+                "alt": "LUT colour grading"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/36-sdf-icons.webp",
+                "alt": "SDF icons"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/37-parallax-part1.webp",
+                "alt": "Parallax effect (part 1)"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/38-parallax-part2-layered.webp",
+                "alt": "Parallax effect (part 2): layered parallax"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/39-interior-mapping.webp",
+                "alt": "Interior mapping"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/40-vfx-master-shader-part1.webp",
+                "alt": "VFX master shader (part 1): apprentice"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/41-vfx-master-shader-part2.webp",
+                "alt": "VFX master shader (part 2)"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/42-vfx-master-shader-part3.webp",
+                "alt": "VFX master shader (part 3): transparent"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/43-grabpass-distortion.webp",
+                "alt": "GrabPass distortion"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/44-subsurface-scattering.webp",
+                "alt": "Simple subsurface scattering"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/45-water-shader.webp",
+                "alt": "Water shader"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/46-geometry-shaders.webp",
+                "alt": "Geometry shaders"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/47-grass-shader-part1.webp",
+                "alt": "Grass shader (part 1)"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/48-grass-shader-part2.webp",
+                "alt": "Grass shader (part 2)"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/49-cel-shading.webp",
+                "alt": "Cel shading"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/50-cliff-terrain.webp",
+                "alt": "Cliff terrain shader"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/51-stylized-water.webp",
+                "alt": "Stylized water shader"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/52-sky-shader.webp",
+                "alt": "Sky shader"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/53-volumetric-clouds.webp",
+                "alt": "Volumetric clouds"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/54-raymarching-sdf.webp",
+                "alt": "Ray marching (signed distance fields)"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/55-raymarching-fractal.webp",
+                "alt": "Ray marching a fractal (Mandelbulb)"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/56-ray-tracing.webp",
+                "alt": "Ray tracing (path tracer)"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/57-gpu-text-rendering.webp",
+                "alt": "GPU text rendering (Bézier glyphs)"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/58-planet-atmosphere-ocean.webp",
+                "alt": "Planet atmosphere and ocean"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/59-billboard-shader.webp",
+                "alt": "Billboard shader"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/60-draw-procedural.webp",
+                "alt": "DrawProcedural (no mesh)"
+            },
+            {
+                "src": "assets/projects/auto/u-shaders-vfx/61-gpu-instancing-indirect.webp",
+                "alt": "Indirect GPU instancing"
+            }
         ]
     },
     "projects": [
         {
             "id": "procedural-generation",
-            "updated": "2026-12-21",
+            "updated": "2026-12-22",
             "kind": "code",
             "group": "graphics",
             "featured": false,
@@ -283,7 +537,7 @@ window.AUTO_FEED = {
         },
         {
             "id": "physics-simulations",
-            "updated": "2026-12-21",
+            "updated": "2026-12-22",
             "kind": "code",
             "group": "graphics",
             "featured": false,
@@ -361,7 +615,7 @@ window.AUTO_FEED = {
         },
         {
             "id": "game-prototypes",
-            "updated": "2026-12-21",
+            "updated": "2026-12-22",
             "kind": "code",
             "group": "ai",
             "featured": false,
@@ -523,7 +777,7 @@ window.AUTO_FEED = {
         },
         {
             "id": "gameplay-systems",
-            "updated": "2026-12-21",
+            "updated": "2026-12-22",
             "kind": "code",
             "group": "engines",
             "featured": false,
@@ -599,7 +853,7 @@ window.AUTO_FEED = {
         },
         {
             "id": "digital-logic-sim",
-            "updated": "2026-12-21",
+            "updated": "2026-12-22",
             "kind": "code",
             "group": "engines",
             "featured": false,
@@ -659,7 +913,7 @@ window.AUTO_FEED = {
         },
         {
             "id": "dev-tools",
-            "updated": "2026-12-21",
+            "updated": "2026-12-22",
             "kind": "code",
             "group": "engines",
             "featured": false,
