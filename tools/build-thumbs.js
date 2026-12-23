@@ -90,7 +90,7 @@ async function tintOf(input) {
         continue;
       }
       if (sharp && newer(full, outFull)) {
-        await sharp(input).resize({ width: size, withoutEnlargement: true }).webp({ quality: 78, effort: 5 }).toFile(outFull);
+        await sharp(input).resize({ width: size, withoutEnlargement: true }).webp({ quality: suffix === 'thumb' ? 70 : 78, effort: 5 }).toFile(outFull);
         made++;
       }
       if (fs.existsSync(outFull)) map[src] = out;

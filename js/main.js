@@ -111,19 +111,19 @@ helpDialog.innerHTML = `
             <button type="button" class="help-close" aria-label="Close help" title="Close help">×</button>
         </div>
         <dl class="help-list">
-            <div><dt>← / →</dt><dd>Previous or next item in a project or image sheet</dd></div>
-            <div><dt>Page Up / Page Down</dt><dd>Scroll the project details sheet when its side bar has focus</dd></div>
-            <div><dt>Home / End</dt><dd>First or last filter option, or top or bottom of the details sheet</dd></div>
-            <div><dt>Ctrl / ⌘ + K</dt><dd>Search the whole site</dd></div>
-            <div><dt>/</dt><dd>Search projects and filters on this page (the whole site where there are no filters)</dd></div>
-            <div><dt>J</dt><dd>Skip to the first visible result</dd></div>
-            <div><dt>1–5</dt><dd>Toggle one of the first five categories</dd></div>
-            <div><dt>Enter</dt><dd>Apply the only matching filter, or open the only matching project</dd></div>
-            <div><dt>C</dt><dd>Copy the link to the open project</dd></div>
+            <div><dt><kbd>←</kbd> / <kbd>→</kbd></dt><dd>Previous or next item in a project or image sheet</dd></div>
+            <div><dt><kbd>Page Up</kbd> / <kbd>Page Down</kbd></dt><dd>Scroll the project details sheet when its side bar has focus</dd></div>
+            <div><dt><kbd>Home</kbd> / <kbd>End</kbd></dt><dd>First or last filter option, or top or bottom of the details sheet</dd></div>
+            <div><dt><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>K</kbd></dt><dd>Search the whole site</dd></div>
+            <div><dt><kbd>/</kbd></dt><dd>Search projects and filters on this page (the whole site where there are no filters)</dd></div>
+            <div><dt><kbd>J</kbd></dt><dd>Skip to the first visible result</dd></div>
+            <div><dt><kbd>1</kbd>–<kbd>5</kbd></dt><dd>Toggle one of the first five categories</dd></div>
+            <div><dt><kbd>Enter</kbd></dt><dd>Apply the only matching filter, or open the only matching project</dd></div>
+            <div><dt><kbd>C</kbd></dt><dd>Copy the link to the open project</dd></div>
             <div><dt>Media keys</dt><dd>Play, pause or skip tracks while the audio player is open</dd></div>
-            <div><dt>Ctrl / ⌘ + Z</dt><dd>Undo the last filter change</dd></div>
-            <div><dt>Esc</dt><dd>Clear the filter search, or close a sheet, the help or the small-screen menu</dd></div>
-            <div><dt>?</dt><dd>Open this help</dd></div>
+            <div><dt><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Z</kbd></dt><dd>Undo the last filter change</dd></div>
+            <div><dt><kbd>Esc</kbd></dt><dd>Clear the filter search, or close a sheet, the help or the small-screen menu</dd></div>
+            <div><dt><kbd>?</kbd></dt><dd>Open this help</dd></div>
             <div><dt>Filters</dt><dd>Categories combine with OR; tags combine with AND</dd></div>
         </dl>
     </div>`;
@@ -2188,6 +2188,11 @@ if (codeBox) {
         const query = searchValue(sheet);
         const flat = view === "all";
         codeBox.classList.toggle("flat", flat);
+        // Without the group titles (h2), the card titles come right after the page title.
+        codeBox.querySelectorAll(".card h3").forEach((title) => {
+            if (flat) title.setAttribute("aria-level", "2");
+            else title.removeAttribute("aria-level");
+        });
         sortShelf(scope, sort, query);
         codeBox.querySelectorAll(".group").forEach((group) => {
             let inGroup = 0;

@@ -1013,8 +1013,12 @@ body[data-zone] .filters button[aria-pressed="true"],
 }
 
 .empty {
+    box-sizing: border-box;
+    width: 100%;
     max-width: 28rem;
     margin: 1rem auto 0;
+    grid-column: 1 / -1;
+    justify-self: center;
     padding: 1.25rem;
     border: 1px solid var(--line);
     border-radius: var(--radius);

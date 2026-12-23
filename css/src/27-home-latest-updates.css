@@ -18,13 +18,6 @@
     scroll-snap-type: x mandatory;
     scrollbar-width: thin;
 }
-@media (min-width: 60rem) {
-    .latest-list {
-        margin-inline: -1.5rem;
-        padding-inline: 1.65rem;
-        scroll-padding-inline: 1.65rem;
-    }
-}
 .latest-list > li {
     scroll-snap-align: start;
 }
@@ -252,6 +245,9 @@
 }
 [data-featured] .zone-item > .zone-link {
     color: color-mix(in srgb, var(--card-accent) 72%, #000);
+}
+html[data-theme="dark"] [data-featured] .zone-item > .zone-link {
+    color: color-mix(in srgb, var(--card-accent) 80%, #fff);
 }
 
 /* The keyboard-only Details item takes no space in the floating link pill, so the padding is even on both sides. */

@@ -345,12 +345,12 @@ window.PROJECTS = [
         ]
     },
     {
-        id: "ecs-engine",
+        id: "genesis-engine",
         updated: "2026-11-24",
         kind: "code",
         group: "engines",
         featured: false,
-        title: "ECS Engine",
+        title: "Genesis Engine",
         year: "2026",
         team: "Solo project",
         summary: "A small game engine written from scratch in C++20 and OpenGL 3.3 around a data-oriented entity component system: sparse-set components, a priority task kernel, transforms with hierarchy, typed events, collisions and a playable demo. Includes live ImGui debug tools, 51 unit tests and CI builds.",
@@ -363,31 +363,9 @@ window.PROJECTS = [
         ],
         tags: ["engine", "renderer", "opengl", "3d", "c++"],
         image: "assets/projects/readme/ecs-engine/debug-tools.webp",
-        alt: "Debug tools of the ECS Engine over the playable demo",
+        alt: "Debug tools of Genesis Engine over the playable demo",
         links: [
-            { kind: "download", label: "Download build", url: "https://github.com/miguelrg14/ECS_Engine/releases/latest" },
-            { kind: "source", label: "Source code", url: "https://github.com/miguelrg14/ECS_Engine" }
-        ]
-    },
-    {
-        id: "genesis-engine",
-        updated: "2026-03-24",
-        kind: "code",
-        group: "engines",
-        featured: false,
-        title: "Genesis Engine",
-        year: "2026",
-        team: "Solo project",
-        summary: "Modular game engine built to learn engine architecture from TheCherno's series: an ECS, layer stack, event dispatcher, GLFW and OpenGL context, ImGui debug panels, spdlog logging and Premake builds on Windows with C++20.",
-        highlights: [
-            "Modular ECS engine in C++20, following The Cherno's Game Engine series plus my own research.",
-            "Window and input with GLFW, modern OpenGL loaded with Glad, logging with spdlog.",
-            "Project files generated with Premake, and Dear ImGui for debug and editor tools."
-        ],
-        tags: ["engine", "opengl", "3d", "c++"],
-        image: "assets/projects/genesis-engine.svg",
-        alt: "Genesis Engine cover with an isometric ECS node",
-        links: [
+            { kind: "download", label: "Download build", url: "https://github.com/miguelrg14/Genesis-Engine/releases/latest" },
             { kind: "source", label: "Source code", url: "https://github.com/miguelrg14/Genesis-Engine" }
         ]
     },

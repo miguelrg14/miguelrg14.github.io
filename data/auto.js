@@ -192,9 +192,9 @@ window.AUTO_FEED = {
                 "alt": "AI Cookbook: MainMenu"
             }
         ],
-        "ecs-engine": [
+        "genesis-engine": [
             {
-                "src": "assets/projects/auto/ecs-engine/demo.webp",
+                "src": "assets/projects/auto/genesis-engine/demo.webp",
                 "alt": "Gameplay: a blocky character runs across a wooden arena, collects a glowing orb, gets caught by a patrolling drone and is sent back to the start; then the debug tools appear with stats, the scene hierarchy and the render settings"
             }
         ],

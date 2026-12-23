@@ -2,6 +2,10 @@
 <html lang="en" data-page="404" data-root="/">
 <head>
     <script>
+        // Old address of the Genesis Engine page.
+        if (/^\/p\/ecs-engine(\/|$)/.test(location.pathname)) location.replace("/p/genesis-engine/");
+    </script>
+    <script>
         (function () {
             var saved = null;
             try { saved = localStorage.getItem("mrg14-theme"); } catch (e) { /* private mode */ }
@@ -35,22 +39,22 @@
     <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="preload" href="/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/css/style.min.css?v=20261127b309">
+    <link rel="stylesheet" href="/css/style.min.css?v=20261127b310">
     <script>
         (function () {
             if (location.protocol === "file:") {
                 var pagesRoot = document.documentElement.dataset.root === "../" ? "../" : "";
-                document.write('<script src="' + pagesRoot + 'js/pages.min.js?v=20261127b309"><\/script>');
+                document.write('<script src="' + pagesRoot + 'js/pages.min.js?v=20261127b310"><\/script>');
             }
         }());
     </script>
     <!-- The 404 page is not routed, so it loads the data itself for the search and the latest projects. -->
-    <script src="/data/project-media.min.js?v=20261127b309" defer></script>
-    <script src="/data/projects.min.js?v=20261127b309" defer></script>
-    <script src="/data/audio.min.js?v=20261127b309" defer></script>
-    <script src="/data/thumbs.min.js?v=20261127b309" defer></script>
-    <script src="/data/auto.min.js?v=20261127b309" defer></script>
-    <script src="/js/router.min.js?v=20261127b309" defer></script>
+    <script src="/data/project-media.min.js?v=20261127b310" defer></script>
+    <script src="/data/projects.min.js?v=20261127b310" defer></script>
+    <script src="/data/audio.min.js?v=20261127b310" defer></script>
+    <script src="/data/thumbs.min.js?v=20261127b310" defer></script>
+    <script src="/data/auto.min.js?v=20261127b310" defer></script>
+    <script src="/js/router.min.js?v=20261127b310" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" data-icon-sprite aria-hidden="true">

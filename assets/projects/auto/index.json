@@ -287,9 +287,9 @@
   "rev": "64e52ee7dd2ebe4d5db769609572f0548139aae6",
   "src": "assets/projects/auto/digital-logic-sim/06-minimiser-glitch.webp"
  },
- "ecs-engine/demo": {
+ "genesis-engine/demo": {
   "rev": "a55f02eca624da92f5f4b02bff5be71ca2d502ce",
-  "src": "assets/projects/auto/ecs-engine/demo.webp"
+  "src": "assets/projects/auto/genesis-engine/demo.webp"
  },
  "game-prototypes/01-first-game": {
   "rev": "cea28622c894242f2244ae53652d5a9a1e1d6d87",

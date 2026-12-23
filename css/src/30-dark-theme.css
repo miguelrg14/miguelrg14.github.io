@@ -94,3 +94,14 @@ html[data-theme="dark"] .theme-toggle .theme-moon {
 html[data-theme="dark"] .theme-toggle .theme-sun {
     display: block;
 }
+
+/* The empty-state reset uses the navy header colour, unreadable on dark. */
+html[data-theme="dark"] .empty .empty-reset {
+    border-color: var(--muted);
+    color: var(--text);
+}
+html[data-theme="dark"] .empty .empty-reset:is(:hover, :focus-visible) {
+    border-color: var(--text);
+    background: var(--text);
+    color: var(--bg);
+}
