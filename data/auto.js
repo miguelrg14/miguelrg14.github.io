@@ -92,8 +92,52 @@ window.AUTO_FEED = {
                 "alt": "Rockets come down to the pad under a sky coloured by what the critic expects from each place"
             },
             {
+                "src": "assets/projects/auto/ai-cookbook/23-monte-carlo-tree-search.webp",
+                "alt": "A game of Hex with the moves the search is looking at, and its tree as blocks below the board"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/24-multi-agent-pathfinding.webp",
+                "alt": "A hundred robots carry boxes between shelves and stations, with the route of one of them"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/25-dialogue-rules.webp",
+                "alt": "Four travellers on a road, one of them speaking, and the lines that lost with the conditions they missed"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/26-adaptive-opponent.webp",
+                "alt": "Two fencers on a bridge at sunset, with what each one did and how much it was expected"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/27-smart-objects.webp",
+                "alt": "A village seen from above with people at a bench, a pond and a forge, and lines from one of them to what she was offered"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/28-ant-colony.webp",
+                "alt": "Ants from above on sand, carrying green crumbs along orange trails between five piles of food and the nest"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/29-planet-routes.webp",
+                "alt": "A planet of hexagons with green and snowy land, an orange route between two ports, and three pink dots where a canal would help the most"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/30-chess-problems.webp",
+                "alt": "A chess problem with six men, White mates in three; the panel says why it is a good one and lists the answer to each defence"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/aco-ants.webp",
+                "alt": "AI Cookbook: ACO Ants"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/ao-duel.webp",
+                "alt": "AI Cookbook: AO Duel"
+            },
+            {
                 "src": "assets/projects/auto/ai-cookbook/bt-zombieinfection.webp",
                 "alt": "AI Cookbook: BT ZombieInfection"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/cp-problems.webp",
+                "alt": "AI Cookbook: CP Problems"
             },
             {
                 "src": "assets/projects/auto/ai-cookbook/chess-engine.webp",
@@ -102,6 +146,10 @@ window.AUTO_FEED = {
             {
                 "src": "assets/projects/auto/ai-cookbook/drl-rocketlanding.webp",
                 "alt": "AI Cookbook: DRL RocketLanding"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/dr-travellers.webp",
+                "alt": "AI Cookbook: DR Travellers"
             },
             {
                 "src": "assets/projects/auto/ai-cookbook/dt-hunting.webp",
@@ -140,6 +188,14 @@ window.AUTO_FEED = {
                 "alt": "AI Cookbook: IM Skirmish"
             },
             {
+                "src": "assets/projects/auto/ai-cookbook/mapf-warehouse.webp",
+                "alt": "AI Cookbook: MAPF Warehouse"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/mcts-hex.webp",
+                "alt": "AI Cookbook: MCTS Hex"
+            },
+            {
                 "src": "assets/projects/auto/ai-cookbook/minimax-connectfour.webp",
                 "alt": "AI Cookbook: Minimax ConnectFour"
             },
@@ -164,12 +220,20 @@ window.AUTO_FEED = {
                 "alt": "AI Cookbook: PF GridPathfinding"
             },
             {
+                "src": "assets/projects/auto/ai-cookbook/pr-planet.webp",
+                "alt": "AI Cookbook: PR Planet"
+            },
+            {
                 "src": "assets/projects/auto/ai-cookbook/rl-gridworld.webp",
                 "alt": "AI Cookbook: RL GridWorld"
             },
             {
                 "src": "assets/projects/auto/ai-cookbook/sb-flocking.webp",
                 "alt": "AI Cookbook: SB Flocking"
+            },
+            {
+                "src": "assets/projects/auto/ai-cookbook/so-village.webp",
+                "alt": "AI Cookbook: SO Village"
             },
             {
                 "src": "assets/projects/auto/ai-cookbook/squad-assault.webp",
@@ -195,7 +259,19 @@ window.AUTO_FEED = {
         "genesis-engine": [
             {
                 "src": "assets/projects/auto/genesis-engine/demo.webp",
-                "alt": "Gameplay: a blocky character runs across a wooden arena, collects a glowing orb, gets caught by a patrolling drone and is sent back to the start; then the debug tools appear with stats, the scene hierarchy and the render settings"
+                "alt": "Gameplay: a blocky character runs across a wooden arena followed by a fox, collects two glowing orbs that burst into sparks, jumps over a crate, and is caught by a patrolling drone"
+            },
+            {
+                "src": "assets/projects/auto/genesis-engine/editor.webp",
+                "alt": "The editor over the arena: stats with the time spent in each system, render settings, the scene hierarchy, the inspector, and at the bottom the asset browser showing the materials as spheres and the values of the selected one"
+            },
+            {
+                "src": "assets/projects/auto/genesis-engine/sky.webp",
+                "alt": "The arena at midday and at sunset: in the second image the sun is low over the horizon, the sky is orange around it, the shadows are long and the wood of the floor shines"
+            },
+            {
+                "src": "assets/projects/auto/genesis-engine/physics.webp",
+                "alt": "The player walks into a tower of wooden crates, which topples over and scatters across the arena floor"
             }
         ],
         "3d-renderer": [
@@ -480,21 +556,21 @@ window.AUTO_FEED = {
     "projects": [
         {
             "id": "procedural-generation",
-            "updated": "2026-12-22",
+            "updated": "2026-12-23",
             "kind": "code",
             "group": "graphics",
             "featured": false,
             "title": "Procedural Generation",
             "year": "2026",
             "team": "Solo project",
-            "summary": "Procedural generation written from scratch in Unity (C#, URP): noise terrain, erosion, isosurfaces, editable planets, the real Earth from data, three classic map generators and a whole city.",
+            "summary": "Procedural generation written from scratch in Unity (C#, URP): noise terrain, erosion, isosurfaces, editable planets, the real Earth from data, three classic map generators, a whole city, dungeons with locks and keys, and trees.",
             "highlights": [
                 "Noise heightmaps — Value, Perlin, simplex noise, fBm, domain warping",
                 "Erosion — Particle-based hydraulic erosion, mass accounting",
                 "Isosurfaces — Marching squares, marching cubes, generated table",
                 "Terraforming — Editable density, GPU marching cubes, indirect draw",
                 "Procedural planets — Cube sphere, power-law craters, quadtree LOD",
-                "And 3 more demos."
+                "And 9 more demos."
             ],
             "tags": [
                 "browser",
@@ -563,6 +639,90 @@ window.AUTO_FEED = {
                 {
                     "src": "assets/projects/auto/procedural-generation/08-city-streets.webp",
                     "alt": "The plan: avenues in orange, streets in grey, quays in blue, and the buildings coloured by height"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/09-dungeon-rooms.webp",
+                    "alt": "Rooms and corridors of a dungeon lit by their torches"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/09-dungeon-mission.webp",
+                    "alt": "The mission graph over the rooms: thick lines are locks in the colour of their key"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/10-trees-summer.webp",
+                    "alt": "A tree in full leaf"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/10-trees-autumn.webp",
+                    "alt": "The same tree in autumn, with its leaves falling"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/10-trees-competition.webp",
+                    "alt": "Several trees in different colours whose crowns stop where the next one begins"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/10-trees-growing.webp",
+                    "alt": "A tree half grown among the points of light it has not reached yet"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/11-atlas.webp",
+                    "alt": "An old map of a land with five realms, mountains, woods, roads and a compass rose"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/11-atlas-close.webp",
+                    "alt": "Close up: hatched mountains, trees, a capital by its river and lettering with thick and thin strokes"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/12-interiors.webp",
+                    "alt": "A house of four bedrooms seen from above with its walls cut, furnished, with the sun coming in through the windows"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/12-interiors-night.webp",
+                    "alt": "The same house at night, with the lamps on in the rooms in use"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/12-interiors-plan.webp",
+                    "alt": "The floor plan of the house, with the swing of its doors, its windows, its furniture and its measures"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/12-interiors-search.webp",
+                    "alt": "A plan half way through the search: red lines are doors that do not fit yet"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/13-storybook.webp",
+                    "alt": "A hamlet drawn with a few strokes: a half-timbered house joined to a round stone tower, a garden wall with arches where the paths go through, and cottages"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/13-storybook-night.webp",
+                    "alt": "The same kind of hamlet at dusk, with its windows and lanterns lit"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/13-storybook-edit.webp",
+                    "alt": "A house with yellow knobs on its sides and over its roof, ready to be pulled"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/14-patterns.webp",
+                    "alt": "A bowl on a wheel with glaze like the coat of a leopard, and a shelf behind with six more pots, each with a pattern of its own"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/14-patterns-map.webp",
+                    "alt": "A square tile where solid colour turns into holes, mazes, stripes and spots from left to right"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/14-patterns-slime.webp",
+                    "alt": "A jar with veins of three colours that keep away from each other"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/14-patterns-rings.webp",
+                    "alt": "A jar covered by black and white stripes like a fingerprint"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/09-dungeon-inside.webp",
+                    "alt": "Procedural Generation: dungeon inside"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/10-trees-winter.webp",
+                    "alt": "Procedural Generation: trees winter"
                 }
             ],
             "links": [
@@ -595,7 +755,7 @@ window.AUTO_FEED = {
                 "Rigid bodies: own 2D solver next to Unity Physics 2D — SAT, contact clipping, sequential impulses, warm starting",
                 "Cloth and ropes, three solvers side by side — Verlet, PBD, XPBD, substeps",
                 "Soft bodies: jelly, balloons, blobs — Shape matching, XPBD area constraint, point-in-ring collisions",
-                "And 6 more demos."
+                "And 9 more demos."
             ],
             "tags": [
                 "browser",
@@ -644,11 +804,59 @@ window.AUTO_FEED = {
                 },
                 {
                     "src": "assets/projects/auto/physics-simulations/11-fracture-bridge.webp",
-                    "alt": "Physics Simulations: fracture bridge"
+                    "alt": "A steel ball breaks an arch bridge into 20 pieces, coloured as between polarised filters"
                 },
                 {
                     "src": "assets/projects/auto/physics-simulations/11-fracture-plate.webp",
-                    "alt": "Physics Simulations: fracture plate"
+                    "alt": "A notched plate pulled up and down: the crack has just crossed it and the tension it let go runs back through both halves"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/12-collision-arch.webp",
+                    "alt": "A stone arch that stands with nothing between its stones"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/12-collision-gjk.webp",
+                    "alt": "Two solids on the left; on the right their difference, the origin and the simplex of GJK"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/12-collision-pile.webp",
+                    "alt": "192 convex solids of nine kinds in a tray"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/12-collision-dominoes.webp",
+                    "alt": "A spiral of 150 dominoes falling from the middle outwards"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/13-vehicle.webp",
+                    "alt": "A red car leaning into a bend of a circuit, with the force of each tyre and the circle it cannot leave"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/13-vehicle-circuit.webp",
+                    "alt": "The circuit from above with the best line, red where the car brakes and green where it speeds up"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/13-vehicle-brakes.webp",
+                    "alt": "Cars braking from 100 km/h on dry and wet tarmac, with ABS and with locked wheels, and their skid marks"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/13-vehicle-bumps.webp",
+                    "alt": "Three cars with little, enough and too much damping over a washboard and a crest"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/14-ragdoll.webp",
+                    "alt": "A crash test dummy leaning on one leg after a ball hits it, with the point where it would stop and the place where its foot will go"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/14-ragdoll-walk.webp",
+                    "alt": "The dummy walking around by itself, with the next foothold drawn on the floor"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/14-ragdoll-train.webp",
+                    "alt": "Two dummies on an open wagon: one takes steps to stay up and a crane is picking up the other"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/14-ragdoll-stairs.webp",
+                    "alt": "A limp dummy and one that covers itself falling down a staircase"
                 },
                 {
                     "src": "assets/projects/auto/physics-simulations/menu.webp",
@@ -671,7 +879,7 @@ window.AUTO_FEED = {
         },
         {
             "id": "game-prototypes",
-            "updated": "2026-12-22",
+            "updated": "2026-12-23",
             "kind": "code",
             "group": "ai",
             "featured": false,
@@ -685,7 +893,7 @@ window.AUTO_FEED = {
                 "Chore rush — Time management, BFS paths, scheduling policies measured",
                 "Blade platformer — 2.5D combat, tile collisions, coyote time, attack frames",
                 "Deep dive — Momentum, quadratic drag, ballast, currents, air",
-                "And 26 more demos."
+                "And 36 more demos."
             ],
             "tags": [
                 "browser",
@@ -819,6 +1027,90 @@ window.AUTO_FEED = {
                 {
                     "src": "assets/projects/auto/game-prototypes/31-polar-watch.webp",
                     "alt": "A tall winged thing with a pale square face on a security camera, with the map of the station below"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/32-keep-the-light.webp",
+                    "alt": "A lighthouse beam across a dark shore, with creatures walking into a cluster of towers"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/32-keep-the-light-late.webp",
+                    "alt": "Twenty-two towers late in the night, one of them chosen, lightning jumping along a line of mites"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/33-borrowed-time.webp",
+                    "alt": "A clockmaker with a lamp facing a giant clock face, three cards in hand and a clock of ticks on top"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/33-borrowed-time-cards.webp",
+                    "alt": "Three cards to choose from, with a chart of how often each card was in a winning deck"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/34-yes-speaker.webp",
+                    "alt": "A city with a mill and a great tree on the back of a long six-legged beast crossing a desert, and a card with a red-bearded man leaning to the right"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/34-yes-speaker-end.webp",
+                    "alt": "The end of a Speaker told on a dark card, with a table of how long each way of answering lasts"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/35-high-water.webp",
+                    "alt": "A house of nine rooms from above, half of it under water, with a woman in a yellow coat running to the pantry"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/35-high-water-attic.webp",
+                    "alt": "The attic cut open in the rain, a family of four with shelves of water and food, and an open diary with three answers"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/36-late-checkout.webp",
+                    "alt": "A hotel floor seen from above with its walls cut low, a guest in an orange robe, the porter's cone of sight in the red hall and a dotted way that avoids it"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/36-late-checkout-night.webp",
+                    "alt": "The same hotel at night, with a porter's torch lighting the hall"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/37-five-firsts.webp",
+                    "alt": "A small creature in a nest of twigs, with striped long-necked creatures that have evolved by themselves among umbrella trees behind it"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/37-five-firsts-editor.webp",
+                    "alt": "A round magenta creature with horns, thorns and fangs in the editor, with handles on its parts"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/38-light-cargo.webp",
+                    "alt": "An airship cut open over a floating island, with the things in its hold and more waiting on the pier"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/38-light-cargo-lab.webp",
+                    "alt": "The hold of the airship loaded, and the lab comparing three ways of packing"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/39-home-made.webp",
+                    "alt": "A house at dusk with its front walls cut away, somebody at the table and somebody on the sofa in front of the television"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/39-home-made-steps.webp",
+                    "alt": "The same kind of house with low walls and the floor coloured by how often each square is trodden"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/40-quarter-turn.webp",
+                    "alt": "A cube of coloured tiles with its top layer half turned, its hidden faces floating behind it, and the moves to come below"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/40-quarter-turn-ladder.webp",
+                    "alt": "A cube with a smaller cube drawn on each corner, and the picture that was asked for, unfolded"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/41-rainy-sunday.webp",
+                    "alt": "A finger drawing a fish on a misted window with rain and lit houses behind, and a card with the fish that Vera asked for"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/41-rainy-sunday-tower.webp",
+                    "alt": "A toy penguin on a tower of books, a pan, a drum and a jar on a low table, with three children around it and gauges for height and margin"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/39-home-made-roof.webp",
+                    "alt": "Game Prototypes: home made roof"
                 }
             ],
             "links": [
@@ -837,7 +1129,7 @@ window.AUTO_FEED = {
         },
         {
             "id": "gameplay-systems",
-            "updated": "2026-12-22",
+            "updated": "2026-12-23",
             "kind": "code",
             "group": "engines",
             "featured": false,
@@ -851,7 +1143,7 @@ window.AUTO_FEED = {
                 "Rover — Ray-cast springs, damping ratio, friction-circle tyres",
                 "Inverse kinematics — FABRIK, CCD, two-bone legs, procedural steps",
                 "Programming game — Tokenizer, parser, bytecode compiler, stack machine",
-                "Rollback netcode — Deterministic fixed-point simulation, input prediction, rollback, lockstep"
+                "And 7 more demos."
             ],
             "tags": [
                 "browser",
@@ -904,6 +1196,62 @@ window.AUTO_FEED = {
                 {
                     "src": "assets/projects/auto/gameplay-systems/06-rollback-desync.webp",
                     "alt": "The two computers have ended up in different games, with different scores, and the checksums say since which tick"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/07-abilities.webp",
+                    "alt": "A bolt of lightning jumps from the hero through five soaked enemies, which take double damage and are stunned"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/07-abilities-worth.webp",
+                    "alt": "The panel lists how many of the unseen fights are won with every ability and without each one"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/08-motion-matching.webp",
+                    "alt": "A figure walking over its own footprints, with the path it is asked for and a map of every recorded frame in the panel"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/08-motion-matching-turn.webp",
+                    "alt": "The figure from behind, turning: the path asked for in orange and the one that was found in blue"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/09-skills.webp",
+                    "alt": "A constellation of perks for fire magic with six of its stars lit, nine small skies above it and a hero throwing fire at a bandit on the road below"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/09-skills-thief.webp",
+                    "alt": "The constellation for stealth of a hero who has lived as a thief"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/10-character-creator.webp",
+                    "alt": "A knight in armour, skirt and cape made from a formula, with the sliders of the body on the right"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/10-character-creator-lineup.webp",
+                    "alt": "Seven people with different builds, faces, hair, beards and clothes"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/11-inventory.webp",
+                    "alt": "A bag packed with swords, bows, helmets and rings of odd shapes, an open chest beside it, and the things that can be made below"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/11-inventory-start.webp",
+                    "alt": "A bag nearly empty with a bow and a sword in it, and two charts of how long a fabled thing takes to come out"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/12-portals.webp",
+                    "alt": "A wooden cupboard in the middle of a room, with a long nave of columns inside its front door and a green corridor in the one on its side"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/12-portals-corridor.webp",
+                    "alt": "A corridor whose end is its own beginning: somebody of wood seen from behind, over and over, through one arch after another"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/12-portals-cube.webp",
+                    "alt": "A cubic room with a table on the wall and doors standing on the walls and the ceiling"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/12-portals-workshop.webp",
+                    "alt": "Two bright boards, one on the floor with a green door and one high on the wall with a pink one"
                 }
             ],
             "links": [
@@ -991,7 +1339,7 @@ window.AUTO_FEED = {
         },
         {
             "id": "dev-tools",
-            "updated": "2026-12-22",
+            "updated": "2026-12-23",
             "kind": "code",
             "group": "engines",
             "featured": false,
@@ -1005,7 +1353,7 @@ window.AUTO_FEED = {
                 "Runtime C# — C# subset compiled to expression trees, console",
                 "Audio visualiser — Own FFT, spectrum, onset and tempo detection",
                 "Capture tools — Frame-locked capture, own GIF encoder, easing and keyframed orbits",
-                "And 5 more demos."
+                "And 8 more demos."
             ],
             "tags": [
                 "browser",
@@ -1066,6 +1414,30 @@ window.AUTO_FEED = {
                 {
                     "src": "assets/projects/auto/dev-tools/10-level-brush.webp",
                     "alt": "A terrain dressed with trees, rocks and bushes, the slopes and heights where trees may not go tinted red, and the brush rules in the panel"
+                },
+                {
+                    "src": "assets/projects/auto/dev-tools/11-ecs.webp",
+                    "alt": "A hundred thousand sparks with two rings of fire spreading, and a bar for each chunk of memory in the colour of its archetype"
+                },
+                {
+                    "src": "assets/projects/auto/dev-tools/11-ecs-million.webp",
+                    "alt": "The same with a million sparks and 1,628 chunks; the panel shows 78 ms with shuffled objects against 1.7 ms with components on every core"
+                },
+                {
+                    "src": "assets/projects/auto/dev-tools/12-timeline.webp",
+                    "alt": "A lighthouse on an island at sunset with a subtitle, and below it the tracks of the film: shots, titles, fades, signals and curves"
+                },
+                {
+                    "src": "assets/projects/auto/dev-tools/12-timeline-night.webp",
+                    "alt": "The island at night with the lamp lit, its beam turning and the boat arriving at the pier, a ring leaving its bell"
+                },
+                {
+                    "src": "assets/projects/auto/dev-tools/13-game-console.webp",
+                    "alt": "A spiral of coloured dominoes falling round three ducks, and the console below offering duck and domino for the kind of thing to spawn"
+                },
+                {
+                    "src": "assets/projects/auto/dev-tools/13-game-console-mistake.webp",
+                    "alt": "A tower of crates blown apart, and the console underlining the word spwan and asking if spawn was meant"
                 }
             ],
             "links": [

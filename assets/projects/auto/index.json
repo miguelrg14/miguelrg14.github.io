@@ -91,6 +91,46 @@
   "rev": "304fed05eef2e5ba3b32f87866c2701d1caef732",
   "src": "assets/projects/auto/ai-cookbook/22-deep-reinforcement-learning.webp"
  },
+ "ai-cookbook/23-monte-carlo-tree-search": {
+  "rev": "9f11f539d8292018ab08290915992894cc5d0dde",
+  "src": "assets/projects/auto/ai-cookbook/23-monte-carlo-tree-search.webp"
+ },
+ "ai-cookbook/24-multi-agent-pathfinding": {
+  "rev": "e1457424ef2d8bffb01faebbcf3f62530cce36fb",
+  "src": "assets/projects/auto/ai-cookbook/24-multi-agent-pathfinding.webp"
+ },
+ "ai-cookbook/25-dialogue-rules": {
+  "rev": "e3b9e633d0a4cfeaabefa09d937faeadc710c34e",
+  "src": "assets/projects/auto/ai-cookbook/25-dialogue-rules.webp"
+ },
+ "ai-cookbook/26-adaptive-opponent": {
+  "rev": "db33d9902ae34d1ca0ce16d06b52c3adb449d5f9",
+  "src": "assets/projects/auto/ai-cookbook/26-adaptive-opponent.webp"
+ },
+ "ai-cookbook/27-smart-objects": {
+  "rev": "b6bd46048b944d4d941ac95c608f2dc0854a530c",
+  "src": "assets/projects/auto/ai-cookbook/27-smart-objects.webp"
+ },
+ "ai-cookbook/28-ant-colony": {
+  "rev": "1eb798f5cee49a97052b9343487d920bdb9b16ee",
+  "src": "assets/projects/auto/ai-cookbook/28-ant-colony.webp"
+ },
+ "ai-cookbook/29-planet-routes": {
+  "rev": "00bf1ba780e3e4eaa1095565d9da47d00060750d",
+  "src": "assets/projects/auto/ai-cookbook/29-planet-routes.webp"
+ },
+ "ai-cookbook/30-chess-problems": {
+  "rev": "2409315d20897dc0dbb00c9cb2f6102f1dfdc1be",
+  "src": "assets/projects/auto/ai-cookbook/30-chess-problems.webp"
+ },
+ "ai-cookbook/aco-ants": {
+  "rev": "7d4382aa31d27138c981542e67f8c2785ec3bb69",
+  "src": "assets/projects/auto/ai-cookbook/aco-ants.webp"
+ },
+ "ai-cookbook/ao-duel": {
+  "rev": "76a712b18d49532388acb4b36e0c2ae4553bd4c5",
+  "src": "assets/projects/auto/ai-cookbook/ao-duel.webp"
+ },
  "ai-cookbook/bt-zombieinfection": {
   "rev": "199ee7b7e09d820e479943512280709d372a2f57",
   "src": "assets/projects/auto/ai-cookbook/bt-zombieinfection.webp"
@@ -99,9 +139,17 @@
   "rev": "82b982eb4a0f789c19e8ac7a6c8db1e31925be7a",
   "src": "assets/projects/auto/ai-cookbook/chess-engine.webp"
  },
+ "ai-cookbook/cp-problems": {
+  "rev": "c06a9c8c2c4d387b9ec7a1559cd68031f22876ff",
+  "src": "assets/projects/auto/ai-cookbook/cp-problems.webp"
+ },
  "ai-cookbook/director-run": {
   "rev": "129754a2c53bc77ed4e2b896798a92760fd19161",
   "src": "assets/projects/auto/ai-cookbook/director-run.webp"
+ },
+ "ai-cookbook/dr-travellers": {
+  "rev": "4e678086fad8c8cb3044a473d9de8267a6e8c8fa",
+  "src": "assets/projects/auto/ai-cookbook/dr-travellers.webp"
  },
  "ai-cookbook/drl-rocketlanding": {
   "rev": "4ade064bd0a4e3d5720e6322f0dcccfc9ba025f2",
@@ -143,6 +191,14 @@
   "rev": "1a81d2cd563b07a6b34cde87bd74ca5f98265fff",
   "src": "assets/projects/auto/ai-cookbook/mainmenu.webp"
  },
+ "ai-cookbook/mapf-warehouse": {
+  "rev": "41b6a1d9650732a27dafdb43dc827a3e98b882e0",
+  "src": "assets/projects/auto/ai-cookbook/mapf-warehouse.webp"
+ },
+ "ai-cookbook/mcts-hex": {
+  "rev": "f3f559931812b04b6ecba6bfd5a0aafa98ba443e",
+  "src": "assets/projects/auto/ai-cookbook/mcts-hex.webp"
+ },
  "ai-cookbook/menu": {
   "rev": "e2e7e8dfca8f6a5a2d78dddf9de8fcc0c05ebcff",
   "src": "assets/projects/auto/ai-cookbook/menu.webp"
@@ -171,6 +227,10 @@
   "rev": "f7c5ef23260c18899c63199cdfcda1ccfe5891ec",
   "src": "assets/projects/auto/ai-cookbook/pf-gridpathfinding.webp"
  },
+ "ai-cookbook/pr-planet": {
+  "rev": "c5e1dc9587134425fa5ecc8ca96a10b564c1256c",
+  "src": "assets/projects/auto/ai-cookbook/pr-planet.webp"
+ },
  "ai-cookbook/rl-gridworld": {
   "rev": "158ae85ff5b7ee992ea0fd7dc9378334e630874f",
   "src": "assets/projects/auto/ai-cookbook/rl-gridworld.webp"
@@ -178,6 +238,10 @@
  "ai-cookbook/sb-flocking": {
   "rev": "163063626a7a6b04d458b9a6e938d08306fc75b2",
   "src": "assets/projects/auto/ai-cookbook/sb-flocking.webp"
+ },
+ "ai-cookbook/so-village": {
+  "rev": "6cdc2fb73d6bde4a25c4f2edddbc61ca8405966c",
+  "src": "assets/projects/auto/ai-cookbook/so-village.webp"
  },
  "ai-cookbook/squad-assault": {
   "rev": "27122a12e4b97a092e4561483276ac4d2414e2c4",
@@ -255,6 +319,30 @@
   "rev": "b225f45be4c0fb626df890a2a59ae7a59d493c30",
   "src": "assets/projects/auto/dev-tools/10-level-brush.webp"
  },
+ "dev-tools/11-ecs": {
+  "rev": "503d2a0370018dabbee28b7fdf454ab749214086",
+  "src": "assets/projects/auto/dev-tools/11-ecs.webp"
+ },
+ "dev-tools/11-ecs-million": {
+  "rev": "6177d8bf7f41c3942a7be7c87f20901f971c87b1",
+  "src": "assets/projects/auto/dev-tools/11-ecs-million.webp"
+ },
+ "dev-tools/12-timeline": {
+  "rev": "31802d3daf271808eccb95b8dbaa0e3eb52bd5be",
+  "src": "assets/projects/auto/dev-tools/12-timeline.webp"
+ },
+ "dev-tools/12-timeline-night": {
+  "rev": "6c8319708cbea150d466aa5839a97068c782ba63",
+  "src": "assets/projects/auto/dev-tools/12-timeline-night.webp"
+ },
+ "dev-tools/13-game-console": {
+  "rev": "b3171161a78677993ef83564606a243365495464",
+  "src": "assets/projects/auto/dev-tools/13-game-console.webp"
+ },
+ "dev-tools/13-game-console-mistake": {
+  "rev": "1f29df11f84e31005786ca53261d815aae77490d",
+  "src": "assets/projects/auto/dev-tools/13-game-console-mistake.webp"
+ },
  "digital-logic-sim/01-gates-and-wires": {
   "rev": "dce2c02539888f9252af7a1d2cd9e144fb329e8d",
   "src": "assets/projects/auto/digital-logic-sim/01-gates-and-wires.webp"
@@ -286,10 +374,6 @@
  "digital-logic-sim/06-minimiser-glitch": {
   "rev": "64e52ee7dd2ebe4d5db769609572f0548139aae6",
   "src": "assets/projects/auto/digital-logic-sim/06-minimiser-glitch.webp"
- },
- "genesis-engine/demo": {
-  "rev": "a55f02eca624da92f5f4b02bff5be71ca2d502ce",
-  "src": "assets/projects/auto/genesis-engine/demo.webp"
  },
  "game-prototypes/01-first-game": {
   "rev": "cea28622c894242f2244ae53652d5a9a1e1d6d87",
@@ -419,6 +503,90 @@
   "rev": "e0162bbde6da7cc5d0c9b24325ee06b6d35b9eae",
   "src": "assets/projects/auto/game-prototypes/31-polar-watch.webp"
  },
+ "game-prototypes/32-keep-the-light": {
+  "rev": "84aa32ba3bf54ed1f0d39b591a32f87a6138ad1e",
+  "src": "assets/projects/auto/game-prototypes/32-keep-the-light.webp"
+ },
+ "game-prototypes/32-keep-the-light-late": {
+  "rev": "411e599c49a97915b1d9215fba2c00dc24799e8e",
+  "src": "assets/projects/auto/game-prototypes/32-keep-the-light-late.webp"
+ },
+ "game-prototypes/33-borrowed-time": {
+  "rev": "f718a29e30de018148f295e8aafc0fffbd46f61f",
+  "src": "assets/projects/auto/game-prototypes/33-borrowed-time.webp"
+ },
+ "game-prototypes/33-borrowed-time-cards": {
+  "rev": "548602fc9265be66c76b5e017444f5724a893508",
+  "src": "assets/projects/auto/game-prototypes/33-borrowed-time-cards.webp"
+ },
+ "game-prototypes/34-yes-speaker": {
+  "rev": "dc598ef387d887d6dde41d46e92f7444548f2b56",
+  "src": "assets/projects/auto/game-prototypes/34-yes-speaker.webp"
+ },
+ "game-prototypes/34-yes-speaker-end": {
+  "rev": "45003b8f51bea0b26952dfea23b0acd8ed2ed6f8",
+  "src": "assets/projects/auto/game-prototypes/34-yes-speaker-end.webp"
+ },
+ "game-prototypes/35-high-water": {
+  "rev": "c038822e5d6100ac77a5e76895381dfe9a81bc06",
+  "src": "assets/projects/auto/game-prototypes/35-high-water.webp"
+ },
+ "game-prototypes/35-high-water-attic": {
+  "rev": "cee3ec64b237d234c3f90e95ff8e781cf7dba170",
+  "src": "assets/projects/auto/game-prototypes/35-high-water-attic.webp"
+ },
+ "game-prototypes/36-late-checkout": {
+  "rev": "18c95523f1695f503433dffe672affe3e99bc9a4",
+  "src": "assets/projects/auto/game-prototypes/36-late-checkout.webp"
+ },
+ "game-prototypes/36-late-checkout-night": {
+  "rev": "65d789e5cfe0da5449b7d895fbcb8396f817e0a8",
+  "src": "assets/projects/auto/game-prototypes/36-late-checkout-night.webp"
+ },
+ "game-prototypes/37-five-firsts": {
+  "rev": "54c63cfd15e9b4329a1599f93283a5782717fbd9",
+  "src": "assets/projects/auto/game-prototypes/37-five-firsts.webp"
+ },
+ "game-prototypes/37-five-firsts-editor": {
+  "rev": "67b5bf57f1d7bde276bee889c0b2fa2ea8d522e6",
+  "src": "assets/projects/auto/game-prototypes/37-five-firsts-editor.webp"
+ },
+ "game-prototypes/38-light-cargo": {
+  "rev": "154a2f2aef78b8c5a5ed904d1184f223e7504dc0",
+  "src": "assets/projects/auto/game-prototypes/38-light-cargo.webp"
+ },
+ "game-prototypes/38-light-cargo-lab": {
+  "rev": "19e2e645bc6e6b728418fbce485ca5353485e7ea",
+  "src": "assets/projects/auto/game-prototypes/38-light-cargo-lab.webp"
+ },
+ "game-prototypes/39-home-made": {
+  "rev": "9bcc47d25cedf5fd8dc183e0f31f9bb18963cc82",
+  "src": "assets/projects/auto/game-prototypes/39-home-made.webp"
+ },
+ "game-prototypes/39-home-made-roof": {
+  "rev": "b8e1409f15adda00feea7aaeca9a2dd00d24c89e",
+  "src": "assets/projects/auto/game-prototypes/39-home-made-roof.webp"
+ },
+ "game-prototypes/39-home-made-steps": {
+  "rev": "f5c1fefecb3c081de3cf21b3cb018c016b9cef20",
+  "src": "assets/projects/auto/game-prototypes/39-home-made-steps.webp"
+ },
+ "game-prototypes/40-quarter-turn": {
+  "rev": "81b531cda7a1bc131d5f9e56f0363552c602f223",
+  "src": "assets/projects/auto/game-prototypes/40-quarter-turn.webp"
+ },
+ "game-prototypes/40-quarter-turn-ladder": {
+  "rev": "2af4fa28557f6b93c5535348631662d58f4408c3",
+  "src": "assets/projects/auto/game-prototypes/40-quarter-turn-ladder.webp"
+ },
+ "game-prototypes/41-rainy-sunday": {
+  "rev": "1da82d72cfc0e8612b55c436a17675b697f03c41",
+  "src": "assets/projects/auto/game-prototypes/41-rainy-sunday.webp"
+ },
+ "game-prototypes/41-rainy-sunday-tower": {
+  "rev": "10885ea506afafcafb31c20e967e9b1e766708c5",
+  "src": "assets/projects/auto/game-prototypes/41-rainy-sunday-tower.webp"
+ },
  "gameplay-systems/01-character-controller": {
   "rev": "61652383936415c924f8320c9db5b5e6f876aa84",
   "src": "assets/projects/auto/gameplay-systems/01-character-controller.webp"
@@ -467,6 +635,78 @@
   "rev": "1cda15f4b548ab482cfef85cee687307437be0a5",
   "src": "assets/projects/auto/gameplay-systems/06-rollback-desync.webp"
  },
+ "gameplay-systems/07-abilities": {
+  "rev": "a200a2c25257b9f289816283f7737c4b317e8984",
+  "src": "assets/projects/auto/gameplay-systems/07-abilities.webp"
+ },
+ "gameplay-systems/07-abilities-worth": {
+  "rev": "977b3ab7e01d3fe59a02323d4a2fdaaf0143a5db",
+  "src": "assets/projects/auto/gameplay-systems/07-abilities-worth.webp"
+ },
+ "gameplay-systems/08-motion-matching": {
+  "rev": "fb794a8f9f63e0f40d5d0f9354e483ca0eb8acf7",
+  "src": "assets/projects/auto/gameplay-systems/08-motion-matching.webp"
+ },
+ "gameplay-systems/08-motion-matching-turn": {
+  "rev": "d7a9aa49e68414864d4a12612413ad250bce3dc1",
+  "src": "assets/projects/auto/gameplay-systems/08-motion-matching-turn.webp"
+ },
+ "gameplay-systems/09-skills": {
+  "rev": "29aa79d1627f1db96c1c32bf8ef963cae1b7ed2b",
+  "src": "assets/projects/auto/gameplay-systems/09-skills.webp"
+ },
+ "gameplay-systems/09-skills-thief": {
+  "rev": "dada582df669fd3ee39b0821589552d2fc481806",
+  "src": "assets/projects/auto/gameplay-systems/09-skills-thief.webp"
+ },
+ "gameplay-systems/10-character-creator": {
+  "rev": "b5e7398be4de587788caf72474490351d904e7e5",
+  "src": "assets/projects/auto/gameplay-systems/10-character-creator.webp"
+ },
+ "gameplay-systems/10-character-creator-lineup": {
+  "rev": "3b951e8ac95f0691015b656bbef51f41bdcce635",
+  "src": "assets/projects/auto/gameplay-systems/10-character-creator-lineup.webp"
+ },
+ "gameplay-systems/11-inventory": {
+  "rev": "ec361853c524008f85697afaaed05f4d5ea0979b",
+  "src": "assets/projects/auto/gameplay-systems/11-inventory.webp"
+ },
+ "gameplay-systems/11-inventory-start": {
+  "rev": "82856b451d04f831833d21c67f74407be9ab9a68",
+  "src": "assets/projects/auto/gameplay-systems/11-inventory-start.webp"
+ },
+ "gameplay-systems/12-portals": {
+  "rev": "288c5712b8578dd49c1580cd7c348f0db2113939",
+  "src": "assets/projects/auto/gameplay-systems/12-portals.webp"
+ },
+ "gameplay-systems/12-portals-corridor": {
+  "rev": "522f63aa77e7a0ae513fcde55ef9ae9a73805823",
+  "src": "assets/projects/auto/gameplay-systems/12-portals-corridor.webp"
+ },
+ "gameplay-systems/12-portals-cube": {
+  "rev": "b4e7cd9f26555da76b2942ed89f3f0010326ba00",
+  "src": "assets/projects/auto/gameplay-systems/12-portals-cube.webp"
+ },
+ "gameplay-systems/12-portals-workshop": {
+  "rev": "6ddcefd96072513f0b7326c7c42a9686e3358c7d",
+  "src": "assets/projects/auto/gameplay-systems/12-portals-workshop.webp"
+ },
+ "genesis-engine/demo": {
+  "rev": "9f0b0821d306a925e31fbae9ebca69dc062df8c3",
+  "src": "assets/projects/auto/genesis-engine/demo.webp"
+ },
+ "genesis-engine/editor": {
+  "rev": "cbefb64abb75a74d4d51baea1bb590c5a983a731",
+  "src": "assets/projects/auto/genesis-engine/editor.webp"
+ },
+ "genesis-engine/physics": {
+  "rev": "7582667810269bb96fcbe011bfe434a100d30d8d",
+  "src": "assets/projects/auto/genesis-engine/physics.webp"
+ },
+ "genesis-engine/sky": {
+  "rev": "b03a984abefb8de43ec8660235df2215cac66262",
+  "src": "assets/projects/auto/genesis-engine/sky.webp"
+ },
  "physics-simulations/01-integrators": {
   "rev": "02997fbb2b1445b629157b0419d7402a6ec6adf8",
   "src": "assets/projects/auto/physics-simulations/01-integrators.webp"
@@ -514,6 +754,54 @@
  "physics-simulations/11-fracture-plate": {
   "rev": "cc632a88b67f46f2eb1aa30814adf9f51e3ba59a",
   "src": "assets/projects/auto/physics-simulations/11-fracture-plate.webp"
+ },
+ "physics-simulations/12-collision-arch": {
+  "rev": "d8116c76dd2661388746789dacb5100ab7617ca5",
+  "src": "assets/projects/auto/physics-simulations/12-collision-arch.webp"
+ },
+ "physics-simulations/12-collision-dominoes": {
+  "rev": "e34c6535468a18f7c7d665c32baeef941aedb4d5",
+  "src": "assets/projects/auto/physics-simulations/12-collision-dominoes.webp"
+ },
+ "physics-simulations/12-collision-gjk": {
+  "rev": "63b9c0ffd33583a4aa7208ca4fffa2786cb499c0",
+  "src": "assets/projects/auto/physics-simulations/12-collision-gjk.webp"
+ },
+ "physics-simulations/12-collision-pile": {
+  "rev": "590c1d11c4e4254ece887179cd612af2acebfdbf",
+  "src": "assets/projects/auto/physics-simulations/12-collision-pile.webp"
+ },
+ "physics-simulations/13-vehicle": {
+  "rev": "dbb4efa4a44928156ce3118a71505c6370f1825f",
+  "src": "assets/projects/auto/physics-simulations/13-vehicle.webp"
+ },
+ "physics-simulations/13-vehicle-brakes": {
+  "rev": "2868b2f3ad3b6119d0f08813cc2379fd9d556156",
+  "src": "assets/projects/auto/physics-simulations/13-vehicle-brakes.webp"
+ },
+ "physics-simulations/13-vehicle-bumps": {
+  "rev": "85dd89fe3cedc6d94519967ee6e829dbe81a6657",
+  "src": "assets/projects/auto/physics-simulations/13-vehicle-bumps.webp"
+ },
+ "physics-simulations/13-vehicle-circuit": {
+  "rev": "5fb2f1df3d850b903e7887dbc00bb8749e9f9e74",
+  "src": "assets/projects/auto/physics-simulations/13-vehicle-circuit.webp"
+ },
+ "physics-simulations/14-ragdoll": {
+  "rev": "97f18e25c55d46b64bf46a0b7c4a496c4841f62b",
+  "src": "assets/projects/auto/physics-simulations/14-ragdoll.webp"
+ },
+ "physics-simulations/14-ragdoll-stairs": {
+  "rev": "ce3b26c505952bc3424aa6e68b424d9ddf343e8f",
+  "src": "assets/projects/auto/physics-simulations/14-ragdoll-stairs.webp"
+ },
+ "physics-simulations/14-ragdoll-train": {
+  "rev": "88eefe2f2138bc38a9bbbfcb5c2a524bf4110d8d",
+  "src": "assets/projects/auto/physics-simulations/14-ragdoll-train.webp"
+ },
+ "physics-simulations/14-ragdoll-walk": {
+  "rev": "856346e9afb09ff2562f19f2d3ffa295bef57f4a",
+  "src": "assets/projects/auto/physics-simulations/14-ragdoll-walk.webp"
  },
  "physics-simulations/menu": {
   "rev": "d96f2a52bd9121223c69feb32b6d2bc3b30fab12",
@@ -582,6 +870,90 @@
  "procedural-generation/08-city-streets": {
   "rev": "e7946dbe7eb9600b4fac94507931a37e7717a08b",
   "src": "assets/projects/auto/procedural-generation/08-city-streets.webp"
+ },
+ "procedural-generation/09-dungeon-inside": {
+  "rev": "2820acca632625398ae3e4cc7afa5929a318aa35",
+  "src": "assets/projects/auto/procedural-generation/09-dungeon-inside.webp"
+ },
+ "procedural-generation/09-dungeon-mission": {
+  "rev": "0ddf4a27a97b224a839a757faba24f4ddcd94654",
+  "src": "assets/projects/auto/procedural-generation/09-dungeon-mission.webp"
+ },
+ "procedural-generation/09-dungeon-rooms": {
+  "rev": "853af1be0f4276767a4126135741b98697655ae4",
+  "src": "assets/projects/auto/procedural-generation/09-dungeon-rooms.webp"
+ },
+ "procedural-generation/10-trees-autumn": {
+  "rev": "13e9080fc6c877ebc237879ea2285fb587d5f211",
+  "src": "assets/projects/auto/procedural-generation/10-trees-autumn.webp"
+ },
+ "procedural-generation/10-trees-competition": {
+  "rev": "b33d6b0dd811fe29d362c4f17903a925012e8ef9",
+  "src": "assets/projects/auto/procedural-generation/10-trees-competition.webp"
+ },
+ "procedural-generation/10-trees-growing": {
+  "rev": "81d07af1a5f35fb86046b9fc1d7a42f3823903e3",
+  "src": "assets/projects/auto/procedural-generation/10-trees-growing.webp"
+ },
+ "procedural-generation/10-trees-summer": {
+  "rev": "4a50d1a642193afde5112169da9a06f317dd86ad",
+  "src": "assets/projects/auto/procedural-generation/10-trees-summer.webp"
+ },
+ "procedural-generation/10-trees-winter": {
+  "rev": "2c9ffa55dbcfd5a3931906e0c00be85b62adb3e3",
+  "src": "assets/projects/auto/procedural-generation/10-trees-winter.webp"
+ },
+ "procedural-generation/11-atlas": {
+  "rev": "110ecb8d061ce0f7ec7b017a3496befa5bcd6608",
+  "src": "assets/projects/auto/procedural-generation/11-atlas.webp"
+ },
+ "procedural-generation/11-atlas-close": {
+  "rev": "faa54807831133b4275ed9553f81e18432de415c",
+  "src": "assets/projects/auto/procedural-generation/11-atlas-close.webp"
+ },
+ "procedural-generation/12-interiors": {
+  "rev": "888004dff2998dc5b5fa3f9378ed1b138d7fd15f",
+  "src": "assets/projects/auto/procedural-generation/12-interiors.webp"
+ },
+ "procedural-generation/12-interiors-night": {
+  "rev": "1680a396d8a6b3f9462f49b8f61e317c3a3203bd",
+  "src": "assets/projects/auto/procedural-generation/12-interiors-night.webp"
+ },
+ "procedural-generation/12-interiors-plan": {
+  "rev": "40d10e03f7f497ef55c150541dce1f19bbcb24ba",
+  "src": "assets/projects/auto/procedural-generation/12-interiors-plan.webp"
+ },
+ "procedural-generation/12-interiors-search": {
+  "rev": "58b44bfbe591de1e5eb92c4391daa94cb661da75",
+  "src": "assets/projects/auto/procedural-generation/12-interiors-search.webp"
+ },
+ "procedural-generation/13-storybook": {
+  "rev": "2167789f73f700eae1954364af90a12c4d55b6c6",
+  "src": "assets/projects/auto/procedural-generation/13-storybook.webp"
+ },
+ "procedural-generation/13-storybook-edit": {
+  "rev": "b4bd39924445223fe2973b57b50606029a8b8c7e",
+  "src": "assets/projects/auto/procedural-generation/13-storybook-edit.webp"
+ },
+ "procedural-generation/13-storybook-night": {
+  "rev": "1a2268c90a27424939820d3c5b42e6670ba22b56",
+  "src": "assets/projects/auto/procedural-generation/13-storybook-night.webp"
+ },
+ "procedural-generation/14-patterns": {
+  "rev": "168b124b1ba461965f7e7c609ec1ad993a04d1ff",
+  "src": "assets/projects/auto/procedural-generation/14-patterns.webp"
+ },
+ "procedural-generation/14-patterns-map": {
+  "rev": "39ec96f4380daa4715295c9e8dcea0165bd2112b",
+  "src": "assets/projects/auto/procedural-generation/14-patterns-map.webp"
+ },
+ "procedural-generation/14-patterns-rings": {
+  "rev": "a1efe3409aa4b7a9f11ade5d66913b910d285bf4",
+  "src": "assets/projects/auto/procedural-generation/14-patterns-rings.webp"
+ },
+ "procedural-generation/14-patterns-slime": {
+  "rev": "8f5a61d2bf59c0f29af515ecb8cb09a3eea9baab",
+  "src": "assets/projects/auto/procedural-generation/14-patterns-slime.webp"
  },
  "u-shaders-vfx/01-introduction-to-image-effects": {
   "rev": "9a1287a933cd7bf8c598fa842f6a39e5febf159c",
