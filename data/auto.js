@@ -262,10 +262,6 @@ window.AUTO_FEED = {
                 "alt": "Gameplay: a blocky character runs across a wooden arena followed by a fox, collects two glowing orbs that burst into sparks, jumps over a crate, and is caught by a patrolling drone"
             },
             {
-                "src": "assets/projects/auto/genesis-engine/editor.webp",
-                "alt": "The editor over the arena: stats with the time spent in each system, render settings, the scene hierarchy, the inspector, and at the bottom the asset browser showing the materials as spheres and the values of the selected one"
-            },
-            {
                 "src": "assets/projects/auto/genesis-engine/sky.webp",
                 "alt": "The arena at midday and at sunset: in the second image the sun is low over the horizon, the sky is orange around it, the shadows are long and the wood of the floor shines"
             },
@@ -296,259 +292,259 @@ window.AUTO_FEED = {
         ],
         "u-shaders-vfx": [
             {
-                "src": "assets/projects/auto/u-shaders-vfx/01-introduction-to-image-effects.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/01-introduction-to-image-effects.jpg",
                 "alt": "Introduction to image effects"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/02-simple-masks.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/02-simple-masks.jpg",
                 "alt": "Simple masks"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/03-custom-masks-disc.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/03-custom-masks-disc.jpg",
                 "alt": "Custom masks: disc mask"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/04-custom-masks-ring.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/04-custom-masks-ring.jpg",
                 "alt": "Custom masks: ring mask"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/05-random-stripes-mask.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/05-random-stripes-mask.jpg",
                 "alt": "Random stripes mask"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/06-simple-displacement.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/06-simple-displacement.jpg",
                 "alt": "Simple displacement"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/07-custom-wavy-displacement.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/07-custom-wavy-displacement.jpg",
                 "alt": "Custom wavy displacement"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/08-waving-displacement.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/08-waving-displacement.jpg",
                 "alt": "Waving displacement"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/09-chromatic-aberration.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/09-chromatic-aberration.jpg",
                 "alt": "Chromatic aberration"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/10-night-time.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/10-night-time.jpg",
                 "alt": "Night-time shader"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/11-glitch-image-effect.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/11-glitch-image-effect.jpg",
                 "alt": "Glitch image effect"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/12-shockwave.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/12-shockwave.jpg",
                 "alt": "Shockwave effect"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/13-grabpass.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/13-grabpass.jpg",
                 "alt": "GrabPass"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/14-dissolve.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/14-dissolve.jpg",
                 "alt": "Dissolve shader"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/15-stencil-antichamber.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/15-stencil-antichamber.jpg",
                 "alt": "Stencil shader (Antichamber effect)"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/16-shaderbits-world-screen-space.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/16-shaderbits-world-screen-space.jpg",
                 "alt": "Shader bits: world space & screen space"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/17-shaderbits-distance-viewdir-normals.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/17-shaderbits-distance-viewdir-normals.jpg",
                 "alt": "Shader bits: camera distance, view direction & normals"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/18-firewatch-fog.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/18-firewatch-fog.jpg",
                 "alt": "Firewatch multi-coloured fog"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/19-abzu-portal-cards.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/19-abzu-portal-cards.jpg",
                 "alt": "ABZÛ portal cards"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/20-bluk-visuals.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/20-bluk-visuals.jpg",
                 "alt": "BLUK visuals (2D fog & parallax)"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/21-directional-coloring.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/21-directional-coloring.jpg",
                 "alt": "Directional colouring"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/22-snow.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/22-snow.jpg",
                 "alt": "Snow shader"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/23-shaderbits-depth-textures.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/23-shaderbits-depth-textures.jpg",
                 "alt": "Shader bits: camera depth textures"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/24-edge-detection.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/24-edge-detection.jpg",
                 "alt": "Edge detection image effect"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/25-gradient-mapper.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/25-gradient-mapper.jpg",
                 "alt": "Gradient mapper"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/26-directional-dissolve.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/26-directional-dissolve.jpg",
                 "alt": "Directional dissolve"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/27-spherical-mask-dissolve.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/27-spherical-mask-dissolve.jpg",
                 "alt": "Spherical mask dissolve"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/28-unlit-waterfall.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/28-unlit-waterfall.jpg",
                 "alt": "Unlit waterfall"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/29-vertical-fog.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/29-vertical-fog.jpg",
                 "alt": "Vertical fog (intersection)"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/30-teleportation-dissolve.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/30-teleportation-dissolve.jpg",
                 "alt": "Teleportation dissolve"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/31-radial-blur.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/31-radial-blur.jpg",
                 "alt": "Radial blur"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/32-spherical-mask-postprocess.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/32-spherical-mask-postprocess.jpg",
                 "alt": "Spherical mask post-processing effect"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/33-butterflies-and-fish.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/33-butterflies-and-fish.jpg",
                 "alt": "Butterflies & fish (vertex animation)"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/34-surface-shader-lighting.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/34-surface-shader-lighting.jpg",
                 "alt": "Surface shader: custom lighting override"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/35-lut-color-grading.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/35-lut-color-grading.jpg",
                 "alt": "LUT colour grading"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/36-sdf-icons.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/36-sdf-icons.jpg",
                 "alt": "SDF icons"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/37-parallax-part1.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/37-parallax-part1.jpg",
                 "alt": "Parallax effect (part 1)"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/38-parallax-part2-layered.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/38-parallax-part2-layered.jpg",
                 "alt": "Parallax effect (part 2): layered parallax"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/39-interior-mapping.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/39-interior-mapping.jpg",
                 "alt": "Interior mapping"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/40-vfx-master-shader-part1.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/40-vfx-master-shader-part1.jpg",
                 "alt": "VFX master shader (part 1): apprentice"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/41-vfx-master-shader-part2.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/41-vfx-master-shader-part2.jpg",
                 "alt": "VFX master shader (part 2)"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/42-vfx-master-shader-part3.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/42-vfx-master-shader-part3.jpg",
                 "alt": "VFX master shader (part 3): transparent"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/43-grabpass-distortion.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/43-grabpass-distortion.jpg",
                 "alt": "GrabPass distortion"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/44-subsurface-scattering.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/44-subsurface-scattering.jpg",
                 "alt": "Simple subsurface scattering"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/45-water-shader.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/45-water-shader.jpg",
                 "alt": "Water shader"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/46-geometry-shaders.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/46-geometry-shaders.jpg",
                 "alt": "Geometry shaders"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/47-grass-shader-part1.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/47-grass-shader-part1.jpg",
                 "alt": "Grass shader (part 1)"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/48-grass-shader-part2.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/48-grass-shader-part2.jpg",
                 "alt": "Grass shader (part 2)"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/49-cel-shading.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/49-cel-shading.jpg",
                 "alt": "Cel shading"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/50-cliff-terrain.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/50-cliff-terrain.jpg",
                 "alt": "Cliff terrain shader"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/51-stylized-water.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/51-stylized-water.jpg",
                 "alt": "Stylized water shader"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/52-sky-shader.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/52-sky-shader.jpg",
                 "alt": "Sky shader"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/53-volumetric-clouds.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/53-volumetric-clouds.jpg",
                 "alt": "Volumetric clouds"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/54-raymarching-sdf.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/54-raymarching-sdf.jpg",
                 "alt": "Ray marching (signed distance fields)"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/55-raymarching-fractal.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/55-raymarching-fractal.jpg",
                 "alt": "Ray marching a fractal (Mandelbulb)"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/56-ray-tracing.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/56-ray-tracing.jpg",
                 "alt": "Ray tracing (path tracer)"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/57-gpu-text-rendering.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/57-gpu-text-rendering.jpg",
                 "alt": "GPU text rendering (Bézier glyphs)"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/58-planet-atmosphere-ocean.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/58-planet-atmosphere-ocean.jpg",
                 "alt": "Planet atmosphere and ocean"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/59-billboard-shader.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/59-billboard-shader.jpg",
                 "alt": "Billboard shader"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/60-draw-procedural.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/60-draw-procedural.jpg",
                 "alt": "DrawProcedural (no mesh)"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/61-gpu-instancing-indirect.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/61-gpu-instancing-indirect.jpg",
                 "alt": "Indirect GPU instancing"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/62-ambient-occlusion.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/62-ambient-occlusion.jpg",
                 "alt": "Screen-space ambient occlusion"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/63-volumetric-light.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/63-volumetric-light.jpg",
                 "alt": "Volumetric light (sun shafts)"
             },
             {
-                "src": "assets/projects/auto/u-shaders-vfx/64-painterly-filter.webp",
+                "src": "assets/projects/auto/u-shaders-vfx/64-painterly-filter.jpg",
                 "alt": "Painterly filter (Kuwahara)"
             }
         ]

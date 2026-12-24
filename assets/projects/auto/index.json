@@ -1,1214 +1,1512 @@
 {
  "3d-renderer/01-geometric-figures": {
   "rev": "3300d5c8b28d15c754e64d7f162f7fdce2e8261e",
+  "full": true,
   "src": "assets/projects/auto/3d-renderer/01-geometric-figures.webp"
  },
  "3d-renderer/02-scene-render": {
   "rev": "82818bb0d2e8149298b7641a2f8bd91a4fb88e71",
+  "full": true,
   "src": "assets/projects/auto/3d-renderer/02-scene-render.webp"
  },
  "ai-cookbook/01-behaviour-trees": {
   "rev": "cf6934c4513de0475bee7fafc61e6e03910dd819",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/01-behaviour-trees.webp"
  },
  "ai-cookbook/02-decision-trees": {
   "rev": "78cb2d69a2bf2f72d6167e6035d5cd80d056ed5c",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/02-decision-trees.webp"
  },
  "ai-cookbook/03-state-machines": {
   "rev": "5c1ab69db8ad3becc9d362e597977b97d50d57b8",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/03-state-machines.webp"
  },
  "ai-cookbook/05-adversarial-search": {
   "rev": "72f7aeae1165ac26bcd6b4a6e6287e96a444bda7",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/05-adversarial-search.webp"
  },
  "ai-cookbook/06-genetic-algorithms": {
   "rev": "72f245e9c3ef0a4b39f32dc6818ff6f896e942bf",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/06-genetic-algorithms.webp"
  },
  "ai-cookbook/07-reinforcement-learning": {
   "rev": "dbca8c9b16956254339f57c6f682d0cc0b77a9ba",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/07-reinforcement-learning.webp"
  },
  "ai-cookbook/08-steering-behaviours": {
   "rev": "1f1243ee60ee6a6064e30b9710a3c604f063d216",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/08-steering-behaviours.webp"
  },
  "ai-cookbook/09-pathfinding": {
   "rev": "9e4175faeca92dee0cf6e87f25fd76ab264a796f",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/09-pathfinding.webp"
  },
  "ai-cookbook/10-utility-ai": {
   "rev": "c5bdd2804ddddc12e547ed4385e66f491c8db75f",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/10-utility-ai.webp"
  },
  "ai-cookbook/11-neuroevolution": {
   "rev": "6aac4f8992b3ee49eec680261678378f565fe670",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/11-neuroevolution.webp"
  },
  "ai-cookbook/12-chess": {
   "rev": "94af6789d31f80f2a6fd65b4cefb114a4be6c6b9",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/12-chess.webp"
  },
  "ai-cookbook/13-goap": {
   "rev": "5be74a343b31b2f71736226ec904b6cbc0185383",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/13-goap.webp"
  },
  "ai-cookbook/14-flow-fields": {
   "rev": "104cedd3b16689db240f8985c886005a6e2a4ca3",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/14-flow-fields.webp"
  },
  "ai-cookbook/15-stealth": {
   "rev": "cf347a577b3b01305bdba10ee33adcf5e3df6715",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/15-stealth.webp"
  },
  "ai-cookbook/16-influence-maps": {
   "rev": "f4cfd7f8515fce93a5d0891701fcc1562d4faaab",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/16-influence-maps.webp"
  },
  "ai-cookbook/17-htn": {
   "rev": "afff247ff97a03a3bccaa4989e67d06beee3176e",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/17-htn.webp"
  },
  "ai-cookbook/18-ai-director": {
   "rev": "eff77a53d6588579a89fc65e712131b4460f9117",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/18-ai-director.webp"
  },
  "ai-cookbook/19-navigation-mesh": {
   "rev": "4b8156a5676b4e3ec816181cc88e9fd92caf165c",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/19-navigation-mesh.webp"
  },
  "ai-cookbook/20-squad-tactics": {
   "rev": "d1c5664507af32a9f765560014e90d9b646f29ef",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/20-squad-tactics.webp"
  },
  "ai-cookbook/21-neural-networks": {
   "rev": "8346ff87ed6ce1b8f77012af3a76c665a92fdba6",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/21-neural-networks.webp"
  },
  "ai-cookbook/22-deep-reinforcement-learning": {
   "rev": "304fed05eef2e5ba3b32f87866c2701d1caef732",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/22-deep-reinforcement-learning.webp"
  },
  "ai-cookbook/23-monte-carlo-tree-search": {
   "rev": "9f11f539d8292018ab08290915992894cc5d0dde",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/23-monte-carlo-tree-search.webp"
  },
  "ai-cookbook/24-multi-agent-pathfinding": {
   "rev": "e1457424ef2d8bffb01faebbcf3f62530cce36fb",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/24-multi-agent-pathfinding.webp"
  },
  "ai-cookbook/25-dialogue-rules": {
   "rev": "e3b9e633d0a4cfeaabefa09d937faeadc710c34e",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/25-dialogue-rules.webp"
  },
  "ai-cookbook/26-adaptive-opponent": {
   "rev": "db33d9902ae34d1ca0ce16d06b52c3adb449d5f9",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/26-adaptive-opponent.webp"
  },
  "ai-cookbook/27-smart-objects": {
   "rev": "b6bd46048b944d4d941ac95c608f2dc0854a530c",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/27-smart-objects.webp"
  },
  "ai-cookbook/28-ant-colony": {
   "rev": "1eb798f5cee49a97052b9343487d920bdb9b16ee",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/28-ant-colony.webp"
  },
  "ai-cookbook/29-planet-routes": {
   "rev": "00bf1ba780e3e4eaa1095565d9da47d00060750d",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/29-planet-routes.webp"
  },
  "ai-cookbook/30-chess-problems": {
   "rev": "2409315d20897dc0dbb00c9cb2f6102f1dfdc1be",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/30-chess-problems.webp"
  },
  "ai-cookbook/aco-ants": {
   "rev": "7d4382aa31d27138c981542e67f8c2785ec3bb69",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/aco-ants.webp"
  },
  "ai-cookbook/ao-duel": {
   "rev": "76a712b18d49532388acb4b36e0c2ae4553bd4c5",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/ao-duel.webp"
  },
  "ai-cookbook/bt-zombieinfection": {
   "rev": "199ee7b7e09d820e479943512280709d372a2f57",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/bt-zombieinfection.webp"
  },
  "ai-cookbook/chess-engine": {
   "rev": "82b982eb4a0f789c19e8ac7a6c8db1e31925be7a",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/chess-engine.webp"
  },
  "ai-cookbook/cp-problems": {
   "rev": "c06a9c8c2c4d387b9ec7a1559cd68031f22876ff",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/cp-problems.webp"
  },
  "ai-cookbook/director-run": {
   "rev": "129754a2c53bc77ed4e2b896798a92760fd19161",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/director-run.webp"
  },
  "ai-cookbook/dr-travellers": {
   "rev": "4e678086fad8c8cb3044a473d9de8267a6e8c8fa",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/dr-travellers.webp"
  },
  "ai-cookbook/drl-rocketlanding": {
   "rev": "4ade064bd0a4e3d5720e6322f0dcccfc9ba025f2",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/drl-rocketlanding.webp"
  },
  "ai-cookbook/dt-hunting": {
   "rev": "26a50228979dd9f90018b30a2ffad34ab047e678",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/dt-hunting.webp"
  },
  "ai-cookbook/ff-crowds": {
   "rev": "10b5ba16999ebf231fb401fe28c98590c2d1ec6e",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/ff-crowds.webp"
  },
  "ai-cookbook/fsm-hunting": {
   "rev": "cb021fa1226bf7acd62dc95c357e07cd7125cbba",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/fsm-hunting.webp"
  },
  "ai-cookbook/ga-launchtarget": {
   "rev": "4cbb65bd8766743d6869c66c41801b5ac84dcff6",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/ga-launchtarget.webp"
  },
  "ai-cookbook/ga-optimizers3d": {
   "rev": "b0aa10378d0e01430d24bdc0b66211b4e585502d",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/ga-optimizers3d.webp"
  },
  "ai-cookbook/goap-camp": {
   "rev": "26e4809ce4ea14a3a641a4049f580d1f32c91531",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/goap-camp.webp"
  },
  "ai-cookbook/htn-kitchen": {
   "rev": "19be9b85af3db1b812c011813b6608be67c683fd",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/htn-kitchen.webp"
  },
  "ai-cookbook/im-skirmish": {
   "rev": "e8d47f22c7bdc24be269d1badadcdd671b027f37",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/im-skirmish.webp"
  },
  "ai-cookbook/mainmenu": {
   "rev": "1a81d2cd563b07a6b34cde87bd74ca5f98265fff",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/mainmenu.webp"
  },
  "ai-cookbook/mapf-warehouse": {
   "rev": "41b6a1d9650732a27dafdb43dc827a3e98b882e0",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/mapf-warehouse.webp"
  },
  "ai-cookbook/mcts-hex": {
   "rev": "f3f559931812b04b6ecba6bfd5a0aafa98ba443e",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/mcts-hex.webp"
  },
  "ai-cookbook/menu": {
   "rev": "e2e7e8dfca8f6a5a2d78dddf9de8fcc0c05ebcff",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/menu.webp"
  },
  "ai-cookbook/minimax-connectfour": {
   "rev": "246d1c93c476002c071f4cca93d47c32d8df6e5c",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/minimax-connectfour.webp"
  },
  "ai-cookbook/navmesh-agent": {
   "rev": "61b8f0e2cbe98981357a23069d75699369c2a816",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/navmesh-agent.webp"
  },
  "ai-cookbook/ne-selfdrivingcars": {
   "rev": "823c50629ae271135e5ed4fb6e3edd0a3e001447",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/ne-selfdrivingcars.webp"
  },
  "ai-cookbook/nn-backpropagation": {
   "rev": "fcca30ef162efad5672de3780a7bc1fafbce10b9",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/nn-backpropagation.webp"
  },
  "ai-cookbook/pf-grid2d": {
   "rev": "8a1376cf5838981e52885ecdc4d0e91390cd1b47",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/pf-grid2d.webp"
  },
  "ai-cookbook/pf-gridpathfinding": {
   "rev": "f7c5ef23260c18899c63199cdfcda1ccfe5891ec",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/pf-gridpathfinding.webp"
  },
  "ai-cookbook/pr-planet": {
   "rev": "c5e1dc9587134425fa5ecc8ca96a10b564c1256c",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/pr-planet.webp"
  },
  "ai-cookbook/rl-gridworld": {
   "rev": "158ae85ff5b7ee992ea0fd7dc9378334e630874f",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/rl-gridworld.webp"
  },
  "ai-cookbook/sb-flocking": {
   "rev": "163063626a7a6b04d458b9a6e938d08306fc75b2",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/sb-flocking.webp"
  },
  "ai-cookbook/so-village": {
   "rev": "6cdc2fb73d6bde4a25c4f2edddbc61ca8405966c",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/so-village.webp"
  },
  "ai-cookbook/squad-assault": {
   "rev": "27122a12e4b97a092e4561483276ac4d2414e2c4",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/squad-assault.webp"
  },
  "ai-cookbook/stealth-guards": {
   "rev": "42172ecf6046a10721ed938672bb885e7692c7ee",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/stealth-guards.webp"
  },
  "ai-cookbook/uai-ecosystem": {
   "rev": "a756bdf89ff222ae2ab0ee2ef728f5266e42f9bf",
+  "full": true,
   "src": "assets/projects/auto/ai-cookbook/uai-ecosystem.webp"
  },
  "csharp-networking/chat-demo": {
   "rev": "8e0ce1dcfd60a576330c3b3ece167e43ef8d72b0",
+  "full": true,
   "src": "assets/projects/auto/csharp-networking/chat-demo.webp"
  },
  "csharp-networking/threads-demo": {
   "rev": "b23ffa9f520c1eae1a08860e30121c3232a9b703",
+  "full": true,
   "src": "assets/projects/auto/csharp-networking/threads-demo.webp"
  },
  "dev-tools/01-visual-debug": {
   "rev": "6c4b26dbb3a10b22f6aaf3fb14b7a612b2d138de",
+  "full": true,
   "src": "assets/projects/auto/dev-tools/01-visual-debug.webp"
  },
  "dev-tools/01-visual-debug-replay": {
   "rev": "caebce1342ee3c1dffb3040ce33a55e53cb81b16",
+  "full": true,
   "src": "assets/projects/auto/dev-tools/01-visual-debug-replay.webp"
  },
  "dev-tools/02-vector-graphics": {
   "rev": "e83800573a3d7d6c66892f7387185c12b5698064",
+  "full": true,
   "src": "assets/projects/auto/dev-tools/02-vector-graphics.webp"
  },
  "dev-tools/02-vector-graphics-coverage-zoom": {
   "rev": "17fcfcf6f9aaea6e5724dcf536464af8b5d8bf92",
+  "full": true,
   "src": "assets/projects/auto/dev-tools/02-vector-graphics-coverage-zoom.webp"
  },
  "dev-tools/02-vector-graphics-sdf-zoom": {
   "rev": "0cb93bf9b837dd5d9ec78b347a18e69745f1e25e",
+  "full": true,
   "src": "assets/projects/auto/dev-tools/02-vector-graphics-sdf-zoom.webp"
  },
  "dev-tools/03-runtime-csharp": {
   "rev": "2b6645167826cd74b446f60e2cf3355ccee44825",
+  "full": true,
   "src": "assets/projects/auto/dev-tools/03-runtime-csharp.webp"
  },
  "dev-tools/04-audio-visualiser": {
   "rev": "e162dd966effde6cef95630a80abf3e05c25ad27",
+  "full": true,
   "src": "assets/projects/auto/dev-tools/04-audio-visualiser.webp"
  },
  "dev-tools/05-capture-tools": {
   "rev": "ddd3558d501cd45fd433531ee75c90ac91f4ee22",
+  "full": true,
   "src": "assets/projects/auto/dev-tools/05-capture-tools.webp"
  },
  "dev-tools/05-turntable": {
   "rev": "d3990d5c8811d137cece45bf0de083cd9c71a1a9",
+  "full": true,
   "src": "assets/projects/auto/dev-tools/05-turntable.webp"
  },
  "dev-tools/06-calendar-widget": {
   "rev": "8dfc4d60082df649b7bc9660ade7d79d44fea980",
+  "full": true,
   "src": "assets/projects/auto/dev-tools/06-calendar-widget.webp"
  },
  "dev-tools/07-frame-profiler": {
   "rev": "0c23843dc7de610f7e6e94a24f24a2564c926a34",
+  "full": true,
   "src": "assets/projects/auto/dev-tools/07-frame-profiler.webp"
  },
  "dev-tools/08-asset-validator": {
   "rev": "c48b9a941c00f3ff5461d5c24594b0e49d2fbf60",
+  "full": true,
   "src": "assets/projects/auto/dev-tools/08-asset-validator.webp"
  },
  "dev-tools/09-graph-editor": {
   "rev": "553e738795ccb421901fc48f0a2cd9697ce9b342",
+  "full": true,
   "src": "assets/projects/auto/dev-tools/09-graph-editor.webp"
  },
  "dev-tools/10-level-brush": {
   "rev": "b225f45be4c0fb626df890a2a59ae7a59d493c30",
+  "full": true,
   "src": "assets/projects/auto/dev-tools/10-level-brush.webp"
  },
  "dev-tools/11-ecs": {
   "rev": "503d2a0370018dabbee28b7fdf454ab749214086",
+  "full": true,
   "src": "assets/projects/auto/dev-tools/11-ecs.webp"
  },
  "dev-tools/11-ecs-million": {
   "rev": "6177d8bf7f41c3942a7be7c87f20901f971c87b1",
+  "full": true,
   "src": "assets/projects/auto/dev-tools/11-ecs-million.webp"
  },
  "dev-tools/12-timeline": {
   "rev": "31802d3daf271808eccb95b8dbaa0e3eb52bd5be",
+  "full": true,
   "src": "assets/projects/auto/dev-tools/12-timeline.webp"
  },
  "dev-tools/12-timeline-night": {
   "rev": "6c8319708cbea150d466aa5839a97068c782ba63",
+  "full": true,
   "src": "assets/projects/auto/dev-tools/12-timeline-night.webp"
  },
  "dev-tools/13-game-console": {
   "rev": "b3171161a78677993ef83564606a243365495464",
+  "full": true,
   "src": "assets/projects/auto/dev-tools/13-game-console.webp"
  },
  "dev-tools/13-game-console-mistake": {
   "rev": "1f29df11f84e31005786ca53261d815aae77490d",
+  "full": true,
   "src": "assets/projects/auto/dev-tools/13-game-console-mistake.webp"
  },
  "digital-logic-sim/01-gates-and-wires": {
   "rev": "dce2c02539888f9252af7a1d2cd9e144fb329e8d",
+  "full": true,
   "src": "assets/projects/auto/digital-logic-sim/01-gates-and-wires.webp"
  },
  "digital-logic-sim/02-custom-chips": {
   "rev": "782d8aa496a6bdc80fe59fab9749af6a9dfbfbd0",
+  "full": true,
   "src": "assets/projects/auto/digital-logic-sim/02-custom-chips.webp"
  },
  "digital-logic-sim/02-custom-chips-add4": {
   "rev": "4bc25a459fcf1b1990a958a31529f3556edd5047",
+  "full": true,
   "src": "assets/projects/auto/digital-logic-sim/02-custom-chips-add4.webp"
  },
  "digital-logic-sim/03-arithmetic": {
   "rev": "b75fbbdef5af48c1d55bbf9d5b6188853ab00bb9",
+  "full": true,
   "src": "assets/projects/auto/digital-logic-sim/03-arithmetic.webp"
  },
  "digital-logic-sim/04-memory": {
   "rev": "677ebad7b488e6438e138575c4e229e061213288",
+  "full": true,
   "src": "assets/projects/auto/digital-logic-sim/04-memory.webp"
  },
  "digital-logic-sim/05-tiny-cpu": {
   "rev": "fe1e4cfa30f08b98f7c3c191f5047a8f6c425de3",
+  "full": true,
   "src": "assets/projects/auto/digital-logic-sim/05-tiny-cpu.webp"
  },
  "digital-logic-sim/06-minimiser-digit": {
   "rev": "a0e33db1ede3cd4c1bc782c01ec044f0bac28d8c",
+  "full": true,
   "src": "assets/projects/auto/digital-logic-sim/06-minimiser-digit.webp"
  },
  "digital-logic-sim/06-minimiser-glitch": {
   "rev": "64e52ee7dd2ebe4d5db769609572f0548139aae6",
+  "full": true,
   "src": "assets/projects/auto/digital-logic-sim/06-minimiser-glitch.webp"
  },
  "game-prototypes/01-first-game": {
   "rev": "cea28622c894242f2244ae53652d5a9a1e1d6d87",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/01-first-game.webp"
  },
  "game-prototypes/01-first-game-title": {
   "rev": "b05f3f8b8e9c79c42826c3815f4efe91747eacde",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/01-first-game-title.webp"
  },
  "game-prototypes/02-tiny-planet": {
   "rev": "0db07a568503770f2eb57b68a7a162d2f384dd0b",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/02-tiny-planet.webp"
  },
  "game-prototypes/03-chore-rush": {
   "rev": "281772c099216634a738b1aee870690c4ebe0d7a",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/03-chore-rush.webp"
  },
  "game-prototypes/04-blade-platformer": {
   "rev": "e34cc3243c08a4279092ac3d36f7836602be9ab0",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/04-blade-platformer.webp"
  },
  "game-prototypes/05-deep-dive": {
   "rev": "0476a3788a8e6459468f1c813469a53600afa03e",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/05-deep-dive.webp"
  },
  "game-prototypes/06-paperplanes": {
   "rev": "e35d2e5898c6aebb6496598ba11b634e6cd48c86",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/06-paperplanes.webp"
  },
  "game-prototypes/07-racing": {
   "rev": "f8e8d6a308fb3aa575ffc176863e5b2ac7ab6013",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/07-racing.webp"
  },
  "game-prototypes/08-skirmish": {
   "rev": "77a5a88d35bef94cbe5232ccbb4dd198c459045f",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/08-skirmish.webp"
  },
  "game-prototypes/09-updraft": {
   "rev": "1a7b31c0721ac000a3c8c990257ac6a66b802f04",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/09-updraft.webp"
  },
  "game-prototypes/10-hive-siege": {
   "rev": "9a2d975c705eeaab7b8f6b84e335d4773f4e53b2",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/10-hive-siege.webp"
  },
  "game-prototypes/11-blockfall": {
   "rev": "1f03313a57b21f3e625f2d5d2ba30bd16430961d",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/11-blockfall.webp"
  },
  "game-prototypes/12-shatterwall": {
   "rev": "ccc9dc9962f5c38b7ad541def2f8b7c72ea52721",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/12-shatterwall.webp"
  },
  "game-prototypes/13-dune-dash": {
   "rev": "2817e3c33741456bd0158247572a38ca63d65e78",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/13-dune-dash.webp"
  },
  "game-prototypes/14-board-games": {
   "rev": "fbe110be3205fe1d58c971543a979220716368f3",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/14-board-games.webp"
  },
  "game-prototypes/15-solitaire": {
   "rev": "fd8f52b5023fe3e94a562e0af1753e6c5543f3cc",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/15-solitaire.webp"
  },
  "game-prototypes/16-tile-match": {
   "rev": "24631c709f20967b52e15456bc7113973bf30cf1",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/16-tile-match.webp"
  },
  "game-prototypes/17-slide-puzzle": {
   "rev": "d28b8dfddd4ae15c94177e0eb8342fe1f77db551",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/17-slide-puzzle.webp"
  },
  "game-prototypes/18-story-engine": {
   "rev": "23f1d5412b9dc716c27307df0fc2394c19c4676c",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/18-story-engine.webp"
  },
  "game-prototypes/19-auto-battler": {
   "rev": "6e6e686396e93c4fb8d3efe769312d6e24f2b575",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/19-auto-battler.webp"
  },
  "game-prototypes/20-grid-tactics": {
   "rev": "2f5c01fbee63aa22522f9c61c47464a14eb6e621",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/20-grid-tactics.webp"
  },
  "game-prototypes/21-brawler": {
   "rev": "fa8d56f22c89ff2320b14e5dcbc92652c7a696fe",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/21-brawler.webp"
  },
  "game-prototypes/22-beat-runner": {
   "rev": "359523f967aeac56e041c85750293f407e72ece0",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/22-beat-runner.webp"
  },
  "game-prototypes/23-galley-rush": {
   "rev": "060b3c252f0e1e51c01d3799e6a024b32ad4153b",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/23-galley-rush.webp"
  },
  "game-prototypes/24-kart-racer": {
   "rev": "5343517014226f260f49b8ff65a073f248f69a5b",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/24-kart-racer.webp"
  },
  "game-prototypes/25-hoops": {
   "rev": "413df50da4332167d3f5ec1fd32b9fdc1ed65bb8",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/25-hoops.webp"
  },
  "game-prototypes/26-five-a-side": {
   "rev": "121d9b7088120b3bb113b884915ef9ddb2f1b106",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/26-five-a-side.webp"
  },
  "game-prototypes/27-voxel-sandbox": {
   "rev": "5c923d0ce51b97d395c1caf63d66cf90dd18741a",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/27-voxel-sandbox.webp"
  },
  "game-prototypes/28-ruins-quest": {
   "rev": "edd875a16fc11dc76e950500f928fa3996d85aef",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/28-ruins-quest.webp"
  },
  "game-prototypes/29-night-shift": {
   "rev": "47cd9b21555946dab1b443f4a61ca9b44ceb0e2e",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/29-night-shift.webp"
  },
  "game-prototypes/30-arena-breach": {
   "rev": "4dddf2f56bceaa91a5995c364c30a31f881c5cd2",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/30-arena-breach.webp"
  },
  "game-prototypes/31-polar-watch": {
   "rev": "e0162bbde6da7cc5d0c9b24325ee06b6d35b9eae",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/31-polar-watch.webp"
  },
  "game-prototypes/32-keep-the-light": {
   "rev": "84aa32ba3bf54ed1f0d39b591a32f87a6138ad1e",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/32-keep-the-light.webp"
  },
  "game-prototypes/32-keep-the-light-late": {
   "rev": "411e599c49a97915b1d9215fba2c00dc24799e8e",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/32-keep-the-light-late.webp"
  },
  "game-prototypes/33-borrowed-time": {
   "rev": "f718a29e30de018148f295e8aafc0fffbd46f61f",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/33-borrowed-time.webp"
  },
  "game-prototypes/33-borrowed-time-cards": {
   "rev": "548602fc9265be66c76b5e017444f5724a893508",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/33-borrowed-time-cards.webp"
  },
  "game-prototypes/34-yes-speaker": {
   "rev": "dc598ef387d887d6dde41d46e92f7444548f2b56",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/34-yes-speaker.webp"
  },
  "game-prototypes/34-yes-speaker-end": {
   "rev": "45003b8f51bea0b26952dfea23b0acd8ed2ed6f8",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/34-yes-speaker-end.webp"
  },
  "game-prototypes/35-high-water": {
   "rev": "c038822e5d6100ac77a5e76895381dfe9a81bc06",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/35-high-water.webp"
  },
  "game-prototypes/35-high-water-attic": {
   "rev": "cee3ec64b237d234c3f90e95ff8e781cf7dba170",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/35-high-water-attic.webp"
  },
  "game-prototypes/36-late-checkout": {
   "rev": "18c95523f1695f503433dffe672affe3e99bc9a4",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/36-late-checkout.webp"
  },
  "game-prototypes/36-late-checkout-night": {
   "rev": "65d789e5cfe0da5449b7d895fbcb8396f817e0a8",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/36-late-checkout-night.webp"
  },
  "game-prototypes/37-five-firsts": {
   "rev": "54c63cfd15e9b4329a1599f93283a5782717fbd9",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/37-five-firsts.webp"
  },
  "game-prototypes/37-five-firsts-editor": {
   "rev": "67b5bf57f1d7bde276bee889c0b2fa2ea8d522e6",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/37-five-firsts-editor.webp"
  },
  "game-prototypes/38-light-cargo": {
   "rev": "154a2f2aef78b8c5a5ed904d1184f223e7504dc0",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/38-light-cargo.webp"
  },
  "game-prototypes/38-light-cargo-lab": {
   "rev": "19e2e645bc6e6b728418fbce485ca5353485e7ea",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/38-light-cargo-lab.webp"
  },
  "game-prototypes/39-home-made": {
   "rev": "9bcc47d25cedf5fd8dc183e0f31f9bb18963cc82",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/39-home-made.webp"
  },
  "game-prototypes/39-home-made-roof": {
   "rev": "b8e1409f15adda00feea7aaeca9a2dd00d24c89e",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/39-home-made-roof.webp"
  },
  "game-prototypes/39-home-made-steps": {
   "rev": "f5c1fefecb3c081de3cf21b3cb018c016b9cef20",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/39-home-made-steps.webp"
  },
  "game-prototypes/40-quarter-turn": {
   "rev": "81b531cda7a1bc131d5f9e56f0363552c602f223",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/40-quarter-turn.webp"
  },
  "game-prototypes/40-quarter-turn-ladder": {
   "rev": "2af4fa28557f6b93c5535348631662d58f4408c3",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/40-quarter-turn-ladder.webp"
  },
  "game-prototypes/41-rainy-sunday": {
   "rev": "1da82d72cfc0e8612b55c436a17675b697f03c41",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/41-rainy-sunday.webp"
  },
  "game-prototypes/41-rainy-sunday-tower": {
   "rev": "10885ea506afafcafb31c20e967e9b1e766708c5",
+  "full": true,
   "src": "assets/projects/auto/game-prototypes/41-rainy-sunday-tower.webp"
  },
  "gameplay-systems/01-character-controller": {
   "rev": "61652383936415c924f8320c9db5b5e6f876aa84",
+  "full": true,
   "src": "assets/projects/auto/gameplay-systems/01-character-controller.webp"
  },
  "gameplay-systems/01-character-controller-lift": {
   "rev": "5d176e41725b738bb32224021725f0cde8e361fe",
+  "full": true,
   "src": "assets/projects/auto/gameplay-systems/01-character-controller-lift.webp"
  },
  "gameplay-systems/02-bezier-frenet": {
   "rev": "a805763b9b67b832181f5a5c4999e02f7b36d82b",
+  "full": true,
   "src": "assets/projects/auto/gameplay-systems/02-bezier-frenet.webp"
  },
  "gameplay-systems/02-bezier-paths": {
   "rev": "9d364db4061745b4be906b4d6b588baf1fcbf7b5",
+  "full": true,
   "src": "assets/projects/auto/gameplay-systems/02-bezier-paths.webp"
  },
  "gameplay-systems/03-rover": {
   "rev": "db4281dab86ee0bfde4a00e689f5355c303c93a0",
+  "full": true,
   "src": "assets/projects/auto/gameplay-systems/03-rover.webp"
  },
  "gameplay-systems/03-rover-drop": {
   "rev": "a2f91d012ba433bc4361ea40d24edb03e9c51ae1",
+  "full": true,
   "src": "assets/projects/auto/gameplay-systems/03-rover-drop.webp"
  },
  "gameplay-systems/04-inverse-kinematics": {
   "rev": "4cd68c2fb5640f42743d57dcfdcd30444e02cdce",
+  "full": true,
   "src": "assets/projects/auto/gameplay-systems/04-inverse-kinematics.webp"
  },
  "gameplay-systems/04-inverse-kinematics-limits": {
   "rev": "8f34df6c040040cd0405e2f546383de34f5dc440",
+  "full": true,
   "src": "assets/projects/auto/gameplay-systems/04-inverse-kinematics-limits.webp"
  },
  "gameplay-systems/05-programming-game": {
   "rev": "d2771e00a995ae1f6aabfe53a4d90d52c4f8a474",
+  "full": true,
   "src": "assets/projects/auto/gameplay-systems/05-programming-game.webp"
  },
  "gameplay-systems/05-programming-game-gems": {
   "rev": "bf1e72d7fa281d9601a232a22149dd2150b177b6",
+  "full": true,
   "src": "assets/projects/auto/gameplay-systems/05-programming-game-gems.webp"
  },
  "gameplay-systems/06-rollback": {
   "rev": "1edf41c8f0818d1e453155c9843f87d5bc0120f3",
+  "full": true,
   "src": "assets/projects/auto/gameplay-systems/06-rollback.webp"
  },
  "gameplay-systems/06-rollback-desync": {
   "rev": "1cda15f4b548ab482cfef85cee687307437be0a5",
+  "full": true,
   "src": "assets/projects/auto/gameplay-systems/06-rollback-desync.webp"
  },
  "gameplay-systems/07-abilities": {
   "rev": "a200a2c25257b9f289816283f7737c4b317e8984",
+  "full": true,
   "src": "assets/projects/auto/gameplay-systems/07-abilities.webp"
  },
  "gameplay-systems/07-abilities-worth": {
   "rev": "977b3ab7e01d3fe59a02323d4a2fdaaf0143a5db",
+  "full": true,
   "src": "assets/projects/auto/gameplay-systems/07-abilities-worth.webp"
  },
  "gameplay-systems/08-motion-matching": {
   "rev": "fb794a8f9f63e0f40d5d0f9354e483ca0eb8acf7",
+  "full": true,
   "src": "assets/projects/auto/gameplay-systems/08-motion-matching.webp"
  },
  "gameplay-systems/08-motion-matching-turn": {
   "rev": "d7a9aa49e68414864d4a12612413ad250bce3dc1",
+  "full": true,
   "src": "assets/projects/auto/gameplay-systems/08-motion-matching-turn.webp"
  },
  "gameplay-systems/09-skills": {
   "rev": "29aa79d1627f1db96c1c32bf8ef963cae1b7ed2b",
+  "full": true,
   "src": "assets/projects/auto/gameplay-systems/09-skills.webp"
  },
  "gameplay-systems/09-skills-thief": {
   "rev": "dada582df669fd3ee39b0821589552d2fc481806",
+  "full": true,
   "src": "assets/projects/auto/gameplay-systems/09-skills-thief.webp"
  },
  "gameplay-systems/10-character-creator": {
   "rev": "b5e7398be4de587788caf72474490351d904e7e5",
+  "full": true,
   "src": "assets/projects/auto/gameplay-systems/10-character-creator.webp"
  },
  "gameplay-systems/10-character-creator-lineup": {
   "rev": "3b951e8ac95f0691015b656bbef51f41bdcce635",
+  "full": true,
   "src": "assets/projects/auto/gameplay-systems/10-character-creator-lineup.webp"
  },
  "gameplay-systems/11-inventory": {
   "rev": "ec361853c524008f85697afaaed05f4d5ea0979b",
+  "full": true,
   "src": "assets/projects/auto/gameplay-systems/11-inventory.webp"
  },
  "gameplay-systems/11-inventory-start": {
   "rev": "82856b451d04f831833d21c67f74407be9ab9a68",
+  "full": true,
   "src": "assets/projects/auto/gameplay-systems/11-inventory-start.webp"
  },
  "gameplay-systems/12-portals": {
   "rev": "288c5712b8578dd49c1580cd7c348f0db2113939",
+  "full": true,
   "src": "assets/projects/auto/gameplay-systems/12-portals.webp"
  },
  "gameplay-systems/12-portals-corridor": {
   "rev": "522f63aa77e7a0ae513fcde55ef9ae9a73805823",
+  "full": true,
   "src": "assets/projects/auto/gameplay-systems/12-portals-corridor.webp"
  },
  "gameplay-systems/12-portals-cube": {
   "rev": "b4e7cd9f26555da76b2942ed89f3f0010326ba00",
+  "full": true,
   "src": "assets/projects/auto/gameplay-systems/12-portals-cube.webp"
  },
  "gameplay-systems/12-portals-workshop": {
   "rev": "6ddcefd96072513f0b7326c7c42a9686e3358c7d",
+  "full": true,
   "src": "assets/projects/auto/gameplay-systems/12-portals-workshop.webp"
  },
  "genesis-engine/demo": {
   "rev": "9f0b0821d306a925e31fbae9ebca69dc062df8c3",
+  "full": true,
   "src": "assets/projects/auto/genesis-engine/demo.webp"
- },
- "genesis-engine/editor": {
-  "rev": "cbefb64abb75a74d4d51baea1bb590c5a983a731",
-  "src": "assets/projects/auto/genesis-engine/editor.webp"
  },
  "genesis-engine/physics": {
   "rev": "7582667810269bb96fcbe011bfe434a100d30d8d",
+  "full": true,
   "src": "assets/projects/auto/genesis-engine/physics.webp"
  },
  "genesis-engine/sky": {
   "rev": "b03a984abefb8de43ec8660235df2215cac66262",
+  "full": true,
   "src": "assets/projects/auto/genesis-engine/sky.webp"
  },
  "physics-simulations/01-integrators": {
   "rev": "02997fbb2b1445b629157b0419d7402a6ec6adf8",
+  "full": true,
   "src": "assets/projects/auto/physics-simulations/01-integrators.webp"
  },
  "physics-simulations/02-nbody": {
   "rev": "619583504d1f4cc8f077846725511605c3a8599a",
+  "full": true,
   "src": "assets/projects/auto/physics-simulations/02-nbody.webp"
  },
  "physics-simulations/03-rigidbodies": {
   "rev": "95006a4fc103c518c9a6be68c098d5c1bccb372c",
+  "full": true,
   "src": "assets/projects/auto/physics-simulations/03-rigidbodies.webp"
  },
  "physics-simulations/04-cloth": {
   "rev": "15d9a8b9d98dbf3f58dd8ccc942fd18c62fedd2e",
+  "full": true,
   "src": "assets/projects/auto/physics-simulations/04-cloth.webp"
  },
  "physics-simulations/05-softbodies": {
   "rev": "9ae8483857b6bc60804c51b05693b9527c6af1b9",
+  "full": true,
   "src": "assets/projects/auto/physics-simulations/05-softbodies.webp"
  },
  "physics-simulations/06-fluid2d": {
   "rev": "be5562d66e2a3557d8171f0c8d560eae485555fa",
+  "full": true,
   "src": "assets/projects/auto/physics-simulations/06-fluid2d.webp"
  },
  "physics-simulations/07-fluid3d": {
   "rev": "d7d3e2d54e6ad0d412cfd5b914ce78b8875f06c8",
+  "full": true,
   "src": "assets/projects/auto/physics-simulations/07-fluid3d.webp"
  },
  "physics-simulations/08-smoke": {
   "rev": "586affc8c0625aa3bb9a823df5e0d5a68974e48c",
+  "full": true,
   "src": "assets/projects/auto/physics-simulations/08-smoke.webp"
  },
  "physics-simulations/09-fluidplanet": {
   "rev": "4c10ab9ce95dbfd0a1f15e3a164f96ee3ee98d4f",
+  "full": true,
   "src": "assets/projects/auto/physics-simulations/09-fluidplanet.webp"
  },
  "physics-simulations/10-stickymembrane": {
   "rev": "497914db9831d443a11893eae466fa066fa05e39",
+  "full": true,
   "src": "assets/projects/auto/physics-simulations/10-stickymembrane.webp"
  },
  "physics-simulations/11-fracture-bridge": {
   "rev": "1b9426d43a1c75a94f9a4da21bd2a50aae3f282e",
+  "full": true,
   "src": "assets/projects/auto/physics-simulations/11-fracture-bridge.webp"
  },
  "physics-simulations/11-fracture-plate": {
   "rev": "cc632a88b67f46f2eb1aa30814adf9f51e3ba59a",
+  "full": true,
   "src": "assets/projects/auto/physics-simulations/11-fracture-plate.webp"
  },
  "physics-simulations/12-collision-arch": {
   "rev": "d8116c76dd2661388746789dacb5100ab7617ca5",
+  "full": true,
   "src": "assets/projects/auto/physics-simulations/12-collision-arch.webp"
  },
  "physics-simulations/12-collision-dominoes": {
   "rev": "e34c6535468a18f7c7d665c32baeef941aedb4d5",
+  "full": true,
   "src": "assets/projects/auto/physics-simulations/12-collision-dominoes.webp"
  },
  "physics-simulations/12-collision-gjk": {
   "rev": "63b9c0ffd33583a4aa7208ca4fffa2786cb499c0",
+  "full": true,
   "src": "assets/projects/auto/physics-simulations/12-collision-gjk.webp"
  },
  "physics-simulations/12-collision-pile": {
   "rev": "590c1d11c4e4254ece887179cd612af2acebfdbf",
+  "full": true,
   "src": "assets/projects/auto/physics-simulations/12-collision-pile.webp"
  },
  "physics-simulations/13-vehicle": {
   "rev": "dbb4efa4a44928156ce3118a71505c6370f1825f",
+  "full": true,
   "src": "assets/projects/auto/physics-simulations/13-vehicle.webp"
  },
  "physics-simulations/13-vehicle-brakes": {
   "rev": "2868b2f3ad3b6119d0f08813cc2379fd9d556156",
+  "full": true,
   "src": "assets/projects/auto/physics-simulations/13-vehicle-brakes.webp"
  },
  "physics-simulations/13-vehicle-bumps": {
   "rev": "85dd89fe3cedc6d94519967ee6e829dbe81a6657",
+  "full": true,
   "src": "assets/projects/auto/physics-simulations/13-vehicle-bumps.webp"
  },
  "physics-simulations/13-vehicle-circuit": {
   "rev": "5fb2f1df3d850b903e7887dbc00bb8749e9f9e74",
+  "full": true,
   "src": "assets/projects/auto/physics-simulations/13-vehicle-circuit.webp"
  },
  "physics-simulations/14-ragdoll": {
   "rev": "97f18e25c55d46b64bf46a0b7c4a496c4841f62b",
+  "full": true,
   "src": "assets/projects/auto/physics-simulations/14-ragdoll.webp"
  },
  "physics-simulations/14-ragdoll-stairs": {
   "rev": "ce3b26c505952bc3424aa6e68b424d9ddf343e8f",
+  "full": true,
   "src": "assets/projects/auto/physics-simulations/14-ragdoll-stairs.webp"
  },
  "physics-simulations/14-ragdoll-train": {
   "rev": "88eefe2f2138bc38a9bbbfcb5c2a524bf4110d8d",
+  "full": true,
   "src": "assets/projects/auto/physics-simulations/14-ragdoll-train.webp"
  },
  "physics-simulations/14-ragdoll-walk": {
   "rev": "856346e9afb09ff2562f19f2d3ffa295bef57f4a",
+  "full": true,
   "src": "assets/projects/auto/physics-simulations/14-ragdoll-walk.webp"
  },
  "physics-simulations/menu": {
   "rev": "d96f2a52bd9121223c69feb32b6d2bc3b30fab12",
+  "full": true,
   "src": "assets/projects/auto/physics-simulations/menu.webp"
  },
  "procedural-generation/01-heightmaps": {
   "rev": "69467bb96dddc899c8e58ff5ed636fa014dcf42d",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/01-heightmaps.webp"
  },
  "procedural-generation/02-erosion": {
   "rev": "e6036b634f6ba96e992bc479387dfd487213e6dd",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/02-erosion.webp"
  },
  "procedural-generation/03-isosurfaces-2d": {
   "rev": "3577cbcdd6f4b3a9d1d97a9e85683d2c5e85b29e",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/03-isosurfaces-2d.webp"
  },
  "procedural-generation/03-isosurfaces-3d": {
   "rev": "614230f0682cfb37ec583f4f55b128422cf14930",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/03-isosurfaces-3d.webp"
  },
  "procedural-generation/04-terraforming": {
   "rev": "4d5572d7b1b35b5a2576091ae6208f6da4f08c31",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/04-terraforming.webp"
  },
  "procedural-generation/05-planets-earth": {
   "rev": "6415144bb77cedf74e2c51a7089eb8657719309a",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/05-planets-earth.webp"
  },
  "procedural-generation/05-planets-moon": {
   "rev": "3ce3b4a0b60dc91f2191e65308299a99effdae2f",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/05-planets-moon.webp"
  },
  "procedural-generation/06-earth-globe": {
   "rev": "a923319a59946b52a644cebd23971e4238ab2c94",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/06-earth-globe.webp"
  },
  "procedural-generation/06-earth-mercator": {
   "rev": "f649cc750161a64b1122560fb741979004cb3fcf",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/06-earth-mercator.webp"
  },
  "procedural-generation/06-earth-mollweide": {
   "rev": "0f8c03b102ce71de5733cb010f0a614990e14a6c",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/06-earth-mollweide.webp"
  },
  "procedural-generation/07-map-generators-noise": {
   "rev": "b59ad39481339164e8e8bf70fc94d7779c2d288c",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/07-map-generators-noise.webp"
  },
  "procedural-generation/07-map-generators-wfc": {
   "rev": "7ef671ecd233e1c339a53a0af3a6f44d0cb182b5",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/07-map-generators-wfc.webp"
  },
  "procedural-generation/08-city-day": {
   "rev": "70d4528949e84fa01f68625694f73426be640f4c",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/08-city-day.webp"
  },
  "procedural-generation/08-city-field": {
   "rev": "c18cfb05f567e31396e65d25c32d06d6d90caa87",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/08-city-field.webp"
  },
  "procedural-generation/08-city-night": {
   "rev": "d420defc17bc61142aa5d6bc6578c31d2cd13872",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/08-city-night.webp"
  },
  "procedural-generation/08-city-streets": {
   "rev": "e7946dbe7eb9600b4fac94507931a37e7717a08b",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/08-city-streets.webp"
  },
  "procedural-generation/09-dungeon-inside": {
   "rev": "2820acca632625398ae3e4cc7afa5929a318aa35",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/09-dungeon-inside.webp"
  },
  "procedural-generation/09-dungeon-mission": {
   "rev": "0ddf4a27a97b224a839a757faba24f4ddcd94654",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/09-dungeon-mission.webp"
  },
  "procedural-generation/09-dungeon-rooms": {
   "rev": "853af1be0f4276767a4126135741b98697655ae4",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/09-dungeon-rooms.webp"
  },
  "procedural-generation/10-trees-autumn": {
   "rev": "13e9080fc6c877ebc237879ea2285fb587d5f211",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/10-trees-autumn.webp"
  },
  "procedural-generation/10-trees-competition": {
   "rev": "b33d6b0dd811fe29d362c4f17903a925012e8ef9",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/10-trees-competition.webp"
  },
  "procedural-generation/10-trees-growing": {
   "rev": "81d07af1a5f35fb86046b9fc1d7a42f3823903e3",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/10-trees-growing.webp"
  },
  "procedural-generation/10-trees-summer": {
   "rev": "4a50d1a642193afde5112169da9a06f317dd86ad",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/10-trees-summer.webp"
  },
  "procedural-generation/10-trees-winter": {
   "rev": "2c9ffa55dbcfd5a3931906e0c00be85b62adb3e3",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/10-trees-winter.webp"
  },
  "procedural-generation/11-atlas": {
   "rev": "110ecb8d061ce0f7ec7b017a3496befa5bcd6608",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/11-atlas.webp"
  },
  "procedural-generation/11-atlas-close": {
   "rev": "faa54807831133b4275ed9553f81e18432de415c",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/11-atlas-close.webp"
  },
  "procedural-generation/12-interiors": {
   "rev": "888004dff2998dc5b5fa3f9378ed1b138d7fd15f",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/12-interiors.webp"
  },
  "procedural-generation/12-interiors-night": {
   "rev": "1680a396d8a6b3f9462f49b8f61e317c3a3203bd",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/12-interiors-night.webp"
  },
  "procedural-generation/12-interiors-plan": {
   "rev": "40d10e03f7f497ef55c150541dce1f19bbcb24ba",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/12-interiors-plan.webp"
  },
  "procedural-generation/12-interiors-search": {
   "rev": "58b44bfbe591de1e5eb92c4391daa94cb661da75",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/12-interiors-search.webp"
  },
  "procedural-generation/13-storybook": {
   "rev": "2167789f73f700eae1954364af90a12c4d55b6c6",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/13-storybook.webp"
  },
  "procedural-generation/13-storybook-edit": {
   "rev": "b4bd39924445223fe2973b57b50606029a8b8c7e",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/13-storybook-edit.webp"
  },
  "procedural-generation/13-storybook-night": {
   "rev": "1a2268c90a27424939820d3c5b42e6670ba22b56",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/13-storybook-night.webp"
  },
  "procedural-generation/14-patterns": {
   "rev": "168b124b1ba461965f7e7c609ec1ad993a04d1ff",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/14-patterns.webp"
  },
  "procedural-generation/14-patterns-map": {
   "rev": "39ec96f4380daa4715295c9e8dcea0165bd2112b",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/14-patterns-map.webp"
  },
  "procedural-generation/14-patterns-rings": {
   "rev": "a1efe3409aa4b7a9f11ade5d66913b910d285bf4",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/14-patterns-rings.webp"
  },
  "procedural-generation/14-patterns-slime": {
   "rev": "8f5a61d2bf59c0f29af515ecb8cb09a3eea9baab",
+  "full": true,
   "src": "assets/projects/auto/procedural-generation/14-patterns-slime.webp"
  },
  "u-shaders-vfx/01-introduction-to-image-effects": {
   "rev": "9a1287a933cd7bf8c598fa842f6a39e5febf159c",
-  "src": "assets/projects/auto/u-shaders-vfx/01-introduction-to-image-effects.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/01-introduction-to-image-effects.jpg"
  },
  "u-shaders-vfx/02-simple-masks": {
   "rev": "42815e633c338a202c280aecd077a709287e02d9",
-  "src": "assets/projects/auto/u-shaders-vfx/02-simple-masks.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/02-simple-masks.jpg"
  },
  "u-shaders-vfx/03-custom-masks-disc": {
   "rev": "cdc6e5d5e51da3cbe0df26b9804f91e20548f562",
-  "src": "assets/projects/auto/u-shaders-vfx/03-custom-masks-disc.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/03-custom-masks-disc.jpg"
  },
  "u-shaders-vfx/04-custom-masks-ring": {
   "rev": "10638897850f6f5c3b74f8b0243369e36690bffc",
-  "src": "assets/projects/auto/u-shaders-vfx/04-custom-masks-ring.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/04-custom-masks-ring.jpg"
  },
  "u-shaders-vfx/05-random-stripes-mask": {
   "rev": "488875a531b45d5e40733ff27e71fade77d5b112",
-  "src": "assets/projects/auto/u-shaders-vfx/05-random-stripes-mask.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/05-random-stripes-mask.jpg"
  },
  "u-shaders-vfx/06-simple-displacement": {
   "rev": "57e8010b68035c1f9b82836cccb3763d01f9dbc8",
-  "src": "assets/projects/auto/u-shaders-vfx/06-simple-displacement.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/06-simple-displacement.jpg"
  },
  "u-shaders-vfx/07-custom-wavy-displacement": {
   "rev": "e5b36a34d9224a1288e461e16551b68777011bb8",
-  "src": "assets/projects/auto/u-shaders-vfx/07-custom-wavy-displacement.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/07-custom-wavy-displacement.jpg"
  },
  "u-shaders-vfx/08-waving-displacement": {
   "rev": "f32d42fa2fa7394420ab0bc632fb48be7812d731",
-  "src": "assets/projects/auto/u-shaders-vfx/08-waving-displacement.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/08-waving-displacement.jpg"
  },
  "u-shaders-vfx/09-chromatic-aberration": {
   "rev": "e440b84b3e327e6d264cd1afe744a928d01c232f",
-  "src": "assets/projects/auto/u-shaders-vfx/09-chromatic-aberration.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/09-chromatic-aberration.jpg"
  },
  "u-shaders-vfx/10-night-time": {
   "rev": "cc963e366f010b9ebf46df5f3a1a9c0db61506a7",
-  "src": "assets/projects/auto/u-shaders-vfx/10-night-time.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/10-night-time.jpg"
  },
  "u-shaders-vfx/11-glitch-image-effect": {
   "rev": "9b6f549323b0b4131686cc83f6540eddd56509a6",
-  "src": "assets/projects/auto/u-shaders-vfx/11-glitch-image-effect.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/11-glitch-image-effect.jpg"
  },
  "u-shaders-vfx/12-shockwave": {
   "rev": "9b6f549323b0b4131686cc83f6540eddd56509a6",
-  "src": "assets/projects/auto/u-shaders-vfx/12-shockwave.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/12-shockwave.jpg"
  },
  "u-shaders-vfx/13-grabpass": {
   "rev": "0b97bce69e892600cf6321f794c98eb0c13c8d86",
-  "src": "assets/projects/auto/u-shaders-vfx/13-grabpass.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/13-grabpass.jpg"
  },
  "u-shaders-vfx/14-dissolve": {
   "rev": "7189380daeaab35e9b5ffe9af4271faca595e106",
-  "src": "assets/projects/auto/u-shaders-vfx/14-dissolve.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/14-dissolve.jpg"
  },
  "u-shaders-vfx/15-stencil-antichamber": {
   "rev": "9f341ccebc7b5eac69b551a18cda59907a7a9b41",
-  "src": "assets/projects/auto/u-shaders-vfx/15-stencil-antichamber.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/15-stencil-antichamber.jpg"
  },
  "u-shaders-vfx/16-shaderbits-world-screen-space": {
   "rev": "24235c15fe6a134990a56615e92e9cf9adebbb04",
-  "src": "assets/projects/auto/u-shaders-vfx/16-shaderbits-world-screen-space.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/16-shaderbits-world-screen-space.jpg"
  },
  "u-shaders-vfx/17-shaderbits-distance-viewdir-normals": {
   "rev": "02bcd52dc4829b50087b3be3a5b4a07f8951c7a4",
-  "src": "assets/projects/auto/u-shaders-vfx/17-shaderbits-distance-viewdir-normals.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/17-shaderbits-distance-viewdir-normals.jpg"
  },
  "u-shaders-vfx/18-firewatch-fog": {
   "rev": "473afe37104c343eee27dc0043f5f2430edbbb0c",
-  "src": "assets/projects/auto/u-shaders-vfx/18-firewatch-fog.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/18-firewatch-fog.jpg"
  },
  "u-shaders-vfx/19-abzu-portal-cards": {
   "rev": "39265021906cfa29377b3bf117043a59949172ec",
-  "src": "assets/projects/auto/u-shaders-vfx/19-abzu-portal-cards.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/19-abzu-portal-cards.jpg"
  },
  "u-shaders-vfx/20-bluk-visuals": {
   "rev": "e35f3d9971798015aca066bd08012c74e628f598",
-  "src": "assets/projects/auto/u-shaders-vfx/20-bluk-visuals.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/20-bluk-visuals.jpg"
  },
  "u-shaders-vfx/21-directional-coloring": {
   "rev": "69cce7e4e53c56578a7e768b4e2e918e5901e11c",
-  "src": "assets/projects/auto/u-shaders-vfx/21-directional-coloring.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/21-directional-coloring.jpg"
  },
  "u-shaders-vfx/22-snow": {
   "rev": "d5089934729d9a7e62f4f47d0640c6c08ac1cbbb",
-  "src": "assets/projects/auto/u-shaders-vfx/22-snow.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/22-snow.jpg"
  },
  "u-shaders-vfx/23-shaderbits-depth-textures": {
   "rev": "20d66a36ad58062eeb092dd6a2234007d4b107f1",
-  "src": "assets/projects/auto/u-shaders-vfx/23-shaderbits-depth-textures.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/23-shaderbits-depth-textures.jpg"
  },
  "u-shaders-vfx/24-edge-detection": {
   "rev": "63f4a19e233ad754703bd7e8975eecb3953950fc",
-  "src": "assets/projects/auto/u-shaders-vfx/24-edge-detection.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/24-edge-detection.jpg"
  },
  "u-shaders-vfx/25-gradient-mapper": {
   "rev": "38e822dfe45223e787c60df0cbcfd048a4e89231",
-  "src": "assets/projects/auto/u-shaders-vfx/25-gradient-mapper.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/25-gradient-mapper.jpg"
  },
  "u-shaders-vfx/26-directional-dissolve": {
   "rev": "4dff93bde0ab2bc0bb2f23bedb3d6e70192ee3ff",
-  "src": "assets/projects/auto/u-shaders-vfx/26-directional-dissolve.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/26-directional-dissolve.jpg"
  },
  "u-shaders-vfx/27-spherical-mask-dissolve": {
   "rev": "37fa085a80de038513e1e2fa2c60bf850ee5f655",
-  "src": "assets/projects/auto/u-shaders-vfx/27-spherical-mask-dissolve.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/27-spherical-mask-dissolve.jpg"
  },
  "u-shaders-vfx/28-unlit-waterfall": {
   "rev": "113e28667e5cf62780614f3ca5613185e8220a8a",
-  "src": "assets/projects/auto/u-shaders-vfx/28-unlit-waterfall.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/28-unlit-waterfall.jpg"
  },
  "u-shaders-vfx/29-vertical-fog": {
   "rev": "2a4b1c88c910f32757b9343e8e47dbbf12430cfb",
-  "src": "assets/projects/auto/u-shaders-vfx/29-vertical-fog.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/29-vertical-fog.jpg"
  },
  "u-shaders-vfx/30-teleportation-dissolve": {
   "rev": "500464d97a13cc9a928a5dc836c66a354af4a9b4",
-  "src": "assets/projects/auto/u-shaders-vfx/30-teleportation-dissolve.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/30-teleportation-dissolve.jpg"
  },
  "u-shaders-vfx/31-radial-blur": {
   "rev": "1f7043caa11dad7d3536f6fefdbc33425b724e9d",
-  "src": "assets/projects/auto/u-shaders-vfx/31-radial-blur.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/31-radial-blur.jpg"
  },
  "u-shaders-vfx/32-spherical-mask-postprocess": {
   "rev": "948d0d9f06177e2b40830d975213201fc9418d75",
-  "src": "assets/projects/auto/u-shaders-vfx/32-spherical-mask-postprocess.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/32-spherical-mask-postprocess.jpg"
  },
  "u-shaders-vfx/33-butterflies-and-fish": {
   "rev": "a161f00f076086b12975425204bf013d0bc0b78e",
-  "src": "assets/projects/auto/u-shaders-vfx/33-butterflies-and-fish.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/33-butterflies-and-fish.jpg"
  },
  "u-shaders-vfx/34-surface-shader-lighting": {
   "rev": "b5cf26205bb425a66a45f8ffc591e5fe5bf72976",
-  "src": "assets/projects/auto/u-shaders-vfx/34-surface-shader-lighting.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/34-surface-shader-lighting.jpg"
  },
  "u-shaders-vfx/35-lut-color-grading": {
   "rev": "0424c93afe39cfa06ed62814a9c0b17ebe409f72",
-  "src": "assets/projects/auto/u-shaders-vfx/35-lut-color-grading.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/35-lut-color-grading.jpg"
  },
  "u-shaders-vfx/36-sdf-icons": {
   "rev": "be5df588841bd449ced7afffa3773a30cea083d5",
-  "src": "assets/projects/auto/u-shaders-vfx/36-sdf-icons.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/36-sdf-icons.jpg"
  },
  "u-shaders-vfx/37-parallax-part1": {
   "rev": "143de298ebfefac78259aaff75250639b2627a25",
-  "src": "assets/projects/auto/u-shaders-vfx/37-parallax-part1.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/37-parallax-part1.jpg"
  },
  "u-shaders-vfx/38-parallax-part2-layered": {
   "rev": "88ef2bba3b0315f4f23594bbc228abdaa5080121",
-  "src": "assets/projects/auto/u-shaders-vfx/38-parallax-part2-layered.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/38-parallax-part2-layered.jpg"
  },
  "u-shaders-vfx/39-interior-mapping": {
   "rev": "0c2e2ea87740e0102c39450077fa37c3a2efc264",
-  "src": "assets/projects/auto/u-shaders-vfx/39-interior-mapping.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/39-interior-mapping.jpg"
  },
  "u-shaders-vfx/40-vfx-master-shader-part1": {
   "rev": "628a9096ff25c57ee15122232c4f5daf8fc47a9f",
-  "src": "assets/projects/auto/u-shaders-vfx/40-vfx-master-shader-part1.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/40-vfx-master-shader-part1.jpg"
  },
  "u-shaders-vfx/41-vfx-master-shader-part2": {
   "rev": "bc6d01e058d2f32970ad5ab1b6a1a0620530f626",
-  "src": "assets/projects/auto/u-shaders-vfx/41-vfx-master-shader-part2.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/41-vfx-master-shader-part2.jpg"
  },
  "u-shaders-vfx/42-vfx-master-shader-part3": {
   "rev": "809a8af894b1bba3ee46c34462174288c48c0807",
-  "src": "assets/projects/auto/u-shaders-vfx/42-vfx-master-shader-part3.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/42-vfx-master-shader-part3.jpg"
  },
  "u-shaders-vfx/43-grabpass-distortion": {
   "rev": "46e31d772f37b49fd1cd47cff279f2ab17bb36c4",
-  "src": "assets/projects/auto/u-shaders-vfx/43-grabpass-distortion.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/43-grabpass-distortion.jpg"
  },
  "u-shaders-vfx/44-subsurface-scattering": {
   "rev": "190f2e3a8f1b0c41292220c9da67e867afafe3f5",
-  "src": "assets/projects/auto/u-shaders-vfx/44-subsurface-scattering.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/44-subsurface-scattering.jpg"
  },
  "u-shaders-vfx/45-water-shader": {
   "rev": "9bd76306c357853519f4d533cba2e56631015e08",
-  "src": "assets/projects/auto/u-shaders-vfx/45-water-shader.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/45-water-shader.jpg"
  },
  "u-shaders-vfx/46-geometry-shaders": {
   "rev": "5dfee1c9276a6c650b67bcec44a1d1cd4e0575e7",
-  "src": "assets/projects/auto/u-shaders-vfx/46-geometry-shaders.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/46-geometry-shaders.jpg"
  },
  "u-shaders-vfx/47-grass-shader-part1": {
   "rev": "846da03125adebccea39f0b3b72f7f4f46401bb3",
-  "src": "assets/projects/auto/u-shaders-vfx/47-grass-shader-part1.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/47-grass-shader-part1.jpg"
  },
  "u-shaders-vfx/48-grass-shader-part2": {
   "rev": "808157c5e579a600a1efed813e7d83daeba92b19",
-  "src": "assets/projects/auto/u-shaders-vfx/48-grass-shader-part2.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/48-grass-shader-part2.jpg"
  },
  "u-shaders-vfx/49-cel-shading": {
   "rev": "0c2d7536249429fc8abe6da98c5f5526fd0ba72a",
-  "src": "assets/projects/auto/u-shaders-vfx/49-cel-shading.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/49-cel-shading.jpg"
  },
  "u-shaders-vfx/50-cliff-terrain": {
   "rev": "35a44139614ff66e6146029e794c4f8a3af80587",
-  "src": "assets/projects/auto/u-shaders-vfx/50-cliff-terrain.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/50-cliff-terrain.jpg"
  },
  "u-shaders-vfx/51-stylized-water": {
   "rev": "4fdb03205dd40abf977e1499847a11030030445d",
-  "src": "assets/projects/auto/u-shaders-vfx/51-stylized-water.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/51-stylized-water.jpg"
  },
  "u-shaders-vfx/52-sky-shader": {
   "rev": "9e6898591e5f434707c838e1379c0bea486a522c",
-  "src": "assets/projects/auto/u-shaders-vfx/52-sky-shader.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/52-sky-shader.jpg"
  },
  "u-shaders-vfx/53-volumetric-clouds": {
   "rev": "9ac09481dce95b87b333214ff2a7755354312f2f",
-  "src": "assets/projects/auto/u-shaders-vfx/53-volumetric-clouds.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/53-volumetric-clouds.jpg"
  },
  "u-shaders-vfx/54-raymarching-sdf": {
   "rev": "d36d5eab249469dab44d4a01c438fc608032a1b2",
-  "src": "assets/projects/auto/u-shaders-vfx/54-raymarching-sdf.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/54-raymarching-sdf.jpg"
  },
  "u-shaders-vfx/55-raymarching-fractal": {
   "rev": "ba2ffb18b4da0be6245251320915bc918f06297a",
-  "src": "assets/projects/auto/u-shaders-vfx/55-raymarching-fractal.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/55-raymarching-fractal.jpg"
  },
  "u-shaders-vfx/56-ray-tracing": {
   "rev": "f4d68a3258299ab13279fb14083ee73c05ee3caf",
-  "src": "assets/projects/auto/u-shaders-vfx/56-ray-tracing.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/56-ray-tracing.jpg"
  },
  "u-shaders-vfx/57-gpu-text-rendering": {
   "rev": "6e24f9a74ae4bb9cf8334847690c98c9ba0f9ee3",
-  "src": "assets/projects/auto/u-shaders-vfx/57-gpu-text-rendering.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/57-gpu-text-rendering.jpg"
  },
  "u-shaders-vfx/58-planet-atmosphere-ocean": {
   "rev": "f5e547bff9bcc8ed55eeedea45e04d9c6e135f32",
-  "src": "assets/projects/auto/u-shaders-vfx/58-planet-atmosphere-ocean.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/58-planet-atmosphere-ocean.jpg"
  },
  "u-shaders-vfx/59-billboard-shader": {
   "rev": "1580b8f77cca897f341bb13fe4b93ce6c6a8cb76",
-  "src": "assets/projects/auto/u-shaders-vfx/59-billboard-shader.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/59-billboard-shader.jpg"
  },
  "u-shaders-vfx/60-draw-procedural": {
   "rev": "a36498246a27f60ba69da79b0d2d6a3c78ce88c5",
-  "src": "assets/projects/auto/u-shaders-vfx/60-draw-procedural.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/60-draw-procedural.jpg"
  },
  "u-shaders-vfx/61-gpu-instancing-indirect": {
   "rev": "66fd07bc74b67c6247ae82417c215a2913885f0f",
-  "src": "assets/projects/auto/u-shaders-vfx/61-gpu-instancing-indirect.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/61-gpu-instancing-indirect.jpg"
  },
  "u-shaders-vfx/62-ambient-occlusion": {
   "rev": "4540bdd852b2efd77b392249ce237dd28f1ece80",
-  "src": "assets/projects/auto/u-shaders-vfx/62-ambient-occlusion.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/62-ambient-occlusion.jpg"
  },
  "u-shaders-vfx/63-volumetric-light": {
   "rev": "3cfe8c5e0d338936d5872fcb8864bfc01a3a858f",
-  "src": "assets/projects/auto/u-shaders-vfx/63-volumetric-light.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/63-volumetric-light.jpg"
  },
  "u-shaders-vfx/64-painterly-filter": {
   "rev": "1a21b21564b2b266234ef586da613eb3c5e83639",
-  "src": "assets/projects/auto/u-shaders-vfx/64-painterly-filter.webp"
+  "full": true,
+  "src": "assets/projects/auto/u-shaders-vfx/64-painterly-filter.jpg"
  }
 }

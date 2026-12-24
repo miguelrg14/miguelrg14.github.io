@@ -47,7 +47,7 @@ window.AUDIO_ITEMS = [
         meta: "Music and SFX · Team of 3",
         tags: ["soundtrack", "sound effects", "casual"],
         summary: "Both music tracks and every sound effect, composed and recorded from scratch in FL Studio and Audacity.",
-        cover: "assets/projects/rope-monster.webp",
+        cover: "assets/projects/rope-monster.jpg",
         tracks: [],
         link: "games/index.html#rope-monster"
     },
@@ -58,7 +58,7 @@ window.AUDIO_ITEMS = [
         meta: "Audio system and SFX · Team of 3",
         tags: ["soundtrack", "sound design", "horror"],
         summary: "The audio system with mixer channels and volume options, the music and the sound design.",
-        cover: "assets/projects/horror-project.webp",
+        cover: "assets/projects/horror-project.jpg",
         tracks: [],
         link: "games/index.html#horror-project"
     },
@@ -69,7 +69,7 @@ window.AUDIO_ITEMS = [
         meta: "Sound lead · Team of 7",
         tags: ["soundtrack", "sound effects", "fantasy"],
         summary: "Lead of sound and UI: the sound effect manager, audio mixers and volume settings, and the first placeholder music.",
-        cover: "assets/projects/ivers-tales.webp",
+        cover: "assets/projects/ivers-tales.jpg",
         tracks: [],
         link: "games/index.html#ivers-tales"
     },

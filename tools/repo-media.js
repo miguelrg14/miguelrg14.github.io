@@ -1,7 +1,8 @@
 // Pictures and videos of a GitHub repository, for tools/sync-feeds.js: everything its README
 // shows, then the rest of its docs/media/screenshots folders, then the files of its latest
-// release. Pictures are saved as light WebP copies in assets/projects/auto/<project id>/, so the
-// site never waits for the full-size originals; tools/build-thumbs.js then makes the small ones.
+// release. These are the pictures people enlarge, so they are never scaled down or compressed
+// with loss: PNG and GIF become lossless WebP, JPEG and WebP are kept byte for byte. They go to
+// assets/projects/auto/<project id>/; tools/build-thumbs.js makes the small copies for the cards.
 // index.json remembers which version of each original was copied, so only changes are downloaded.
 const fs = require('fs');
 const path = require('path');
@@ -14,7 +15,6 @@ let sharp = null;
 try { sharp = require('sharp'); } catch { /* without sharp the originals are linked instead */ }
 
 const MAX_ITEMS = 64;
-const MAX_WIDTH = 1600;
 const MIN_WIDTH = 320;
 const MAX_VIDEO_BYTES = 20 * 1024 * 1024;
 const IMAGE = /\.(png|jpe?g|webp|gif)$/i;
@@ -109,7 +109,8 @@ async function save(id, item, names) {
   names.add(name);
   const key = `${id}/${name}`;
   const kept = index[key];
-  if (kept && kept.rev === item.rev && (kept.skip || fs.existsSync(path.join(root, kept.src)))) {
+  // "full" marks originals; older copies were reduced and are fetched again.
+  if (kept && kept.rev === item.rev && (kept.full || kept.skip || kept.kind) && (kept.skip || fs.existsSync(path.join(root, kept.src)))) {
     used.add(key);
     return kept.skip ? null : result(kept);
   }
@@ -133,18 +134,24 @@ async function save(id, item, names) {
     const meta = await sharp(bytes, { animated: true }).metadata();
     // Icons and other small pieces are not screenshots.
     if (meta.width < MIN_WIDTH) { index[key] = { ...entry, skip: true }; used.add(key); return null; }
-    const animated = (meta.pages || 1) > 1;
-    output = await sharp(bytes, { animated }).resize({ width: animated ? 960 : MAX_WIDTH, withoutEnlargement: true })
-      .webp({ quality: animated ? 60 : 82, effort: animated ? 4 : 5 }).toBuffer();
-    ext = 'webp';
+    if (meta.format === 'jpeg' || meta.format === 'webp') ext = meta.format === 'jpeg' ? 'jpg' : 'webp';
+    else {
+      output = await sharp(bytes, { animated: true }).webp({ lossless: true, effort: 4 }).toBuffer();
+      ext = 'webp';
+    }
+    entry.full = true;
   } else entry.kind = 'video';
   entry.src = `${BASE}/${id}/${name}.${ext}`;
   fs.mkdirSync(path.join(root, BASE, id), { recursive: true });
   fs.writeFileSync(path.join(root, entry.src), output);
+  if (kept?.src && kept.src !== entry.src) removeCopies(kept.src);
   index[key] = entry;
   used.add(key);
   return result(entry);
 }
+const removeCopies = (src) => {
+  for (const file of [src, src.replace(/\.\w+$/, '.thumb.webp'), src.replace(/\.\w+$/, '.w960.webp')]) fs.rmSync(path.join(root, file), { force: true });
+};
 const result = ({ kind, src }) => (kind ? { kind, src } : { src });
 
 // Drops the copies no card uses any more. A card copied into data/projects.js keeps its files.
@@ -152,9 +159,7 @@ function finish({ handWritten = '', cleanUp = true } = {}) {
   if (cleanUp) {
     for (const [key, entry] of Object.entries(index)) {
       if (used.has(key) || (entry.src && handWritten.includes(entry.src))) continue;
-      if (entry.src?.startsWith(`${BASE}/`)) {
-        for (const file of [entry.src, entry.src.replace(/\.webp$/, '.thumb.webp'), entry.src.replace(/\.webp$/, '.w960.webp')]) fs.rmSync(path.join(root, file), { force: true });
-      }
+      if (entry.src?.startsWith(`${BASE}/`)) removeCopies(entry.src);
       delete index[key];
     }
   }

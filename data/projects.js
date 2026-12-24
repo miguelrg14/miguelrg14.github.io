@@ -54,7 +54,7 @@ window.PROJECTS = [
             "CI runs tests, builds Windows, Linux and WebGL, smoke-tests the Linux build and publishes to GitHub Pages and itch.io."
         ],
         tags: ["browser", "first-person", "wave shooter", "zombies", "3d", "unity", "c#"],
-        image: "assets/projects/z-battle-yard.webp",
+        image: "assets/projects/z-battle-yard.jpg",
         video: "assets/projects/z-battle-yard.mp4",
         alt: "First-person view of a rifle inside a bright blue train station",
         links: [
@@ -82,7 +82,7 @@ window.PROJECTS = [
             "CI with Unity tests and a Playwright test that plays the WebGL build in a headless browser."
         ],
         tags: ["browser", "dungeon crawler", "top-down", "puzzle", "boss fights", "3d", "unity", "c#"],
-        image: "assets/projects/ivers-tales.webp",
+        image: "assets/projects/ivers-tales.jpg",
         alt: "Iver fights a boss on a glowing red tiled floor",
         moments: [
             { kind: "image", src: "assets/projects/ivers-tales-match-in-games.webp", alt: "Match in Games 2024 at UDIT, Madrid: the fair where we presented Iver's Tales to the industry" }
@@ -114,7 +114,7 @@ window.PROJECTS = [
             "Upgraded from Unity 2020.3 to Unity 6 and cut the project from about 4 GB to 390 MB."
         ],
         tags: ["browser", "horror", "first-person", "puzzle", "3d", "unity", "c#"],
-        image: "assets/projects/horror-project.webp",
+        image: "assets/projects/horror-project.jpg",
         alt: "Red-lit main menu of Horror Project",
         moments: [
             { kind: "image", src: "assets/projects/horror-project-cometcon.webp", alt: "Visitors playing Horror Project at the ESNE stand, CometCon Gijón 2022" },
@@ -146,7 +146,7 @@ window.PROJECTS = [
             "Portfolio clean-up: fixed level select, audio and save bugs, added tests and a Playwright browser test."
         ],
         tags: ["browser", "casual", "mobile", "2d", "climbing", "unity", "c#"],
-        image: "assets/projects/rope-monster.webp",
+        image: "assets/projects/rope-monster.jpg",
         alt: "Rope Monster cover art: a blue monster above the game's title",
         contain: true,
         links: [
@@ -203,7 +203,7 @@ window.PROJECTS = [
             "Headless simulation used as a CI smoke test and to plot the stretch curves."
         ],
         tags: ["browser", "procedural mesh", "simulation", "3d", "tests", "unity", "c#"],
-        image: "assets/projects/sticky-fabric.webp",
+        image: "assets/projects/sticky-fabric.jpg",
         contain: true,
         video: "assets/projects/sticky-fabric.mp4",
         alt: "A capsule pushing through a stretchy fabric mesh in Unity",
@@ -310,7 +310,7 @@ window.PROJECTS = [
             "Rules live in engine-free assemblies: the same NUnit tests run in Unity and with dotnet test."
         ],
         tags: ["browser", "multiplayer", "ai", "unity", "c#", "3d"],
-        image: "assets/projects/unity-lab.webp",
+        image: "assets/projects/unity-lab.jpg",
         alt: "Four low-poly cars racing on a white track",
         links: [
             { kind: "play", label: "Play in the browser", url: "https://miguelrg14.github.io/Unity-Lab/" },
@@ -346,24 +346,24 @@ window.PROJECTS = [
     },
     {
         id: "genesis-engine",
-        updated: "2026-11-24",
+        updated: "2026-12-23",
         kind: "code",
         group: "engines",
         featured: false,
         title: "Genesis Engine",
         year: "2026",
         team: "Solo project",
-        summary: "A small game engine written from scratch in C++20 and OpenGL 3.3 around a data-oriented entity component system: sparse-set components, a priority task kernel, transforms with hierarchy, typed events, collisions and a playable demo. Includes live ImGui debug tools, 51 unit tests and CI builds.",
+        summary: "A game engine written from scratch in C++20 and OpenGL 3.3 around a data-oriented entity component system. It has physically based rendering, a level editor, skeletal animation, multithreaded systems and a playable demo.",
         highlights: [
-            "Sparse-set component pools: O(1) add, remove and lookup, components packed contiguously.",
-            "Priority-ordered task kernel, typed publish/subscribe events and C++ scripts per entity.",
-            "OpenGL 3.3 renderer kept independent of the ECS, with Blinn-Phong lighting and fog.",
-            "Own AABB collisions with sweep-and-prune broad phase and trigger events.",
-            "Dear ImGui debug tools with time per system and a live inspector; 51 unit tests on every build."
+            "Sparse-set ECS with parallel systems: threads halve the frame time with 50,000 moving cubes.",
+            "Physically based renderer: cascaded shadows, HDR, ambient occlusion, bloom and a sky that lights the scene.",
+            "Level editor with play mode, gizmos, undo, prefabs, asset browser and hot reload.",
+            "Own box collisions with sweep-and-prune, plus optional Bullet rigid bodies.",
+            "Profiler of threads and graphics card, command console and 129 unit tests on every build."
         ],
-        tags: ["engine", "renderer", "opengl", "3d", "c++"],
-        image: "assets/projects/readme/ecs-engine/debug-tools.webp",
-        alt: "Debug tools of Genesis Engine over the playable demo",
+        tags: ["engine", "renderer", "opengl", "3d", "c++", "tests"],
+        image: "assets/projects/readme/genesis-engine/editor.webp",
+        alt: "The Genesis Engine editor over the demo arena, with the scene hierarchy, the inspector, render settings and the asset browser",
         links: [
             { kind: "download", label: "Download build", url: "https://github.com/miguelrg14/Genesis-Engine/releases/latest" },
             { kind: "source", label: "Source code", url: "https://github.com/miguelrg14/Genesis-Engine" }

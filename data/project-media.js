@@ -2,33 +2,33 @@
 window.PROJECT_MEDIA = {
     "z-battle-yard": [
         {
-            "src": "assets/projects/readme/z-battle-yard/main-menu.webp",
+            "src": "assets/projects/readme/z-battle-yard/main-menu.jpg",
             "alt": "Main menu of Z Battle Yard"
         },
         {
-            "src": "assets/projects/readme/z-battle-yard/platform.webp",
+            "src": "assets/projects/readme/z-battle-yard/platform.jpg",
             "alt": "Platform section of Z Battle Yard"
         },
         {
-            "src": "assets/projects/readme/z-battle-yard/stairs-horde.webp",
+            "src": "assets/projects/readme/z-battle-yard/stairs-horde.jpg",
             "alt": "Zombies swarming the stairs in Z Battle Yard"
         },
         {
-            "src": "assets/projects/readme/z-battle-yard/train-interior.webp",
+            "src": "assets/projects/readme/z-battle-yard/train-interior.jpg",
             "alt": "Train interior in Z Battle Yard"
         },
         {
-            "src": "assets/projects/readme/z-battle-yard/tunnel.webp",
+            "src": "assets/projects/readme/z-battle-yard/tunnel.jpg",
             "alt": "Tunnel in Z Battle Yard"
         }
     ],
     "ivers-tales": [
         {
-            "src": "assets/projects/readme/ivers-tales/library-room.webp",
+            "src": "assets/projects/readme/ivers-tales/library-room.jpg",
             "alt": "Library room in Iver's Tales"
         },
         {
-            "src": "assets/projects/readme/ivers-tales/main-menu.webp",
+            "src": "assets/projects/readme/ivers-tales/main-menu.jpg",
             "alt": "Main menu of Iver's Tales"
         },
         {
@@ -38,19 +38,19 @@ window.PROJECT_MEDIA = {
     ],
     "horror-project": [
         {
-            "src": "assets/projects/readme/horror-project/02-options.webp",
+            "src": "assets/projects/readme/horror-project/02-options.jpg",
             "alt": "Options menu of Horror Project"
         },
         {
-            "src": "assets/projects/readme/horror-project/03-level1.webp",
+            "src": "assets/projects/readme/horror-project/03-level1.jpg",
             "alt": "First level of Horror Project"
         },
         {
-            "src": "assets/projects/readme/horror-project/04-pause-menu.webp",
+            "src": "assets/projects/readme/horror-project/04-pause-menu.jpg",
             "alt": "Pause menu of Horror Project"
         },
         {
-            "src": "assets/projects/readme/horror-project/05-level2.webp",
+            "src": "assets/projects/readme/horror-project/05-level2.jpg",
             "alt": "Second level of Horror Project"
         }
     ],
@@ -62,15 +62,15 @@ window.PROJECT_MEDIA = {
     ],
     "unity-lab": [
         {
-            "src": "assets/projects/readme/unity-lab/racing-online.webp",
+            "src": "assets/projects/readme/unity-lab/racing-online.jpg",
             "alt": "Online race over TCP"
         },
         {
-            "src": "assets/projects/readme/unity-lab/rts-harvesting.webp",
+            "src": "assets/projects/readme/unity-lab/rts-harvesting.jpg",
             "alt": "RTS units harvesting resources"
         },
         {
-            "src": "assets/projects/readme/unity-lab/rts-battle.webp",
+            "src": "assets/projects/readme/unity-lab/rts-battle.jpg",
             "alt": "RTS battle against the AI"
         }
     ],
@@ -136,15 +136,15 @@ window.PROJECT_MEDIA = {
     ],
     "web-fundamentals": [
         {
-            "src": "assets/projects/readme/web-fundamentals/personal-site.webp",
+            "src": "assets/projects/readme/web-fundamentals/personal-site.jpg",
             "alt": "Personal site About page"
         },
         {
-            "src": "assets/projects/readme/web-fundamentals/dni-validator.webp",
+            "src": "assets/projects/readme/web-fundamentals/dni-validator.jpg",
             "alt": "DNI validator"
         },
         {
-            "src": "assets/projects/readme/web-fundamentals/furniture-shop.webp",
+            "src": "assets/projects/readme/web-fundamentals/furniture-shop.jpg",
             "alt": "Furniture shop with a cart"
         }
     ]
