@@ -154,6 +154,11 @@
   "full": true,
   "src": "assets/projects/auto/ai-cookbook/30-chess-problems.webp"
  },
+ "ai-cookbook/31-bell-warden": {
+  "rev": "3e4a0119582c0136d8b283e06f8c4ec0919a52e2",
+  "full": true,
+  "src": "assets/projects/auto/ai-cookbook/31-bell-warden.webp"
+ },
  "ai-cookbook/aco-ants": {
   "rev": "7d4382aa31d27138c981542e67f8c2785ec3bb69",
   "full": true,
@@ -429,6 +434,16 @@
   "full": true,
   "src": "assets/projects/auto/dev-tools/13-game-console-mistake.webp"
  },
+ "dev-tools/14-rewind": {
+  "rev": "3adae8ed7f8f93def1a3241565a4152b90314de8",
+  "full": true,
+  "src": "assets/projects/auto/dev-tools/14-rewind.webp"
+ },
+ "dev-tools/14-rewind-branch": {
+  "rev": "e8e43034223c34dde07d65ce8c7e68e1ea571e57",
+  "full": true,
+  "src": "assets/projects/auto/dev-tools/14-rewind-branch.webp"
+ },
  "digital-logic-sim/01-gates-and-wires": {
   "rev": "dce2c02539888f9252af7a1d2cd9e144fb329e8d",
   "full": true,
@@ -468,6 +483,16 @@
   "rev": "64e52ee7dd2ebe4d5db769609572f0548139aae6",
   "full": true,
   "src": "assets/projects/auto/digital-logic-sim/06-minimiser-glitch.webp"
+ },
+ "digital-logic-sim/07-home-computer": {
+  "rev": "e620d08625f386b05ff9c1e51ac9dc0ff04f6e83",
+  "full": true,
+  "src": "assets/projects/auto/digital-logic-sim/07-home-computer.webp"
+ },
+ "digital-logic-sim/07-home-computer-nand": {
+  "rev": "b4e7693ef515c1e7ba7e45b2fa7e497143e98d15",
+  "full": true,
+  "src": "assets/projects/auto/digital-logic-sim/07-home-computer-nand.webp"
  },
  "game-prototypes/01-first-game": {
   "rev": "cea28622c894242f2244ae53652d5a9a1e1d6d87",
@@ -734,6 +759,16 @@
   "full": true,
   "src": "assets/projects/auto/game-prototypes/41-rainy-sunday-tower.webp"
  },
+ "game-prototypes/42-long-way-round": {
+  "rev": "45539338040044143fe31f9cafaa9c4fabe6a0e8",
+  "full": true,
+  "src": "assets/projects/auto/game-prototypes/42-long-way-round.webp"
+ },
+ "game-prototypes/42-long-way-round-planet": {
+  "rev": "83fcbdfeffde97047164b212fc61e348ef5430e5",
+  "full": true,
+  "src": "assets/projects/auto/game-prototypes/42-long-way-round-planet.webp"
+ },
  "gameplay-systems/01-character-controller": {
   "rev": "61652383936415c924f8320c9db5b5e6f876aa84",
   "full": true,
@@ -863,6 +898,41 @@
   "rev": "6ddcefd96072513f0b7326c7c42a9686e3358c7d",
   "full": true,
   "src": "assets/projects/auto/gameplay-systems/12-portals-workshop.webp"
+ },
+ "gameplay-systems/13-parkour": {
+  "rev": "fe77599978e44114de8555fb9d4c655de5c6f34c",
+  "full": true,
+  "src": "assets/projects/auto/gameplay-systems/13-parkour.webp"
+ },
+ "gameplay-systems/13-parkour-bell": {
+  "rev": "01a92e29651196426edbbff3c10ff64ad5fa8cc9",
+  "full": true,
+  "src": "assets/projects/auto/gameplay-systems/13-parkour-bell.webp"
+ },
+ "gameplay-systems/13-parkour-climb": {
+  "rev": "606ab3939d2a46ea34f09543a66166f3f1f40c69",
+  "full": true,
+  "src": "assets/projects/auto/gameplay-systems/13-parkour-climb.webp"
+ },
+ "gameplay-systems/14-cameras": {
+  "rev": "dfc254fab9a90910a5321625148f8219dad9d961",
+  "full": true,
+  "src": "assets/projects/auto/gameplay-systems/14-cameras.webp"
+ },
+ "gameplay-systems/14-cameras-cinema": {
+  "rev": "040265a05f8dc5a50fbf64263f71660483bc9743",
+  "full": true,
+  "src": "assets/projects/auto/gameplay-systems/14-cameras-cinema.webp"
+ },
+ "gameplay-systems/14-cameras-group": {
+  "rev": "67b434e35272270064484a2a2d25b2a63408ff5d",
+  "full": true,
+  "src": "assets/projects/auto/gameplay-systems/14-cameras-group.webp"
+ },
+ "gameplay-systems/14-cameras-lock": {
+  "rev": "9a78537a2586cd775427db241d5b6ac8bcb624ad",
+  "full": true,
+  "src": "assets/projects/auto/gameplay-systems/14-cameras-lock.webp"
  },
  "genesis-engine/demo": {
   "rev": "9f0b0821d306a925e31fbae9ebca69dc062df8c3",
@@ -998,6 +1068,46 @@
   "rev": "856346e9afb09ff2562f19f2d3ffa295bef57f4a",
   "full": true,
   "src": "assets/projects/auto/physics-simulations/14-ragdoll-walk.webp"
+ },
+ "physics-simulations/15-afloat": {
+  "rev": "211d810f54fdf91887affcecaaa084626be2ddd1",
+  "full": true,
+  "src": "assets/projects/auto/physics-simulations/15-afloat.webp"
+ },
+ "physics-simulations/15-afloat-capsize": {
+  "rev": "062ddd22042b04f02ef8b45320756b24fcdd358a",
+  "full": true,
+  "src": "assets/projects/auto/physics-simulations/15-afloat-capsize.webp"
+ },
+ "physics-simulations/15-afloat-flood": {
+  "rev": "a839b1030cdd8cc9f877170bc9a1434f74e5c29e",
+  "full": true,
+  "src": "assets/projects/auto/physics-simulations/15-afloat-flood.webp"
+ },
+ "physics-simulations/15-afloat-stability": {
+  "rev": "9463996d0f5c0bca5d0fd7b82f11324c6043377d",
+  "full": true,
+  "src": "assets/projects/auto/physics-simulations/15-afloat-stability.webp"
+ },
+ "physics-simulations/16-matter-beach": {
+  "rev": "a902bc491ec72e388fb16873dd909af37917ddf9",
+  "full": true,
+  "src": "assets/projects/auto/physics-simulations/16-matter-beach.webp"
+ },
+ "physics-simulations/16-matter-hourglass": {
+  "rev": "a604d1addb69326a3b0832ca43f5d3cde6e488ec",
+  "full": true,
+  "src": "assets/projects/auto/physics-simulations/16-matter-hourglass.webp"
+ },
+ "physics-simulations/16-matter-jelly": {
+  "rev": "cd496b27d0853825f0a90e82493ec16da69f84c9",
+  "full": true,
+  "src": "assets/projects/auto/physics-simulations/16-matter-jelly.webp"
+ },
+ "physics-simulations/16-matter-snow": {
+  "rev": "6cb5d6264ba08863a239fd4ce3d8137a33a2ce5f",
+  "full": true,
+  "src": "assets/projects/auto/physics-simulations/16-matter-snow.webp"
  },
  "physics-simulations/menu": {
   "rev": "d96f2a52bd9121223c69feb32b6d2bc3b30fab12",
@@ -1188,6 +1298,26 @@
   "rev": "8f5a61d2bf59c0f29af515ecb8cb09a3eea9baab",
   "full": true,
   "src": "assets/projects/auto/procedural-generation/14-patterns-slime.webp"
+ },
+ "procedural-generation/15-chronicle": {
+  "rev": "8768be52b653cb44e248e78adf9d77576f66b37f",
+  "full": true,
+  "src": "assets/projects/auto/procedural-generation/15-chronicle.webp"
+ },
+ "procedural-generation/15-chronicle-story": {
+  "rev": "02da4411c6edf7c562a05fec54e3a7a304235c1b",
+  "full": true,
+  "src": "assets/projects/auto/procedural-generation/15-chronicle-story.webp"
+ },
+ "procedural-generation/15-chronicle-tree": {
+  "rev": "5daebc0da85b32bf81d0b17f9b28db484e04a867",
+  "full": true,
+  "src": "assets/projects/auto/procedural-generation/15-chronicle-tree.webp"
+ },
+ "procedural-generation/15-chronicle-why": {
+  "rev": "00cf77f729e4b3063e09a3dfdfee645c60283dc8",
+  "full": true,
+  "src": "assets/projects/auto/procedural-generation/15-chronicle-why.webp"
  },
  "u-shaders-vfx/01-introduction-to-image-effects": {
   "rev": "9a1287a933cd7bf8c598fa842f6a39e5febf159c",

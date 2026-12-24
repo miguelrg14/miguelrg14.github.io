@@ -124,6 +124,10 @@ window.AUTO_FEED = {
                 "alt": "A chess problem with six men, White mates in three; the panel says why it is a good one and lists the answer to each defence"
             },
             {
+                "src": "assets/projects/auto/ai-cookbook/31-bell-warden.webp",
+                "alt": "A giant in bell-shaped armour raising its hammer over a small hero, a red strip on the ground where it will fall, and beside them its behaviour tree with the running branch lit"
+            },
+            {
                 "src": "assets/projects/auto/ai-cookbook/aco-ants.webp",
                 "alt": "AI Cookbook: ACO Ants"
             },
@@ -552,7 +556,7 @@ window.AUTO_FEED = {
     "projects": [
         {
             "id": "procedural-generation",
-            "updated": "2026-12-23",
+            "updated": "2026-12-24",
             "kind": "code",
             "group": "graphics",
             "featured": false,
@@ -566,7 +570,7 @@ window.AUTO_FEED = {
                 "Isosurfaces — Marching squares, marching cubes, generated table",
                 "Terraforming — Editable density, GPU marching cubes, indirect draw",
                 "Procedural planets — Cube sphere, power-law craters, quadtree LOD",
-                "And 9 more demos."
+                "And 10 more demos."
             ],
             "tags": [
                 "browser",
@@ -713,6 +717,22 @@ window.AUTO_FEED = {
                     "alt": "A jar covered by black and white stripes like a fingerprint"
                 },
                 {
+                    "src": "assets/projects/auto/procedural-generation/15-chronicle.webp",
+                    "alt": "An old map on parchment with realms painted in colour, towns named along coasts and rivers, and coats of arms over the capitals"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/15-chronicle-why.webp",
+                    "alt": "The same map with eight numbered causes joined by red arrows, and their sentences above"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/15-chronicle-story.webp",
+                    "alt": "A step of a story: one sentence above the map, which has moved to the town it happened in"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/15-chronicle-tree.webp",
+                    "alt": "A family tree of rulers in five generations, each with a coat of arms"
+                },
+                {
                     "src": "assets/projects/auto/procedural-generation/09-dungeon-inside.webp",
                     "alt": "Procedural Generation: dungeon inside"
                 },
@@ -737,7 +757,7 @@ window.AUTO_FEED = {
         },
         {
             "id": "physics-simulations",
-            "updated": "2026-12-22",
+            "updated": "2026-12-24",
             "kind": "code",
             "group": "graphics",
             "featured": false,
@@ -751,7 +771,7 @@ window.AUTO_FEED = {
                 "Rigid bodies: own 2D solver next to Unity Physics 2D — SAT, contact clipping, sequential impulses, warm starting",
                 "Cloth and ropes, three solvers side by side — Verlet, PBD, XPBD, substeps",
                 "Soft bodies: jelly, balloons, blobs — Shape matching, XPBD area constraint, point-in-ring collisions",
-                "And 9 more demos."
+                "And 11 more demos."
             ],
             "tags": [
                 "browser",
@@ -855,6 +875,38 @@ window.AUTO_FEED = {
                     "alt": "A limp dummy and one that covers itself falling down a staircase"
                 },
                 {
+                    "src": "assets/projects/auto/physics-simulations/15-afloat.webp",
+                    "alt": "A blue fishing boat with a red cabin sailing past an island with a lighthouse"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/15-afloat-stability.webp",
+                    "alt": "The fishing boat held at 25 degrees, with its weight, the push of the water and the curve of its righting arm"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/15-afloat-flood.webp",
+                    "alt": "A coaster cut open, with water in one of its four holds"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/15-afloat-capsize.webp",
+                    "alt": "A barge floating upside down beside the crates it carried"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/16-matter-jelly.webp",
+                    "alt": "Jelly blocks of four colours falling on each other"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/16-matter-hourglass.webp",
+                    "alt": "Sand running through an hourglass"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/16-matter-snow.webp",
+                    "alt": "A snowball flying at a snowman"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/16-matter-beach.webp",
+                    "alt": "A jelly bear landing between a sand dune and a pool with a paddle wheel"
+                },
+                {
                     "src": "assets/projects/auto/physics-simulations/menu.webp",
                     "alt": "The main menu: demos grouped by category, with a preview of the one under the mouse"
                 }
@@ -875,7 +927,7 @@ window.AUTO_FEED = {
         },
         {
             "id": "game-prototypes",
-            "updated": "2026-12-23",
+            "updated": "2026-12-24",
             "kind": "code",
             "group": "ai",
             "featured": false,
@@ -889,7 +941,7 @@ window.AUTO_FEED = {
                 "Chore rush — Time management, BFS paths, scheduling policies measured",
                 "Blade platformer — 2.5D combat, tile collisions, coyote time, attack frames",
                 "Deep dive — Momentum, quadratic drag, ballast, currents, air",
-                "And 36 more demos."
+                "And 37 more demos."
             ],
             "tags": [
                 "browser",
@@ -1105,6 +1157,14 @@ window.AUTO_FEED = {
                     "alt": "A toy penguin on a tower of books, a pan, a drum and a jar on a low table, with three children around it and gauges for height and margin"
                 },
                 {
+                    "src": "assets/projects/auto/game-prototypes/42-long-way-round.webp",
+                    "alt": "A tailor with a thimble for a hat on a hill of patched cloth, with a golden needle crossing the sky"
+                },
+                {
+                    "src": "assets/projects/auto/game-prototypes/42-long-way-round-planet.webp",
+                    "alt": "A small planet made of quilt patches with the dashed orbit of a needle going right round it"
+                },
+                {
                     "src": "assets/projects/auto/game-prototypes/39-home-made-roof.webp",
                     "alt": "Game Prototypes: home made roof"
                 }
@@ -1125,7 +1185,7 @@ window.AUTO_FEED = {
         },
         {
             "id": "gameplay-systems",
-            "updated": "2026-12-23",
+            "updated": "2026-12-24",
             "kind": "code",
             "group": "engines",
             "featured": false,
@@ -1139,7 +1199,7 @@ window.AUTO_FEED = {
                 "Rover — Ray-cast springs, damping ratio, friction-circle tyres",
                 "Inverse kinematics — FABRIK, CCD, two-bone legs, procedural steps",
                 "Programming game — Tokenizer, parser, bytecode compiler, stack machine",
-                "And 7 more demos."
+                "And 9 more demos."
             ],
             "tags": [
                 "browser",
@@ -1248,6 +1308,34 @@ window.AUTO_FEED = {
                 {
                     "src": "assets/projects/auto/gameplay-systems/12-portals-workshop.webp",
                     "alt": "Two bright boards, one on the floor with a green door and one high on the wall with a pink one"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/13-parkour.webp",
+                    "alt": "A courier hanging from a rope over a shining sea, with rock stacks and a far ruin"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/13-parkour-climb.webp",
+                    "alt": "The courier hanging from a stone ledge on a tall wall, a white ring on the ledge above where the next leap goes"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/13-parkour-bell.webp",
+                    "alt": "The courier under the bell tower, the bell swinging and the time and falls on screen"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/14-cameras.webp",
+                    "alt": "A courier robot in a lantern-lit market with the dead and soft zones drawn over the picture and a map of every virtual camera"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/14-cameras-group.webp",
+                    "alt": "Three robots framed together at a food stall"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/14-cameras-cinema.webp",
+                    "alt": "A letterboxed two-shot with thirds lines, the line being said and a table of the scores of the best shots"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/14-cameras-lock.webp",
+                    "alt": "The courier and a horned masked robot facing each other, both in the picture"
                 }
             ],
             "links": [
@@ -1266,21 +1354,21 @@ window.AUTO_FEED = {
         },
         {
             "id": "digital-logic-sim",
-            "updated": "2026-12-22",
+            "updated": "2026-12-24",
             "kind": "code",
             "group": "engines",
             "featured": false,
             "title": "Digital Logic Sim",
             "year": "2026",
             "team": "Solo project",
-            "summary": "A digital logic simulator written from scratch in Unity (C#, URP): from a single NAND gate to adders, memory and a small working CPU.",
+            "summary": "A digital logic simulator written from scratch in Unity (C#, URP): from a single NAND gate to adders, memory, a small working CPU and a computer that runs games.",
             "highlights": [
                 "Gates and wires — Event-driven simulation, gate delays, timing diagram",
                 "Custom chips — Hierarchical chips, flattening to NAND, JSON library",
                 "Arithmetic — Ripple vs lookahead adders, Hack ALU, settle traces",
                 "Memory — SR and D latches, flip-flop, register, RAM8 and RAM64",
                 "Tiny CPU — 8-bit Hack-style computer, own assembler, four programs",
-                "Minimiser — Karnaugh map, Quine–McCluskey, hazard-free covers"
+                "And 2 more demos."
             ],
             "tags": [
                 "browser",
@@ -1317,6 +1405,14 @@ window.AUTO_FEED = {
                 {
                     "src": "assets/projects/auto/digital-logic-sim/06-minimiser-digit.webp",
                     "alt": "Segment a of a digit display: four coloured groups on the map, one of them made of its four corners, and the circuit they give"
+                },
+                {
+                    "src": "assets/projects/auto/digital-logic-sim/07-home-computer.webp",
+                    "alt": "A screen playing a snake game above the block diagram of the processor, with the buses of the instruction in progress lit"
+                },
+                {
+                    "src": "assets/projects/auto/digital-logic-sim/07-home-computer-nand.webp",
+                    "alt": "The NAND gates of an XOR inside a full adder of the ALU, with the bit on every wire"
                 }
             ],
             "links": [
@@ -1335,7 +1431,7 @@ window.AUTO_FEED = {
         },
         {
             "id": "dev-tools",
-            "updated": "2026-12-23",
+            "updated": "2026-12-24",
             "kind": "code",
             "group": "engines",
             "featured": false,
@@ -1349,7 +1445,7 @@ window.AUTO_FEED = {
                 "Runtime C# — C# subset compiled to expression trees, console",
                 "Audio visualiser — Own FFT, spectrum, onset and tempo detection",
                 "Capture tools — Frame-locked capture, own GIF encoder, easing and keyframed orbits",
-                "And 8 more demos."
+                "And 9 more demos."
             ],
             "tags": [
                 "browser",
@@ -1434,6 +1530,14 @@ window.AUTO_FEED = {
                 {
                     "src": "assets/projects/auto/dev-tools/13-game-console-mistake.webp",
                     "alt": "A tower of crates blown apart, and the console underlining the word spwan and asking if spawn was meant"
+                },
+                {
+                    "src": "assets/projects/auto/dev-tools/14-rewind.webp",
+                    "alt": "A small market seen from above with a shopper ringed in red inside a hedge, her fields on the right with the part of the game that wrote each one, and a timeline below"
+                },
+                {
+                    "src": "assets/projects/auto/dev-tools/14-rewind-branch.webp",
+                    "alt": "The market with a guard taken by hand, pale ghosts where everybody would have been, and curves that part at the branch"
                 }
             ],
             "links": [
