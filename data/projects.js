@@ -215,7 +215,6 @@ window.PROJECTS = [
     },
     {
         id: "3d-renderer",
-        pin: true,
         updated: "2026-11-19",
         kind: "code",
         group: "graphics",
@@ -346,6 +345,7 @@ window.PROJECTS = [
     },
     {
         id: "genesis-engine",
+        pin: true,
         updated: "2026-12-23",
         kind: "code",
         group: "engines",
