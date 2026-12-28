@@ -1211,7 +1211,7 @@ window.AUTO_FEED = {
         },
         {
             "id": "game-prototypes",
-            "updated": "2026-12-24",
+            "updated": "2026-12-28",
             "kind": "code",
             "group": "ai",
             "featured": false,
