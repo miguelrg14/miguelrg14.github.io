@@ -555,6 +555,290 @@ window.AUTO_FEED = {
     },
     "projects": [
         {
+            "id": "design-patterns-notes",
+            "updated": "2026-12-28",
+            "kind": "code",
+            "group": "engines",
+            "featured": false,
+            "title": "U_Design-Patterns-Notes",
+            "year": "2026",
+            "summary": "A playable gallery of the five SOLID principles, the 22 classic design patterns and eight game patterns, made with Unity and C#. Each one is a small game scene that runs without and with the idea, so you can see what breaks and what it fixes.",
+            "tags": [
+                "browser",
+                "c#",
+                "unity"
+            ],
+            "image": "assets/projects/auto/design-patterns-notes/21-mediator-without.jpg",
+            "alt": "Mediator, without",
+            "media": [
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/21-mediator-with.jpg",
+                    "alt": "Mediator, with"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/01-singleresponsibility-with.jpg",
+                    "alt": "Single Responsibility"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/02-openclosed-with.jpg",
+                    "alt": "Open/Closed"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/03-liskovsubstitution-with.jpg",
+                    "alt": "Liskov Substitution"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/04-interfacesegregation-with.jpg",
+                    "alt": "Interface Segregation"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/05-dependencyinversion-with.jpg",
+                    "alt": "Dependency Inversion"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/06-factorymethod-with.jpg",
+                    "alt": "Factory Method"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/07-abstractfactory-with.jpg",
+                    "alt": "Abstract Factory"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/08-builder-with.jpg",
+                    "alt": "Builder"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/09-prototype-with.jpg",
+                    "alt": "Prototype"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/10-singleton-with.jpg",
+                    "alt": "Singleton"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/11-adapter-with.jpg",
+                    "alt": "Adapter"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/12-bridge-with.jpg",
+                    "alt": "Bridge"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/13-composite-with.jpg",
+                    "alt": "Composite"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/14-decorator-with.jpg",
+                    "alt": "Decorator"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/15-facade-with.jpg",
+                    "alt": "Facade"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/16-flyweight-with.jpg",
+                    "alt": "Flyweight"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/17-proxy-with.jpg",
+                    "alt": "Proxy"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/18-chainofresponsibility-with.jpg",
+                    "alt": "Chain of Responsibility"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/19-command-with.jpg",
+                    "alt": "Command"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/20-iterator-with.jpg",
+                    "alt": "Iterator"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/22-memento-with.jpg",
+                    "alt": "Memento"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/23-observer-with.jpg",
+                    "alt": "Observer"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/24-state-with.jpg",
+                    "alt": "State"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/25-strategy-with.jpg",
+                    "alt": "Strategy"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/26-templatemethod-with.jpg",
+                    "alt": "Template Method"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/27-visitor-with.jpg",
+                    "alt": "Visitor"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/28-lanternkeep-with.jpg",
+                    "alt": "Lantern Keep"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/29-gameloop-with.jpg",
+                    "alt": "Game Loop"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/30-objectpool-with.jpg",
+                    "alt": "Object Pool"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/31-component-with.jpg",
+                    "alt": "Component"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/32-eventqueue-with.jpg",
+                    "alt": "Event Queue"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/33-dirtyflag-with.jpg",
+                    "alt": "Dirty Flag"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/34-doublebuffer-with.jpg",
+                    "alt": "Double Buffer"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/35-spatialpartition-with.jpg",
+                    "alt": "Spatial Partition"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/36-servicelocator-with.jpg",
+                    "alt": "Service Locator"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/01-singleresponsibility-without.jpg",
+                    "alt": "U_Design-Patterns-Notes: SingleResponsibility without"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/02-openclosed-without.jpg",
+                    "alt": "U_Design-Patterns-Notes: OpenClosed without"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/03-liskovsubstitution-without.jpg",
+                    "alt": "U_Design-Patterns-Notes: LiskovSubstitution without"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/04-interfacesegregation-without.jpg",
+                    "alt": "U_Design-Patterns-Notes: InterfaceSegregation without"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/05-dependencyinversion-without.jpg",
+                    "alt": "U_Design-Patterns-Notes: DependencyInversion without"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/06-factorymethod-without.jpg",
+                    "alt": "U_Design-Patterns-Notes: FactoryMethod without"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/07-abstractfactory-without.jpg",
+                    "alt": "U_Design-Patterns-Notes: AbstractFactory without"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/08-builder-without.jpg",
+                    "alt": "U_Design-Patterns-Notes: Builder without"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/09-prototype-without.jpg",
+                    "alt": "U_Design-Patterns-Notes: Prototype without"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/10-singleton-without.jpg",
+                    "alt": "U_Design-Patterns-Notes: Singleton without"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/11-adapter-without.jpg",
+                    "alt": "U_Design-Patterns-Notes: Adapter without"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/12-bridge-without.jpg",
+                    "alt": "U_Design-Patterns-Notes: Bridge without"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/13-composite-without.jpg",
+                    "alt": "U_Design-Patterns-Notes: Composite without"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/14-decorator-without.jpg",
+                    "alt": "U_Design-Patterns-Notes: Decorator without"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/15-facade-without.jpg",
+                    "alt": "U_Design-Patterns-Notes: Facade without"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/16-flyweight-without.jpg",
+                    "alt": "U_Design-Patterns-Notes: Flyweight without"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/17-proxy-without.jpg",
+                    "alt": "U_Design-Patterns-Notes: Proxy without"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/18-chainofresponsibility-without.jpg",
+                    "alt": "U_Design-Patterns-Notes: ChainOfResponsibility without"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/19-command-without.jpg",
+                    "alt": "U_Design-Patterns-Notes: Command without"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/20-iterator-without.jpg",
+                    "alt": "U_Design-Patterns-Notes: Iterator without"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/22-memento-without.jpg",
+                    "alt": "U_Design-Patterns-Notes: Memento without"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/23-observer-without.jpg",
+                    "alt": "U_Design-Patterns-Notes: Observer without"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/24-state-without.jpg",
+                    "alt": "U_Design-Patterns-Notes: State without"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/25-strategy-without.jpg",
+                    "alt": "U_Design-Patterns-Notes: Strategy without"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/26-templatemethod-without.jpg",
+                    "alt": "U_Design-Patterns-Notes: TemplateMethod without"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/27-visitor-without.jpg",
+                    "alt": "U_Design-Patterns-Notes: Visitor without"
+                },
+                {
+                    "src": "assets/projects/auto/design-patterns-notes/29-gameloop-without.jpg",
+                    "alt": "U_Design-Patterns-Notes: GameLoop without"
+                }
+            ],
+            "links": [
+                {
+                    "kind": "play",
+                    "label": "Play in the browser",
+                    "url": "https://miguelrg14.github.io/U_Design-Patterns-Notes/"
+                },
+                {
+                    "kind": "source",
+                    "label": "Source code",
+                    "url": "https://github.com/miguelrg14/U_Design-Patterns-Notes"
+                }
+            ],
+            "auto": "github"
+        },
+        {
             "id": "procedural-generation",
             "updated": "2026-12-24",
             "kind": "code",
@@ -757,7 +1041,7 @@ window.AUTO_FEED = {
         },
         {
             "id": "physics-simulations",
-            "updated": "2026-12-24",
+            "updated": "2026-12-28",
             "kind": "code",
             "group": "graphics",
             "featured": false,
@@ -1185,7 +1469,7 @@ window.AUTO_FEED = {
         },
         {
             "id": "gameplay-systems",
-            "updated": "2026-12-24",
+            "updated": "2026-12-28",
             "kind": "code",
             "group": "engines",
             "featured": false,
@@ -1431,7 +1715,7 @@ window.AUTO_FEED = {
         },
         {
             "id": "dev-tools",
-            "updated": "2026-12-24",
+            "updated": "2026-12-28",
             "kind": "code",
             "group": "engines",
             "featured": false,
@@ -1445,7 +1729,7 @@ window.AUTO_FEED = {
                 "Runtime C# — C# subset compiled to expression trees, console",
                 "Audio visualiser — Own FFT, spectrum, onset and tempo detection",
                 "Capture tools — Frame-locked capture, own GIF encoder, easing and keyframed orbits",
-                "And 9 more demos."
+                "And 10 more demos."
             ],
             "tags": [
                 "browser",
@@ -1538,6 +1822,22 @@ window.AUTO_FEED = {
                 {
                     "src": "assets/projects/auto/dev-tools/14-rewind-branch.webp",
                     "alt": "The market with a guard taken by hand, pale ghosts where everybody would have been, and curves that part at the branch"
+                },
+                {
+                    "src": "assets/projects/auto/dev-tools/15-localisation.webp",
+                    "alt": "A warm tea shop on a rainy night with a counter of teas, prices and a line of dialogue, beside the language panel"
+                },
+                {
+                    "src": "assets/projects/auto/dev-tools/15-localisation-checks.webp",
+                    "alt": "A list of translation problems, each with its language, key and a button to fix it, under the same shop"
+                },
+                {
+                    "src": "assets/projects/auto/dev-tools/15-localisation-arabic.webp",
+                    "alt": "The shop mirrored for Arabic, letters drawn as joined tiles with a notice that no font has them"
+                },
+                {
+                    "src": "assets/projects/auto/dev-tools/15-localisation-edit.webp",
+                    "alt": "A table of keys with the English source and the Polish translation, and a field to edit one"
                 }
             ],
             "links": [

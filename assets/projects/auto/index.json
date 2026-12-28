@@ -334,6 +334,326 @@
   "full": true,
   "src": "assets/projects/auto/csharp-networking/threads-demo.webp"
  },
+ "design-patterns-notes/01-singleresponsibility-with": {
+  "rev": "b0b6ecbff616a71792b428b2560126d201f61262",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/01-singleresponsibility-with.jpg"
+ },
+ "design-patterns-notes/01-singleresponsibility-without": {
+  "rev": "822cbfb2eac96990977b95f5584c8af70163c9c0",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/01-singleresponsibility-without.jpg"
+ },
+ "design-patterns-notes/02-openclosed-with": {
+  "rev": "0907fd047403d4db2b525f629abe7c5b8130de12",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/02-openclosed-with.jpg"
+ },
+ "design-patterns-notes/02-openclosed-without": {
+  "rev": "0224dc346ad9d71189e5effd74ee72e62bbea943",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/02-openclosed-without.jpg"
+ },
+ "design-patterns-notes/03-liskovsubstitution-with": {
+  "rev": "58c0f894a6b94a3e07cc33d6ddcecf80bc089035",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/03-liskovsubstitution-with.jpg"
+ },
+ "design-patterns-notes/03-liskovsubstitution-without": {
+  "rev": "ab25a7eb5fc60fd3d9bd3b05894cac0aa7b14582",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/03-liskovsubstitution-without.jpg"
+ },
+ "design-patterns-notes/04-interfacesegregation-with": {
+  "rev": "fd18c22faed6959409f2586718d4ae140954f11a",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/04-interfacesegregation-with.jpg"
+ },
+ "design-patterns-notes/04-interfacesegregation-without": {
+  "rev": "5dd41c898c20a6c19e53fc365250b7e2beaf3848",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/04-interfacesegregation-without.jpg"
+ },
+ "design-patterns-notes/05-dependencyinversion-with": {
+  "rev": "d7fd626e92b20debda431c0145ddcf09e7946726",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/05-dependencyinversion-with.jpg"
+ },
+ "design-patterns-notes/05-dependencyinversion-without": {
+  "rev": "befafe5ce478af36f2aded172eeb09096a69a8c4",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/05-dependencyinversion-without.jpg"
+ },
+ "design-patterns-notes/06-factorymethod-with": {
+  "rev": "9bae17c80e4d24db435fe52daf461945f0cbcff4",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/06-factorymethod-with.jpg"
+ },
+ "design-patterns-notes/06-factorymethod-without": {
+  "rev": "8298f5254ec28e299329814178c93a308f51e46a",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/06-factorymethod-without.jpg"
+ },
+ "design-patterns-notes/07-abstractfactory-with": {
+  "rev": "2665a1294a76b0edb1971ee4d59a82fd62f732bf",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/07-abstractfactory-with.jpg"
+ },
+ "design-patterns-notes/07-abstractfactory-without": {
+  "rev": "ed75c7753fcf1aa02c2fc31c009f139c2fcf9322",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/07-abstractfactory-without.jpg"
+ },
+ "design-patterns-notes/08-builder-with": {
+  "rev": "7f04aaf610778bf44d862695212ae108b426cb1f",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/08-builder-with.jpg"
+ },
+ "design-patterns-notes/08-builder-without": {
+  "rev": "67d3a7dfa8c832c0f3345e76b3aa0e932d6dda59",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/08-builder-without.jpg"
+ },
+ "design-patterns-notes/09-prototype-with": {
+  "rev": "7896863eb786baaee76098b4d21574d68636d1f9",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/09-prototype-with.jpg"
+ },
+ "design-patterns-notes/09-prototype-without": {
+  "rev": "185f86633cb1a6a37734fe30e64a642cc7fb6269",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/09-prototype-without.jpg"
+ },
+ "design-patterns-notes/10-singleton-with": {
+  "rev": "34a6e010998e1bbf68070d15c20e25fc8a8190a2",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/10-singleton-with.jpg"
+ },
+ "design-patterns-notes/10-singleton-without": {
+  "rev": "d036dcf774586929e4ed39360c6dad028ef40c1c",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/10-singleton-without.jpg"
+ },
+ "design-patterns-notes/11-adapter-with": {
+  "rev": "6fc36b09f0e2f4fb5bffd710e3e9cb96805e00b8",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/11-adapter-with.jpg"
+ },
+ "design-patterns-notes/11-adapter-without": {
+  "rev": "cb5e37ca93d0ac9dfec92f358a8a0ce34c8a9dfb",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/11-adapter-without.jpg"
+ },
+ "design-patterns-notes/12-bridge-with": {
+  "rev": "003b753e83135f6dcf57232a8c475458ff0165b8",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/12-bridge-with.jpg"
+ },
+ "design-patterns-notes/12-bridge-without": {
+  "rev": "be7da0920eec5fb346fb03040667f11532463d8a",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/12-bridge-without.jpg"
+ },
+ "design-patterns-notes/13-composite-with": {
+  "rev": "bbc8ec79a528c19dc42218e9a35daf3ca5d61ff6",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/13-composite-with.jpg"
+ },
+ "design-patterns-notes/13-composite-without": {
+  "rev": "4aa01a1aae03bfd39ec4a3e71ea3b70192887881",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/13-composite-without.jpg"
+ },
+ "design-patterns-notes/14-decorator-with": {
+  "rev": "042f3d11221bf3f8d6ed9c685b0d2076bc7bd230",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/14-decorator-with.jpg"
+ },
+ "design-patterns-notes/14-decorator-without": {
+  "rev": "13872bccfbd7f5a214e305485cf40d5a8b0f3a30",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/14-decorator-without.jpg"
+ },
+ "design-patterns-notes/15-facade-with": {
+  "rev": "c2e3b74fc20d992263a4da321939e05d55812cf6",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/15-facade-with.jpg"
+ },
+ "design-patterns-notes/15-facade-without": {
+  "rev": "27efd373a8726b37938475d178f496cfa6a6f4bc",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/15-facade-without.jpg"
+ },
+ "design-patterns-notes/16-flyweight-with": {
+  "rev": "294cb109cee1a478dff7067b979fd1727a0346ba",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/16-flyweight-with.jpg"
+ },
+ "design-patterns-notes/16-flyweight-without": {
+  "rev": "8b138f59aedf83d79b590a0cebd65c7301ee6e87",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/16-flyweight-without.jpg"
+ },
+ "design-patterns-notes/17-proxy-with": {
+  "rev": "cd5e15e5ca68b4802b19ea90adad47e1901a0a0d",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/17-proxy-with.jpg"
+ },
+ "design-patterns-notes/17-proxy-without": {
+  "rev": "cbb82e1d0e88de84e5f5b791cbba042cd88251e9",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/17-proxy-without.jpg"
+ },
+ "design-patterns-notes/18-chainofresponsibility-with": {
+  "rev": "83b07f1580d1a634e97483367bb6a193e6610c89",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/18-chainofresponsibility-with.jpg"
+ },
+ "design-patterns-notes/18-chainofresponsibility-without": {
+  "rev": "c79199ae3146b45c9b51ba7064feea1d18e182f1",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/18-chainofresponsibility-without.jpg"
+ },
+ "design-patterns-notes/19-command-with": {
+  "rev": "645626d36ef5f04c7fda73e439c5a54dadf59214",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/19-command-with.jpg"
+ },
+ "design-patterns-notes/19-command-without": {
+  "rev": "afd0c018944c91738717f9d5d8e1ff905932b728",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/19-command-without.jpg"
+ },
+ "design-patterns-notes/20-iterator-with": {
+  "rev": "b84f402a18c850a99546f711c98b58d8c43fca87",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/20-iterator-with.jpg"
+ },
+ "design-patterns-notes/20-iterator-without": {
+  "rev": "7395ee5cdaf2461a348aaa37915b37644212c985",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/20-iterator-without.jpg"
+ },
+ "design-patterns-notes/21-mediator-with": {
+  "rev": "649620935da02b37e50bc9251130205271bff69c",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/21-mediator-with.jpg"
+ },
+ "design-patterns-notes/21-mediator-without": {
+  "rev": "4488b443b80bccf70814ecbfe51b46380fea6b0c",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/21-mediator-without.jpg"
+ },
+ "design-patterns-notes/22-memento-with": {
+  "rev": "8b4ead93d021e98befb7f3f0ec38c12a5922413d",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/22-memento-with.jpg"
+ },
+ "design-patterns-notes/22-memento-without": {
+  "rev": "2418ad12bdf783f56702fe156e1972e5805146e4",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/22-memento-without.jpg"
+ },
+ "design-patterns-notes/23-observer-with": {
+  "rev": "da9ecc65bb47100dc6d1037ad4bd53bc70fedb19",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/23-observer-with.jpg"
+ },
+ "design-patterns-notes/23-observer-without": {
+  "rev": "3dd225b7be03b570d80b73938986c89c44c760c0",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/23-observer-without.jpg"
+ },
+ "design-patterns-notes/24-state-with": {
+  "rev": "b9df531e34f47556d0a508e350e958a978d653fb",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/24-state-with.jpg"
+ },
+ "design-patterns-notes/24-state-without": {
+  "rev": "b9a9e87faea1f8113dcd25c649ba25be04b41411",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/24-state-without.jpg"
+ },
+ "design-patterns-notes/25-strategy-with": {
+  "rev": "a2127882978d64b2d85fa7600d06987c16c282ec",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/25-strategy-with.jpg"
+ },
+ "design-patterns-notes/25-strategy-without": {
+  "rev": "707dca387663970f2b860d00c22df517b5069a3d",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/25-strategy-without.jpg"
+ },
+ "design-patterns-notes/26-templatemethod-with": {
+  "rev": "0173997e117ef5907ca0e0529aebf0b173d724d7",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/26-templatemethod-with.jpg"
+ },
+ "design-patterns-notes/26-templatemethod-without": {
+  "rev": "cb7892d9b5a8ef422f2b8b5842acec13a0a52db9",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/26-templatemethod-without.jpg"
+ },
+ "design-patterns-notes/27-visitor-with": {
+  "rev": "812c5a774150767ec71206686cb94e34bd6f6a9a",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/27-visitor-with.jpg"
+ },
+ "design-patterns-notes/27-visitor-without": {
+  "rev": "3b25a921163ddf2e441a384d60b8de370738ce4d",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/27-visitor-without.jpg"
+ },
+ "design-patterns-notes/28-lanternkeep-with": {
+  "rev": "e0dfafd355329ff9a87b28089c42a89405485abb",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/28-lanternkeep-with.jpg"
+ },
+ "design-patterns-notes/29-gameloop-with": {
+  "rev": "86148076ae8bae640ec22100bb5ad6aa231c3045",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/29-gameloop-with.jpg"
+ },
+ "design-patterns-notes/29-gameloop-without": {
+  "rev": "d51915e299f2a2476c7c3ddb13251a9d3abfe365",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/29-gameloop-without.jpg"
+ },
+ "design-patterns-notes/30-objectpool-with": {
+  "rev": "194a4f49aa0efe8873e7e6858831bac8d2452194",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/30-objectpool-with.jpg"
+ },
+ "design-patterns-notes/31-component-with": {
+  "rev": "4e794ce269c74c2a60a3287f6194dc861c054817",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/31-component-with.jpg"
+ },
+ "design-patterns-notes/32-eventqueue-with": {
+  "rev": "6157ef51c9a952ce961401fc34dee449032cd9ee",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/32-eventqueue-with.jpg"
+ },
+ "design-patterns-notes/33-dirtyflag-with": {
+  "rev": "733301cb39bc80433d23f24d7b6e24c5a05904ad",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/33-dirtyflag-with.jpg"
+ },
+ "design-patterns-notes/34-doublebuffer-with": {
+  "rev": "27bfd0108a15dff6e3f2c58729e487e04dff0666",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/34-doublebuffer-with.jpg"
+ },
+ "design-patterns-notes/35-spatialpartition-with": {
+  "rev": "2e2ec9cb18e543bcbaefbd04937764ff7ef4f030",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/35-spatialpartition-with.jpg"
+ },
+ "design-patterns-notes/36-servicelocator-with": {
+  "rev": "86bc9a53cdde9908bd8f08847d6092136af808d7",
+  "full": true,
+  "src": "assets/projects/auto/design-patterns-notes/36-servicelocator-with.jpg"
+ },
  "dev-tools/01-visual-debug": {
   "rev": "6c4b26dbb3a10b22f6aaf3fb14b7a612b2d138de",
   "full": true,
@@ -443,6 +763,26 @@
   "rev": "e8e43034223c34dde07d65ce8c7e68e1ea571e57",
   "full": true,
   "src": "assets/projects/auto/dev-tools/14-rewind-branch.webp"
+ },
+ "dev-tools/15-localisation": {
+  "rev": "ab5fde2edca9ed4fa99c4017da6a931d8bc5ded9",
+  "full": true,
+  "src": "assets/projects/auto/dev-tools/15-localisation.webp"
+ },
+ "dev-tools/15-localisation-arabic": {
+  "rev": "6fb1fe4eb4aa9714f170999ffecd8f3987996318",
+  "full": true,
+  "src": "assets/projects/auto/dev-tools/15-localisation-arabic.webp"
+ },
+ "dev-tools/15-localisation-checks": {
+  "rev": "be630c7c8940f7a46c60b8e9c6552faa5082d6a9",
+  "full": true,
+  "src": "assets/projects/auto/dev-tools/15-localisation-checks.webp"
+ },
+ "dev-tools/15-localisation-edit": {
+  "rev": "7ec4cfd6580e05b85775fe156138f7949a324a00",
+  "full": true,
+  "src": "assets/projects/auto/dev-tools/15-localisation-edit.webp"
  },
  "digital-logic-sim/01-gates-and-wires": {
   "rev": "dce2c02539888f9252af7a1d2cd9e144fb329e8d",
@@ -920,7 +1260,7 @@
   "src": "assets/projects/auto/gameplay-systems/14-cameras.webp"
  },
  "gameplay-systems/14-cameras-cinema": {
-  "rev": "040265a05f8dc5a50fbf64263f71660483bc9743",
+  "rev": "481d595b566ab6afbf35d4b7ff56ce81c43eb0e1",
   "full": true,
   "src": "assets/projects/auto/gameplay-systems/14-cameras-cinema.webp"
  },
