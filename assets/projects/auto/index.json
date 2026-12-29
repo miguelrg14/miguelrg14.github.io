@@ -834,6 +834,11 @@
   "full": true,
   "src": "assets/projects/auto/digital-logic-sim/07-home-computer-nand.webp"
  },
+ "digital-logic-sim/menu": {
+  "rev": "ba861fa6cd8a61db4217795d01a36da67fbef2f0",
+  "full": true,
+  "src": "assets/projects/auto/digital-logic-sim/menu.webp"
+ },
  "game-prototypes/01-first-game": {
   "rev": "cea28622c894242f2244ae53652d5a9a1e1d6d87",
   "full": true,
@@ -1274,6 +1279,11 @@
   "full": true,
   "src": "assets/projects/auto/gameplay-systems/14-cameras-lock.webp"
  },
+ "gameplay-systems/menu": {
+  "rev": "5022c8328fb7aee631a69ab515dc638185747868",
+  "full": true,
+  "src": "assets/projects/auto/gameplay-systems/menu.webp"
+ },
  "genesis-engine/demo": {
   "rev": "9f0b0821d306a925e31fbae9ebca69dc062df8c3",
   "full": true,
@@ -1288,6 +1298,171 @@
   "rev": "b03a984abefb8de43ec8660235df2215cac66262",
   "full": true,
   "src": "assets/projects/auto/genesis-engine/sky.webp"
+ },
+ "networking-notes/00-menu": {
+  "rev": "2d6dee77054b0f998c88193b38a7e3919ee12f59",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/00-menu.jpg"
+ },
+ "networking-notes/01-messageframing-with": {
+  "rev": "a6692ef29241f235ff18b16f86d285d673c58d0d",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/01-messageframing-with.jpg"
+ },
+ "networking-notes/01-messageframing-without": {
+  "rev": "40a08a6b9cf4b24b4e5dc274c4d249e02ca9cacd",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/01-messageframing-without.jpg"
+ },
+ "networking-notes/02-heartbeat-with": {
+  "rev": "c77debec5022b39be978e2961a0d666acd7db200",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/02-heartbeat-with.jpg"
+ },
+ "networking-notes/02-heartbeat-without": {
+  "rev": "cbb9ed18b57b986c347e41bfc3147db128b478f4",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/02-heartbeat-without.jpg"
+ },
+ "networking-notes/03-exponentialbackoff-with": {
+  "rev": "63d76778df3f8d371fcf081e9fcfbea5a69a68f0",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/03-exponentialbackoff-with.jpg"
+ },
+ "networking-notes/03-exponentialbackoff-without": {
+  "rev": "b1029eebdf289c867de59fcb118ae45c8769f32e",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/03-exponentialbackoff-without.jpg"
+ },
+ "networking-notes/04-backpressure-with": {
+  "rev": "afe6d72fa440dd7d5adcf958490e102650811539",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/04-backpressure-with.jpg"
+ },
+ "networking-notes/04-backpressure-without": {
+  "rev": "c2b2d9fceb1b5b4138fd3c0af3c2eacb7920b1b4",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/04-backpressure-without.jpg"
+ },
+ "networking-notes/05-asyncio-with": {
+  "rev": "1be4ee6497b3cfba12af17c8fe11eb66ff66028b",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/05-asyncio-with.jpg"
+ },
+ "networking-notes/05-asyncio-without": {
+  "rev": "4c0d4acb15e13e13d4424da8743366793079136e",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/05-asyncio-without.jpg"
+ },
+ "networking-notes/06-interestmanagement-with": {
+  "rev": "1961f2b0236f572ff4d134f90c4e3bc006259a92",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/06-interestmanagement-with.jpg"
+ },
+ "networking-notes/06-interestmanagement-without": {
+  "rev": "566da5b23edbd634838181f237cab282432a9d1c",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/06-interestmanagement-without.jpg"
+ },
+ "networking-notes/07-ratelimiting-with": {
+  "rev": "02ade6efe312514ba5d277bf4cf106a12e95dcdf",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/07-ratelimiting-with.jpg"
+ },
+ "networking-notes/07-ratelimiting-without": {
+  "rev": "43bf103b731e90834b2452f6cf150ed3ea6e6282",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/07-ratelimiting-without.jpg"
+ },
+ "networking-notes/08-serverauthority-with": {
+  "rev": "b63c901f3e5530fcb06f85dbd7b44694deb48f32",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/08-serverauthority-with.jpg"
+ },
+ "networking-notes/08-serverauthority-without": {
+  "rev": "b8fab4b132c4e576b6801354925af4a20887ff5c",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/08-serverauthority-without.jpg"
+ },
+ "networking-notes/09-gracefulshutdown-with": {
+  "rev": "602500b70a52738ee5c25d5b09177dd61443cfd7",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/09-gracefulshutdown-with.jpg"
+ },
+ "networking-notes/09-gracefulshutdown-without": {
+  "rev": "d8c6d6158a0b71173c7e2ae782c2926498a95fef",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/09-gracefulshutdown-without.jpg"
+ },
+ "networking-notes/10-udpdatagrams-with": {
+  "rev": "55dfad4a1b1cc7c129032b7a07dd16f01e980cdc",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/10-udpdatagrams-with.jpg"
+ },
+ "networking-notes/10-udpdatagrams-without": {
+  "rev": "e589526382ac7b9fb66075373b494be793a589e1",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/10-udpdatagrams-without.jpg"
+ },
+ "networking-notes/11-reliableudp-with": {
+  "rev": "c69757de0bd997d06616a457478cbadeba3b67c3",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/11-reliableudp-with.jpg"
+ },
+ "networking-notes/11-reliableudp-without": {
+  "rev": "4789abb1a880cf300252ea7270b5991ab66018a8",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/11-reliableudp-without.jpg"
+ },
+ "networking-notes/12-deltacompression-with": {
+  "rev": "27a7d24a07663d6d391a9950ba53370ae9391a83",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/12-deltacompression-with.jpg"
+ },
+ "networking-notes/12-deltacompression-without": {
+  "rev": "a1dfbd9c2d70c13e72da338684c09ae6941a4ee7",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/12-deltacompression-without.jpg"
+ },
+ "networking-notes/13-snapshotinterpolation-with": {
+  "rev": "435f081688f9acbdb5c8ecc27cd3bc1e01762026",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/13-snapshotinterpolation-with.jpg"
+ },
+ "networking-notes/13-snapshotinterpolation-without": {
+  "rev": "f22c94d19062ac1804ea2ca56d0e54ade848eb50",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/13-snapshotinterpolation-without.jpg"
+ },
+ "networking-notes/14-clientprediction-with": {
+  "rev": "ce98ab63bdc80ac8886864bcce03d462333e4ad5",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/14-clientprediction-with.jpg"
+ },
+ "networking-notes/14-clientprediction-without": {
+  "rev": "3f98e9cb58984e882d4af9ced85d4bdbe2760722",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/14-clientprediction-without.jpg"
+ },
+ "networking-notes/15-lagcompensation-with": {
+  "rev": "93982f16c82b97df46fda483aa7b9784c6f636f3",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/15-lagcompensation-with.jpg"
+ },
+ "networking-notes/15-lagcompensation-without": {
+  "rev": "2a8ebc52799f1f72e560d341e18ad059555e6fd9",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/15-lagcompensation-without.jpg"
+ },
+ "networking-notes/16-livearena-real-server": {
+  "rev": "451a743616b4d53e0fabc42f23f815e040e4ecbf",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/16-livearena-real-server.jpg"
+ },
+ "networking-notes/16-livearena-with": {
+  "rev": "34bf37f6a69110fad074de6c29cd8f45153bc11c",
+  "full": true,
+  "src": "assets/projects/auto/networking-notes/16-livearena-with.jpg"
  },
  "physics-simulations/01-integrators": {
   "rev": "02997fbb2b1445b629157b0419d7402a6ec6adf8",
@@ -1315,12 +1490,12 @@
   "src": "assets/projects/auto/physics-simulations/05-softbodies.webp"
  },
  "physics-simulations/06-fluid2d": {
-  "rev": "be5562d66e2a3557d8171f0c8d560eae485555fa",
+  "rev": "0664bcf35883f8d7a60cef22378c6381f0012b74",
   "full": true,
   "src": "assets/projects/auto/physics-simulations/06-fluid2d.webp"
  },
  "physics-simulations/07-fluid3d": {
-  "rev": "d7d3e2d54e6ad0d412cfd5b914ce78b8875f06c8",
+  "rev": "f7b19b611499bb692c4c1754dd201a9a514da52c",
   "full": true,
   "src": "assets/projects/auto/physics-simulations/07-fluid3d.webp"
  },
@@ -1330,7 +1505,7 @@
   "src": "assets/projects/auto/physics-simulations/08-smoke.webp"
  },
  "physics-simulations/09-fluidplanet": {
-  "rev": "4c10ab9ce95dbfd0a1f15e3a164f96ee3ee98d4f",
+  "rev": "fbfc397f69750dd9bd1e3d3c25d4e8b4bd8e2a55",
   "full": true,
   "src": "assets/projects/auto/physics-simulations/09-fluidplanet.webp"
  },
@@ -1453,6 +1628,36 @@
   "rev": "d96f2a52bd9121223c69feb32b6d2bc3b30fab12",
   "full": true,
   "src": "assets/projects/auto/physics-simulations/menu.webp"
+ },
+ "physics-simulations/water-step-1-particles": {
+  "rev": "eac141f53eda044977a3c97f7ab6da7a93fed8b0",
+  "full": true,
+  "src": "assets/projects/auto/physics-simulations/water-step-1-particles.webp"
+ },
+ "physics-simulations/water-step-2-depth": {
+  "rev": "4a0656e5d5c732862d4e0b02cb6a485d12414b32",
+  "full": true,
+  "src": "assets/projects/auto/physics-simulations/water-step-2-depth.webp"
+ },
+ "physics-simulations/water-step-3-smoothed": {
+  "rev": "b9d90991e8df3a1d528b278bb6db822dbf3f003a",
+  "full": true,
+  "src": "assets/projects/auto/physics-simulations/water-step-3-smoothed.webp"
+ },
+ "physics-simulations/water-step-4-normals": {
+  "rev": "4eca4cbf6f20772f31ded002dba249b6482df84a",
+  "full": true,
+  "src": "assets/projects/auto/physics-simulations/water-step-4-normals.webp"
+ },
+ "physics-simulations/water-step-5-thickness": {
+  "rev": "ce4f51b44e9c2510d612fd4b369eff0996ddf6e6",
+  "full": true,
+  "src": "assets/projects/auto/physics-simulations/water-step-5-thickness.webp"
+ },
+ "physics-simulations/water-step-6-water": {
+  "rev": "7c16d50a0bd677020417362185ce57e9dda9eca0",
+  "full": true,
+  "src": "assets/projects/auto/physics-simulations/water-step-6-water.webp"
  },
  "procedural-generation/01-heightmaps": {
   "rev": "69467bb96dddc899c8e58ff5ed636fa014dcf42d",
@@ -1658,6 +1863,11 @@
   "rev": "00cf77f729e4b3063e09a3dfdfee645c60283dc8",
   "full": true,
   "src": "assets/projects/auto/procedural-generation/15-chronicle-why.webp"
+ },
+ "procedural-generation/menu": {
+  "rev": "893fd39ab9396d81fe0d158c56209eeb33c2680f",
+  "full": true,
+  "src": "assets/projects/auto/procedural-generation/menu.webp"
  },
  "u-shaders-vfx/01-introduction-to-image-effects": {
   "rev": "9a1287a933cd7bf8c598fa842f6a39e5febf159c",

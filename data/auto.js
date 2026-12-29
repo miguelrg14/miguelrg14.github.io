@@ -555,6 +555,169 @@ window.AUTO_FEED = {
     },
     "projects": [
         {
+            "id": "networking-notes",
+            "updated": "2026-12-29",
+            "kind": "code",
+            "group": "dotnet",
+            "featured": false,
+            "title": "U_Networking-Notes",
+            "year": "2026",
+            "summary": "A playable gallery of networking techniques for games and servers, made with Unity and C#, plus a real TCP game server in .NET that runs the same classes.",
+            "tags": [
+                "browser",
+                "c#",
+                "net",
+                "multiplayer",
+                "networking",
+                "unity"
+            ],
+            "image": "assets/projects/auto/networking-notes/04-backpressure-without.jpg",
+            "alt": "Backpressure, without",
+            "media": [
+                {
+                    "src": "assets/projects/auto/networking-notes/04-backpressure-with.jpg",
+                    "alt": "Backpressure, with"
+                },
+                {
+                    "src": "assets/projects/auto/networking-notes/01-messageframing-with.jpg",
+                    "alt": "Message Framing"
+                },
+                {
+                    "src": "assets/projects/auto/networking-notes/02-heartbeat-with.jpg",
+                    "alt": "Heartbeat"
+                },
+                {
+                    "src": "assets/projects/auto/networking-notes/03-exponentialbackoff-with.jpg",
+                    "alt": "Exponential Backoff"
+                },
+                {
+                    "src": "assets/projects/auto/networking-notes/05-asyncio-with.jpg",
+                    "alt": "Async I/O"
+                },
+                {
+                    "src": "assets/projects/auto/networking-notes/06-interestmanagement-with.jpg",
+                    "alt": "Interest Management"
+                },
+                {
+                    "src": "assets/projects/auto/networking-notes/07-ratelimiting-with.jpg",
+                    "alt": "Rate Limiting"
+                },
+                {
+                    "src": "assets/projects/auto/networking-notes/08-serverauthority-with.jpg",
+                    "alt": "Server Authority"
+                },
+                {
+                    "src": "assets/projects/auto/networking-notes/09-gracefulshutdown-with.jpg",
+                    "alt": "Graceful Shutdown"
+                },
+                {
+                    "src": "assets/projects/auto/networking-notes/10-udpdatagrams-with.jpg",
+                    "alt": "UDP Datagrams"
+                },
+                {
+                    "src": "assets/projects/auto/networking-notes/11-reliableudp-with.jpg",
+                    "alt": "Reliable UDP"
+                },
+                {
+                    "src": "assets/projects/auto/networking-notes/12-deltacompression-with.jpg",
+                    "alt": "Delta Compression"
+                },
+                {
+                    "src": "assets/projects/auto/networking-notes/13-snapshotinterpolation-with.jpg",
+                    "alt": "Snapshot Interpolation"
+                },
+                {
+                    "src": "assets/projects/auto/networking-notes/14-clientprediction-with.jpg",
+                    "alt": "Client Prediction"
+                },
+                {
+                    "src": "assets/projects/auto/networking-notes/15-lagcompensation-with.jpg",
+                    "alt": "Lag Compensation"
+                },
+                {
+                    "src": "assets/projects/auto/networking-notes/16-livearena-with.jpg",
+                    "alt": "Live Arena"
+                },
+                {
+                    "src": "assets/projects/auto/networking-notes/16-livearena-real-server.jpg",
+                    "alt": "The Live Arena inside the real server"
+                },
+                {
+                    "src": "assets/projects/auto/networking-notes/01-messageframing-without.jpg",
+                    "alt": "U_Networking-Notes: MessageFraming without"
+                },
+                {
+                    "src": "assets/projects/auto/networking-notes/02-heartbeat-without.jpg",
+                    "alt": "U_Networking-Notes: Heartbeat without"
+                },
+                {
+                    "src": "assets/projects/auto/networking-notes/03-exponentialbackoff-without.jpg",
+                    "alt": "U_Networking-Notes: ExponentialBackoff without"
+                },
+                {
+                    "src": "assets/projects/auto/networking-notes/05-asyncio-without.jpg",
+                    "alt": "U_Networking-Notes: AsyncIO without"
+                },
+                {
+                    "src": "assets/projects/auto/networking-notes/06-interestmanagement-without.jpg",
+                    "alt": "U_Networking-Notes: InterestManagement without"
+                },
+                {
+                    "src": "assets/projects/auto/networking-notes/07-ratelimiting-without.jpg",
+                    "alt": "U_Networking-Notes: RateLimiting without"
+                },
+                {
+                    "src": "assets/projects/auto/networking-notes/08-serverauthority-without.jpg",
+                    "alt": "U_Networking-Notes: ServerAuthority without"
+                },
+                {
+                    "src": "assets/projects/auto/networking-notes/09-gracefulshutdown-without.jpg",
+                    "alt": "U_Networking-Notes: GracefulShutdown without"
+                },
+                {
+                    "src": "assets/projects/auto/networking-notes/10-udpdatagrams-without.jpg",
+                    "alt": "U_Networking-Notes: UdpDatagrams without"
+                },
+                {
+                    "src": "assets/projects/auto/networking-notes/11-reliableudp-without.jpg",
+                    "alt": "U_Networking-Notes: ReliableUdp without"
+                },
+                {
+                    "src": "assets/projects/auto/networking-notes/12-deltacompression-without.jpg",
+                    "alt": "U_Networking-Notes: DeltaCompression without"
+                },
+                {
+                    "src": "assets/projects/auto/networking-notes/13-snapshotinterpolation-without.jpg",
+                    "alt": "U_Networking-Notes: SnapshotInterpolation without"
+                },
+                {
+                    "src": "assets/projects/auto/networking-notes/14-clientprediction-without.jpg",
+                    "alt": "U_Networking-Notes: ClientPrediction without"
+                },
+                {
+                    "src": "assets/projects/auto/networking-notes/15-lagcompensation-without.jpg",
+                    "alt": "U_Networking-Notes: LagCompensation without"
+                },
+                {
+                    "src": "assets/projects/auto/networking-notes/00-menu.jpg",
+                    "alt": "Menu of the gallery"
+                }
+            ],
+            "links": [
+                {
+                    "kind": "play",
+                    "label": "Play in the browser",
+                    "url": "https://miguelrg14.github.io/U_Networking-Notes/"
+                },
+                {
+                    "kind": "source",
+                    "label": "Source code",
+                    "url": "https://github.com/miguelrg14/U_Networking-Notes"
+                }
+            ],
+            "auto": "github"
+        },
+        {
             "id": "design-patterns-notes",
             "updated": "2026-12-28",
             "kind": "code",
@@ -840,7 +1003,7 @@ window.AUTO_FEED = {
         },
         {
             "id": "procedural-generation",
-            "updated": "2026-12-24",
+            "updated": "2026-12-29",
             "kind": "code",
             "group": "graphics",
             "featured": false,
@@ -1023,6 +1186,10 @@ window.AUTO_FEED = {
                 {
                     "src": "assets/projects/auto/procedural-generation/10-trees-winter.webp",
                     "alt": "Procedural Generation: trees winter"
+                },
+                {
+                    "src": "assets/projects/auto/procedural-generation/menu.webp",
+                    "alt": "The menu: the chosen demo large on the left, with what to watch and where it was learned, and a grid of pictures of all the demos with a search and category filters"
                 }
             ],
             "links": [
@@ -1041,7 +1208,7 @@ window.AUTO_FEED = {
         },
         {
             "id": "physics-simulations",
-            "updated": "2026-12-28",
+            "updated": "2026-12-29",
             "kind": "code",
             "group": "graphics",
             "featured": false,
@@ -1189,6 +1356,30 @@ window.AUTO_FEED = {
                 {
                     "src": "assets/projects/auto/physics-simulations/16-matter-beach.webp",
                     "alt": "A jelly bear landing between a sand dune and a pool with a paddle wheel"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/water-step-1-particles.webp",
+                    "alt": "Physics Simulations: water step 1 particles"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/water-step-2-depth.webp",
+                    "alt": "Physics Simulations: water step 2 depth"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/water-step-3-smoothed.webp",
+                    "alt": "Physics Simulations: water step 3 smoothed"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/water-step-4-normals.webp",
+                    "alt": "Physics Simulations: water step 4 normals"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/water-step-5-thickness.webp",
+                    "alt": "Physics Simulations: water step 5 thickness"
+                },
+                {
+                    "src": "assets/projects/auto/physics-simulations/water-step-6-water.webp",
+                    "alt": "Physics Simulations: water step 6 water"
                 },
                 {
                     "src": "assets/projects/auto/physics-simulations/menu.webp",
@@ -1469,7 +1660,7 @@ window.AUTO_FEED = {
         },
         {
             "id": "gameplay-systems",
-            "updated": "2026-12-28",
+            "updated": "2026-12-29",
             "kind": "code",
             "group": "engines",
             "featured": false,
@@ -1620,6 +1811,10 @@ window.AUTO_FEED = {
                 {
                     "src": "assets/projects/auto/gameplay-systems/14-cameras-lock.webp",
                     "alt": "The courier and a horned masked robot facing each other, both in the picture"
+                },
+                {
+                    "src": "assets/projects/auto/gameplay-systems/menu.webp",
+                    "alt": "The menu: the chosen demo large on the left, with what to watch and where it was learned, and a grid of pictures of all the demos with a search and category filters"
                 }
             ],
             "links": [
@@ -1638,7 +1833,7 @@ window.AUTO_FEED = {
         },
         {
             "id": "digital-logic-sim",
-            "updated": "2026-12-24",
+            "updated": "2026-12-29",
             "kind": "code",
             "group": "engines",
             "featured": false,
@@ -1697,6 +1892,10 @@ window.AUTO_FEED = {
                 {
                     "src": "assets/projects/auto/digital-logic-sim/07-home-computer-nand.webp",
                     "alt": "The NAND gates of an XOR inside a full adder of the ALU, with the bit on every wire"
+                },
+                {
+                    "src": "assets/projects/auto/digital-logic-sim/menu.webp",
+                    "alt": "The menu: the chosen demo large on the left, with what to watch and where it was learned, and a grid of pictures of all the demos with a search and category filters"
                 }
             ],
             "links": [
